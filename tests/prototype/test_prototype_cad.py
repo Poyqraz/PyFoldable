@@ -237,3 +237,77 @@ def test_offset_with_play_matches_the_pass_rule_and_both_criteria(parts, base):
     assert sw["required_offset_with_play_mm"] == pytest.approx(
         max(sw["required_offset_mm"], delta + max(0.0, -sw["min_gap_play_mm"])))
     assert sw["required_offset_mm"] == pytest.approx(delta + max(0.0, need - sw["min_gap_mm"]))
+
+
+# --- open-stop roots: measured on the solids, and the tied variant -----------------------------------------------
+@pytest.fixture(scope="module")
+def f1s():
+    from pyfoldable.prototype import explore, study
+    return pd.with_changes(explore.candidate_design(pd.default_design(ROOT), ROOT, study.F1S_PARAMS), name="13in-F1S")
+
+
+@pytest.fixture(scope="module")
+def f1s_parts(f1s):
+    return cad.build(f1s)
+
+
+def _f1s_r1(f1s):
+    return pd.with_changes(f1s, name="13in-F1S-R1", **{"connection.stop_tie": True})
+
+
+def test_stop_roots_are_measured_on_the_solids_and_the_printed_f1s_nose_hangs_on_a_thin_web(f1s, f1s_parts):
+    # the F1S nose and pad stand ahead of the leading edge, outside the relief radius: only a sliver of the blade
+    # reaches into them (first print, 2026-11-26: the stop block hangs on a thin fin)
+    from pyfoldable.prototype import loads, strength, study
+    c = f1s.connection
+    x0, x1 = f1s_parts.meta["stop_x_mm"]
+    root = f1s_parts.meta["stop_root"]
+    assert root["nose"]["area_mm2"] == pytest.approx(1.99, abs=0.1)
+    assert root["pad"]["area_mm2"] == pytest.approx(4.31, abs=0.15)
+    assert root["nose"]["area_mm2"] < 0.15 * (x1 - x0) * c.nose_depth_mm          # the check used to assume all of it
+    ld = loads.deployed(mass.properties(f1s_parts)["distal"], f1s, f1s_parts.meta, study.SIZING_RPM)
+    rows = {r["key"]: r for r in strength.checks(ld, f1s, f1s_parts.meta)}
+    assert rows["stop_nose_root"]["stress_mpa"] > 5 * rows["stop_nose_root"]["allowable_mpa"]
+    assert rows["stop_nose_root"]["rpm_limit"] < 2000.0 and rows["stop_pad_root"]["rpm_limit"] < study.SIZING_RPM
+    assert strength.governing(list(rows.values()))["key"] == "stop_nose_root"
+
+
+def test_stop_tie_fuses_the_nose_and_the_pad_into_their_bosses_and_keeps_the_fold(f1s, f1s_parts):
+    from pyfoldable.prototype import loads, strength, study
+    r1 = _f1s_r1(f1s)
+    assert f1s.identity.startswith("052b3fe9578c") and r1.identity != f1s.identity    # the printed kit keeps its identity
+    assert not pd.validate(r1)
+    parts = cad.build(r1)
+    c = r1.connection
+    x0, x1 = parts.meta["stop_x_mm"]
+    root = parts.meta["stop_root"]
+    (p0, p1), (q0, q1) = r1.lug_bands_mm
+    nose_top = parts.meta["nose_z_mm"][1]
+    assert nose_top <= q1                                                         # the tie stays below the spot face
+    # the root is measured on the stop block alone: it now crosses the tie over the block's whole aft face
+    assert root["nose"]["area_mm2"] >= (nose_top - q0) * (c.nose_depth_mm - c.face_gap_mm)
+    assert root["nose"]["area_mm2"] > 7 * f1s_parts.meta["stop_root"]["nose"]["area_mm2"]
+    assert root["pad"]["area_mm2"] >= (p1 - p0) * c.pad_depth_mm
+    assert parts.distal.volume > f1s_parts.distal.volume and parts.proximal.volume > f1s_parts.proximal.volume
+    # the fold is unchanged: the column sweep, and exact solids near the pin, where the sweep does not look
+    a, b = checks.sweep(f1s_parts), checks.sweep(parts)
+    assert b["full_travel_clear"] and b["folded_stop_deg"] == a["folded_stop_deg"]
+    assert b["body_clear_to_deg"] == a["body_clear_to_deg"]
+    for angle in (-1.0, -30.0, -90.0, -140.0):
+        common = parts.distal_at(angle) & parts.meta["proximal_blade"]
+        assert common is None or common.volume < 1e-3, angle
+    for name, hw in parts.hardware.items():                                       # pin, washers, clip of the metal design
+        for body in (parts.distal, parts.proximal):
+            common = body & hw
+            assert common is None or common.volume < 1e-3, name
+    ld = loads.deployed(mass.properties(parts)["distal"], r1, parts.meta, study.SIZING_RPM)
+    rows = {r["key"]: r for r in strength.checks(ld, r1, parts.meta)}
+    was = {r["key"]: r for r in strength.checks(
+        loads.deployed(mass.properties(f1s_parts)["distal"], f1s, f1s_parts.meta, study.SIZING_RPM), f1s, f1s_parts.meta)}
+    assert rows["stop_nose_root"]["stress_mpa"] < 0.15 * was["stop_nose_root"]["stress_mpa"]
+    assert rows["stop_nose_root"]["rpm_limit"] > 4000.0 and rows["stop_pad_root"]["margin"] > 0
+
+
+def test_stop_tie_is_refused_when_the_stop_block_is_deeper_than_the_boss_can_take(f1s):
+    deep = pd.with_changes(_f1s_r1(f1s), **{"connection.nose_depth_mm": 6.0})
+    assert any("stop_tie" in e for e in pd.validate(deep))

@@ -239,6 +239,8 @@ F1S_PARAMS = {**F1_PARAMS, "connection.pin_diameter_mm": 4.0, "connection.nose_d
               "connection.nose_extension_mm": 4.0,   # the strengthened F1 chosen from joint_sizing.csv
               # declared process of the first measurement print (owner, 2026-11-19); nozzle 0.4 is provisional
               "print_model.printer": "Bambu Lab P1S", "print_model.filament": "Eco Smart Standard PLA"}
+# F1S with the stop nose and pad tied into their bosses (first print, 2026-11-26: both hung on a thin web)
+F1S_R1_PARAMS = {**F1S_PARAMS, "connection.stop_tie": True}
 SIZING_AXES = {"connection.pin_diameter_mm": (3.0, 4.0, 5.0), "connection.nose_depth_mm": (4.0, 5.0, 6.0),
                "connection.nose_extension_mm": (2.0, 3.0, 4.0)}
 SIZING_EXTRA = ({"connection.pin_diameter_mm": 4.0, "connection.boss_radius_mm": 6.5, "connection.nose_depth_mm": 5.0,

@@ -18,7 +18,8 @@ from test_research_release_ui import ANALYSIS, app, go  # noqa: E402
 
 PAGE = "Prototip"
 ROOT = Path(__file__).resolve().parents[2]
-META = {"stop_x_mm": (-14.0, -6.1), "stop_z_mm": (-1.4, 2.6), "nose_z_mm": (-1.4, 5.0)}
+META = {"stop_x_mm": (-14.0, -6.1), "stop_z_mm": (-1.4, 2.6), "nose_z_mm": (-1.4, 5.0),
+        "stop_root": {"nose": {"area_mm2": 31.6, "y_mm": 4.0}, "pad": {"area_mm2": 31.6, "y_mm": 4.0}}}   # fully fused
 TETRA = (np.array([[0.0, 99.0, 0.0], [10.0, 99.0, 0.0], [0.0, 120.0, 0.0], [0.0, 99.0, 5.0]]),
          np.array([[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]]))
 

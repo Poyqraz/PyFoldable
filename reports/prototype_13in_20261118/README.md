@@ -207,6 +207,20 @@ Studio. It holds:
 It is generated with `fit.export_handoff(d, folder)`, where `d` is the F1S design from `study.run_candidate`. See
 `docs/prototype_13in.md`.
 
+## Joint review after the first print (2026-11-26)
+
+`joint_review_20261126/` reviews the first print of the printed-pin demonstrator, the F1S stop root and an
+independent engineer's clevis/tongue proposal. Start with its `README.md`.
+
+> **Superseded for the stop root.** The "Governing check" values in the tables of this file that name the
+> stop-nose root assumed the full nose column as the root. Measured on the solids the root is much smaller. The
+> corrected limits are in `joint_review_20261126/README.md` (F1S: 1579 RPM, where 4701 was published). The
+> candidate folders keep their published numbers.
+
+`F1S_R1_printed_pin_demo/` is the next specimen: F1S with the stop nose and pad tied into their bosses
+(`connection.stop_tie`, design `2f3f95484f1e`, kit `dd2ef0da5e4a`). Same layout as the first kit. Its start document
+plans the joint pair only and reuses the one-notch pin and a clip from the first print. Not sliced, not printed.
+
 ## F1S printed-pin demonstrator
 
 `F1S_printed_pin_demo/` is a temporary, fully printable hinge demonstrator for hand assembly and folding before the

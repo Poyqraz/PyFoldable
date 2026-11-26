@@ -263,3 +263,21 @@ def test_lofted_stub_surfaces_stay_compact_for_cad_exchange(demo):
                 poles[name] = max(poles.get(name, 0), a.BSpline().NbUPoles())
     assert set(poles) == {"proximal", "distal"}
     assert max(poles.values()) <= 120, poles          # 97 around the 95-point section; ~1700 when knots merge
+
+
+def test_r1_package_is_the_tied_stop_kit_and_plans_only_the_joint_pair(f1s):
+    import hashlib
+    base = ROOT / "reports/prototype_13in_20261118"
+    r1 = pd.with_changes(explore.candidate_design(pd.default_design(ROOT), ROOT, study.F1S_R1_PARAMS), name="13in-F1S-R1")
+    kit = base / "F1S_R1_printed_pin_demo"
+    for line in (kit / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        h, name = line.split("  ", 1)
+        assert hashlib.sha256((kit / name).read_bytes()).hexdigest() == h, name
+    p = json.loads((kit / "predictions.json").read_text(encoding="utf-8"))
+    assert p["kit_design_sha256"] == pp.demo_identity(r1) and p["design_sha256"] == r1.identity
+    assert p["kit_design_sha256"] != pp.demo_identity(f1s)             # the first print's observations stay with its kit
+    assert pd.from_json((kit / "design.json").read_text(encoding="utf-8")).connection.stop_tie
+    start = (kit / "00_ONCE_BENI_OKU.md").read_text(encoding="utf-8")
+    assert "yalnız 01B" in start and "basmayın" in start and "İlk baskı: yalnız bu iki dosya" not in start
+    first = (base / "F1S_printed_pin_demo" / "00_ONCE_BENI_OKU.md").read_text(encoding="utf-8")
+    assert "İlk baskı: yalnız bu iki dosya" in first and pp.FIRST_PRINT_PLAN in first   # the first kit's plan is unchanged

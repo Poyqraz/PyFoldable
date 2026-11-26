@@ -1,0 +1,339 @@
+{
+ "13in-F1S": {
+  "design_sha256": "052b3fe9578cbd22a5dba6e70e1354dd087e43dd9c3b8560d4f4ac31cf5f114a",
+  "kit_sha256": "9b023c27de8a22c752e9b26b5d39bdb8a4e4f3c146ad08e10b02d05bb57a06ae",
+  "stop_tie": false,
+  "distal_mass_g": 3.530651151046018,
+  "blade_mass_g": 25.41594724113572,
+  "cf_force_n": 168.09015594438057,
+  "cf_moment_about_pin_nmm": 445.25977667437246,
+  "seated_by_centrifugal_load": true,
+  "stop_force_n": 54.03211675679668,
+  "stop_lever_mm": 8.240650253968875,
+  "pin_force_n": 222.1076328655335,
+  "pin_couple_nmm": 317.48204168637676,
+  "stop_root_measured": {
+   "pad": {
+    "area_mm2": 4.334191087046156,
+    "y_mm": 4.020000200000027
+   },
+   "nose": {
+    "area_mm2": 2.0784764060048384,
+    "y_mm": 3.720000200000044
+   }
+  },
+  "nose_column_mm2": 17.125202031751,
+  "pad_face_mm2": 22.09719189399812,
+  "strength_at_reference": {
+   "pin_shear": {
+    "stress_mpa": 17.674763834494783,
+    "allowable_mpa": 120.0,
+    "margin": 2.3946705348844084,
+    "rpm_limit": 11054.779023383448
+   },
+   "pin_bending": {
+    "stress_mpa": 98.41796293667545,
+    "allowable_mpa": 200.0,
+    "margin": 0.0160746779969676,
+    "rpm_limit": 6048.031779669385
+   },
+   "bearing_proksimal": {
+    "stress_mpa": 18.75868442838273,
+    "allowable_mpa": 40.0,
+    "margin": 0.06617284790713285,
+    "rpm_limit": 6195.338774002337
+   },
+   "net_proksimal": {
+    "stress_mpa": 11.586246264589334,
+    "allowable_mpa": 40.0,
+    "margin": 0.7261846108972623,
+    "rpm_limit": 7883.060699519029
+   },
+   "shear_out_proksimal": {
+    "stress_mpa": 6.3283894248381545,
+    "allowable_mpa": 20.0,
+    "margin": 0.5801808846894319,
+    "rpm_limit": 7542.314754027409
+   },
+   "fe_peak_proksimal": {
+    "stress_mpa": 21.7621979263963,
+    "allowable_mpa": 40.0,
+    "margin": -0.08097518147552807,
+    "rpm_limit": 5751.946928378337
+   },
+   "bearing_distal": {
+    "stress_mpa": 17.686945032933124,
+    "allowable_mpa": 40.0,
+    "margin": 0.1307775290057136,
+    "rpm_limit": 6380.281423589848
+   },
+   "net_distal": {
+    "stress_mpa": 10.924289579164578,
+    "allowable_mpa": 40.0,
+    "margin": 0.8307826660092505,
+    "rpm_limit": 8118.385059624422
+   },
+   "shear_out_distal": {
+    "stress_mpa": 6.076561891638853,
+    "allowable_mpa": 20.0,
+    "margin": 0.6456674314071691,
+    "rpm_limit": 7697.014195820227
+   },
+   "fe_peak_distal": {
+    "stress_mpa": 20.89620813769946,
+    "allowable_mpa": 40.0,
+    "margin": -0.04288855335828057,
+    "rpm_limit": 5869.924367408996
+   },
+   "stop_seat": {
+    "stress_mpa": 2.445202857267692,
+    "allowable_mpa": 55.0,
+    "margin": 10.24651065994947,
+    "rpm_limit": 20121.49059483867
+   },
+   "stop_nose_root": {
+    "stress_mpa": 288.6606934158323,
+    "allowable_mpa": 40.0,
+    "margin": -0.9307145016408976,
+    "rpm_limit": 1579.3283195484355
+   },
+   "stop_pad_root": {
+    "stress_mpa": 12.46648236582959,
+    "allowable_mpa": 20.0,
+    "margin": -0.19784910397741184,
+    "rpm_limit": 5373.772627941488
+   }
+  },
+  "governing": "stop_nose_root",
+  "rpm_limit_sf2": 1579.3283195484355,
+  "fold": {
+   "required_travel_deg": 140.0,
+   "body_clear_to_deg": 140.0,
+   "folded_stop_deg": 144.0,
+   "full_travel_clear": true,
+   "full_travel_clear_with_play": false,
+   "min_gap_mm": 0.5807312556732085,
+   "min_gap_angle_deg": -106.0
+  },
+  "play": {
+   "axial_play_mm": 0.3,
+   "tilt_rad": 0.05454545454545454,
+   "u_axial_mm": 0.0,
+   "u_tilt_rad": 0.0,
+   "u_print_mm": 0.0,
+   "k": 0.0,
+   "radial_play_mm": 0.2,
+   "tilt_deg": 3.1252243370772175,
+   "model_tilt_rad": 0.05454545454545454,
+   "tip_droop_mm": 3.905454545454545
+  },
+  "lugs_mm": [
+   5.161326997025505,
+   5.3752249657904265
+  ],
+  "pin_mm": 4.0,
+  "hole_mm": 4.2,
+  "boss_radius_mm": 5.5,
+  "relief_radius_mm": 6.1,
+  "offset_mm": 6.5,
+  "hinge_radius_mm": 99.0,
+  "reference": {
+   "rpm": 6000.0,
+   "material": "PLA",
+   "safety_factor": 2.0,
+   "loads": "centrifugal only, no aerodynamic force"
+  }
+ },
+ "13in-F1S-R1": {
+  "design_sha256": "2f3f95484f1ed91914a3828a2ade3b1d030224e7b4045a941af0a4ca337ec0b2",
+  "kit_sha256": "dd2ef0da5e4a6374b40d4542321cd5633969572980aa0f95d8b391c88a8b6547",
+  "stop_tie": true,
+  "distal_mass_g": 3.550450620682466,
+  "blade_mass_g": 25.460875572969456,
+  "cf_force_n": 168.8999397767723,
+  "cf_moment_about_pin_nmm": 441.18699099318206,
+  "seated_by_centrifugal_load": true,
+  "stop_force_n": 53.537885651766,
+  "stop_lever_mm": 8.240650253968875,
+  "pin_force_n": 222.42367213499017,
+  "pin_couple_nmm": 320.5547984370971,
+  "stop_root_measured": {
+   "pad": {
+    "area_mm2": 20.981734078242557,
+    "y_mm": 4.020000199999984
+   },
+   "nose": {
+    "area_mm2": 15.573289563326009,
+    "y_mm": 3.720000200000044
+   }
+  },
+  "nose_column_mm2": 17.125202031751,
+  "pad_face_mm2": 22.09719189399812,
+  "strength_at_reference": {
+   "pin_shear": {
+    "stress_mpa": 17.699913440467373,
+    "allowable_mpa": 120.0,
+    "margin": 2.389847086077935,
+    "rpm_limit": 11046.92242657681
+   },
+   "pin_bending": {
+    "stress_mpa": 98.5580028835545,
+    "allowable_mpa": 200.0,
+    "margin": 0.014630949027540918,
+    "rpm_limit": 6043.733462437888
+   },
+   "bearing_proksimal": {
+    "stress_mpa": 18.85565406618813,
+    "allowable_mpa": 40.0,
+    "margin": 0.06068980316434125,
+    "rpm_limit": 6179.387745878736
+   },
+   "net_proksimal": {
+    "stress_mpa": 11.646139276175024,
+    "allowable_mpa": 40.0,
+    "margin": 0.7173073003613142,
+    "rpm_limit": 7862.764323888088
+   },
+   "shear_out_proksimal": {
+    "stress_mpa": 6.337394156214828,
+    "allowable_mpa": 20.0,
+    "margin": 0.5779356236180135,
+    "rpm_limit": 7536.954454569067
+   },
+   "fe_peak_proksimal": {
+    "stress_mpa": 21.793163585008283,
+    "allowable_mpa": 40.0,
+    "margin": -0.08228101340191918,
+    "rpm_limit": 5747.859037722734
+   },
+   "bearing_distal": {
+    "stress_mpa": 17.776907802072184,
+    "allowable_mpa": 40.0,
+    "margin": 0.12505505584433974,
+    "rpm_limit": 6364.116750217286
+   },
+   "net_distal": {
+    "stress_mpa": 10.979854818926938,
+    "allowable_mpa": 40.0,
+    "margin": 0.8215177094622641,
+    "rpm_limit": 8097.816837928696
+   },
+   "shear_out_distal": {
+    "stress_mpa": 6.085208294989631,
+    "allowable_mpa": 20.0,
+    "margin": 0.6433291212453132,
+    "rpm_limit": 7691.543951953423
+   },
+   "fe_peak_distal": {
+    "stress_mpa": 20.925941570400763,
+    "allowable_mpa": 40.0,
+    "margin": -0.04424850214197695,
+    "rpm_limit": 5865.75263055721
+   },
+   "stop_seat": {
+    "stress_mpa": 2.422836616914549,
+    "allowable_mpa": 55.0,
+    "margin": 10.350332006712401,
+    "rpm_limit": 20214.152276107114
+   },
+   "stop_nose_root": {
+    "stress_mpa": 38.17346870652952,
+    "allowable_mpa": 40.0,
+    "margin": -0.47607590618090656,
+    "rpm_limit": 4342.956064420566
+   },
+   "stop_pad_root": {
+    "stress_mpa": 2.551642559767413,
+    "allowable_mpa": 20.0,
+    "margin": 2.91904421006033,
+    "rpm_limit": 11877.94559518488
+   }
+  },
+  "governing": "stop_nose_root",
+  "rpm_limit_sf2": 4342.956064420566,
+  "fold": {
+   "required_travel_deg": 140.0,
+   "body_clear_to_deg": 140.0,
+   "folded_stop_deg": 144.0,
+   "full_travel_clear": true,
+   "full_travel_clear_with_play": false,
+   "min_gap_mm": 0.5755789512446303,
+   "min_gap_angle_deg": -106.0
+  },
+  "play": {
+   "axial_play_mm": 0.3,
+   "tilt_rad": 0.05454545454545454,
+   "u_axial_mm": 0.0,
+   "u_tilt_rad": 0.0,
+   "u_print_mm": 0.0,
+   "k": 0.0,
+   "radial_play_mm": 0.2,
+   "tilt_deg": 3.1252243370772175,
+   "model_tilt_rad": 0.05454545454545454,
+   "tip_droop_mm": 3.905454545454545
+  },
+  "lugs_mm": [
+   5.161326997025505,
+   5.3752249657904265
+  ],
+  "pin_mm": 4.0,
+  "hole_mm": 4.2,
+  "boss_radius_mm": 5.5,
+  "relief_radius_mm": 6.1,
+  "offset_mm": 6.5,
+  "hinge_radius_mm": 99.0,
+  "reference": {
+   "rpm": 6000.0,
+   "material": "PLA",
+   "safety_factor": 2.0,
+   "loads": "centrifugal only, no aerodynamic force"
+  }
+ },
+ "archived_candidates_stop_root": {
+  "B": {
+   "nose_root_measured_mm2": 9.242714284768406,
+   "nose_column_assumed_mm2": 13.504657079774667,
+   "pad_root_measured_mm2": 10.685280217027126,
+   "nose_root_limit_published_rpm": 3000.4233235910133,
+   "nose_root_limit_measured_rpm": 2393.767699021694,
+   "pad_root_limit_rpm": 7147.756776717499,
+   "governing": "stop_nose_root"
+  },
+  "E": {
+   "nose_root_measured_mm2": 2.252893173243646,
+   "nose_column_assumed_mm2": 9.257425392468257,
+   "pad_root_measured_mm2": 4.546559699866018,
+   "nose_root_limit_published_rpm": 3384.8571705019995,
+   "nose_root_limit_measured_rpm": 1610.3008522462394,
+   "pad_root_limit_rpm": 4952.397712077679,
+   "governing": "stop_nose_root"
+  },
+  "F1": {
+   "nose_root_measured_mm2": 2.078476406004847,
+   "nose_column_assumed_mm2": 9.125202031751002,
+   "pad_root_measured_mm2": 4.334191087046219,
+   "nose_root_limit_published_rpm": 3098.4870486508207,
+   "nose_root_limit_measured_rpm": 1426.0753607555544,
+   "pad_root_limit_rpm": 4852.318953668328,
+   "governing": "stop_nose_root"
+  },
+  "F1S": {
+   "nose_root_measured_mm2": 2.0784764060048384,
+   "nose_column_assumed_mm2": 17.125202031751,
+   "pad_root_measured_mm2": 4.334191087046156,
+   "nose_root_limit_published_rpm": 4700.848332279079,
+   "nose_root_limit_measured_rpm": 1579.3283195484355,
+   "pad_root_limit_rpm": 5373.772627941488,
+   "governing": "stop_nose_root"
+  },
+  "F1S-R1": {
+   "nose_root_measured_mm2": 15.573289563326009,
+   "nose_column_assumed_mm2": 17.125202031751,
+   "pad_root_measured_mm2": 20.981734078242557,
+   "nose_root_limit_published_rpm": 4722.49625681051,
+   "nose_root_limit_measured_rpm": 4342.956064420566,
+   "pad_root_limit_rpm": 11877.94559518488,
+   "governing": "stop_nose_root"
+  }
+ }
+}

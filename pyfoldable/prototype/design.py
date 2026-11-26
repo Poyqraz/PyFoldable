@@ -55,6 +55,12 @@ STEEL = dict(density_g_cm3=7.85, shear_mpa=120.0, bending_mpa=200.0)
 STEEL_SOURCE = "Keşif varsayımı: ISO 2341 pim çeliği (ör. 4.6 sınıfı) için düşük taraf; tedarikçi verisiyle değiştirin."
 
 
+# Fields added after kits were issued: left out of the identity at this value, so those kits keep their identity.
+IDENTITY_NEUTRAL = {("connection", "stop_tie"): False}
+STOP_TIE_REACH = 0.5      # the tie ends at half the boss radius from the pin axis ...
+STOP_TIE_DEPTH = 0.85     # ... which lies inside the boss for stop blocks up to √(1 − 0.5²) ≈ 0.87 boss radii deep
+
+
 @dataclass(frozen=True)
 class Planform:
     """Aerodynamic planform (the analyses' sections). Stations: ((radius_mm, chord_mm, twist_deg), ...)."""
@@ -95,6 +101,8 @@ class Connection:
     nose_depth_mm: float = 4.0                # stop nose: spanwise extent outboard of the joint plane
     nose_extension_mm: float = 2.0            # stop nose / pad reach ahead of the leading edge
     pad_depth_mm: float = 4.0                 # stop pad: spanwise extent inboard of the joint plane
+    stop_tie: bool = False                    # tie the nose and the pad into their own bosses, inside their own lug
+    #                                           bands; False: as first printed (fused only where the blade reaches them)
     stowed_angle_deg: float = -140.0          # required backward travel: owner decision (template declares −180°);
     #                                           the 4 mm stop nose doubles as the folded stop at ≈ 144°
     body_clearance_mm: float = 0.5            # required nominal clearance between the segments outside the joint
@@ -273,7 +281,11 @@ class PrototypeDesign:
 
     @property
     def identity(self):
-        return hashlib.sha256(json.dumps(asdict(self), sort_keys=True, default=list).encode()).hexdigest()
+        data = asdict(self)
+        for (group, key), default in IDENTITY_NEUTRAL.items():
+            if data[group][key] == default:
+                del data[group][key]
+        return hashlib.sha256(json.dumps(data, sort_keys=True, default=list).encode()).hexdigest()
 
     def missing_owner_inputs(self):
         o = self.operating
@@ -289,6 +301,9 @@ def validate(d: PrototypeDesign) -> list[str]:
     """Hard input errors (the design cannot be built). Feasibility problems are reported by the checks instead."""
     errs = []
     p, c, h, pm = d.planform, d.connection, d.hardware, d.print_model
+    if c.stop_tie and max(c.nose_depth_mm, c.pad_depth_mm) > STOP_TIE_DEPTH * c.boss_radius_mm:
+        errs.append(f"stop_tie: stop burnu/ped derinliği göbek yarıçapının {STOP_TIE_DEPTH:.2f} katını geçemez "
+                    "(bağ göbeğin içine ulaşmaz).")
     r = [s[0] for s in p.stations]
     if len(r) < 2 or any(b <= a for a, b in zip(r, r[1:])):
         errs.append("İstasyonlar en az iki ve artan yarıçapta olmalı.")

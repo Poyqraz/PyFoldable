@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .design import PrototypeDesign
+from .design import STOP_TIE_REACH, PrototypeDesign
 
 EDGE_ROUND_MM = 0.4
 HOLE_CHAMFER_MM = 0.4
@@ -142,6 +142,21 @@ def _box(b3d, x0, x1, y0, y1, z0, z1):
     return b3d.Pos(x0, y0, z0) * b3d.Box(x1 - x0, y1 - y0, z1 - z0, align=(b3d.Align.MIN,) * 3)
 
 
+def _root_section(b3d, body, box, eps=0.02):
+    """Section through which a stop block (the box that carries the stop face) is fused to everything else: the part
+    of the box's boundary that lies inside ``body`` (the segment with any tie, without the box), measured with a
+    thin shell around the box. All the stop load crosses it. The area sums faces of different orientation, so it is
+    an upper bound on the weakest section: a small value shows a weak root, a large one does not prove a strong
+    one. Returns the area and its extent along the span (y)."""
+    x0, x1, y0, y1, z0, z1 = box
+    shell = _box(b3d, x0 - eps, x1 + eps, y0 - eps, y1 + eps, z0 - eps, z1 + eps) - _box(b3d, *box)
+    s = body & shell
+    if s is None or s.volume < 1e-9:
+        return {"area_mm2": 0.0, "y_mm": 0.0}
+    bb = s.bounding_box()
+    return {"area_mm2": float(s.volume / eps), "y_mm": float(bb.max.Y - bb.min.Y)}
+
+
 def build(d: PrototypeDesign) -> Parts:
     b3d = _b3d()
     c, h = d.connection, d.hardware
@@ -177,14 +192,23 @@ def build(d: PrototypeDesign) -> Parts:
     x_front, x_back = x_le - c.nose_extension_mm, px - R_rel
     if not x_back - x_front > 1.0:
         raise RuntimeError("No room for the stop ahead of the pin (move the pin aft or extend the nose).")
-    prox = _single(prox + _box(b3d, x_front, x_back, rj - c.pad_depth_mm, rj, p0, p1), "proximal with stop pad")
+    pad = (x_front, x_back, rj - c.pad_depth_mm, rj, p0, p1)
     # the nose rises into the distal root section (its mid-thickness over the nose width) so it fuses with it
     sec = section_points(d, rj + c.face_gap_mm + c.nose_depth_mm / 2.0, delta)
     inside = sec[(sec[:, 0] >= x_front) & (sec[:, 0] <= x_back)]
     if len(inside) < 2:
         raise RuntimeError("The stop nose lies ahead of the distal section (reduce the nose extension).")
     nose_top = max(q0 + 1.0, float(inside[:, 2].mean()))
-    dist = _single(dist + _box(b3d, x_front, x_back, rj, rj + c.nose_depth_mm, p0, nose_top), "distal with stop nose")
+    nose = (x_front, x_back, rj, rj + c.nose_depth_mm, p0, nose_top)
+    if c.stop_tie:
+        # a tie from each block into its own boss across the relief gap, inside its own lug band (the other segment
+        # has nothing there: swept reliefs) and below the distal spot face
+        x_tie = px - STOP_TIE_REACH * c.boss_radius_mm
+        prox = prox + _box(b3d, x_back, x_tie, rj - c.pad_depth_mm, rj, p0, p1)
+        dist = dist + _box(b3d, x_back, x_tie, rj + c.face_gap_mm, rj + c.nose_depth_mm, q0, min(nose_top, q1))
+    stop_root = {"pad": _root_section(b3d, prox, pad), "nose": _root_section(b3d, dist, nose)}
+    prox = _single(prox + _box(b3d, *pad), "proximal with stop pad")
+    dist = _single(dist + _box(b3d, *nose), "distal with stop nose")
     # pin hole through both lugs
     r_hole = d.hole_diameter_mm / 2.0
     prox = prox - _hole(b3d, px, py, p0, p1, r_hole)
@@ -214,7 +238,7 @@ def build(d: PrototypeDesign) -> Parts:
     }
     meta = dict(x_le_hinge_mm=float(x_le), stop_x_mm=(float(x_front), float(x_back)),
                 stop_z_mm=(float(p0), float(p1)), nose_z_mm=(float(p0), float(nose_top)),
-                pin_z_mm=(float(zh0), float(z_end)), pin_length_mm=float(z_end - zw0),
+                pin_z_mm=(float(zh0), float(z_end)), pin_length_mm=float(z_end - zw0), stop_root=stop_root,
                 spot_radius_mm=float(spot), proximal_blade=prox_blade)
     return Parts(d, prox, dist, hardware, (px, py), meta)
 

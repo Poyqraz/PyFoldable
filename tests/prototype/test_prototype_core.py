@@ -76,7 +76,9 @@ def _point_mass(m_g, xyz):
     return MassProps(m_g, tuple(xyz), ((0.0,) * 3,) * 3, 1.0, "test")
 
 
-META = {"stop_x_mm": (-9.0, -6.0), "stop_z_mm": (-1.0, 3.0), "nose_z_mm": (-1.0, 7.0)}
+META = {"stop_x_mm": (-9.0, -6.0), "stop_z_mm": (-1.0, 3.0), "nose_z_mm": (-1.0, 7.0),
+        # fully fused stop blocks (nose 3 x 4 mm, pad 3 x 4 mm faces): the measured sections of an ideal joint
+        "stop_root": {"nose": {"area_mm2": 12.0, "y_mm": 4.0}, "pad": {"area_mm2": 12.0, "y_mm": 4.0}}}
 
 
 def test_centrifugal_force_moment_and_stop_follow_the_rigid_body_formulas(base):
@@ -129,6 +131,12 @@ def test_single_lug_checks_scale_with_speed_squared_and_report_the_limit(base):
     shear = next(r for r in b if r["key"] == "pin_shear")["stress_mpa"]
     assert shear == pytest.approx(P / (math.pi * base.connection.pin_diameter_mm ** 2 / 4))   # one shear plane
     assert strength.governing(b)["rpm_limit"] == min(r["rpm_limit"] for r in b)
+    # the stop roots use the section measured on the solid: a nose fused over a tenth of the area is ten times weaker
+    thin = {**META, "stop_root": {"nose": {"area_mm2": 1.2, "y_mm": 4.0}, "pad": {"area_mm2": 1.2, "y_mm": 4.0}}}
+    c = strength.checks(loads.deployed(pm, base, thin, 6000.0), base, thin)
+    for key in ("stop_nose_root", "stop_pad_root"):
+        full, weak = (next(r for r in rows if r["key"] == key)["stress_mpa"] for rows in (b, c))
+        assert weak == pytest.approx(10 * full)
 
 
 def test_aero_case_has_no_speed_scaling_limit(base):

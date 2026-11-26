@@ -13,7 +13,11 @@ centrifugal force, stop force, thrust). Assumptions (stated, conservative, no st
   (see ``lug_fea`` for the in-plane peak);
 - lug shear-out toward the free edge: P / (2 (R_b − d_h/2) t);
 - stop seat pressure: F_stop / (nose width × lug-band height); nose root bending: the nose is a cantilever from the
-  distal root down to the seat centroid.
+  distal root down to the seat centroid. Its root is the weaker of the nose column (width × depth) and the section
+  through which the nose is actually fused to the distal, measured on the solid (``cad.build``: ``stop_root``);
+  for a fully fused nose the two agree. Pad root: shear of F_stop over the pad's measured fused section. The
+  measured area is an upper bound on the weakest section, stressed here with a linear distribution and without the
+  root's torsion: a thin root is at least this bad.
 
 Printed allowables are exploratory (``design.MATERIALS``); margins use the safety factor and in-plane (XY) values
 because the parts print with the rotor plane on the bed. Every centrifugal stress scales with Ω², so each check
@@ -37,6 +41,11 @@ def _fe_peak_per_newton(boss_radius, hole_radius, thickness, modulus, poisson):
                       level=2)["peak_max_principal_mpa"]
 
 
+def _over(load, section):
+    """load / section; a loaded block with no fused section has no strength."""
+    return load / section if section > 0 else (math.inf if load > 0 else 0.0)
+
+
 def checks(load: dict, d, meta) -> list[dict]:
     c, pm = d.connection, d.print_model
     mat = MATERIALS[pm.material]
@@ -49,7 +58,10 @@ def checks(load: dict, d, meta) -> list[dict]:
     z0, z1 = meta["stop_z_mm"]
     nose_w, seat_h = x1 - x0, z1 - z0
     nose_lever = meta["nose_z_mm"][1] - 0.5 * (z0 + z1)        # seat centroid to the nose root (distal underside)
-    f_stop = load["stop_force_n"]
+    f_stop = max(load["stop_force_n"], 0.0)
+    root = meta["stop_root"]                                   # measured on the solid, not assumed
+    z_nose = min(nose_w * c.nose_depth_mm ** 2,
+                 root["nose"]["area_mm2"] * min(root["nose"]["y_mm"], c.nose_depth_mm)) / 6.0
     rows = [
         ("pin_shear", "Pim tek kesme", P / (math.pi * dp * dp / 4), STEEL["shear_mpa"], STEEL_SOURCE),
         ("pin_bending", "Pim eğilmesi (P·a/2)", 32 * (P * a / 2) / (math.pi * dp ** 3), STEEL["bending_mpa"], STEEL_SOURCE),
@@ -67,9 +79,11 @@ def checks(load: dict, d, meta) -> list[dict]:
              MATERIAL_SOURCE),
         ]
     rows += [
-        ("stop_seat", "Stop yüzeyi basıncı", max(f_stop, 0.0) / (nose_w * seat_h), mat["compressive_mpa"], MATERIAL_SOURCE),
-        ("stop_nose_root", "Stop burnu kök eğilmesi", 6 * max(f_stop, 0.0) * nose_lever / (nose_w * c.nose_depth_mm ** 2),
+        ("stop_seat", "Stop yüzeyi basıncı", f_stop / (nose_w * seat_h), mat["compressive_mpa"], MATERIAL_SOURCE),
+        ("stop_nose_root", "Stop burnu kök eğilmesi (katıda ölçülen kök kesiti)", _over(f_stop * nose_lever, z_nose),
          mat["tensile_xy_mpa"], MATERIAL_SOURCE),
+        ("stop_pad_root", "Stop pedi kök kesmesi (katıda ölçülen kök kesiti)", _over(f_stop, root["pad"]["area_mm2"]),
+         mat["shear_mpa"], MATERIAL_SOURCE),
     ]
     sf = d.operating.safety_factor
     out = []

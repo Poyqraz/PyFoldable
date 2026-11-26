@@ -648,9 +648,10 @@ def _previews(folder, demo, d):
     return out
 
 
-def export_package(d: PrototypeDesign, folder: Path, demo=None, chk=None) -> dict:
-    """Self-contained Turkish operator package: the two first-print plates (3MF, print orientation), STL per part,
-    STEP per part (assembly frame, open), views, guides, trial protocol, the forms and the trial record template."""
+def export_package(d: PrototypeDesign, folder: Path, demo=None, chk=None, plan: str | None = None) -> dict:
+    """Self-contained Turkish operator package: the two plates (3MF, print orientation), STL per part, STEP per part
+    (assembly frame, open), views, guides, trial protocol, the forms and the trial record template. ``plan``: the
+    start document's print-plan section (default: the first print, both plates)."""
     import build123d as b3d
     demo = build(d) if demo is None else demo
     chk = check(demo) if chk is None else chk
@@ -682,7 +683,7 @@ def export_package(d: PrototypeDesign, folder: Path, demo=None, chk=None) -> dic
     files += _views(demo, chk, folder)
     files += _previews(folder, demo, d)
     pred = _jsonable(predictions(d, chk, s))
-    docs = {"00_ONCE_BENI_OKU.md": _start_doc(d, pred), "BASKI_REHBERI.md": _guide_doc(d, pred, dims_a, dims_b),
+    docs = {"00_ONCE_BENI_OKU.md": _start_doc(d, pred, plan), "BASKI_REHBERI.md": _guide_doc(d, pred, dims_a, dims_b),
             "MONTAJ.md": _assembly_doc(d, pred), "DENEME_PROTOKOLU.md": _protocol_doc(d, pred),
             "BASKI_VE_DENEME_KAYDI.md": _form_doc(d, pred),
             "deneme_kaydi.json": template(pred, fit.declared_prefill(d)),
@@ -721,7 +722,33 @@ def _not_evidence():
             "- Fiziksel yeterlilik: yok.")
 
 
-def _start_doc(d, pred):
+FIRST_PRINT_PLAN = """## İlk baskı: yalnız bu iki dosya
+
+1. `3mf/01A_kucuk_parcalar.3mf`: delik kuponu, üç pim (Ø3,80 / Ø3,90 / Ø4,00 mm; kafa kenarında 1 / 2 / 3 çentik)
+   ve üç klips. **Destek yok, brim yok.**
+2. `3mf/01B_mafsal_cifti.3mf`: kısa F1S mafsal çifti (proksimal dik, distal ters çevrilmiş). **Ağaç destek yalnız
+   tabladan, 3 mm brim.**
+
+İki dosya aynı işte, ayrı plakalarda basılabilir. Başka hiçbir dosya basılmaz. Tam boy kanat baskısı bu kompakt
+denemenin parçası değildir; ayrı ve sonraki bir iştir."""
+
+# F1S-R1: the stop-root revision after the first print (2026-11-26). Only the joint pair changes.
+R1_PRINT_PLAN = """## Bu baskı (ikinci baskı): yalnız 01B
+
+Bu paket, ilk baskıdaki F1S göstericisinin **stop kökü güçlendirilmiş** sürümüdür (F1S-R1). İlk baskıda stop burnu
+(distal) ve stop pedi (proksimal) gövdeye yalnız ince bir kanatçıkla bağlıydı. Bu sürümde ikisi de kendi göbeğine
+bağlanır. Delik, pim, klips, lug kalınlıkları ve katlanma hareketi aynıdır.
+
+1. `3mf/01B_mafsal_cifti.3mf`: F1S-R1 mafsal çifti (proksimal dik, distal ters çevrilmiş). **Ağaç destek yalnız
+   tabladan, 3 mm brim.** Basılacak tek dosya budur.
+2. `3mf/01A_kucuk_parcalar.3mf`: **basmayın.** İlk baskıdaki tek çentikli pim (Ø3,80 mm) ve bir klips kullanılır.
+   01A yalnız bu parçalar kaybolmuş veya hasarlıysa yeniden basılır.
+
+İlk baskının parçalarını atmayın; karşılaştırma için saklanır. İlk baskının gözlemleri kendi paketine aittir ve bu
+pakete aktarılmaz. Tam boy kanat baskısı bu kompakt denemenin parçası değildir."""
+
+
+def _start_doc(d, pred, plan=None):
     s = pred["pin_spec"]
     return f"""# {d.name} basılı pim gösterici — önce beni okuyun
 
@@ -730,15 +757,7 @@ göstericisidir**. Bambu Studio'da açılıp dilimlenmedi; geometri ve talimat p
 P1S yapılandırmasıyla yapar. Metal pimli ölçüm paketi ayrı bir pakettir: bu gösterici onun yerine geçmez ve onun
 ölçümlerini üretmez.
 
-## İlk baskı: yalnız bu iki dosya
-
-1. `3mf/01A_kucuk_parcalar.3mf`: delik kuponu, üç pim (Ø3,80 / Ø3,90 / Ø4,00 mm; kafa kenarında 1 / 2 / 3 çentik)
-   ve üç klips. **Destek yok, brim yok.**
-2. `3mf/01B_mafsal_cifti.3mf`: kısa F1S mafsal çifti (proksimal dik, distal ters çevrilmiş). **Ağaç destek yalnız
-   tabladan, 3 mm brim.**
-
-İki dosya aynı işte, ayrı plakalarda basılabilir. Başka hiçbir dosya basılmaz. Tam boy kanat baskısı bu kompakt
-denemenin parçası değildir; ayrı ve sonraki bir iştir.
+{plan or FIRST_PRINT_PLAN}
 
 ## Sonra
 
