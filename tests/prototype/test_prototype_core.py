@@ -77,8 +77,12 @@ def _point_mass(m_g, xyz):
 
 
 META = {"stop_x_mm": (-9.0, -6.0), "stop_z_mm": (-1.0, 3.0), "nose_z_mm": (-1.0, 7.0),
-        # fully fused stop blocks (nose 3 x 4 mm, pad 3 x 4 mm faces): the measured sections of an ideal joint
-        "stop_root": {"nose": {"area_mm2": 12.0, "y_mm": 4.0}, "pad": {"area_mm2": 12.0, "y_mm": 4.0}}}
+        # stop blocks fused over a full 3 x 4 mm face: the nose over its top (a horizontal patch), the pad over its
+        # aft face (a vertical patch); what cad.build measures on an ideal joint
+        "stop_root": {"nose": {"area_mm2": 12.0, "centroid_mm": [-7.5, 101.0, 7.0], "extent_mm": [3.0, 4.0, 0.0],
+                               "box_mm": [-9.0, -6.0, 99.0, 103.0, -1.0, 7.0]},
+                      "pad": {"area_mm2": 12.0, "centroid_mm": [-6.0, 97.0, 1.0], "extent_mm": [0.0, 4.0, 4.0],
+                              "box_mm": [-9.0, -6.0, 95.0, 99.0, -1.0, 3.0]}}}
 
 
 def test_centrifugal_force_moment_and_stop_follow_the_rigid_body_formulas(base):
@@ -131,12 +135,85 @@ def test_single_lug_checks_scale_with_speed_squared_and_report_the_limit(base):
     shear = next(r for r in b if r["key"] == "pin_shear")["stress_mpa"]
     assert shear == pytest.approx(P / (math.pi * base.connection.pin_diameter_mm ** 2 / 4))   # one shear plane
     assert strength.governing(b)["rpm_limit"] == min(r["rpm_limit"] for r in b)
-    # the stop roots use the section measured on the solid: a nose fused over a tenth of the area is ten times weaker
-    thin = {**META, "stop_root": {"nose": {"area_mm2": 1.2, "y_mm": 4.0}, "pad": {"area_mm2": 1.2, "y_mm": 4.0}}}
+    # the stop roots use the section measured on the solid: a block fused over a tenth of the area is ten times weaker
+    thin = {**META, "stop_root": {k: {**v, "area_mm2": 1.2} for k, v in META["stop_root"].items()}}
     c = strength.checks(loads.deployed(pm, base, thin, 6000.0), base, thin)
     for key in ("stop_nose_root", "stop_pad_root"):
         full, weak = (next(r for r in rows if r["key"] == key)["stress_mpa"] for rows in (b, c))
         assert weak == pytest.approx(10 * full)
+
+
+def test_stop_root_estimate_follows_the_load_path_to_the_measured_patch(base):
+    """The stop force at the seat centroid and the block's own centrifugal load, taken to the centroid of the fused
+    patch: every moment component over the patch (linear distribution), and the mean traction R/A."""
+    pm = _point_mass(4.0, (4.0, 120.0, 5.0))
+    L = loads.deployed(pm, base, META, 6000.0)
+    rows = {r["key"]: r for r in strength.checks(L, base, META)}
+    om2 = (6000.0 * 2 * math.pi / 60.0) ** 2
+    rho = pd.MATERIALS[base.print_model.material]["density_g_cm3"] * 1e-6            # kg/mm3
+    f = L["stop_force_n"]
+    seat = np.array([-7.5, base.connection.hinge_radius_mm, 1.0])
+
+    def hand(key, sign):
+        root = META["stop_root"][key]
+        bx = root["box_mm"]
+        cb = np.array([0.5 * (bx[0] + bx[1]), 0.5 * (bx[2] + bx[3]), 0.5 * (bx[4] + bx[5])])
+        f_cf = om2 * rho * (bx[1] - bx[0]) * (bx[3] - bx[2]) * (bx[5] - bx[4]) * np.array([cb[0], cb[1], 0.0]) / 1000.0
+        f_s = np.array([0.0, sign * f, 0.0])
+        c = np.array(root["centroid_mm"])
+        R, M = f_s + f_cf, np.cross(seat - c, f_s) + np.cross(cb - c, f_cf)
+        e = root["extent_mm"]
+        arms = (max(e[1], e[2]), max(e[0], e[2]), max(e[0], e[1]))
+        return R, sum(6 * abs(m) / (root["area_mm2"] * a) for m, a in zip(M, arms)), np.linalg.norm(R) / root["area_mm2"]
+
+    R_n, sig_n, tau_n = hand("nose", +1.0)
+    R_p, sig_p, tau_p = hand("pad", -1.0)
+    mat = pd.MATERIALS[base.print_model.material]
+    assert R_n[1] > f > -R_p[1] > 0                         # the block's own load adds on the nose, relieves the pad
+    # each row reports the mode with the highest utilisation: moments against tension, mean traction against shear
+    assert sig_n / mat["tensile_xy_mpa"] > tau_n / mat["shear_mpa"]
+    assert rows["stop_nose_root"]["stress_mpa"] == pytest.approx(sig_n) and rows["stop_nose_root"]["allowable_mpa"] == mat["tensile_xy_mpa"]
+    worst = max((sig_p, mat["tensile_xy_mpa"]), (tau_p, mat["shear_mpa"]), key=lambda x: x[0] / x[1])
+    assert (rows["stop_pad_root"]["stress_mpa"], rows["stop_pad_root"]["allowable_mpa"]) == pytest.approx(worst)
+    # the estimate is never below the stress the nose column itself would see
+    lever = META["nose_z_mm"][1] - 1.0
+    assert rows["stop_nose_root"]["stress_mpa"] >= 6 * f * lever / (3.0 * base.connection.nose_depth_mm ** 2) - 1e-9
+
+
+def test_stop_root_mean_traction_is_equilibrium_only(base):
+    """No stress model: the smallest stop force that balances the centrifugal moment (contact at the edge of the seat
+    farthest from the pin) plus the block's own load, over the fused area. Peak traction cannot be lower."""
+    pm = _point_mass(4.0, (4.0, 120.0, 5.0))
+    L = loads.deployed(pm, base, META, 6000.0)
+    out = strength.stop_root_mean_traction(L, base, META)
+    om2 = (6000.0 * 2 * math.pi / 60.0) ** 2
+    rho = pd.MATERIALS[base.print_model.material]["density_g_cm3"] * 1e-6
+    f_min = L["deploy_moment_nmm"] / (base.connection.pin_x_mm - META["stop_x_mm"][0])
+    assert f_min < L["stop_force_n"]
+    cf = lambda bx: om2 * rho * (bx[1] - bx[0]) * (bx[3] - bx[2]) * (bx[5] - bx[4]) * 0.5 * (bx[2] + bx[3]) / 1000.0  # noqa: E731
+    assert out["nose"]["mean_traction_mpa"] == pytest.approx((f_min + cf(META["stop_root"]["nose"]["box_mm"])) / 12.0)
+    assert out["pad"]["mean_traction_mpa"] == pytest.approx((f_min - cf(META["stop_root"]["pad"]["box_mm"])) / 12.0)
+    sf, shear = base.operating.safety_factor, pd.MATERIALS[base.print_model.material]["shear_mpa"]
+    assert out["nose"]["rpm_where_it_reaches_shear_allowable"] == pytest.approx(
+        6000.0 * math.sqrt(shear / (sf * out["nose"]["mean_traction_mpa"])))
+    # a root can only be weaker than this: the screening estimate is never above this speed
+    rows = {r["key"]: r for r in strength.checks(L, base, META)}
+    assert rows["stop_nose_root"]["rpm_limit"] <= out["nose"]["rpm_where_it_reaches_shear_allowable"]
+    # a barely seated blade: the pad's own load can exceed the smallest stop force, and the true stop force is only
+    # known to be at least that, so nothing is bounded on the pad (not |f_min − cf|)
+    light = loads.deployed(_point_mass(4.0, (0.05, 120.0, 5.0)), base, META, 6000.0)
+    low = strength.stop_root_mean_traction(light, base, META)
+    f_low = light["deploy_moment_nmm"] / (base.connection.pin_x_mm - META["stop_x_mm"][0])
+    assert 0.0 < f_low < cf(META["stop_root"]["pad"]["box_mm"])
+    assert low["pad"]["mean_traction_mpa"] == 0.0 and low["pad"]["rpm_where_it_reaches_shear_allowable"] is None
+    assert low["nose"]["mean_traction_mpa"] == pytest.approx((f_low + cf(META["stop_root"]["nose"]["box_mm"])) / 12.0)
+    # not seated: no stop force at all, only the nose's own load; with aerodynamic forces there is no speed scaling
+    off = strength.stop_root_mean_traction(loads.deployed(_point_mass(4.0, (-4.0, 120.0, 5.0)), base, META, 6000.0), base, META)
+    assert off["nose"]["stop_force_min_n"] == 0.0 and off["pad"]["mean_traction_mpa"] == 0.0
+    wet = loads.deployed(pm, base, META, 6000.0, thrust_n=3.0, drag_n=1.0, aero_radius_mm=130.0)
+    assert all(v["rpm_where_it_reaches_shear_allowable"] is None for v in strength.stop_root_mean_traction(wet, base, META).values())
+    with pytest.raises(ValueError):
+        strength.stop_root_mean_traction(L, base, {**META, "stop_x_mm": (1.0, 4.0)})
 
 
 def test_aero_case_has_no_speed_scaling_limit(base):

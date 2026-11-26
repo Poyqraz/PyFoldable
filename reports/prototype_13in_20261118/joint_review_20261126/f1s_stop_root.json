@@ -15,14 +15,60 @@
   "stop_root_measured": {
    "pad": {
     "area_mm2": 4.334191087046156,
-    "y_mm": 4.020000200000027
+    "centroid_mm": [
+     -6.102641415236757,
+     96.76828596666259,
+     0.992347035957509
+    ],
+    "extent_mm": [
+     0.43133199011798373,
+     4.000000200000027,
+     1.1276031237232886
+    ],
+    "box_mm": [
+     -10.38130050793775,
+     -6.1,
+     95.0,
+     99.0,
+     -2.0613269970255046,
+     3.1
+    ]
    },
    "nose": {
     "area_mm2": 2.0784764060048384,
-    "y_mm": 3.720000200000044
+    "centroid_mm": [
+     -6.12248721949496,
+     101.07223529674702,
+     7.292170576524494
+    ],
+    "extent_mm": [
+     0.25415853672744726,
+     3.700000200000044,
+     0.4154350913289213
+    ],
+    "box_mm": [
+     -10.38130050793775,
+     -6.1,
+     99.0,
+     103.0,
+     -2.0613269970255046,
+     7.403837711185996
+    ]
    }
   },
   "nose_column_mm2": 17.125202031751,
+  "stop_root_mean_traction": {
+   "nose": {
+    "stop_force_min_n": 42.89055849350647,
+    "mean_traction_mpa": 24.49143914816571,
+    "rpm_where_it_reaches_shear_allowable": 3833.9292791458292
+   },
+   "pad": {
+    "stop_force_min_n": 42.89055849350647,
+    "mean_traction_mpa": 8.9274904697613,
+    "rpm_where_it_reaches_shear_allowable": 6350.187558496797
+   }
+  },
   "pad_face_mm2": 22.09719189399812,
   "strength_at_reference": {
    "pin_shear": {
@@ -92,20 +138,20 @@
     "rpm_limit": 20121.49059483867
    },
    "stop_nose_root": {
-    "stress_mpa": 288.6606934158323,
+    "stress_mpa": 437.976958864219,
     "allowable_mpa": 40.0,
-    "margin": -0.9307145016408976,
-    "rpm_limit": 1579.3283195484355
+    "margin": -0.9543354973470183,
+    "rpm_limit": 1282.155254057535
    },
    "stop_pad_root": {
-    "stress_mpa": 12.46648236582959,
-    "allowable_mpa": 20.0,
-    "margin": -0.19784910397741184,
-    "rpm_limit": 5373.772627941488
+    "stress_mpa": 45.26833626937113,
+    "allowable_mpa": 40.0,
+    "margin": -0.5581900805678133,
+    "rpm_limit": 3988.1270164776256
    }
   },
   "governing": "stop_nose_root",
-  "rpm_limit_sf2": 1579.3283195484355,
+  "rpm_limit_sf2": 1282.155254057535,
   "fold": {
    "required_travel_deg": 140.0,
    "body_clear_to_deg": 140.0,
@@ -160,14 +206,60 @@
   "stop_root_measured": {
    "pad": {
     "area_mm2": 20.981734078242557,
-    "y_mm": 4.020000199999984
+    "centroid_mm": [
+     -6.092616991263514,
+     96.96777298033231,
+     0.5279077528289303
+    ],
+    "extent_mm": [
+     0.43133199011798373,
+     4.000000199999985,
+     5.141327197025506
+    ],
+    "box_mm": [
+     -10.38130050793775,
+     -6.1,
+     95.0,
+     99.0,
+     -2.0613269970255046,
+     3.1
+    ]
    },
    "nose": {
     "area_mm2": 15.573289563326009,
-    "y_mm": 3.720000200000044
+    "centroid_mm": [
+     -6.094338725600332,
+     101.14597633469297,
+     5.4997490684308845
+    ],
+    "extent_mm": [
+     0.25415853672744726,
+     3.700000200000044,
+     4.003837911185997
+    ],
+    "box_mm": [
+     -10.38130050793775,
+     -6.1,
+     99.0,
+     103.0,
+     -2.0613269970255046,
+     7.403837711185996
+    ]
    }
   },
   "nose_column_mm2": 17.125202031751,
+  "stop_root_mean_traction": {
+   "nose": {
+    "stop_force_min_n": 42.49823908438463,
+    "mean_traction_mpa": 3.243538162187475,
+    "rpm_where_it_reaches_shear_allowable": 10535.174764421095
+   },
+   "pad": {
+    "stop_force_min_n": 42.49823908438463,
+    "mean_traction_mpa": 1.825451131530841,
+    "rpm_where_it_reaches_shear_allowable": 14043.20206359673
+   }
+  },
   "pad_face_mm2": 22.09719189399812,
   "strength_at_reference": {
    "pin_shear": {
@@ -237,20 +329,20 @@
     "rpm_limit": 20214.152276107114
    },
    "stop_nose_root": {
-    "stress_mpa": 38.17346870652952,
+    "stress_mpa": 41.7835308881384,
     "allowable_mpa": 40.0,
-    "margin": -0.47607590618090656,
-    "rpm_limit": 4342.956064420566
+    "margin": -0.5213425104368659,
+    "rpm_limit": 4151.10462699663
    },
    "stop_pad_root": {
-    "stress_mpa": 2.551642559767413,
-    "allowable_mpa": 20.0,
-    "margin": 2.91904421006033,
-    "rpm_limit": 11877.94559518488
+    "stress_mpa": 7.601506323915423,
+    "allowable_mpa": 40.0,
+    "margin": 1.631057470422296,
+    "rpm_limit": 9732.320840128661
    }
   },
   "governing": "stop_nose_root",
-  "rpm_limit_sf2": 4342.956064420566,
+  "rpm_limit_sf2": 4151.10462699663,
   "fold": {
    "required_travel_deg": 140.0,
    "body_clear_to_deg": 140.0,
@@ -294,45 +386,65 @@
    "nose_root_measured_mm2": 9.242714284768406,
    "nose_column_assumed_mm2": 13.504657079774667,
    "pad_root_measured_mm2": 10.685280217027126,
-   "nose_root_limit_published_rpm": 3000.4233235910133,
-   "nose_root_limit_measured_rpm": 2393.767699021694,
-   "pad_root_limit_rpm": 7147.756776717499,
+   "nose_root_published_rpm": 3000.4233235910133,
+   "nose_root_screening_estimate_rpm": 2157.2740431772654,
+   "nose_root_screening_estimate_mpa": 154.7112376865594,
+   "nose_root_mean_traction_at_least_mpa": 7.635699526211256,
+   "nose_root_at_most_rpm_by_equilibrium": 6866.364202628347,
+   "pad_root_screening_estimate_rpm": 6567.305537309706,
+   "pad_root_at_most_rpm_by_equilibrium": 8183.222811708998,
    "governing": "stop_nose_root"
   },
   "E": {
    "nose_root_measured_mm2": 2.252893173243646,
    "nose_column_assumed_mm2": 9.257425392468257,
    "pad_root_measured_mm2": 4.546559699866018,
-   "nose_root_limit_published_rpm": 3384.8571705019995,
-   "nose_root_limit_measured_rpm": 1610.3008522462394,
-   "pad_root_limit_rpm": 4952.397712077679,
+   "nose_root_published_rpm": 3384.8571705019995,
+   "nose_root_screening_estimate_rpm": 1439.0740737663555,
+   "nose_root_screening_estimate_mpa": 347.66918405757235,
+   "nose_root_mean_traction_at_least_mpa": 27.18273915501589,
+   "nose_root_at_most_rpm_by_equilibrium": 3639.1892551457586,
+   "pad_root_screening_estimate_rpm": 4652.128690006383,
+   "pad_root_at_most_rpm_by_equilibrium": 5426.00183088639,
    "governing": "stop_nose_root"
   },
   "F1": {
    "nose_root_measured_mm2": 2.078476406004847,
    "nose_column_assumed_mm2": 9.125202031751002,
    "pad_root_measured_mm2": 4.334191087046219,
-   "nose_root_limit_published_rpm": 3098.4870486508207,
-   "nose_root_limit_measured_rpm": 1426.0753607555544,
-   "pad_root_limit_rpm": 4852.318953668328,
+   "nose_root_published_rpm": 3098.4870486508207,
+   "nose_root_screening_estimate_rpm": 1283.6499892395846,
+   "nose_root_screening_estimate_mpa": 436.95755572710937,
+   "nose_root_mean_traction_at_least_mpa": 29.598980820731438,
+   "nose_root_at_most_rpm_by_equilibrium": 3487.489202978284,
+   "pad_root_screening_estimate_rpm": 4483.870389094285,
+   "pad_root_at_most_rpm_by_equilibrium": 5325.606520394892,
    "governing": "stop_nose_root"
   },
   "F1S": {
    "nose_root_measured_mm2": 2.0784764060048384,
    "nose_column_assumed_mm2": 17.125202031751,
    "pad_root_measured_mm2": 4.334191087046156,
-   "nose_root_limit_published_rpm": 4700.848332279079,
-   "nose_root_limit_measured_rpm": 1579.3283195484355,
-   "pad_root_limit_rpm": 5373.772627941488,
+   "nose_root_published_rpm": 4700.848332279079,
+   "nose_root_screening_estimate_rpm": 1282.155254057535,
+   "nose_root_screening_estimate_mpa": 437.976958864219,
+   "nose_root_mean_traction_at_least_mpa": 24.49143914816571,
+   "nose_root_at_most_rpm_by_equilibrium": 3833.9292791458292,
+   "pad_root_screening_estimate_rpm": 3988.1270164776256,
+   "pad_root_at_most_rpm_by_equilibrium": 6350.187558496797,
    "governing": "stop_nose_root"
   },
   "F1S-R1": {
    "nose_root_measured_mm2": 15.573289563326009,
    "nose_column_assumed_mm2": 17.125202031751,
    "pad_root_measured_mm2": 20.981734078242557,
-   "nose_root_limit_published_rpm": 4722.49625681051,
-   "nose_root_limit_measured_rpm": 4342.956064420566,
-   "pad_root_limit_rpm": 11877.94559518488,
+   "nose_root_published_rpm": 4722.49625681051,
+   "nose_root_screening_estimate_rpm": 4151.10462699663,
+   "nose_root_screening_estimate_mpa": 41.7835308881384,
+   "nose_root_mean_traction_at_least_mpa": 3.243538162187475,
+   "nose_root_at_most_rpm_by_equilibrium": 10535.174764421095,
+   "pad_root_screening_estimate_rpm": 9732.320840128661,
+   "pad_root_at_most_rpm_by_equilibrium": 14043.20206359673,
    "governing": "stop_nose_root"
   }
  }

@@ -29,9 +29,11 @@ Outputs: `reports/prototype_13in_20261118/aero/`. Prototype context: [prototype_
   n ×1.18 and power ×1.07.
 - **The whole difference comes from the reshaped span, 54–144 mm (0.33R–0.87R).** Both blades are
   identical outside it.
-- **The what-if speeds are not structurally cleared.** The prototype's governing strength check is the
-  stop-nose root, at about 2540–3220 RPM at SF 2 (see [prototype_13in.md](prototype_13in.md)). Every
-  speed here (3000–8000 RPM) is a what-if, at or above that limit.
+- **The what-if speeds are not structurally cleared.** As published, the prototype's governing strength check was
+  the stop-nose root, at about 2540–3220 RPM at SF 2. That limit is **withdrawn** (2026-11-26): it assumed a root
+  section that is not in the parts, and the screening estimates that replace it are lower (see
+  [prototype_13in.md](prototype_13in.md), "Joint review after the first print"). Every speed here (3000–8000 RPM)
+  is a what-if with no structural clearance.
 
 ## Geometries
 
@@ -332,8 +334,9 @@ Notes on the table:
 What it means:
 
 - **Above the structural limit.** Every one of these operating points is above every option's SF 2 limit: the stress
-  ratio is 1.1–5.0 times the allowable at SF 2. The current joint (Ø3 pin, 4 mm stop nose) limits all options to
-  about 2800–3300 RPM. A stronger joint (a Ø4 pin, a wider or deeper nose root) is needed before powered use,
+  ratio is 1.1–5.0 times the allowable at SF 2. As published, the joint (Ø3 pin, 4 mm stop nose) limited all
+  options to about 2800–3300 RPM; that figure is **withdrawn** (2026-11-26, stop root; see
+  [prototype_13in.md](prototype_13in.md)), and the real margin is smaller. A stronger joint (a Ø4 pin, a wider or deeper nose root) is needed before powered use,
   whatever offset is chosen. E's lower pitch makes it spin faster for the same thrust. Its smaller offset gives a
   higher limit, which nearly cancels this. F2 is the only option structurally no worse than the reference.
 - **Blade shape costs RPM more than power.** At equal thrust and inflow, E needs about 22 % more RPM and about 11 %

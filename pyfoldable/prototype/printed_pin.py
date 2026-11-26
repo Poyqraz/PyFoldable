@@ -152,9 +152,10 @@ def clip_solid(spec=SPEC):
     return cad._single(clip, "printed clip")
 
 
-def build(d: PrototypeDesign, spec: PinSpec = SPEC) -> dict:
+def build(d: PrototypeDesign, spec: PinSpec = SPEC, shown_pin_mm: float | None = None) -> dict:
     """The demonstrator: trimmed joint stubs (as ``cad.Parts`` for the sweep), each pin variant and the clip in their
-    print frames, and the largest pin and the clip posed on the joint axis (the open assembly)."""
+    print frames, and one pin and the clip posed on the joint axis (the open assembly). The posed pin is the largest
+    variant (the tightest case for the checks) unless ``shown_pin_mm`` names another one."""
     b3d = cad._b3d()
     full = cad.build(d)
     prox, dist = cad.print_trimmed_stubs(full)
@@ -167,7 +168,7 @@ def build(d: PrototypeDesign, spec: PinSpec = SPEC) -> dict:
     px, py = full.pin_axis
     z_head = p0 - spec.head_height_mm
     g0, _, _ = _groove_z(stack, spec)
-    pin_at = pins[max(PIN_DIAMETERS_MM)].translate(b3d.Vector(px, py, z_head))
+    pin_at = pins[max(PIN_DIAMETERS_MM) if shown_pin_mm is None else shown_pin_mm].translate(b3d.Vector(px, py, z_head))
     clip_at = clip.translate(b3d.Vector(px, py, z_head + g0))                  # resting on the groove's near flank
     parts = replace(full, proximal=prox, distal=dist, hardware={"pin": pin_at, "clip": clip_at})
     return {"parts": parts, "pins": pins, "clip": clip, "stack_mm": stack, "spec": spec, "z_head_mm": z_head}

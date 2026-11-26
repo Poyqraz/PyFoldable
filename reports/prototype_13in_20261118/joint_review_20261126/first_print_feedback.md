@@ -9,7 +9,11 @@ These observations belong to one kit and one print:
   package, and its geometry is the same in every revision within 0.0001 mm.
 
 They are owner-reported observations of a hand-assembled printed-pin joint. They are not measurements, they are
-not a trial record, and nothing in the code has been changed by them.
+not a trial record, and they are not applied to any design.
+
+The same report is in [first_print_feedback.json](first_print_feedback.json) for the *Prototip* page. The page shows
+it under this kit. On the F1S-R1 kit it only names the pin to start with (one notch, Ø3.80), and says that F1S-R1
+has no observation of its own.
 
 ## What was reported
 
@@ -37,8 +41,9 @@ not a trial record, and nothing in the code has been changed by them.
 - **Pin fit.** The joint hole is Ø4.20 mm nominal, so the nominal diametral clearances are 0.40, 0.30 and 0.20 mm for
   the three pins. The Ø4.00 pin not fitting means the printed hole and pin together lost at least 0.20 mm. That is
   an inference from "did not fit"; no diameter was measured.
-- **Stop root.** The photo matches the CAD. Measured on the solid, the nose is fused to the distal through about
-  2.1 mm², against the 17.1 mm² the strength check had assumed. The review is in [README.md](README.md).
+- **Stop root.** The photo is consistent with the CAD. Measured on the solid, the nose is fused to the distal
+  through about 2.1 mm², against the 17.1 mm² the strength check had assumed. The review is in
+  [README.md](README.md).
 
 ## What is still open for this kit
 

@@ -19,7 +19,11 @@ from test_research_release_ui import ANALYSIS, app, go  # noqa: E402
 PAGE = "Prototip"
 ROOT = Path(__file__).resolve().parents[2]
 META = {"stop_x_mm": (-14.0, -6.1), "stop_z_mm": (-1.4, 2.6), "nose_z_mm": (-1.4, 5.0),
-        "stop_root": {"nose": {"area_mm2": 31.6, "y_mm": 4.0}, "pad": {"area_mm2": 31.6, "y_mm": 4.0}}}   # fully fused
+        # fully fused stop blocks (what cad.build measures on an ideal joint)
+        "stop_root": {"nose": {"area_mm2": 31.6, "centroid_mm": [-10.0, 101.0, 5.0], "extent_mm": [7.9, 4.0, 0.0],
+                               "box_mm": [-14.0, -6.1, 99.0, 103.0, -1.4, 5.0]},
+                      "pad": {"area_mm2": 31.6, "centroid_mm": [-6.1, 97.0, 0.6], "extent_mm": [0.0, 4.0, 4.0],
+                              "box_mm": [-14.0, -6.1, 95.0, 99.0, -1.4, 2.6]}}}
 TETRA = (np.array([[0.0, 99.0, 0.0], [10.0, 99.0, 0.0], [0.0, 120.0, 0.0], [0.0, 99.0, 5.0]]),
          np.array([[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]]))
 
@@ -378,8 +382,12 @@ def _pp_record(**over):
     return json.dumps(rec, ensure_ascii=False)
 
 
+F1S_KIT, R1_KIT = "F1S · ilk baskı", "F1S-R1 · sıradaki numune (stop kökü bağlı, basılmadı)"
+
+
 def test_printed_pin_kit_is_shown_exported_and_its_trial_never_reaches_the_metal_design(fake):
     at = go(app(), PAGE)
+    at.radio(key="proto_pp_kit").set_value(F1S_KIT).run()
     assert "Basılı pim gösterici" in " ".join(s.value for s in at.subheader) and "basılı pim gözlemi" in text(at)
     keys = {b.key for b in at.get("download_button")}
     assert {"proto_pp_zip", "proto_pp_template"} <= keys
@@ -403,6 +411,56 @@ def test_printed_pin_kit_is_shown_exported_and_its_trial_never_reaches_the_metal
     assert "Deneme kaydı kullanılamadı" in text(at) and "metal referans değil" not in text(at)
 
 
+def test_r1_kit_is_the_default_with_its_own_identity_and_the_confirmed_pin_configuration(fake):
+    at = go(app(), PAGE)
+    kits = {name: json.loads((ROOT / path / "predictions.json").read_text(encoding="utf-8"))
+            for name, path in prototype_ui.PRINTED_PIN_KITS.items()}
+    assert list(kits) == [R1_KIT, F1S_KIT] and at.radio(key="proto_pp_kit").value == R1_KIT
+    r1, f1s = kits[R1_KIT]["kit_design_sha256"], kits[F1S_KIT]["kit_design_sha256"]
+    t = text(at)
+    assert r1 != f1s and f"Paket {r1[:12]}" in t and f"Paket {f1s[:12]}" not in t
+    assert "yalnız `3mf/01B_mafsal_cifti.3mf`" in t
+    # R1 has no physical observation of its own; the pin choice comes from the first kit's owner report
+    assert "Bu kit için fiziksel gözlem yok" in t and f1s[:12] in t and "aktarılmaz" in t
+    assert "Ø3,80: takılıyor ve elle dönüyor" in t and "Ø4,00: girmedi" in t and "Ø3,90: doğrulanmadı" in t
+    rows = {r["Bileşen"]: r["Değer"] for df in at.dataframe for r in df.value.to_dict("records") if "Bileşen" in r}
+    start = next(v for k, v in rows.items() if k.startswith("Başlangıç yapılandırması: Ø3,80"))
+    assert "0,40 mm" in start and "ölçülmedi" in start
+    # nominal clearance and contact under rocking are two separate statements
+    nominal, rocking = rows["Katlanma: nominal (sallanma yok)"], rows["Katlanma: tam sallanmada (geometrik beklenti)"]
+    assert "0,48 mm" in nominal and "temas yok" in nominal and "temas beklenir" not in nominal
+    assert "Ø3,80" in rocking and "-1,42" in rocking and "-0,87" in rocking and "temas beklenir" in rocking
+    assert "açıklık kabulü değil" in rocking
+    zipped = zipfile.ZipFile(io.BytesIO(prototype_ui._folder_zip(str(ROOT / prototype_ui.PRINTED_PIN_KITS[R1_KIT]), ""))).namelist()
+    assert "F1S_R1_printed_pin_demo/3mf/01B_mafsal_cifti.3mf" in zipped and "F1S_R1_printed_pin_demo/SHA256SUMS" in zipped
+    assert {"proto_pp_zip", "proto_pp_template"} <= {b.key for b in at.get("download_button")}
+    # a record of the first kit is refused on the R1 kit: observations do not move between kits
+    at.text_area(key="proto_pp_text").set_value(_pp_record(print_material_family="ASA")).run()
+    at.button(key="proto_pp_apply").click().run()
+    assert "Deneme kaydı kullanılamadı" in text(at) and "metal referans değil" not in text(at)
+    # shown on its own kit, and hidden again when the page goes back to R1
+    at.radio(key="proto_pp_kit").set_value(F1S_KIT).run()
+    assert f"Paket {f1s[:12]}" in text(at) and "Bu kitin ilk baskısı" in text(at) and "sahip bildirimi" in text(at)
+    assert "İlk baskı: `3mf/01A_kucuk_parcalar.3mf`" in text(at)
+    at.button(key="proto_pp_apply").click().run()
+    assert "basılı pim gözlemi (metal referans değil)" in text(at)
+    at.radio(key="proto_pp_kit").set_value(R1_KIT).run()
+    assert "metal referans değil" not in text(at) and "başka bir kite ait" in text(at)
+
+
+def test_owner_report_is_ignored_when_it_is_missing_or_malformed(tmp_path):
+    assert prototype_ui._owner_report(ROOT)["confirmed_pin_mm"] == 3.8
+    assert prototype_ui._owner_report(tmp_path) is None
+    f = tmp_path / prototype_ui.FIRST_PRINT
+    f.parent.mkdir(parents=True)
+    good = json.loads((ROOT / prototype_ui.FIRST_PRINT).read_text(encoding="utf-8"))
+    for bad in ({**good, "schema": "x"}, {**good, "confirmed_pin_mm": 4.0}, {**good, "pins": {"3.80": "great"}},
+                {k: v for k, v in good.items() if k != "kit_design_sha256"},
+                {k: v for k, v in good.items() if k != "reported"}, {**good, "kit_design_name": ""}):
+        f.write_text(json.dumps(bad), encoding="utf-8")
+        assert prototype_ui._owner_report(tmp_path) is None
+
+
 def test_printed_pin_build_shows_the_fold_playback_on_the_real_cad():
     pytest.importorskip("build123d")
     at = go(app(), PAGE)
@@ -410,3 +468,4 @@ def test_printed_pin_build_shows_the_fold_playback_on_the_real_cad():
     assert not at.exception and "Gösterici kurulamadı" not in text(at)
     spec = next(s for s in specs(at) if len(s.get("frames", [])) > 5)
     assert any("Distal" == tr.get("name") for tr in spec["data"])
+    assert "Gösterilen pim: Ø3,80" in text(at)                 # the R1 kit with the pin the first print confirmed

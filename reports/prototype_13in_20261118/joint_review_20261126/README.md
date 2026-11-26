@@ -12,7 +12,7 @@ alternative was evaluated from its CAD file only; nobody on this project has pri
 | Part | Kind of evidence | Source |
 |---|---|---|
 | F1S printed-pin demonstrator, first print | owner-reported observations, photos, two videos | [first_print_feedback.md](first_print_feedback.md) |
-| F1S stop root | measured on the CAD solid; consistent with the owner's photo | `tools/f1s_stop_root.py` → `f1s_stop_root.json`, `f1s_stop_root.png` |
+| F1S stop root | patch measured on the CAD solid, consistent with the owner's photo; speeds are screening estimates | `tools/f1s_stop_root.py` → `f1s_stop_root.json`, `f1s_stop_root.png` |
 | Proposed clevis/tongue joint | computed from the engineer's CAD file | `tools/evaluate_f3d.py` → `alternative_clevis.json`, two figures |
 | F1S-R1 specimen | new CAD and print files, not printed | [`../F1S_R1_printed_pin_demo/`](../F1S_R1_printed_pin_demo/) |
 
@@ -20,7 +20,7 @@ Both joints are compared at the project's reference load and assumptions: centri
 exploratory PLA values (`design.MATERIALS`), safety factor 2. No aerodynamic force is included, because no thrust,
 drag or maximum speed has been declared.
 
-## 1. The F1S stop root is much weaker than the check assumed
+## 1. The F1S stop root: what was wrong, and what the numbers now mean
 
 The owner's photo shows the stop block hanging on a thin fin. The CAD shows the same feature.
 
@@ -28,39 +28,71 @@ The owner's photo shows the stop block hanging on a thin fin. The CAD shows the 
   the pin. Only 0.28 mm of the blade's leading edge reaches into them, and a 0.6 mm gap separates them from the boss.
 - **Measured on the solid.** The nose is fused to the distal through **2.1 mm²**; the check had assumed the full
   nose column of 17.1 mm². The pad is fused to the proximal through 4.3 mm², against a 22 mm² pad face.
-- **At the reference load** the stop carries 54 N. That gives at least **289 MPa** at the nose root, against the
-  32.6 MPa reported before, and 12.5 MPa of shear at the pad root.
-- **Why "at least".** The measured area sums every fused face of the stop block, so it is an upper bound on the
-  weakest section. The estimate also uses a linear stress distribution and leaves out the root's torsion. A thin
-  root is at least this weak; a large measured area does not prove a strong root.
-- **The check is corrected.** `strength.checks` now takes the root section measured on the solid by `cad.build`,
-  and it has a new row for the pad root.
+- **The published stop-root limits are withdrawn.** They took the full nose column as the root. That section does
+  not exist in these parts.
 
 ![Stop roots](f1s_stop_root.png)
 
 The figure cuts each part at a height where the blade's leading edge does not reach the stop block: the distal at
 mid-height of the nose root, the proximal just below the top of its lug band.
 
-Every stop-nose-root speed limit published before this review assumed the full nose column. The corrected limits
-at safety factor 2, centrifugal load only:
+### What the stop-root numbers are, after reviewing the load path
 
-| Candidate | Nose root, measured / assumed | Limit as published | Limit with the measured root |
-|---|---|---|---|
-| B | 9.2 / 13.5 mm² | 3000 RPM | 2394 RPM |
-| E | 2.3 / 9.3 mm² | 3385 RPM | 1610 RPM |
-| F1 | 2.1 / 9.1 mm² | 3098 RPM | 1426 RPM |
-| F1S (first print) | 2.1 / 17.1 mm² | 4701 RPM | **1579 RPM** |
-| F1S-R1 | 15.6 / 17.1 mm² | n/a | 4343 RPM |
+The free body is the stop block. Its loads are the stop force on the seat, its own centrifugal load, and the
+tractions on the patch where it is fused to the body. Three numbers come out of that, and they are not the same
+kind of statement:
 
-The archived candidate reports keep their published numbers. They are superseded for the stop root by this table.
-The operating envelopes that were limited by the stop-nose root are superseded with them.
+| Number | How it is obtained | What it supports |
+|---|---|---|
+| Fused patch area | measured on the solid: the part of the block's boundary that lies inside the body | exact geometry; it sums faces of different orientation, so it is an upper bound on the weakest section |
+| Mean traction, "at least" | equilibrium only: the smallest stop force that balances the centrifugal moment, plus the block's own load, over the patch area | **a conditional ceiling**: under the assumptions listed below, the root cannot be good for more than the speed where this alone reaches the assumed shear value over the safety factor |
+| Screening estimate | the resultant force and moment at the patch centroid; each moment component spread linearly over the patch | a preliminary estimate for ranking; **not a bound** in either direction |
+
+- **What the first corrected check still missed.** It used one moment component, with a lever to the top of the
+  nose, over a single depth. That left out the moment about the vertical axis, treated the component that twists
+  the patch as absent, and ignored the block's own centrifugal load (8 N on the nose, next to a 54 N stop force).
+  The estimate now takes all three moment components and both loads to the patch centroid.
+- **Why it is still only an estimate.** The patch is not a plane section, the linear distribution is the bending
+  formula of a rectangle applied to torsion as well, and there is no stress concentration at the re-entrant corners
+  and no layer anisotropy. Real stress in a 0.3 mm printed fin can be higher; load sharing through contact can
+  make it lower. No claim is made that these speeds are conservative.
+- **What is a bound.** Only the equilibrium one, and it is conditional. On the printed F1S the mean traction on the
+  nose root is at least 24.5 MPa at 6000 RPM. With the assumed 20 MPa shear value and safety factor 2, that root
+  cannot be good for more than **3834 RPM**. The published 4701 RPM is above that.
+- **What the ceiling assumes.** It is not a measured ceiling. It holds only if all of these do:
+  - the rigid-body centrifugal load of `loads`, with the stop as the only thing balancing the moment: a
+    frictionless pin, and no contact between the lug faces or across the 0.6 mm relief gap;
+  - the contact stays inside the seat;
+  - the stop force crosses the patch as shear. The fused faces are the block's aft and top faces, parallel to the
+    force; the outboard face, normal to it, is about 1 % of the F1S patch (0.02 of 2.08 mm²) and is ignored;
+  - the printed shear strength is no higher than the exploratory 20 MPa. The top face is loaded between layers,
+    where a print is weaker, which would lower the ceiling, not raise it.
+
+All speeds below are at safety factor 2, centrifugal load only, with the exploratory PLA values:
+
+| Candidate | Nose patch, measured / column assumed | Published (withdrawn) | Screening estimate | Conditional ceiling (equilibrium) |
+|---|---|---|---|---|
+| B | 9.2 / 13.5 mm² | 3000 RPM | 2157 RPM | 6866 RPM |
+| E | 2.3 / 9.3 mm² | 3385 RPM | 1439 RPM | 3639 RPM |
+| F1 | 2.1 / 9.1 mm² | 3098 RPM | 1284 RPM | 3487 RPM |
+| F1S (first print) | 2.1 / 17.1 mm² | 4701 RPM | 1282 RPM | **3834 RPM** |
+| F1S-R1 | 15.6 / 17.1 mm² | n/a | 4151 RPM | 10535 RPM |
+
+- Only for F1S does equilibrium alone show that the published limit was too high.
+- For B, E and F1 the published limits are withdrawn because their assumed section is not in the part. The
+  screening estimates suggest they were too high as well, but that is an estimate, not a proof.
+- For F1S-R1 the conditional ceiling says nothing useful; its 4151 RPM is a screening estimate only.
+
+The archived candidate reports keep their published numbers. Their stop-root rows, and the operating envelopes
+that were limited by the stop-nose root, are withdrawn.
 
 ## 2. F1S-R1: the stop tied into the bosses
 
 `connection.stop_tie` adds a tie from each stop block to its own boss, inside its own lug band.
 
-- **What changes:** only how the nose and the pad are attached. The nose root grows from 2.1 to 15.6 mm² (38 MPa,
-  where it was at least 289); the pad root grows from 4.3 to 21.0 mm² (2.6 MPa, where it was 12.5).
+- **What changes:** only how the nose and the pad are attached. The nose patch grows from 2.1 to 15.6 mm² and the
+  pad patch from 4.3 to 21.0 mm². The screening estimates at the reference load fall from 438 to 42 MPa at the
+  nose root and from 45 to 8 MPa at the pad root.
 - **What does not change:** hole, pin, clip, lug thicknesses, axial offset, and the fold. The body clears 140° and
   the folded stop is at 144°, as before.
 - **Why the fold is unchanged.** Each tie sits inside its own segment's lug band, where the other segment's swept
@@ -69,8 +101,9 @@ The operating envelopes that were limited by the stop-nose root are superseded w
   clip of the metal design, are empty.
 - **Identity:** the printed F1S keeps `052b3fe9578c`. F1S-R1 is a new design, `2f3f95484f1e`, kit `dd2ef0da5e4a`.
   The first print's observations stay with the first kit.
-- **Still the weakest check:** the stop-nose root, 4343 RPM at safety factor 2. A deeper nose is the next lever. It
-  is not changed here, so that the first print's fit observations stay comparable.
+- **Still the lowest screening estimate:** the stop-nose root, 4151 RPM. It is a preliminary figure, not an operating
+  limit. A deeper nose is the next lever. It is not changed here, so that the first print's fit observations stay
+  comparable. F1S-R1 is a hand-operated specimen and has no operating envelope.
 
 ## 3. The proposed clevis/tongue joint
 
@@ -183,7 +216,7 @@ the exploded view, the pin section and the fold positions. They are CAD previews
   fold angle or stop seating was measured.
 - The alternative was not printed. Its pin, sleeve and retainer are not defined, so its bearing and play numbers
   cover a range, and its forward limit with play was not computed.
-- The stop-root section is an upper bound from the fused area on the solid, with a simple bending model and no
-  torsion. It is not a stress analysis, and printed layers across a 0.3 mm fin are weaker than the bulk values used.
+- The stop-root speeds are preliminary screening estimates, not bounds. The one bound is the equilibrium ceiling in
+  section 1, and it holds only under its stated assumptions. Nothing here is a stress analysis.
 - Thrust and drag are not declared, so every number is for centrifugal load only.
 - F1S-R1 has not been sliced or printed.

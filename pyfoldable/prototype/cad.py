@@ -147,14 +147,18 @@ def _root_section(b3d, body, box, eps=0.02):
     of the box's boundary that lies inside ``body`` (the segment with any tie, without the box), measured with a
     thin shell around the box. All the stop load crosses it. The area sums faces of different orientation, so it is
     an upper bound on the weakest section: a small value shows a weak root, a large one does not prove a strong
-    one. Returns the area and its extent along the span (y)."""
+    one. Returns the patch (area, centroid, bounding extents) and the box, for ``strength``."""
     x0, x1, y0, y1, z0, z1 = box
     shell = _box(b3d, x0 - eps, x1 + eps, y0 - eps, y1 + eps, z0 - eps, z1 + eps) - _box(b3d, *box)
     s = body & shell
+    out = {"area_mm2": 0.0, "centroid_mm": [0.5 * (x0 + x1), 0.5 * (y0 + y1), 0.5 * (z0 + z1)],
+           "extent_mm": [0.0, 0.0, 0.0], "box_mm": [float(v) for v in box]}
     if s is None or s.volume < 1e-9:
-        return {"area_mm2": 0.0, "y_mm": 0.0}
-    bb = s.bounding_box()
-    return {"area_mm2": float(s.volume / eps), "y_mm": float(bb.max.Y - bb.min.Y)}
+        return out
+    bb, c = s.bounding_box(), s.center(b3d.CenterOf.MASS)
+    # the shell is eps thick on every side: take that off the extents, so a flat patch has a zero thickness extent
+    return {**out, "area_mm2": float(s.volume / eps), "centroid_mm": [float(c.X), float(c.Y), float(c.Z)],
+            "extent_mm": [max(0.0, float(v) - eps) for v in (bb.size.X, bb.size.Y, bb.size.Z)]}
 
 
 def build(d: PrototypeDesign) -> Parts:

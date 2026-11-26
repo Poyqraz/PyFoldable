@@ -36,6 +36,13 @@ KITS = {  # committed measurement kits (predictions, record template, printing s
 KIT_FILES = ("README.md", "predictions.json", "fit_record_template.json", "design.json", "SHA256SUMS")
 # temporary printed-pin demonstrator (hand trial; its observations never reach the metal-pin design)
 PRINTED_PIN = Path("reports/prototype_13in_20261118/F1S_printed_pin_demo")
+# each kit has its own identity, files and observations; the next specimen comes first
+PRINTED_PIN_KITS = {"F1S-R1 · sıradaki numune (stop kökü bağlı, basılmadı)":
+                    Path("reports/prototype_13in_20261118/F1S_R1_printed_pin_demo"),
+                    "F1S · ilk baskı": PRINTED_PIN}
+FIRST_PRINT = Path("reports/prototype_13in_20261118/joint_review_20261126/first_print_feedback.json")
+OWNER_REPORT = "pyfoldable.prototype.owner_report/1"
+PIN_STATUS = {"works": "takılıyor ve elle dönüyor", "unconfirmed": "doğrulanmadı", "does_not_fit": "girmedi"}
 _PP, _PP_ERROR, _PP_BUILD = "_proto_pp_record", "_proto_pp_error", "_proto_pp_build"
 FOLD_STEP_DEG = 10.0
 MESH_TOL_MM, MESH_ANGLE_RAD = 0.3, 0.5
@@ -725,13 +732,15 @@ def _folder_zip(folder: str, sums: str) -> bytes:
     return buf.getvalue()
 
 
-def _pp_build(d, kit):
-    """Explicit action: the demonstrator solids, their checks and the fold playback (≈ 30 s), keyed by package."""
+def _pp_build(d, kit, pin_mm=None):
+    """Explicit action: the demonstrator solids, their checks and the fold playback (≈ 30 s), keyed by package.
+    ``pin_mm``: the pin variant posed in the assembly (default: the largest)."""
     with st.spinner("Gösterici katıları kuruluyor, katlanma taranıyor…"):
         try:
-            demo = printed_pin.build(d)
+            demo = printed_pin.build(d, shown_pin_mm=pin_mm)
             chk = printed_pin.check(demo)
-            return {"identity": kit, "figure": assembly_figure(demo["parts"], chk["sweep"]), "fold": chk["fold"]}
+            return {"identity": kit, "figure": assembly_figure(demo["parts"], chk["sweep"]), "fold": chk["fold"],
+                    "pin_mm": pin_mm}
         except Exception as exc:  # noqa: BLE001 - a failed build is a visible result, never a stale success
             return {"identity": kit, "error": f"{type(exc).__name__}: {exc}"}
 
@@ -741,9 +750,24 @@ def _pp_apply(pred, d):
     st.session_state.pop(_PP_ERROR, None)
     try:
         text = st.session_state.get("proto_pp_text", "")
-        st.session_state[_PP] = {**printed_pin.classify(printed_pin.parse(text, pred), pred, d), "text": text}
+        st.session_state[_PP] = {**printed_pin.classify(printed_pin.parse(text, pred), pred, d), "text": text,
+                                 "kit": pred["kit_design_sha256"]}
     except fit.RecordError as exc:
         st.session_state[_PP_ERROR] = str(exc)
+
+
+def _owner_report(root):
+    """The owner's report on a printed kit: what was said, not a trial record (nothing measured). None when the file
+    is absent or malformed, so nothing is shown as confirmed."""
+    try:
+        r = json.loads((Path(root) / FIRST_PRINT).read_text(encoding="utf-8"))
+        ok = (r["schema"] == OWNER_REPORT and len(r["kit_design_sha256"]) == 64
+              and all(isinstance(r[k], str) and r[k] for k in ("reported", "kit_design_name"))
+              and all(v in PIN_STATUS for v in r["pins"].values())
+              and r["pins"][f"{float(r['confirmed_pin_mm']):.2f}"] == "works")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+    return r if ok else None
 
 
 def _printed_pin(root: Path):
@@ -753,7 +777,10 @@ def _printed_pin(root: Path):
                "metal referansın yerine geçmez: gözlemleri **basılı pim gözlemi** olarak gösterilir, tasarıma "
                "uygulanmaz ve metal pimin boşluk, sürtünme, dayanım, temas yükü veya devir kanıtı değildir. Onaylı motorlu "
                "çalışma zarfı yoktur. Fiziksel yeterlilik: yok.")
-    base = Path(root) / PRINTED_PIN
+    # a parse error belongs to the kit it was raised on
+    base = Path(root) / PRINTED_PIN_KITS[st.radio("Gösterici kiti", list(PRINTED_PIN_KITS), key="proto_pp_kit",
+                                                  horizontal=True,
+                                                  on_change=lambda: st.session_state.pop(_PP_ERROR, None))]
     try:
         pred = json.loads((base / "predictions.json").read_text(encoding="utf-8"))
         tpl = (base / "deneme_kaydi.json").read_text(encoding="utf-8")
@@ -764,10 +791,50 @@ def _printed_pin(root: Path):
         st.info(f"Basılı pim gösterici paketi bulunamadı veya eksik ({type(exc).__name__}).")
         return
     st.caption(f"Paket {pred['kit_design_sha256'][:12]} (tasarım {pred['kit_design_name']} {pred['design_sha256'][:12]}). "
-               "İlk baskı: `3mf/01A_kucuk_parcalar.3mf` ve `3mf/01B_mafsal_cifti.3mf`.")
+               + ("Baskı planı: yalnız `3mf/01B_mafsal_cifti.3mf` (mafsal çifti); pim ve klips ilk baskıdan kullanılır."
+                  if d.connection.stop_tie else "İlk baskı: `3mf/01A_kucuk_parcalar.3mf` ve `3mf/01B_mafsal_cifti.3mf`."))
+    # the owner's report belongs to the kit that was printed; another kit only takes its pin choice as a start
+    report, pin = _owner_report(root), None
+    if report is not None and f"{float(report['confirmed_pin_mm']):.2f}" in g["diametral_clearance_cad_mm"]:
+        pin = f"{float(report['confirmed_pin_mm']):.2f}"
+        states = " · ".join(f"Ø{_f(float(k))}: {PIN_STATUS[v]}" for k, v in sorted(report["pins"].items()))
+        if report["kit_design_sha256"] == kit:
+            st.info(f"**Bu kitin ilk baskısı ({report['reported']}; sahip bildirimi, ölçüm ve deneme kaydı yok):** "
+                    f"{states}.")
+        else:
+            st.info(f"**Bu kit için fiziksel gözlem yok** (basılmadı). Pim seçimi önceki kitin "
+                    f"({report['kit_design_name']}, {report['kit_design_sha256'][:12]}) ilk baskı bildiriminden gelir "
+                    f"({report['reported']}; sahip bildirimi, ölçüm yok): {states}. O kitin gözlemleri bu kite "
+                    "aktarılmaz; delik ve pimler aynı olduğu için yalnız başlangıç yapılandırmasını belirler.")
+    rock, rock_clip = f.get("tightest_gap_with_rocking_mm"), f.get("tightest_gap_with_rocking_clip_bearing_mm") or {}
+    gap = f.get("min_gap_mm")
+    if gap is None:
+        nominal_text = "bu konumda parçalar üst üste gelmiyor (açıklık tanımsız)"
+    else:
+        nominal_text = f"{_f(gap)} mm → " + ("temas yok" if gap > 0 else "TEMAS")       # a zero gap is contact
+    if not rock:
+        rocking_text = "hesaplanmadı"
+    else:
+        keys = [pin] if pin in rock else sorted(rock)
+
+        def span(values):
+            return _f(min(values)) + ("" if len(values) == 1 else f"…{_f(max(values))}")
+        worst = [rock[k] for k in keys]
+        clip = [rock_clip[k] for k in keys if k in rock_clip]
+        rocking_text = ((f"Ø{_f(float(pin))} pim: " if pin in rock else "pim çeşidine göre ")
+                        + f"{span(worst)} mm (ihtiyatlı sınır)"
+                        + (f" / {span(clip)} mm (klips dayanmalı)" if len(clip) == len(keys) else "") + " → "
+                        + ("temas beklenir" if min(worst + clip) <= 0 else "temas beklenmez")
+                        + "; geometrik beklenti, açıklık kabulü değil")
     st.dataframe([{"Bileşen": f"Basılı pim Ø{_f(p)} ({k + 1} çentik)", "Değer": f"boy {_f(g['pin_length_mm'])} mm, "
                    f"CAD çap boşluğu {_f(g['diametral_clearance_cad_mm'][f'{p:.2f}'])} mm, kanal derinliği "
                    f"{_f(g['groove_depth_mm'][f'{p:.2f}'])} mm"} for k, p in enumerate(pred["pin_diameters_mm"])]
+                 + ([{"Bileşen": f"Başlangıç yapılandırması: Ø{_f(float(pin))} pim "
+                                 f"({pred['pin_diameters_mm'].index(float(pin)) + 1} çentik)",
+                      "Değer": f"CAD çap boşluğu {_f(g['diametral_clearance_cad_mm'][pin])} mm; sallanma sınırı "
+                               f"{_f(g['rocking']['worst_deg'][pin], 1)}° (ihtiyatlı) / "
+                               f"{_f(g['rocking']['worst_clip_bearing_deg'][pin], 1)}° (klips dayanmalı); basılı pim ve "
+                               "delik çapı ölçülmedi"}] if pin else [])
                  + [{"Bileşen": "Klips (düz PLA)", "Değer": f"{_f(g['clip_thickness_mm'], 1)} mm; ağız {_f(g['clip_mouth_mm'])} < "
                      f"kanal dibi Ø{_f(g['groove_root_mm'], 1)} mm (yaylanarak oturur)"},
                     {"Bileşen": "Mafsal deliği (metal tasarım)", "Değer": f"Ø{_f(g['hole_diameter_mm'])} mm, değiştirilmedi"},
@@ -778,12 +845,10 @@ def _printed_pin(root: Path):
                      f"nominal lug arası {_f(g['inter_lug_gap_mm'])} (aşağı) + tek taraflı klips tarafı payı "
                      f"{_f(g['clip_side_allowance_mm'])} mm (yukarı); sallanma ≤ {_f(min(g['rocking']['worst_deg'].values()), 1)}–"
                      f"{_f(max(g['rocking']['worst_deg'].values()), 1)}°"},
-                    {"Bileşen": "Elle katlanma (model)", "Değer": f"yararlı {_f(f['useful_travel_deg'], 0)}°, en dar "
-                     f"{_f(f['tightest_angle_deg'], 0)}° (nominal {_f(f['min_gap_mm'])} mm"
-                     + (f"; tam sallanmada tahmini {_f(min(f['tightest_gap_with_rocking_mm'].values()))}…"
-                        f"{_f(max((f.get('tightest_gap_with_rocking_clip_bearing_mm') or f['tightest_gap_with_rocking_mm']).values()))} mm: "
-                        "temas beklenir" if f.get("tightest_gap_with_rocking_mm") else "")
-                     + f"), burun {_f(f['folded_stop_deg'], 0)}°"},
+                    {"Bileşen": "Katlanma: nominal (sallanma yok)", "Değer": f"yararlı {_f(f['useful_travel_deg'], 0)}°; "
+                     f"en dar konum {_f(f['tightest_angle_deg'], 0)}°: {nominal_text}; "
+                     f"burun {_f(f['folded_stop_deg'], 0)}°"},
+                    {"Bileşen": "Katlanma: tam sallanmada (geometrik beklenti)", "Değer": rocking_text},
                     {"Bileşen": "Çakışma / erişim", "Değer": ("açık, en dar ve katlı konumda çakışma yok" if all(
                         v < 1e-3 for v in pred["interference_mm3"].values()) else "ÇAKIŞMA VAR") + "; pim ve klips yolları "
                      + ("açık" if pred["access"]["pin_path_clear"] and pred["access"]["clip_path_clear"] else "KAPALI")}],
@@ -799,7 +864,7 @@ def _printed_pin(root: Path):
     b.download_button("Deneme kaydı şablonunu indir (JSON)", tpl.encode("utf-8"), "deneme_kaydi.json",
                       "application/json", key="proto_pp_template")
     if st.button("Gösterici geometrisini kur ve katlanmayı oynat (≈ 30 s)", key="proto_pp_build"):
-        st.session_state[_PP_BUILD] = _pp_build(d, kit)
+        st.session_state[_PP_BUILD] = _pp_build(d, kit, float(pin) if pin else None)
     built = st.session_state.get(_PP_BUILD)
     if built is not None:
         if built["identity"] != kit:
@@ -808,13 +873,18 @@ def _printed_pin(root: Path):
             st.error("Gösterici kurulamadı: " + built["error"])
         else:
             rui._plot(built["figure"], "proto_pp_figure")
+            if built.get("pin_mm"):
+                st.caption(f"Gösterilen pim: Ø{_f(built['pin_mm'])} (ilk baskı bildiriminde çalışan çeşit). Oynatım nominal "
+                           "geometridir; sallanma altındaki temas beklentisi tabloda ayrı satırdadır.")
     text = st.text_area("Doldurulmuş deneme kaydı (basılı pim gözlemi, JSON)", key="proto_pp_text", height=120)
     st.button("Gözlemi doğrula ve göster (tasarıma uygulanmaz)", key="proto_pp_apply", disabled=not text.strip(),
               on_click=_pp_apply, args=(pred, d))
     if st.session_state.get(_PP_ERROR):
         st.error("Deneme kaydı kullanılamadı (hiçbir şey gösterilmedi): " + st.session_state[_PP_ERROR])
     out = st.session_state.get(_PP)
-    if out is not None and out["text"] != text:
+    if out is not None and out["kit"] != kit:
+        st.warning("Doğrulanmış gözlem başka bir kite ait ve gizlendi: gözlemler kitler arasında aktarılmaz.")
+    elif out is not None and out["text"] != text:
         st.warning("Kayıt metni değişti: gösterilen gözlem bu metne ait değil ve gizlendi; yeniden doğrulayın.")
     elif out is not None:
         st.info(f"**{out['label']}** · kayıt {out['record_sha256'][:12]} · metal pim için doğrudan kanıt: hayır. "

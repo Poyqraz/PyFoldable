@@ -1,5 +1,6 @@
-"""F1S as first printed versus F1S-R1 (stop nose and pad tied into their bosses): the stop-root sections measured on
-the solids, the strength rows at the reference load, the fold, and a figure of the stop roots.
+"""F1S as first printed versus F1S-R1 (stop nose and pad tied into their bosses): the stop-root patches measured on
+the solids, the screening estimates and the equilibrium bound at the reference load, the fold, and a figure.
+The speeds are preliminary screening estimates, except ``at_most_rpm_by_equilibrium`` (see ``strength``).
 
     python f1s_stop_root.py <output folder>          (from the repository root, with the [cad] extra)
 """
@@ -41,6 +42,7 @@ def main(out):
             "seated_by_centrifugal_load": ld["seated"], "stop_force_n": ld["stop_force_n"], "stop_lever_mm": ld["stop_lever_mm"],
             "pin_force_n": ld["pin_force_inplane_n"], "pin_couple_nmm": ld["pin_couple_inplane_nmm"],
             "stop_root_measured": parts.meta["stop_root"], "nose_column_mm2": (x1 - x0) * c.nose_depth_mm,
+            "stop_root_mean_traction": strength.stop_root_mean_traction(ld, d, parts.meta),
             "pad_face_mm2": (x1 - x0) * (parts.meta["stop_z_mm"][1] - parts.meta["stop_z_mm"][0]),
             "strength_at_reference": {r["key"]: {k: r[k] for k in ("stress_mpa", "allowable_mpa", "margin", "rpm_limit")}
                                       for r in rows},
@@ -66,13 +68,18 @@ def main(out):
         c, mat = d.connection, pd.MATERIALS[d.print_model.material]
         lever = parts.meta["nose_z_mm"][1] - 0.5 * sum(parts.meta["stop_z_mm"])
         assumed = 6 * ld["stop_force_n"] * lever / ((x1 - x0) * c.nose_depth_mm ** 2)
+        mean = strength.stop_root_mean_traction(ld, d, parts.meta)
         archived[name] = {
             "nose_root_measured_mm2": parts.meta["stop_root"]["nose"]["area_mm2"],
             "nose_column_assumed_mm2": (x1 - x0) * c.nose_depth_mm,
             "pad_root_measured_mm2": parts.meta["stop_root"]["pad"]["area_mm2"],
-            "nose_root_limit_published_rpm": study.SIZING_RPM * (mat["tensile_xy_mpa"] / (d.operating.safety_factor * assumed)) ** 0.5,
-            "nose_root_limit_measured_rpm": rows["stop_nose_root"]["rpm_limit"],
-            "pad_root_limit_rpm": rows["stop_pad_root"]["rpm_limit"],
+            "nose_root_published_rpm": study.SIZING_RPM * (mat["tensile_xy_mpa"] / (d.operating.safety_factor * assumed)) ** 0.5,
+            "nose_root_screening_estimate_rpm": rows["stop_nose_root"]["rpm_limit"],
+            "nose_root_screening_estimate_mpa": rows["stop_nose_root"]["stress_mpa"],
+            "nose_root_mean_traction_at_least_mpa": mean["nose"]["mean_traction_mpa"],
+            "nose_root_at_most_rpm_by_equilibrium": mean["nose"]["rpm_where_it_reaches_shear_allowable"],
+            "pad_root_screening_estimate_rpm": rows["stop_pad_root"]["rpm_limit"],
+            "pad_root_at_most_rpm_by_equilibrium": mean["pad"]["rpm_where_it_reaches_shear_allowable"],
             "governing": strength.governing(list(rows.values()))["key"]}
     res["archived_candidates_stop_root"] = archived
     (out / "f1s_stop_root.json").write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
@@ -101,8 +108,8 @@ def main(out):
             ax.axhline(py, color="k", lw=0.5, ls=":")
             a = parts.meta["stop_root"][key]["area_mm2"]
             st = res[d.name]["strength_at_reference"]["stop_nose_root" if key == "nose" else "stop_pad_root"]
-            ax.set_title(f"{d.name}: {label}, section at z = {z:.2f} mm\nfused root section {a:.1f} mm², "
-                         f"{st['stress_mpa']:.0f} MPa at {study.SIZING_RPM:.0f} rpm (allowable {st['allowable_mpa']:.0f}, SF 2)",
+            ax.set_title(f"{d.name}: {label}, section at z = {z:.2f} mm\nfused patch {a:.1f} mm²; screening estimate "
+                         f"{st['stress_mpa']:.0f} MPa at {study.SIZING_RPM:.0f} rpm (assumed {st['allowable_mpa']:.0f}, SF 2)",
                          fontsize=10)
             ax.set_xlim(px - 14, px + 10)
             ax.set_ylim(py - 9, py + 9)
@@ -119,7 +126,9 @@ def main(out):
         r = res[name]
         print(name, r["design_sha256"][:12], r["stop_root_measured"], r["governing"], round(r["rpm_limit_sf2"]))
     for name, r in archived.items():
-        print(f"   {name}: nose root limit {r['nose_root_limit_published_rpm']:.0f} -> {r['nose_root_limit_measured_rpm']:.0f} rpm")
+        print(f"   {name}: nose root published {r['nose_root_published_rpm']:.0f}, screening estimate "
+              f"{r['nose_root_screening_estimate_rpm']:.0f}, at most {r['nose_root_at_most_rpm_by_equilibrium']:.0f} rpm; "
+              f"pad estimate {r['pad_root_screening_estimate_rpm']:.0f}")
 
 
 if __name__ == "__main__":

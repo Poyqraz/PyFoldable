@@ -209,13 +209,14 @@ See `reports/prototype_13in_20261118/README.md` for the four exported alternativ
 B: 9.5 mm, twist ×0.6; C: 12.5 mm on the template blade; D: 6 mm, twist ×0.35, rejected with play), the exploration
 grid and the required-offset table. Each candidate folder holds a calculation summary with every number used.
 
-> **Superseded for the stop root (2026-11-26).** Every stop-nose-root limit in this section assumed the full nose
+> **Withdrawn for the stop root (2026-11-26).** Every stop-nose-root limit in this section assumed the full nose
 > column as the root. Measured on the solids, the nose is fused to the blade through far less (F1S: 2.1 of 17.1 mm²).
-> The corrected limits are in the joint review below and in
-> `reports/prototype_13in_20261118/joint_review_20261126/README.md`. The numbers here are kept as published.
+> Those limits are withdrawn. The joint review below and
+> `reports/prototype_13in_20261118/joint_review_20261126/README.md` give screening estimates in their place, not
+> limits. The numbers here are kept as published.
 
-The governing check is the stop-nose root (about 2540–3220 RPM at SF 2) or Ø3 pin bending, because the full-depth
-lugs place the lug mid-planes 6–9 mm apart. A Ø4 pin and a wider nose are the next levers. Joint play gives a tip
+As published, the governing check was the stop-nose root (about 2540–3220 RPM at SF 2; **withdrawn**) or Ø3 pin
+bending, because the full-depth lugs place the lug mid-planes 6–9 mm apart. A Ø4 pin and a wider nose are the next levers. Joint play gives a tip
 droop of 3.2–3.9 mm.
 
 ## Aerodynamic evidence
@@ -480,20 +481,34 @@ The full review, its data and its scripts are in `reports/prototype_13in_2026111
 
 These observations stay with that kit. They are not applied to any design.
 
-**Stop root.** The close-up photo shows the stop block hanging on a thin fin, and the CAD has the same shape:
+**Stop root.** The owner's close-up shows the stop block hanging on a thin fin, and the CAD shows the same feature:
 
 - the nose and the pad stand ahead of the leading edge, outside the relief radius, 0.6 mm clear of the boss;
 - the nose is fused to the distal through 2.1 mm² and the pad to the proximal through 4.3 mm²;
-- at 6000 RPM (centrifugal only) that is at least 289 MPa at the nose root, where 32.6 MPa was reported.
+- the published check assumed the full nose column (17.1 mm²), so the published stop-root limits are withdrawn.
 
-`cad.build` now measures both root sections on the solids (`meta["stop_root"]`) and `strength.checks` uses them,
-with a new pad-root row. The measured area is an upper bound on the weakest section, so a thin root is at least as
-weak as reported. The corrected stop-root limits at safety factor 2 are: B 2394, E 1610, F1 1426 and
-F1S 1579 RPM.
+`cad.build` now measures the patch through which each stop block is fused to its body (`meta["stop_root"]`), and
+`strength.checks` uses it, with a new pad-root row. The stop-root rows are **screening estimates**:
+
+- the stop force and the block's own centrifugal load are taken to the patch centroid, and each moment component
+  is spread linearly over the patch;
+- the patch is not a plane section, and no stress concentration or layer anisotropy is included, so the estimate is
+  not a bound in either direction;
+- at 6000 RPM (centrifugal only) it gives 438 MPa at the printed F1S nose root, where 32.6 MPa was reported.
+
+The screening estimates at safety factor 2 are B 2157, E 1439, F1 1284 and F1S 1282 RPM. They rank the candidates;
+they are not operating limits.
+
+The only bound is `strength.stop_root_mean_traction`, from equilibrium alone: the smallest stop force that balances
+the centrifugal moment, plus the block's own load, over the fused area. For the printed F1S it is at least 24.5 MPa
+at 6000 RPM, so that root cannot be good for more than 3834 RPM with the assumed 20 MPa shear value. This ceiling
+is conditional: it needs a frictionless pin with no other contact sharing the moment, the contact inside the seat,
+and a printed shear strength no higher than the assumed value. The published 4701 RPM is above it. For B, E and F1 the bound does not contradict the published values; they are withdrawn
+because their assumed section is not in the part.
 
 **F1S-R1.** `connection.stop_tie` ties the nose and the pad into their own bosses, inside their own lug bands:
 
-- the nose root grows to 15.6 mm² and the pad root to 21.0 mm² (stop-nose root 4343 RPM at safety factor 2);
+- the nose patch grows to 15.6 mm² and the pad patch to 21.0 mm² (screening estimate 4151 RPM at the nose root);
 - hole, pin, clip, lugs, offset and fold are unchanged (body clear to 140°, folded stop 144°);
 - the printed F1S keeps its identity (`stop_tie` is left out of the identity while it is off), and F1S-R1 is a new
   design, `2f3f95484f1e`, with its own kit `dd2ef0da5e4a` in
@@ -501,6 +516,14 @@ F1S 1579 RPM.
 
 Its print plan is the joint pair only (`3mf/01B_mafsal_cifti.3mf`), reusing the one-notch pin and a clip from the
 first print. It has not been sliced or printed.
+
+**On the *Prototip* page** the two kits are separate entries, F1S-R1 first:
+
+- each shows its own kit identity, files and downloads, and takes only its own trial record;
+- the first print's owner report (`first_print_feedback.json`) is shown under the F1S kit. Under F1S-R1 it only
+  names the starting pin (one notch, Ø3.80), and the page states that F1S-R1 has no observation of its own;
+- the fold has two rows: the nominal clearance (0.48 mm at −103°, no contact) and the expectation under full rocking
+  for the Ø3.80 pin (−1.42 mm with the conservative bound, −0.87 mm with the clip-bearing bound: contact expected).
 
 **The proposed clevis/tongue joint** (`FoldableTest.f3d`, an independent engineer's CAD, never printed here) was
 rebuilt from its file to within 0.005 mm and evaluated at the same reference load:
@@ -554,10 +577,11 @@ shaft-parallel pin. A longer stop lever and two-sided lug support are worth a la
 
 ## Strengthened F1 candidate (F1S): one coherent joint
 
-> **Superseded for the stop root (2026-11-26).** Every stop-nose-root limit and stop-root-limited envelope in this section assumed the full nose
-> column as the root. Measured on the solids, the nose is fused to the blade through far less (F1S: 2.1 of 17.1 mm²).
-> The corrected limits are in the joint review below and in
-> `reports/prototype_13in_20261118/joint_review_20261126/README.md`. The numbers here are kept as published.
+> **Withdrawn for the stop root (2026-11-26).** Every stop-nose-root limit and stop-root-limited envelope in this
+> section assumed the full nose column as the root. Measured on the solids, the nose is fused to the blade through
+> far less (F1S: 2.1 of 17.1 mm²). Those limits and envelopes are withdrawn. The joint review below and
+> `reports/prototype_13in_20261118/joint_review_20261126/README.md` give screening estimates in their place, not
+> limits. The numbers here are kept as published.
 
 **Aerodynamic baseline: F1.** Twist ×0.86, with a ±45 mm hinge zone (chord ×0.85, twist ×0.6), at δ = 6.5 mm and a
 140° required fold. 6.5 mm is a **nominal** offset:
@@ -583,7 +607,7 @@ What the grid shows:
   **The nose depth stays at 4 mm.**
 - **Nose extension works.** Extending the nose and pad 4 mm ahead of the leading edge, instead of 2 mm, doubles the
   nose width. It also lengthens the lever from the pin, so the stop force drops from 66 N to 54 N at 6000 RPM. The
-  nose-root limit rises from 3100 to 4700 RPM, and the fold is unaffected (144°).
+  nose-root limit rose from 3100 to 4700 RPM as published (both **withdrawn**), and the fold is unaffected (144°).
 - **Then the pin governs.** With the stronger stop, the Ø3 pin limits the joint in bending (about 3900 RPM). A Ø4 pin
   raises that to about 6050 RPM.
 - **Ø5 gains nothing.** The bigger hole in the same boss lowers the lug's hole-edge peak limit (5540 against
@@ -612,8 +636,8 @@ What the grid shows:
 E's kit can calibrate the printer (hole shrinkage, face flatness, friction trend). It is neither a prerequisite for
 F1S nor evidence about it.
 
-**Operating envelope** (`F1S_candidate/operating_envelope.csv`): the highest speed at which every check holds at SF 2
-and the distal stays seated. The loads are centrifugal plus the distal's own BEM thrust and in-plane drag. The
+**Operating envelope** (`F1S_candidate/operating_envelope.csv`; **withdrawn**, because every row is limited by the
+stop-nose root as published): the highest speed at which every check held at SF 2 and the distal stayed seated. The loads are centrifugal plus the distal's own BEM thrust and in-plane drag. The
 assumptions are the declared exploratory PLA allowables, the steel pin values and ISA sea-level air; the table is
 for one rotor with two blades.
 
@@ -638,7 +662,8 @@ Notes on the envelope:
 - **Folding.** 140° is kept, because the nose depth is fixed at 4 mm. Strengthening further by nose depth would cost
   travel (138° at 5 mm); by extension it adds a larger bump ahead of the leading edge.
 - **Performance.** F1's blade needs about ×1.15 the RPM and ×1.06 the power of the unshaped 13×5.5-class blade at
-  equal thrust and inflow. The strengthened joint lifts the structural speed from about 3100 to about 4700 RPM, so
+  equal thrust and inflow. As published (**withdrawn**), the strengthened joint lifted the structural speed from
+  about 3100 to about 4700 RPM, so
   F1S can reach roughly 2.5 times F1's thrust within the same safety factor. The 4 mm nose ahead of the leading edge
   is a local aerodynamic disturbance that no model here resolves.
 

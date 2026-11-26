@@ -7,6 +7,9 @@ These are assembly and mechanism prototypes. Physical qualification is **false**
 printer are not supplied, the material values are exploratory, and every speed below is a what-if speed. Lengths
 are in millimetres (STEP declares mm; STL and 3MF are in mm).
 
+> **Withdrawn (2026-11-26):** every "stop-nose root" speed in the tables below. They assumed a root section that is
+> not in the parts. See "Joint review after the first print" further down. The tables are kept as published.
+
 ## Alternatives (no single optimum)
 
 All four share:
@@ -212,10 +215,11 @@ It is generated with `fit.export_handoff(d, folder)`, where `d` is the F1S desig
 `joint_review_20261126/` reviews the first print of the printed-pin demonstrator, the F1S stop root and an
 independent engineer's clevis/tongue proposal. Start with its `README.md`.
 
-> **Superseded for the stop root.** The "Governing check" values in the tables of this file that name the
-> stop-nose root assumed the full nose column as the root. Measured on the solids the root is much smaller. The
-> corrected limits are in `joint_review_20261126/README.md` (F1S: 1579 RPM, where 4701 was published). The
-> candidate folders keep their published numbers.
+> **Withdrawn for the stop root.** The "Governing check" values in the tables of this file that name the
+> stop-nose root assumed the full nose column as the root. Measured on the solids the root is much smaller. Those
+> limits are withdrawn. `joint_review_20261126/README.md` gives screening estimates in their place (F1S: 1282 RPM,
+> where 4701 was published) and the one equilibrium bound (F1S: at most 3834 RPM). The candidate folders keep their
+> published numbers.
 
 `F1S_R1_printed_pin_demo/` is the next specimen: F1S with the stop nose and pad tied into their bosses
 (`connection.stop_tie`, design `2f3f95484f1e`, kit `dd2ef0da5e4a`). Same layout as the first kit. Its start document
