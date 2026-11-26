@@ -1,0 +1,519 @@
+{
+ "solver": "ANSYS MAPDL 25.1 (PyMAPDL 0.69), SOLID187, CONTA174/TARGE170; mesh: gmsh 4.13, 10-node tetrahedra",
+ "kit_sha256": "03bb91cae7414f7ad13beb7eae350643dfd324c8e18279c915d19a48707a241a",
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "materials": {
+  "PLA": [
+   3000.0,
+   0.35
+  ],
+  "steel pin": [
+   200000.0,
+   0.3
+  ]
+ },
+ "load_case": "span-wise pull at the load-tab hole, clamp block fixed (test 3a)",
+ "assumptions": [
+  "isotropic linear-elastic PLA with exploratory values; no layer anisotropy",
+  "pin at the hole diameter (zero clearance), frictional standard contact with all three holes",
+  "tongue-to-cheek gaps open; stop not loaded",
+  "small displacements"
+ ],
+ "runs": [
+  {
+   "h_hole_mm": 0.6,
+   "h_far_mm": 2.0,
+   "force_n": 80.0,
+   "friction": 0.2,
+   "converged": true,
+   "nodes": {
+    "clevis": 48610,
+    "tongue": 24315,
+    "pin": 4587
+   },
+   "elements": {
+    "clevis": 27109,
+    "tongue": 14000,
+    "pin": 2702
+   },
+   "reaction_y_n": -80.0,
+   "element_force_sum_on_clamp_n": [
+    0.32711401112464955,
+    79.99999978258762,
+    0.6706692091131572
+   ],
+   "force_balance_error_n": 0.0,
+   "tab_hole_nodes": 82,
+   "tab_displacement_y_mm": 0.06606098678013109,
+   "stiffness_n_per_mm": 1211.002195081671,
+   "contact_pressure_max_mpa": 13.060908635457357,
+   "mean_bearing_mpa": 7.936507936507937,
+   "cheek_contact_pressure_max_mpa": 10.715235710144043,
+   "cheek_mean_bearing_mpa": 5.952380952380952,
+   "peaks_von_mises": {
+    "tongue hole (r < 4 mm)": {
+     "value_mpa": 12.199208457486746,
+     "at_mm": [
+      -2.06,
+      -0.41,
+      -1.2
+     ]
+    },
+    "tongue hole, max principal": {
+     "value_mpa": 11.01348877605013,
+     "at_mm": [
+      -2.097,
+      -0.106,
+      -0.745
+     ]
+    },
+    "tongue between hole and shoulder (4 < r < Rw - 2)": {
+     "value_mpa": 3.028914709262576,
+     "at_mm": [
+      -3.328,
+      2.413,
+      1.2
+     ]
+    },
+    "tongue shoulder (Rw - 2 < r < Rw + 3)": {
+     "value_mpa": 2.4657013010350446,
+     "at_mm": [
+      -1.595,
+      17.946,
+      1.2
+     ]
+    },
+    "cheek holes (r < 4 mm)": {
+     "value_mpa": 11.806153840007651,
+     "at_mm": [
+      1.375,
+      1.587,
+      -1.45
+     ]
+    },
+    "cheeks (4 < r < Rw - 2)": {
+     "value_mpa": 3.7877435593302162,
+     "at_mm": [
+      -0.482,
+      4.024,
+      -1.45
+     ]
+    },
+    "cheek root at the root block (Rw - 2 < r < Rw + 3, inboard)": {
+     "value_mpa": 1.8669519041306304,
+     "at_mm": [
+      -11.685,
+      -14.343,
+      1.45
+     ]
+    },
+    "clevis blade stub (inboard of the root block)": {
+     "value_mpa": 1.3971752582614843,
+     "at_mm": [
+      -10.323,
+      -28.223,
+      1.553
+     ]
+    }
+   },
+   "seconds": 255.3,
+   "label": "coarse"
+  },
+  {
+   "h_hole_mm": 0.35,
+   "h_far_mm": 1.5,
+   "force_n": 80.0,
+   "friction": 0.2,
+   "converged": true,
+   "nodes": {
+    "clevis": 152086,
+    "tongue": 79855,
+    "pin": 18339
+   },
+   "elements": {
+    "clevis": 93242,
+    "tongue": 50218,
+    "pin": 11687
+   },
+   "reaction_y_n": -80.0,
+   "element_force_sum_on_clamp_n": [
+    -0.020954589554889935,
+    79.99999989221828,
+    0.5470555755503028
+   ],
+   "force_balance_error_n": 0.0,
+   "tab_hole_nodes": 102,
+   "tab_displacement_y_mm": 0.0619161642602253,
+   "stiffness_n_per_mm": 1292.0697035393014,
+   "contact_pressure_max_mpa": 13.50373617808024,
+   "mean_bearing_mpa": 7.936507936507937,
+   "cheek_contact_pressure_max_mpa": 9.672492663065592,
+   "cheek_mean_bearing_mpa": 5.952380952380952,
+   "peaks_von_mises": {
+    "tongue hole (r < 4 mm)": {
+     "value_mpa": 14.885753966022422,
+     "at_mm": [
+      -0.075,
+      -2.099,
+      -1.2
+     ]
+    },
+    "tongue hole, max principal": {
+     "value_mpa": 11.452281118291916,
+     "at_mm": [
+      -2.1,
+      -0.007,
+      -0.647
+     ]
+    },
+    "tongue between hole and shoulder (4 < r < Rw - 2)": {
+     "value_mpa": 2.9904083884606187,
+     "at_mm": [
+      -3.156,
+      2.58,
+      1.2
+     ]
+    },
+    "tongue shoulder (Rw - 2 < r < Rw + 3)": {
+     "value_mpa": 2.810992226478328,
+     "at_mm": [
+      -1.838,
+      18.362,
+      1.2
+     ]
+    },
+    "cheek holes (r < 4 mm)": {
+     "value_mpa": 11.67298824658685,
+     "at_mm": [
+      0.844,
+      1.923,
+      -1.45
+     ]
+    },
+    "cheeks (4 < r < Rw - 2)": {
+     "value_mpa": 3.559459904496893,
+     "at_mm": [
+      0.2,
+      4.021,
+      -1.45
+     ]
+    },
+    "cheek root at the root block (Rw - 2 < r < Rw + 3, inboard)": {
+     "value_mpa": 1.8424270346620768,
+     "at_mm": [
+      -11.685,
+      -14.343,
+      1.45
+     ]
+    },
+    "clevis blade stub (inboard of the root block)": {
+     "value_mpa": 1.403991766465953,
+     "at_mm": [
+      -9.172,
+      -27.848,
+      1.735
+     ]
+    }
+   },
+   "seconds": 2255.8,
+   "label": "fine"
+  },
+  {
+   "h_hole_mm": 0.35,
+   "h_far_mm": 1.5,
+   "force_n": 80.0,
+   "friction": 0.05,
+   "converged": true,
+   "nodes": {
+    "clevis": 152086,
+    "tongue": 79855,
+    "pin": 18339
+   },
+   "elements": {
+    "clevis": 93242,
+    "tongue": 50218,
+    "pin": 11687
+   },
+   "reaction_y_n": -80.0,
+   "element_force_sum_on_clamp_n": [
+    0.02889997735110228,
+    80.00000002768036,
+    0.5032239253791886
+   ],
+   "force_balance_error_n": 0.0,
+   "tab_hole_nodes": 102,
+   "tab_displacement_y_mm": 0.06285004599830342,
+   "stiffness_n_per_mm": 1272.8709856816895,
+   "contact_pressure_max_mpa": 14.626581192016602,
+   "mean_bearing_mpa": 7.936507936507937,
+   "cheek_contact_pressure_max_mpa": 10.538165728251139,
+   "cheek_mean_bearing_mpa": 5.952380952380952,
+   "peaks_von_mises": {
+    "tongue hole (r < 4 mm)": {
+     "value_mpa": 16.79761918754003,
+     "at_mm": [
+      -0.075,
+      -2.099,
+      -1.2
+     ]
+    },
+    "tongue hole, max principal": {
+     "value_mpa": 10.922633850973057,
+     "at_mm": [
+      -2.1,
+      -0.007,
+      -0.647
+     ]
+    },
+    "tongue between hole and shoulder (4 < r < Rw - 2)": {
+     "value_mpa": 2.979897304274262,
+     "at_mm": [
+      -3.156,
+      2.58,
+      1.2
+     ]
+    },
+    "tongue shoulder (Rw - 2 < r < Rw + 3)": {
+     "value_mpa": 2.828109241379973,
+     "at_mm": [
+      -1.838,
+      18.362,
+      1.2
+     ]
+    },
+    "cheek holes (r < 4 mm)": {
+     "value_mpa": 12.77457240808893,
+     "at_mm": [
+      0.844,
+      1.923,
+      -1.45
+     ]
+    },
+    "cheeks (4 < r < Rw - 2)": {
+     "value_mpa": 3.7373431793541925,
+     "at_mm": [
+      -0.724,
+      3.967,
+      -1.45
+     ]
+    },
+    "cheek root at the root block (Rw - 2 < r < Rw + 3, inboard)": {
+     "value_mpa": 1.8433950019366654,
+     "at_mm": [
+      -11.685,
+      -14.343,
+      1.45
+     ]
+    },
+    "clevis blade stub (inboard of the root block)": {
+     "value_mpa": 1.416538128748847,
+     "at_mm": [
+      -9.172,
+      -27.848,
+      1.735
+     ]
+    }
+   },
+   "seconds": 1728.5,
+   "label": "fine, friction 0.05"
+  },
+  {
+   "h_hole_mm": 0.35,
+   "h_far_mm": 1.5,
+   "force_n": 80.0,
+   "friction": 0.4,
+   "converged": true,
+   "nodes": {
+    "clevis": 152086,
+    "tongue": 79855,
+    "pin": 18339
+   },
+   "elements": {
+    "clevis": 93242,
+    "tongue": 50218,
+    "pin": 11687
+   },
+   "reaction_y_n": -80.0,
+   "element_force_sum_on_clamp_n": [
+    -0.07024621696791655,
+    80.00000006609116,
+    0.5723499748771417
+   ],
+   "force_balance_error_n": 0.0,
+   "tab_hole_nodes": 102,
+   "tab_displacement_y_mm": 0.06092035086449212,
+   "stiffness_n_per_mm": 1313.1900730175964,
+   "contact_pressure_max_mpa": 12.35408624013265,
+   "mean_bearing_mpa": 7.936507936507937,
+   "cheek_contact_pressure_max_mpa": 8.833035469055176,
+   "cheek_mean_bearing_mpa": 5.952380952380952,
+   "peaks_von_mises": {
+    "tongue hole (r < 4 mm)": {
+     "value_mpa": 14.375266266926737,
+     "at_mm": [
+      1.861,
+      -0.973,
+      -1.2
+     ]
+    },
+    "tongue hole, max principal": {
+     "value_mpa": 12.029447156824903,
+     "at_mm": [
+      -2.1,
+      -0.007,
+      -0.647
+     ]
+    },
+    "tongue between hole and shoulder (4 < r < Rw - 2)": {
+     "value_mpa": 3.0145972937831464,
+     "at_mm": [
+      -3.156,
+      2.58,
+      1.2
+     ]
+    },
+    "tongue shoulder (Rw - 2 < r < Rw + 3)": {
+     "value_mpa": 2.7960202247839208,
+     "at_mm": [
+      -1.838,
+      18.362,
+      1.2
+     ]
+    },
+    "cheek holes (r < 4 mm)": {
+     "value_mpa": 11.289607114764243,
+     "at_mm": [
+      2.073,
+      0.336,
+      -3.05
+     ]
+    },
+    "cheeks (4 < r < Rw - 2)": {
+     "value_mpa": 3.3870431768071056,
+     "at_mm": [
+      0.2,
+      4.021,
+      -1.45
+     ]
+    },
+    "cheek root at the root block (Rw - 2 < r < Rw + 3, inboard)": {
+     "value_mpa": 1.833638444215372,
+     "at_mm": [
+      -11.685,
+      -14.343,
+      1.45
+     ]
+    },
+    "clevis blade stub (inboard of the root block)": {
+     "value_mpa": 1.3938597625777343,
+     "at_mm": [
+      -9.172,
+      -27.848,
+      1.735
+     ]
+    }
+   },
+   "seconds": 907.9,
+   "label": "fine, friction 0.4"
+  },
+  {
+   "h_hole_mm": 0.35,
+   "h_far_mm": 1.5,
+   "force_n": 177.0,
+   "friction": 0.2,
+   "converged": true,
+   "nodes": {
+    "clevis": 152086,
+    "tongue": 79855,
+    "pin": 18339
+   },
+   "elements": {
+    "clevis": 93242,
+    "tongue": 50218,
+    "pin": 11687
+   },
+   "reaction_y_n": -177.0,
+   "element_force_sum_on_clamp_n": [
+    -0.0867283645511634,
+    176.99999992258017,
+    1.242758506547034
+   ],
+   "force_balance_error_n": 0.0,
+   "tab_hole_nodes": 102,
+   "tab_displacement_y_mm": 0.13576602890518857,
+   "stiffness_n_per_mm": 1303.7134651968568,
+   "contact_pressure_max_mpa": 27.215494791666668,
+   "mean_bearing_mpa": 17.55952380952381,
+   "cheek_contact_pressure_max_mpa": 19.058495203653973,
+   "cheek_mean_bearing_mpa": 13.169642857142856,
+   "peaks_von_mises": {
+    "tongue hole (r < 4 mm)": {
+     "value_mpa": 30.7657873749172,
+     "at_mm": [
+      1.861,
+      -0.973,
+      -1.2
+     ]
+    },
+    "tongue hole, max principal": {
+     "value_mpa": 25.264175684429365,
+     "at_mm": [
+      -2.1,
+      -0.007,
+      -0.647
+     ]
+    },
+    "tongue between hole and shoulder (4 < r < Rw - 2)": {
+     "value_mpa": 6.632808990329938,
+     "at_mm": [
+      -3.156,
+      2.58,
+      1.2
+     ]
+    },
+    "tongue shoulder (Rw - 2 < r < Rw + 3)": {
+     "value_mpa": 6.209098318167102,
+     "at_mm": [
+      -1.838,
+      18.362,
+      1.2
+     ]
+    },
+    "cheek holes (r < 4 mm)": {
+     "value_mpa": 23.24047676097703,
+     "at_mm": [
+      1.149,
+      1.758,
+      -1.45
+     ]
+    },
+    "cheeks (4 < r < Rw - 2)": {
+     "value_mpa": 7.741486354169722,
+     "at_mm": [
+      0.2,
+      4.021,
+      -1.45
+     ]
+    },
+    "cheek root at the root block (Rw - 2 < r < Rw + 3, inboard)": {
+     "value_mpa": 4.0634674453004065,
+     "at_mm": [
+      -11.685,
+      -14.343,
+      1.45
+     ]
+    },
+    "clevis blade stub (inboard of the root block)": {
+     "value_mpa": 3.1002576669739166,
+     "at_mm": [
+      -9.172,
+      -27.848,
+      1.735
+     ]
+    }
+   },
+   "seconds": 844.7,
+   "label": "fine, reference load"
+  }
+ ]
+}

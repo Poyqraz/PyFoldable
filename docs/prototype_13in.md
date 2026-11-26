@@ -534,8 +534,49 @@ rebuilt from its file to within 0.005 mm and evaluated at the same reference loa
 - the centrifugal moment lifts its outer blade off the stop (201 N·mm at 6000 RPM);
 - its cheeks are 2.2–2.3 mm thick at the pin, and no pin, sleeve or retainer is modelled.
 
-**Direction.** F1S stays, as F1S-R1. The axial offset is what makes the 140° backward fold possible with a
-shaft-parallel pin. A longer stop lever and two-sided lug support are worth a later revision.
+**Direction (of this review; superseded the same day, see the next section).** F1S stays, as F1S-R1. The axial
+offset is what makes the 140° backward fold possible with a shaft-parallel pin. A longer stop lever and two-sided
+lug support are worth a later revision.
+
+## Clevis/tongue development: the engineer's concept as the primary direction (2026-11-26)
+
+The owner made the independent engineer's integrated clevis/tongue concept the primary design direction on the
+day of the joint review. This supersedes the review's recommendation to continue with F1S-R1 only. F1S and F1S-R1
+stay as comparison baselines. The record, its data and its scripts are in
+`reports/prototype_13in_20261118/clevis_development_20261126/`; the code is `pyfoldable/prototype/clevis.py`,
+`clevis_kit.py` and `clevis_docs.py`.
+
+**What a flush joint on a fixed axis can do.** Two laws, checked against the supplied file and seven built joints:
+
+- Travel: outside the wall radius R both blades are full thickness in one surface, so the fold toward the edge a
+  distance d from the pin is `180° − 2·asin(d/R)`. The supplied file: 71.9° (solids: 72.0°).
+- Seating: the centrifugal moment about the pin is `Ω²(P_y·S_x − P_x·S_y)`. On the reference blade at r = 99 mm it
+  changes sign 3.87 mm aft of the quarter chord. A forward fold needs the pin aft of that point (leading edge then
+  12 mm away); a backward fold needs it ahead (trailing edge then 20 mm away).
+- Together: 140° needs a lap disc of 2.3 chords (forward) or 3.8 chords (backward). Of 672 law candidates none meets
+  140°, centrifugal seating and a disc of at most 1.5 chords. **The 140° working target is not reachable in this
+  family on this blade.** The nearest alternatives and the constraint each relaxes are tabulated in the record; the
+  one that already reaches 140° backward is F1S-R1, which gives up flushness.
+
+**Selected revision: CT1** (joint `03bb91cae741`, specimen kit `c94aa763f6f1`, on the 13×5.5-class reference blade, unshaped). Flush, hinge at
+99 mm, pin normal to the local chord plane, **forward fold**; tongue 2.4 mm between two 1.6 mm cheeks; one Ø4 pin
+through three Ø4.2 holes with a head and a clip; the open stop is a tail on the tongue against the clevis wall at a
+20 mm lever, pressed on by the centrifugal load. On the solids the full rotor is clear to 103.75° with no unresolved
+pose, and to 102.25° with the joint's play taken up. The knuckle is 6.1 mm thick on a
+3.6 mm section, so it stands 1.2 mm proud of each surface. Folded: circumscribed Ø235 mm (F1S-R1: about 209 mm).
+
+**Evidence and its limits.** Hand screening rows, a frictional contact solution of the specimen in ANSYS MAPDL
+(force balance and mesh sensitivity recorded), a matched-load comparison with F1S-R1, and the rebuilt supplied file.
+The contact solution rejected the first tongue tab (7 mm) and, with the independent review, corrected four hand
+rows; all are recorded. The lowest screening estimate is the contact solution's local peak at the tongue hole, below
+every hand row. Nothing is sliced, printed or measured. Speeds in the record are reference cases and screening estimates, never limits.
+
+**Specimen.** `reports/prototype_13in_20261118/CT1_clevis_specimen/`: the joint with short blade stubs, a clamp
+block clear of the cheeks and a load tab clear of the tongue; two plates; Turkish operator documents; a
+four-question protocol (assembly/rotation/stop/fold; fit and play before and after cycling; behaviour and damage
+onset under stepped loads; rejection criteria). The load steps are checked against the model before a package is
+written; the pull test stops at 40 N with a printed pin, which is the specimen's weak part. It is shown on *Prototip → Çatal–dil mafsalı* beside the engineer's
+original and the comparison with F1S-R1, each with its own identity. Its records are observations of that kit only.
 
 ## Next full-size prototype: from the measurements to the print
 

@@ -47,8 +47,8 @@ def _arr(x):
 def downloads(at):
     """Result downloads (the measurement kits and record templates are always offered when a package exists)."""
     return [b for b in at.get("download_button")
-            if b.key not in ("proto_fit_template", "proto_fit_kit_zip", "proto_kitgen_zip", "proto_pp_zip",
-                             "proto_pp_template")]
+            if b.key not in ("proto_fit_template", "proto_fit_kit_zip", "proto_kitgen_zip", "proto_pp_zip", "proto_cl_zip",
+                             "proto_pp_template", "proto_cl_template")]
 
 
 def _sweep():
@@ -469,3 +469,138 @@ def test_printed_pin_build_shows_the_fold_playback_on_the_real_cad():
     spec = next(s for s in specs(at) if len(s.get("frames", [])) > 5)
     assert any("Distal" == tr.get("name") for tr in spec["data"])
     assert "Gösterilen pim: Ø3,80" in text(at)                 # the R1 kit with the pin the first print confirmed
+
+
+CT1_VIEW, ENGINEER_VIEW, COMPARE_VIEW = prototype_ui.CLEVIS_VIEWS
+
+
+def _cl_record(**over):
+    rec = json.loads((ROOT / prototype_ui.CLEVIS_KIT / "deneme_kaydi.json").read_text(encoding="utf-8"))
+    rec.update(print_printer="Bambu Lab P1S", print_filament_product="Eco Smart Standard PLA", print_nozzle_mm=0.4,
+               print_layer_mm=0.2, print_walls=3, print_infill_fraction=1.0, print_slicer="Bambu Studio",
+               clevis_print_orientation="kenar üzerinde", pin_variant_mm=3.8, pin_diameter_a_mm=3.83,
+               insertion_fit=prototype_ui.fit.FITS[2], clip_installs=True, clip_retains=True, rotation_free=True,
+               open_stop_seats=True, fold_reached_deg=102.0, cycle_count=50)
+    rec.update(over)
+    return json.dumps(rec, ensure_ascii=False)
+
+
+def test_clevis_revision_is_its_own_unprinted_kit_and_other_kits_records_are_refused(fake):
+    at = go(app(), PAGE)
+    pred = json.loads((ROOT / prototype_ui.CLEVIS_KIT / "predictions.json").read_text(encoding="utf-8"))
+    kit = pred["kit_design_sha256"]
+    assert at.radio(key="proto_cl_view").value == CT1_VIEW
+    t = text(at)
+    assert f"Paket {kit[:12]}" in t and "Bu kit için fiziksel gözlem yok" in t and "izin verilen devir değildir" in t
+    status = {r["Hesap"]: r["Durum"] for df in at.dataframe for r in df.value.to_dict("records") if "Hesap" in r}
+    assert status["Dilimleme"] != "tamam" and status["Fiziksel deneme"] != "tamam"          # pending stays visible
+    rotor = next(r for df in at.dataframe for r in df.value.to_dict("records") if r.get("Hesap", "").startswith("Tam rotor"))
+    assert rotor["Durum"] == "tamam" and "örtüşme yok" in rotor["Ayrıntı"] and "en az" in rotor["Ayrıntı"]   # read from the data
+    assert "En düşük tarama tahmini" in t and f"mafsal {pred['joint_sha256'][:12]}" in t
+    assert {"proto_cl_zip", "proto_cl_template"} <= {b.key for b in at.get("download_button")}
+    names = zipfile.ZipFile(io.BytesIO(prototype_ui._folder_zip(str(ROOT / prototype_ui.CLEVIS_KIT), ""))).namelist()
+    assert {"CT1_clevis_specimen/3mf/01B_catal_ve_dil.3mf", "CT1_clevis_specimen/DENEME_PROTOKOLU.md",
+            "CT1_clevis_specimen/SHA256SUMS"} <= set(names)
+    # the printed-pin kits are other identities: their records are refused here, and this kit is refused there
+    at.text_area(key="proto_cl_text").set_value(_pp_record()).run()
+    at.button(key="proto_cl_apply").click().run()
+    assert "Deneme kaydı kullanılamadı" in text(at) and "çatal–dil numune gözlemi" not in text(at)
+    at.text_area(key="proto_pp_text").set_value(_cl_record()).run()
+    at.button(key="proto_pp_apply").click().run()
+    assert "metal referans değil" not in text(at)
+    at.text_area(key="proto_cl_text").set_value(_cl_record()).run()
+    at.button(key="proto_cl_apply").click().run()
+    assert not at.exception and "çatal–dil numune gözlemi (tasarıma uygulanmaz)" in text(at)
+    assert "metal pim veya devir için kanıt: hayır" in text(at) and "_proto_fit_record" not in at.session_state
+    at.text_area(key="proto_cl_text").set_value(_cl_record(cycle_count=51)).run()
+    assert "Kayıt metni değişti" in text(at) and "çatal–dil numune gözlemi" not in text(at)   # no stale observation
+    at.text_area(key="proto_cl_text").set_value(_cl_record(fold_reached_deg=None)).run()
+    at.button(key="proto_cl_apply").click().run()                     # a failed paste drops the earlier observation
+    assert "Deneme kaydı kullanılamadı" in text(at) and "çatal–dil numune gözlemi" not in text(at)
+
+
+def test_engineer_concept_and_comparison_views_keep_three_identities_and_offer_no_kit(fake):
+    at = go(app(), PAGE)
+    at.text_area(key="proto_cl_text").set_value(_cl_record()).run()
+    at.button(key="proto_cl_apply").click().run()
+    assert "çatal–dil numune gözlemi" in text(at)
+    at.radio(key="proto_cl_view").set_value(ENGINEER_VIEW).run()
+    t = text(at)
+    assert not at.exception and "FoldableTest.f3d" in t and "kit, indirme ve fiziksel gözlem yoktur" in t
+    assert "çatal–dil numune gözlemi" not in t                         # the kit's observation is not shown on the concept
+    assert not {"proto_cl_zip", "proto_cl_template"} & {b.key for b in at.get("download_button")}
+    assert "proto_cl_build" not in {b.key for b in at.button}
+    rows = {r["Büyüklük"]: r["Değer"] for df in at.dataframe for r in df.value.to_dict("records") if "Değer" in r and "Büyüklük" in r}
+    assert "geri yönü kapatıyor" in rows["Geri katlanma"] and "ayıran yönde" in rows["Merkezkaç momenti (6000 dev/dk)"]
+    assert "72" in rows["İleri katlanma"] and "Ø5" in rows["Delikler"]
+    at.radio(key="proto_cl_view").set_value(COMPARE_VIEW).run()
+    assert not at.exception and "Üç ayrı kimlik" in text(at)
+    cmp_rows = {r["Büyüklük"]: r for df in at.dataframe for r in df.value.to_dict("records") if "F1S-R1" in r}
+    assert set(cmp_rows["Kanıt"]) == {"Büyüklük", "CT1 (seçilen revizyon)", "F1S-R1", "Mühendisin özgün konsepti"}
+    assert "basılmadı" in cmp_rows["Kanıt"]["CT1 (seçilen revizyon)"] and "yalnız CAD" in cmp_rows["Kanıt"]["Mühendisin özgün konsepti"]
+    assert cmp_rows["Merkezkaç stopa oturtuyor mu"]["Mühendisin özgün konsepti"].startswith("hayır")
+    assert "ileri" in cmp_rows["Katlanma"]["CT1 (seçilen revizyon)"] and "geri 140" in cmp_rows["Katlanma"]["F1S-R1"]
+
+
+def test_clevis_section_survives_missing_or_partial_study_files_and_a_failed_build_is_an_error(fake, monkeypatch, tmp_path):
+    fe = tmp_path / "fe"
+    fe.mkdir()
+    (fe / "fe_results.json").write_text(json.dumps({"runs": [{"label": "fine", "error": "no licence"}, "junk"]}), encoding="utf-8")
+    monkeypatch.setattr(prototype_ui, "CLEVIS_STUDY", tmp_path)        # no study, an FE file without a solution
+    monkeypatch.setattr(prototype_ui.clevis_kit, "kit_identity", lambda d, spec: "0" * 64)
+    at = go(app(), PAGE)
+    assert not at.exception
+    status = {r["Hesap"]: r for df in at.dataframe for r in df.value.to_dict("records") if "Hesap" in r}
+    assert status["Sonlu eleman / temas (ANSYS MAPDL)"]["Durum"] != "tamam" and "çözüm yok" in status["Sonlu eleman / temas (ANSYS MAPDL)"]["Ayrıntı"]
+    assert status["Yasa taraması"]["Durum"] != "tamam" and status["Tam rotor taraması ve boşluklu katlanma sınırı"]["Durum"] != "tamam"
+    at.button(key="proto_cl_build").click().run()                      # the package no longer matches the code
+    assert "Numune kurulamadı veya taranamadı" in text(at) and not at.get("plotly_chart")
+    at.radio(key="proto_cl_view").set_value(COMPARE_VIEW).run()
+    assert not at.exception and "Karşılaştırma verisi bulunamadı" in text(at)
+
+
+def test_clevis_build_shows_the_fold_playback_on_the_real_cad():
+    pytest.importorskip("build123d")
+    at = go(app(), PAGE)
+    at.button(key="proto_cl_build").click().run(timeout=600)
+    assert not at.exception and "Numune kurulamadı" not in text(at)
+    spec = next(s for s in specs(at) if len(s.get("frames", [])) > 5)
+    assert any("Dil (dış kanat)" == tr.get("name") for tr in spec["data"])
+    assert "Bu oturumda taranan" in text(at) and "stop devrede" in text(at)
+
+
+def test_clevis_study_and_fe_of_another_joint_are_not_shown_and_malformed_files_never_crash(fake, monkeypatch, tmp_path):
+    study = json.loads((ROOT / prototype_ui.CLEVIS_STUDY / "clevis_study.json").read_text(encoding="utf-8"))
+    study["selected"]["identity"] = "0" * 64                       # e.g. the package was regenerated, the study was not
+    (tmp_path / "fe").mkdir()
+    (tmp_path / "clevis_study.json").write_text(json.dumps(study), encoding="utf-8")
+    fe = json.loads((ROOT / prototype_ui.CLEVIS_STUDY / "fe" / "fe_results.json").read_text(encoding="utf-8"))
+    (tmp_path / "fe" / "fe_results.json").write_text(json.dumps({**fe, "kit_sha256": "1" * 64}), encoding="utf-8")
+    monkeypatch.setattr(prototype_ui, "CLEVIS_STUDY", tmp_path)
+    at = go(app(), PAGE)
+    t = text(at)
+    assert not at.exception and "Çalışma dosyası bu paketin mafsal kimliğine ait değil" in t
+    assert "Sonlu eleman sonuçları bu paketin mafsal kimliğine ait değil" in t and "En düşük tarama tahmini" not in t
+    status = {r["Hesap"]: r["Durum"] for df in at.dataframe for r in df.value.to_dict("records") if "Hesap" in r}
+    assert status["Sonlu eleman / temas (ANSYS MAPDL)"] != "tamam" and status["Tam rotor taraması ve boşluklu katlanma sınırı"] != "tamam"
+    assert not any("Devir [dev/dk]" in r for df in at.dataframe for r in df.value.to_dict("records"))
+    at.radio(key="proto_cl_view").set_value(COMPARE_VIEW).run()
+    assert not at.exception and "karşılaştırma gösterilmedi" in text(at)
+    # a study of this joint with missing blocks, and an engineer file with missing fields: a warning, no traceback
+    study["selected"] = {"identity": json.loads((ROOT / prototype_ui.CLEVIS_KIT / "predictions.json").read_text(encoding="utf-8"))["joint_sha256"],
+                         "rotor_sweep": {"clear": False, "failed_poses_deg": [40.0]},
+                         "play_limit": {"nominal": {"clear_to_deg": None}}, "fe_screening": {"rpm_screening": None}}
+    (tmp_path / "clevis_study.json").write_text(json.dumps(study), encoding="utf-8")
+    eng = tmp_path / "eng"
+    eng.mkdir()
+    (eng / "alternative_clevis.json").write_text(json.dumps({"fold": {"backward_first_overlap_deg": None}, "outer": {}, "geometry": {}}),
+                                                 encoding="utf-8")
+    monkeypatch.setattr(prototype_ui, "ENGINEER", eng)
+    for view in (COMPARE_VIEW, ENGINEER_VIEW, CT1_VIEW):
+        at.radio(key="proto_cl_view").set_value(view).run()
+        assert not at.exception, view
+        if view != CT1_VIEW:
+            assert "verisi eksik veya bozuk" in text(at), view
+    status = {r["Hesap"]: r for df in at.dataframe for r in df.value.to_dict("records") if "Hesap" in r}
+    rotor = status["Tam rotor taraması ve boşluklu katlanma sınırı"]
+    assert rotor["Durum"] != "tamam" and "açık sayılmaz" in rotor["Ayrıntı"]

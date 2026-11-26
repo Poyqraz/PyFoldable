@@ -1,6 +1,12 @@
 # Joint review, 2026-11-26: F1S after its first print, and the proposed clevis/tongue joint
 
-**Recommendation:** keep the F1S joint and print one revised short-joint specimen, **F1S-R1**. It is F1S with the
+> **Direction superseded the same day (2026-11-26).** The owner made the engineer's clevis/tongue concept the
+> primary design direction. Its development, the selected revision (CT1) and its specimen are in
+> [`../clevis_development_20261126/`](../clevis_development_20261126/README.md). The findings below about the supplied
+> file stand as the starting problems of that work; the recommendation below is kept as the record of this review, and
+> F1S and F1S-R1 remain as comparison baselines.
+
+**Recommendation (of this review):** keep the F1S joint and print one revised short-joint specimen, **F1S-R1**. It is F1S with the
 stop nose and the stop pad tied into their own bosses. The proposed clevis/tongue joint cannot make the required
 140° backward fold, so it is not the next direction.
 

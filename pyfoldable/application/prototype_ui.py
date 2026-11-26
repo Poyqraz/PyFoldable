@@ -21,7 +21,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from pyfoldable.core.profile_catalog import PROJECT_AIRFOIL_IDS
-from pyfoldable.prototype import cad, checks, design, explore, export, fit, loads, printed_pin, strength, study
+from pyfoldable.prototype import (cad, checks, clevis, clevis_kit, design, explore, export, fit, loads, printed_pin,
+                                  strength, study)
 
 from . import figure_style
 from . import research_ui as rui
@@ -42,6 +43,14 @@ PRINTED_PIN_KITS = {"F1S-R1 · sıradaki numune (stop kökü bağlı, basılmad�
                     "F1S · ilk baskı": PRINTED_PIN}
 FIRST_PRINT = Path("reports/prototype_13in_20261118/joint_review_20261126/first_print_feedback.json")
 OWNER_REPORT = "pyfoldable.prototype.owner_report/1"
+# the clevis/tongue development: the engineer's original, the selected revision and the F1S-R1 reference are three
+# identities with their own evidence
+CLEVIS_KIT = Path("reports/prototype_13in_20261118/CT1_clevis_specimen")
+CLEVIS_STUDY = Path("reports/prototype_13in_20261118/clevis_development_20261126")
+ENGINEER = Path("reports/prototype_13in_20261118/joint_review_20261126")
+CLEVIS_VIEWS = ("CT1 · seçilen revizyon (kısa numune, basılmadı)", "Mühendisin özgün konsepti (yalnız CAD değerlendirmesi)",
+                "F1S-R1 ile karşılaştırma")
+_CL, _CL_ERROR, _CL_BUILD = "_proto_cl_record", "_proto_cl_error", "_proto_cl_build"
 PIN_STATUS = {"works": "takılıyor ve elle dönüyor", "unconfirmed": "doğrulanmadı", "does_not_fit": "girmedi"}
 _PP, _PP_ERROR, _PP_BUILD = "_proto_pp_record", "_proto_pp_error", "_proto_pp_build"
 FOLD_STEP_DEG = 10.0
@@ -895,6 +904,334 @@ def _printed_pin(root: Path):
         st.button("Deneme kaydını kaldır", key="proto_pp_clear", on_click=lambda: st.session_state.pop(_PP, None))
 
 
+# ------------------------------------------------------------------------------------------ clevis/tongue joint
+def _json(path):
+    """A JSON file of the repository, or None when it is absent or unreadable (nothing is shown as a result)."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def clevis_figure(kit, sw):
+    """Open assembly of the specimen and a client-side fold playback about the (tilted) pin axis."""
+    sp, s = kit["specimen"], kit["specimen"]["spec"]
+    fr = sp["meta"]["frame"]
+    P, n = np.asarray(fr["P"]), np.asarray(fr["n"])
+    limit = float(sw["clear_to_deg"])
+    angles = [float(a) for a in np.arange(0.0, limit, FOLD_STEP_DEG)] + [limit]
+    vo, fo = _mesh(sp["outer"])
+    static = [(_mesh(sp["inner"]), PROXIMAL, "Çatal (iç kanat)"), (_mesh(kit["posed"]["pin"]), HARDWARE, "Pim"),
+              (_mesh(kit["posed"]["clip"]), HARDWARE, "Klips")]
+
+    def turned(a):                                           # Rodrigues, about n through P
+        th = math.radians(s.fold * a)
+        r = vo - P
+        return P + r * math.cos(th) + np.cross(n, r) * math.sin(th) + np.outer(r @ n, n) * (1.0 - math.cos(th))
+
+    def outer(a):
+        return _mesh_trace(turned(a), fo, DISTAL, "Dil (dış kanat)")
+    pts = np.vstack([m[0] for m, _, _ in static] + [turned(a) for a in angles])
+    lo, hi = pts.min(axis=0) - 2.0, pts.max(axis=0) + 2.0
+    box = (hi - lo) / (hi - lo).max()
+    title = lambda a: f"θ = {s.fold * a:+.0f}° · " + ("açık konum (stop)" if a == 0 else "serbest sınır" if a == limit else "katlanıyor")  # noqa: E731
+    frames = [go.Frame(data=[outer(a)], traces=[0], name=str(k), layout=dict(title_text=title(a))) for k, a in enumerate(angles)]
+    still = dict(mode="immediate", frame=dict(duration=0, redraw=True), transition=dict(duration=0))
+    play = dict(mode="immediate", frame=dict(duration=400, redraw=True), transition=dict(duration=0), fromcurrent=True)
+    fig = go.Figure(data=[outer(0.0)] + [_mesh_trace(*m, c, name) for m, c, name in static], frames=frames)
+    fig.update_layout(
+        height=620, title_text=title(0.0), margin=dict(l=0, r=0, t=40, b=90), legend=dict(x=0, y=1, xanchor="left", yanchor="top"),
+        scene=dict(aspectmode="manual", aspectratio=dict(x=float(box[0]), y=float(box[1]), z=float(box[2])),
+                   camera=dict(eye=dict(x=0.9, y=-0.75, z=0.9)),
+                   xaxis=dict(title="x [mm] (veter)", range=[float(lo[0]), float(hi[0])], autorange=False),
+                   yaxis=dict(title="y [mm] (açıklık)", range=[float(lo[1]), float(hi[1])], autorange=False),
+                   zaxis=dict(title="z [mm] (mil)", range=[float(lo[2]), float(hi[2])], autorange=False, nticks=4)),
+        updatemenus=[dict(type="buttons", showactive=False, direction="left", x=0, y=0, xanchor="left", yanchor="top",
+                          buttons=[dict(label="▶", method="animate", args=[None, play]),
+                                   dict(label="❚❚", method="animate", args=[[None], still])])],
+        sliders=[dict(x=0.12, len=0.88, y=0, yanchor="top", currentvalue=dict(prefix="θ = ", suffix="°"),
+                      steps=[dict(method="animate", label=f"{s.fold * a:+.0f}", args=[[f.name], still]) for f, a in zip(frames, angles)])])
+    return fig
+
+
+def _cl_build(d, spec, kit_id):
+    """Explicit action: the specimen solids, the fold sweep on the solids and the playback (a few minutes)."""
+    with st.spinner("Çatal–dil numunesi kuruluyor, katlanma katı modelde taranıyor…"):
+        try:
+            if clevis_kit.kit_identity(d, spec) != kit_id:
+                raise ValueError("paket kimliği tasarım kaydıyla uyuşmuyor")
+            kit = clevis_kit.build(d, spec)
+            sw = clevis.sweep(kit["specimen"], step_deg=5.0)
+            return {"identity": kit_id, "figure": clevis_figure(kit, sw), "sweep": {k: v for k, v in sw.items() if k != "rows"},
+                    "rows": sw["rows"]}
+        except Exception as exc:  # noqa: BLE001 - a failed build is a visible result, never a stale success
+            return {"identity": kit_id, "error": f"{type(exc).__name__}: {exc}"}
+
+
+def _cl_apply(pred):
+    st.session_state.pop(_CL, None)                       # fail closed: a failed paste never leaves an older record
+    st.session_state.pop(_CL_ERROR, None)
+    try:
+        text = st.session_state.get("proto_cl_text", "")
+        st.session_state[_CL] = {**clevis_kit.classify(clevis_kit.parse(text, pred), pred), "text": text,
+                                 "kit": pred["kit_design_sha256"]}
+    except fit.RecordError as exc:
+        st.session_state[_CL_ERROR] = str(exc)
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        st.session_state[_CL_ERROR] = f"kayıt veya paket verisi okunamadı ({type(exc).__name__}: {exc})"
+
+
+def _status(label, ok, detail):
+    return {"Hesap": label, "Durum": "tamam" if ok else "yok / bekliyor", "Ayrıntı": detail}
+
+
+def _cl_guard(view):
+    """A view whose data files are incomplete or malformed shows a warning instead of values or a traceback."""
+    def run(root):
+        try:
+            view(root)
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError) as exc:
+            st.warning(f"Bu görünümün verisi eksik veya bozuk ({type(exc).__name__}: {exc}); kalan değerler gösterilmedi.")
+    return run
+
+
+def _cl_lowest(sel):
+    """Lowest screening estimate of the selected joint at the reference case: the hand rows and, when the study
+    holds one for this joint, the contact solution's peak. (label, rpm), or None."""
+    rows = [(r["label"], r["rpm_screening"]) for r in sel.get("strength_by_rpm", {}).get("6000", []) if r.get("rpm_screening")]
+    if (sel.get("fe_screening") or {}).get("rpm_screening"):
+        rows.append(("SE tepe gerilmesi (dil deliği)", sel["fe_screening"]["rpm_screening"]))
+    return min(rows, key=lambda x: x[1]) if rows else None
+
+
+def _cl_reference(sel):
+    """The 6000 rpm reference row of the selected joint's loads (KeyError when the study does not hold it)."""
+    row = next((r for r in sel["loads_by_rpm"] if r.get("rpm") == 6000.0), None)
+    if row is None:
+        raise KeyError("loads_by_rpm: 6000 dev/dk satırı yok")
+    return row
+
+
+def _cl_fe_runs(fe):
+    """FE runs that count: converged, in force balance within 1 %, and with the fields the page shows."""
+    need = ("contact_pressure_max_mpa", "h_hole_mm", "force_n", "tab_displacement_y_mm", "force_balance_error_n")
+    return [r for r in (fe or {}).get("runs", []) if isinstance(r, dict) and "error" not in r and r.get("converged")
+            and all(isinstance(r.get(k), (int, float)) for k in need) and r["force_n"] > 0
+            and abs(r["force_balance_error_n"]) <= 0.01 * r["force_n"]]
+
+
+def _cl_rotor(sel):
+    """(ok, detail) of the full-rotor sweep and the fold limit with the joint's play, read from the study's data."""
+    rot, play = sel.get("rotor_sweep"), sel.get("play_limit")
+    if not rot or not play:
+        return False, "—"
+    limits = [c.get("clear_to_deg") for c in play.values()]
+    if rot.get("failed_poses_deg") or not rot.get("clear") or any(v is None for v in limits):
+        return False, "örtüşme veya çözülemeyen poz var: açık sayılmaz"
+    return True, (f"göbek ve karşı iç kanat: örtüşme yok; boşluk alınmış durumda serbest katlanma en az {_f(min(limits), 2)}° "
+                  f"({len(limits)} durum)")
+
+
+def _cl_selected(root: Path):
+    base = Path(root) / CLEVIS_KIT
+    try:
+        pred = json.loads((base / "predictions.json").read_text(encoding="utf-8"))
+        rec = json.loads((base / "spec.json").read_text(encoding="utf-8"))
+        tpl = (base / "deneme_kaydi.json").read_text(encoding="utf-8")
+        sums = (base / "SHA256SUMS").read_text(encoding="utf-8")
+        d = design.from_json(json.dumps(rec["reference_design"]))
+        spec = clevis.ClevisSpec(**rec["clevis"])
+        g, f, kit, joint = pred["geometry"], pred["fold"], pred["kit_design_sha256"], pred["joint_sha256"]
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        st.info(f"Çatal–dil numune paketi bulunamadı veya eksik ({type(exc).__name__}).")
+        return
+    st.caption(f"Paket {kit[:12]} ({pred['kit_design_name']}; mafsal {joint[:12]}; referans kanat {pred['design_sha256'][:12]}). İlk baskı: "
+               "`3mf/01A_kucuk_parcalar.3mf` ve `3mf/01B_catal_ve_dil.3mf`.")
+    st.info("**Bu kit için fiziksel gözlem yok** (basılmadı, dilimlenmedi). F1S ve F1S-R1 kitlerinin gözlemleri bu kite "
+            "aktarılmaz. Aşağıdaki her değer modeldir; devirler referans durumdur, izin verilen devir değildir.")
+    study_js, fe = _json(Path(root) / CLEVIS_STUDY / "clevis_study.json") or {}, _json(Path(root) / CLEVIS_STUDY / "fe" / "fe_results.json")
+    sel = study_js.get("selected") or {}
+    # the study and the FE runs are shown only when they belong to this package's joint
+    if sel and sel.get("identity") != joint:
+        st.warning("Çalışma dosyası bu paketin mafsal kimliğine ait değil: çalışma değerleri gösterilmedi.")
+        sel = {}
+    if fe is not None and fe.get("kit_sha256") != joint:
+        st.warning("Sonlu eleman sonuçları bu paketin mafsal kimliğine ait değil: gösterilmedi.")
+        fe = None
+    st.dataframe([
+        {"Büyüklük": "Katlanma yönü", "Değer": f["direction"] + "; açık konum θ = 0, + ileri"},
+        {"Büyüklük": "Serbest katlanma (katı model)", "Değer": f"{_f(f['clear_to_deg'], 1)}°; ilk temas "
+         f"{_f(f['first_contact_deg'], 0)}°; yasa {_f(f['law_travel_deg'], 0)}°; adım {_f(f['step_deg'], 0)}°"},
+        {"Büyüklük": "Açık stop", "Değer": ("geri yönde devreye giriyor" if f["stop_engages"] else "DEVREYE GİRMİYOR")
+         + f"; açık konumda örtüşme {_f(f['open_overlap_mm3'], 3)} mm³; kol {_f(g['stop_lever_mm'], 1)} mm"},
+        {"Büyüklük": "Çözülemeyen pozlar", "Değer": "yok" if not f["failed_poses_deg"] else
+         "çözülemedi (açık sayılmaz): " + ", ".join(f"{a:g}°" for a in f["failed_poses_deg"])},
+        {"Büyüklük": "Pim ekseni", "Değer": f"yerel veter düzlemine dik; mile göre {_f(g['axis_tilt_deg'], 1)}° eğik"},
+        {"Büyüklük": "Katmanlar", "Değer": f"dil {_f(g['tongue_mm'], 1)} mm, yuva {_f(g['slot_width_mm'])} mm, yanaklar 2 × "
+         f"{_f(g['cheek_mm'], 1)} mm, toplam {_f(g['knuckle_thickness_mm'], 1)} mm (kanat pimde "
+         f"{_f(g['blade_thickness_at_pin_mm'])} mm)"},
+        {"Büyüklük": "Delik / pimler", "Değer": f"üç delik Ø{_f(g['hole_diameter_mm'])} mm; basılı pim Ø"
+         + " / ".join(_f(p) for p in pred["pin_diameters_mm"]) + f" mm, boy {_f(g['pin_length_mm'])} mm; klipsli"},
+        {"Büyüklük": "Boşluk (yalnız geometriden)", "Değer": f"eksenel {_f(g['end_play_total_mm'])} mm; sallanma ±"
+         f"{_f(g['rocking_deg'])}°; tırnakta {_f(g['rocking_at_tab_total_mm'])} mm"},
+        {"Büyüklük": "Bindirme / duvar yarıçapı", "Değer": f"{_f(g['lap_radius_mm'], 1)} / {_f(g['wall_radius_mm'], 1)} mm; pim "
+         f"hücum kenarına {_f(g['pin_to_leading_edge_mm'], 1)} mm, firar kenarına {_f(g['pin_to_trailing_edge_mm'], 1)} mm"},
+    ], hide_index=True, **figure_style.dataframe_width_kwargs())
+    low, fes = _cl_lowest(sel), sel.get("fe_screening")
+    if low:
+        st.caption(f"En düşük tarama tahmini (6000 dev/dk referans durumu, emniyet katsayısı dahil): **{low[0]}**, "
+                   f"{_f(low[1], 0)} dev/dk. Bu bir sınır veya izin değildir; keşif malzeme değerleriyle hesaptır."
+                   + (f" SE: dil deliğinde en büyük asal gerilme {_f(fes['s1_at_reference_mpa'], 1)} MPa "
+                      f"({_f(fes['reference_pin_force_n'], 0)} N pim kuvvetinde; çözüm {_f(fes['run_force_n'], 0)} N)." if fes else ""))
+    if sel.get("loads_by_rpm"):
+        st.markdown("**Yük durumları (tam kanat, yalnız merkezkaç; referans durumlar, izin değil)**")
+        st.dataframe([{"Devir [dev/dk]": f"{r['rpm']:.0f}", "Merkezkaç [N]": _f(r["cf_force_n"], 0),
+                       "Stopa oturma momenti [N·mm]": _f(r["seating_moment_nmm"], 0),
+                       "Oturuyor": "evet" if r["seated"] else "HAYIR", "Stop kuvveti [N]": _f(r["stop_force_n"], 1),
+                       "Pim kuvveti [N]": _f(r["pin_force_inplane_n"], 0)} for r in sel["loads_by_rpm"]],
+                     hide_index=True, **figure_style.dataframe_width_kwargs())
+    fin = study_js.get("finalists") or {}
+    runs = _cl_fe_runs(fe)                                # a file with failed or partial runs must not break the page
+    finest = min(runs, key=lambda r: r["h_hole_mm"]) if runs else None
+    rotor_ok, rotor_detail = _cl_rotor(sel)
+    mesh = (sel.get("fe_screening") or {}).get("mesh_change_fine_vs_coarse")
+    st.markdown("**Hesap durumu**")
+    st.dataframe([
+        _status("Yasa taraması", bool(study_js.get("law_grid")), f"{study_js.get('law_grid', {}).get('candidates', 0)} aday; "
+                f"tüm ölçütleri sağlayan {study_js.get('law_grid', {}).get('meeting_every_criterion', 0)}"),
+        _status("Katı model çapraz kontrolü", bool(fin), ", ".join(f"{k}: {_f(v['sweep']['clear_to_deg'], 0)}°" if v.get("sweep") else f"{k}: başarısız"
+                                                                     for k, v in fin.items()) or "—"),
+        _status("Tam rotor taraması ve boşluklu katlanma sınırı", rotor_ok, rotor_detail),
+        _status("Sonlu eleman / temas (ANSYS MAPDL)", bool(runs),
+                (f"{len(runs)} yakınsamış çözüm; açıklık boyunca çekme; en ince ağda (delikte {_f(finest['h_hole_mm'])} mm, "
+                 f"{_f(finest['force_n'], 0)} N) en büyük temas basıncı {_f(finest['contact_pressure_max_mpa'], 1)} MPa, "
+                 f"tırnak uzaması {_f(finest['tab_displacement_y_mm'], 3)} mm; sıfır boşluklu pim, tepe değerleri ağa bağlıdır"
+                 + ("" if mesh is None else f" (dil deliğindeki asal gerilme kaba → ince ağda %{100.0 * mesh:+.0f})")) if finest else "çözüm yok"),
+        _status("Dilimleme", False, "dilimleyici kurulu değil; operatör önizlemesi bekleniyor"),
+        _status("Fiziksel deneme", False, "basılmadı"),
+    ], hide_index=True, **figure_style.dataframe_width_kwargs())
+    with st.expander("Görseller: montaj, patlatılmış montaj, kesit ve katlanma (CAD önizleme)"):
+        for name, cap in (("montaj_acik.png", "Montajlı, açık konum"), ("patlatilmis_montaj.png", "Patlatılmış montaj"),
+                          ("kesit_ve_katlanma.png", "Pim kesiti ve katlanma konumları"),
+                          ("onizleme_01B_catal_ve_dil.png", "Plaka 01B (CAD önizleme, dilimleyici önizlemesi değil)")):
+            if (base / "gorseller" / name).is_file():
+                st.image(str(base / "gorseller" / name), caption=cap)
+    a, b = st.columns(2)
+    a.download_button("Numune paketini indir (zip)", _folder_zip(str(base), sums), f"{base.name}.zip", "application/zip",
+                      key="proto_cl_zip")
+    b.download_button("Deneme kaydı şablonunu indir (JSON)", tpl.encode("utf-8"), "deneme_kaydi.json", "application/json",
+                      key="proto_cl_template")
+    if st.button("Numuneyi kur, katlanmayı katı modelde tara ve oynat (≈ 3–5 dk)", key="proto_cl_build"):
+        st.session_state[_CL_BUILD] = _cl_build(d, spec, kit)
+    built = st.session_state.get(_CL_BUILD)
+    if built is not None:
+        if built["identity"] != kit:
+            st.warning("Paket değişti: kurulan numune güncel değil; yeniden kurun.")
+        elif "error" in built:
+            st.error("Numune kurulamadı veya taranamadı: " + built["error"])
+        else:
+            sw = built["sweep"]
+            rui._plot(built["figure"], "proto_cl_figure")
+            st.caption(f"Bu oturumda taranan: serbest {_f(sw['clear_to_deg'], 1)}°, ilk temas "
+                       + ("yok" if sw["first_contact_deg"] is None else f"{_f(sw['first_contact_deg'], 0)}°")
+                       + f"; açık konumda örtüşme {_f(sw['open_overlap_mm3'], 3)} mm³; stop "
+                       + ("devrede" if sw["stop_engages"] else "DEVREDE DEĞİL")
+                       + ("" if not sw["failed_poses_deg"] else "; çözülemeyen pozlar: " + ", ".join(f"{a:g}°" for a in sw["failed_poses_deg"])))
+    text = st.text_area("Doldurulmuş deneme kaydı (çatal–dil numunesi, JSON)", key="proto_cl_text", height=120)
+    st.button("Gözlemi doğrula ve göster (tasarıma uygulanmaz)", key="proto_cl_apply", disabled=not text.strip(),
+              on_click=_cl_apply, args=(pred,))
+    if st.session_state.get(_CL_ERROR):
+        st.error("Deneme kaydı kullanılamadı (hiçbir şey gösterilmedi): " + st.session_state[_CL_ERROR])
+    out = st.session_state.get(_CL)
+    if out is not None and out["kit"] != kit:
+        st.warning("Doğrulanmış gözlem başka bir kite ait ve gizlendi.")
+    elif out is not None and out["text"] != text:
+        st.warning("Kayıt metni değişti: gösterilen gözlem bu metne ait değil ve gizlendi; yeniden doğrulayın.")
+    elif out is not None:
+        st.info(f"**{out['label']}** · kayıt {out['record_sha256'][:12]} · metal pim veya devir için kanıt: hayır.")
+        st.dataframe(out["rows"], hide_index=True, **figure_style.dataframe_width_kwargs())
+        for w in out["warnings"]:
+            st.warning(w)
+
+
+def _cl_engineer(root: Path):
+    r = _json(Path(root) / ENGINEER / "alternative_clevis.json")
+    if r is None:
+        st.info("Mühendisin konseptinin değerlendirmesi bulunamadı.")
+        return
+    f, o, g = r["fold"], r["outer"], r["geometry"]
+    st.caption(f"Kaynak: `{r['source']['file']}`, SHA-256 {str(r['source']['sha256'])[:12]}… (bağımsız mühendisin dosyası; depoda yok). "
+               "Katılar dosyadan yeniden kuruldu; kit, indirme ve fiziksel gözlem yoktur.")
+    st.dataframe([
+        {"Büyüklük": "Geri katlanma", "Değer": f"{abs(f['backward_first_overlap_deg']):g}°'de örtüşme: alın stopu geri yönü kapatıyor"},
+        {"Büyüklük": "İleri katlanma", "Değer": f"{_f(f['forward_clear_to_deg'], 0)}°'ye kadar serbest; dosyadaki 86° pozu "
+         f"{_f(f['overlap_at_86_deg_mm3'], 1)} mm³ örtüşüyor; göbek {f['hub_first_overlap_deg']:g}°'den sonra"},
+        {"Büyüklük": "Merkezkaç momenti (6000 dev/dk)", "Değer": f"{_f(o['cf_moment_about_pin_nmm'], 0)} N·mm, stoptan ayıran yönde; "
+         f"denge açık konumun {_f(o['cf_equilibrium_fold_deg'], 1)}° ilerisinde"},
+        {"Büyüklük": "Delikler", "Değer": f"dil Ø{_f(g['tongue_hole_mm'], 0)}, yanaklar Ø{_f(g['cheek_hole_mm'], 0)} mm; pim ve "
+         "tutucu modellenmemiş"},
+        {"Büyüklük": "Kalınlıklar", "Değer": f"dil {_f(g['tongue_thickness_mm'], 1)} mm; yanaklar toplam "
+         f"{_f(g['cheek_thickness_total_mm'])} mm; yuva {_f(g['slot_mm'], 1)} mm"},
+        {"Büyüklük": "Yeniden kurulum denetimi", "Değer": "dosyanın B-rep köşeleri yeniden kurulan yüzeylere ≤ "
+         f"{_f(max(v['max_distance_to_rebuilt_surface_mm'] for v in r['rebuild_check'].values()), 3)} mm"
+         + (f"; Fusion görüntü ağının {r['display_mesh_check']['points']} yüzey noktası ≤ "
+            f"{_f(r['display_mesh_check']['max_distance_mm'], 3)} mm" if r.get("display_mesh_check") else "")},
+    ], hide_index=True, **figure_style.dataframe_width_kwargs())
+    for name, cap in (("alternative_fold.png", "Üstten görünüş ve katlanma taraması (yeniden kurulan katılar)"),
+                      ("alternative_pin_section.png", "Pim ekseninden kesit")):
+        if (Path(root) / ENGINEER / name).is_file():
+            st.image(str(Path(root) / ENGINEER / name), caption=cap)
+
+
+def _cl_compare(root: Path):
+    js = _json(Path(root) / CLEVIS_STUDY / "clevis_study.json") or {}
+    sel, eng = js.get("selected"), _json(Path(root) / ENGINEER / "alternative_clevis.json")
+    pred = _json(Path(root) / CLEVIS_KIT / "predictions.json") or {}
+    if not sel or not eng:
+        st.info("Karşılaştırma verisi bulunamadı (çalışma henüz üretilmedi).")
+        return
+    if sel.get("identity") != pred.get("joint_sha256"):
+        st.warning("Çalışma dosyası gösterilen paketin mafsal kimliğine ait değil: karşılaştırma gösterilmedi.")
+        return
+    ref, own = _cl_reference(sel), sel["f1s_r1_own"]
+    low = _cl_lowest(sel)
+    f1_key, f1 = min(((k, v) for k, v in own["strength_6000"].items() if v.get("rpm")), key=lambda kv: kv[1]["rpm"])
+    st.caption("Üç ayrı kimlik: her sütunun kanıtı kendisine aittir. Devirler 6000 dev/dk referans durumudur; tarama "
+               "tahminleri sınır değildir. F1S-R1 sütunundaki katlanma, basamak, sallanma ve katlı çap değerleri ile "
+               "özgün konseptin yatak aralığı kendi kayıtlarından alıntıdır (docs/prototype_13in.md, joint_review_20261126). "
+               "F1S-R1 kitinin kendi bölümü aşağıdadır.")
+    st.dataframe([
+        {"Büyüklük": "Kanıt", "CT1 (seçilen revizyon)": "CAD + hesap; basılmadı", "F1S-R1": "CAD + hesap; basılmadı (F1S bir kez basıldı)",
+         "Mühendisin özgün konsepti": "yalnız CAD değerlendirmesi"},
+        {"Büyüklük": "Katlanma", "CT1 (seçilen revizyon)": f"ileri {_f(sel['sweep']['clear_to_deg'], 0)}° (tam kanat, katı tarama)",
+         "F1S-R1": "geri 140° (stop 144°)", "Mühendisin özgün konsepti": f"ileri {_f(eng['fold']['forward_clear_to_deg'], 0)}°; geri 0°"},
+        {"Büyüklük": "Açık yüzey", "CT1 (seçilen revizyon)": "basamak yok; mafsal iki yüzden taşar",
+         "F1S-R1": "6,5 mm basamak", "Mühendisin özgün konsepti": "basamak yok"},
+        {"Büyüklük": "Dış parça kütlesi / merkezkaç", "CT1 (seçilen revizyon)": f"{_f(ref['outer_mass_g'])} g / {_f(ref['cf_force_n'], 0)} N",
+         "F1S-R1": f"{_f(own['distal_mass_g'])} g / {_f(own['cf_force_n'], 0)} N",
+         "Mühendisin özgün konsepti": f"{_f(eng['outer']['mass_g'], 1)} g / {_f(eng['outer']['cf_force_n'], 0)} N (menteşe 66 mm)"},
+        {"Büyüklük": "Merkezkaç stopa oturtuyor mu", "CT1 (seçilen revizyon)": f"evet ({_f(ref['seating_moment_nmm'], 0)} N·mm, stop {_f(ref['stop_force_n'], 1)} N)",
+         "F1S-R1": f"evet ({_f(own['seating_moment_nmm'], 0)} N·mm, stop {_f(own['stop_force_n'], 0)} N)",
+         "Mühendisin özgün konsepti": f"hayır ({_f(eng['outer']['cf_moment_about_pin_nmm'], 0)} N·mm ayırıyor)"},
+        {"Büyüklük": "Sallanma sınırı (boşluklardan)", "CT1 (seçilen revizyon)": f"±{_f(sel['play']['rocking_deg'])}°", "F1S-R1": "3,1° (metal model)",
+         "Mühendisin özgün konsepti": f"{_f(eng['geometry']['rocking_deg'], 1)}°"},
+        {"Büyüklük": "En düşük tarama tahmini", "CT1 (seçilen revizyon)": f"{low[0]}: {_f(low[1], 0)} dev/dk" if low else "—",
+         "F1S-R1": f"{_f(f1['rpm'], 0)} dev/dk ({ {'stop_nose_root': 'stop burnu kökü', 'stop_pad_root': 'stop pedi kökü'}.get(f1_key, f1_key) })", "Mühendisin özgün konsepti": "yatak basıncı: 4126–5327 dev/dk"},
+        {"Büyüklük": "Katlı çevrel çap", "CT1 (seçilen revizyon)": f"{_f(sel['folded']['circumscribed_diameter_mm'], 0)} mm",
+         "F1S-R1": "≈ 209 mm", "Mühendisin özgün konsepti": "hesaplanmadı (72°'de katlı değil)"},
+    ], hide_index=True, **figure_style.dataframe_width_kwargs())
+
+
+def _clevis(root: Path):
+    st.subheader("Çatal–dil mafsalı (mühendisin konsepti ve geliştirilen revizyon)")
+    st.caption("Bağımsız mühendisin çatal–dil fikri, referans 13×5,5 kanatta parametrik bir mafsala geliştirildi. Özgün "
+               "konsept, seçilen revizyon ve F1S-R1 ayrı kimliklerdir; hiçbirinin gözlemi ötekine aktarılmaz. Fiziksel "
+               "yeterlilik: yok.")
+    view = st.radio("Görünüm", CLEVIS_VIEWS, key="proto_cl_view", horizontal=True,
+                    on_change=lambda: st.session_state.pop(_CL_ERROR, None))
+    _cl_guard({CLEVIS_VIEWS[0]: _cl_selected, CLEVIS_VIEWS[1]: _cl_engineer}.get(view, _cl_compare))(root)
+
+
 # ---------------------------------------------------------------------------------------------------------- page
 def render_prototype(root: Path):
     head = st.container()
@@ -941,4 +1278,5 @@ def render_prototype(root: Path):
         _results(res["result"])
     _exploration(root, d, errors)
     _measurement(root, d0)
+    _clevis(root)
     _printed_pin(root)

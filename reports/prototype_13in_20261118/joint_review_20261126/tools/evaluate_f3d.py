@@ -2,7 +2,8 @@
 
 The archive is a zip (Zstandard entries) of ASM binary B-rep blobs. This script reads the blobs' analytic faces and
 Fusion's own fitted blade-skin surfaces, rebuilds the inner blade, the outer blade and the hub as OCC solids, checks
-the rebuild against the file's own B-rep vertices, and then measures the joint: fold sweep in both directions,
+the rebuild against the file's own B-rep vertices and against the vertices of Fusion's own display mesh, and
+then measures the joint: fold sweep in both directions,
 open-stop face, sections, mass and the centrifugal load at the project's reference speed and material assumptions.
 
     python -I evaluate_f3d.py <FoldableTest.f3d> <output folder> [extracted folder]
@@ -191,6 +192,8 @@ def load_blobs(src: Path) -> dict:
     if src.is_dir():
         for f in src.rglob("BREP.*.smb"):
             out[f.name[:13]] = f.read_bytes()
+        for f in src.rglob("stream_mesh_000"):               # Fusion's own display mesh
+            out["display_mesh"] = f.read_bytes()
         return out
     import zipfile
     try:
@@ -200,7 +203,8 @@ def load_blobs(src: Path) -> dict:
     z, raw = zipfile.ZipFile(src), open(src, "rb")
     for i in z.infolist():
         name = Path(i.filename).name
-        if not (name.startswith("BREP.") and name.endswith(".smb")):
+        mesh = name == "stream_mesh_000"
+        if not (mesh or (name.startswith("BREP.") and name.endswith(".smb"))):
             continue
         raw.seek(i.header_offset)
         h = raw.read(30)
@@ -211,8 +215,61 @@ def load_blobs(src: Path) -> dict:
             data = zstandard.ZstdDecompressor().decompress(data, max_output_size=max(i.file_size, 1))
         elif i.compress_type != 0:
             raise ValueError(f"unsupported compression {i.compress_type}")
-        out[name[:13]] = data
+        out["display_mesh" if mesh else name[:13]] = data
     return out
+
+
+def display_points(data: bytes):
+    """Vertex positions [mm] of Fusion's display mesh: records of six float32 (position in cm, unit normal).
+    Only runs of at least 200 consecutive records with a unit normal are taken, so other data in the blob is not
+    mistaken for geometry. Returns one array per mesh."""
+    a = np.frombuffer(data[:len(data) // 4 * 4], dtype="<f4").astype(float)
+    fin = np.isfinite(a) & (np.abs(a) < 30.0)
+    meshes = []
+    for phase in range(6):
+        m = (len(a) - phase) // 6
+        v = a[phase:phase + 6 * m].reshape(m, 6)
+        ok = fin[phase:phase + 6 * m].reshape(m, 6).all(axis=1)
+        nrm = np.linalg.norm(np.where(ok[:, None], v[:, 3:], 0.0), axis=1)
+        good = ok & (np.abs(nrm - 1.0) < 2e-3)
+        idx = np.flatnonzero(np.diff(np.concatenate([[0], good.view(np.int8), [0]])))
+        meshes += [(phase + 6 * s, v[s:e, :3] * MM) for s, e in zip(idx[::2], idx[1::2]) if e - s >= 200]
+    return [pts for _, pts in sorted(meshes, key=lambda x: x[0])]
+
+
+def display_mesh_check(m, data: bytes) -> dict:
+    """Every display-mesh vertex of the two blade bodies along -x against the rebuilt surfaces. These points come
+    from Fusion's own tessellation and cover the faces, the blade skin included; the B-rep vertex check covers only
+    the corners. The hub is rebuilt as a plain bored cylinder (it only enters the hub-overlap angle), so its mesh
+    vertices are reported and not gated."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
+    from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+    from OCP.gp import gp_Pnt
+
+    def dist(points, solids):
+        shells = [s.shells()[0].wrapped for s in solids]
+        return np.array([min(BRepExtrema_DistShapeShape(BRepBuilderAPI_MakeVertex(gp_Pnt(*map(float, q))).Vertex(), sh).Value()
+                             for sh in shells) for q in points])
+    out, worst, count = {}, 0.0, 0
+    for pts in display_points(data):
+        lo, hi = pts.min(axis=0), pts.max(axis=0)
+        if lo[0] < -160.0 and hi[0] < 0.0:                   # the outer blade along -x
+            d = dist(pts, [m["outer"]])
+            out["outer"] = {"points": len(pts), "max_distance_mm": float(d.max()), "p95_mm": float(np.percentile(d, 95))}
+        elif lo[0] < -80.0 and hi[0] > 80.0:                 # hub with both inner blades
+            h = pts[np.hypot(pts[:, 0], pts[:, 1]) < 20.5]
+            out["hub_simplified_not_gated"] = {"points": len(h), "max_distance_mm": float(dist(h, [m["hub"]]).max())}
+            q = pts[pts[:, 0] < -21.0]                       # this blade, outside the hub (as in the vertex check)
+            d = dist(q, [m["inner"]])
+            out["inner"] = {"points": len(q), "max_distance_mm": float(d.max()), "p95_mm": float(np.percentile(d, 95))}
+        else:
+            continue
+        worst, count = max(worst, float(d.max())), count + len(d)
+    if count == 0:
+        raise RuntimeError("no display-mesh vertices found for the bodies along -x")
+    if worst > 0.05:
+        raise RuntimeError(f"rebuilt surface is {worst:.3f} mm from a display-mesh vertex")
+    return {**out, "points": count, "max_distance_mm": worst}
 
 
 # --- rebuild ----------------------------------------------------------------------------------------------------
@@ -572,14 +629,17 @@ def figures(m, res, folder: Path):
 def main(src, out, extracted=None):
     src, out = Path(src), Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    m = rebuild(load_blobs(Path(extracted) if extracted else src))
+    blobs = load_blobs(Path(extracted) if extracted else src)
+    m = rebuild(blobs)
     res = {"source": {"file": src.name, "sha256": hashlib.sha256(src.read_bytes()).hexdigest() if src.is_file() else None,
                       "bytes": src.stat().st_size if src.is_file() else None},
-           "rebuild_check": self_check(m), **evaluate(m)}
+           "rebuild_check": self_check(m),
+           "display_mesh_check": display_mesh_check(m, blobs["display_mesh"]) if "display_mesh" in blobs else None,
+           **evaluate(m)}
     figures(m, res, out)
     (out / "alternative_clevis.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     f = res["fold"]
-    print("rebuild check", res["rebuild_check"])
+    print("rebuild check", res["rebuild_check"], "| display mesh", res["display_mesh_check"])
     print(f"fold: forward clear to {f['forward_clear_to_deg']:.1f} deg, backward first overlap at "
           f"{f['backward_first_overlap_deg']} deg, hub from {f['hub_first_overlap_deg']} deg")
     print("outer", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in res["outer"].items() if k != "cg_mm"})

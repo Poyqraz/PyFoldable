@@ -14,6 +14,24 @@
    "max_distance_to_rebuilt_surface_mm": 0.003909357251807427
   }
  },
+ "display_mesh_check": {
+  "hub_simplified_not_gated": {
+   "points": 192,
+   "max_distance_mm": 3.068224223670657
+  },
+  "inner": {
+   "points": 273,
+   "max_distance_mm": 0.006973801916611185,
+   "p95_mm": 0.0014690941760275222
+  },
+  "outer": {
+   "points": 246,
+   "max_distance_mm": 0.008281927356355318,
+   "p95_mm": 0.001836465501329216
+  },
+  "points": 519,
+  "max_distance_mm": 0.008281927356355318
+ },
  "fold": {
   "forward_clear_to_deg": 72.0,
   "forward_first_overlap_deg": 74,

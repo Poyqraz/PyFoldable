@@ -1,0 +1,57 @@
+[
+ {
+  "tab_radius_mm": 7.0,
+  "outer_mass_g": 3.7317217804630616,
+  "cf_force_n": 176.60180946587374,
+  "seating_moment_nmm": 96.41285258235135,
+  "seated": true,
+  "ligament_mm": 4.9,
+  "net_tongue_mpa": 7.51888208021697,
+  "shear_out_rpm": 6919.498404077199,
+  "lowest": [
+   "stop_tail_bending",
+   6239.920336939156
+  ],
+  "open_overlap_mm3": 0.0,
+  "stop_overlap_at_1deg_mm3": 2.276945360540157,
+  "max_overlap_20_60_100deg_mm3": 0.0
+ },
+ {
+  "tab_radius_mm": 9.0,
+  "outer_mass_g": 3.8649112779915438,
+  "cf_force_n": 181.58741153311738,
+  "seating_moment_nmm": 95.44643783022174,
+  "seated": true,
+  "ligament_mm": 6.9,
+  "net_tongue_mpa": 5.489897154081937,
+  "shear_out_rpm": 8097.839151844019,
+  "lowest": [
+   "bearing_tongue",
+   6165.589358109534
+  ],
+  "open_overlap_mm3": 0.0,
+  "stop_overlap_at_1deg_mm3": 2.2769453605402226,
+  "max_overlap_20_60_100deg_mm3": 0.0
+ },
+ {
+  "tab_radius_mm": 11.0,
+  "outer_mass_g": 4.037772463536498,
+  "cf_force_n": 187.99337830232963,
+  "seating_moment_nmm": 94.11502341309222,
+  "seated": true,
+  "ligament_mm": 8.9,
+  "net_tongue_mpa": 4.406032901609968,
+  "shear_out_rpm": 9039.145610467216,
+  "lowest": [
+   "bearing_tongue",
+   6059.856985267934
+  ],
+  "open_overlap_mm3": 0.0,
+  "stop_overlap_at_1deg_mm3": 2.2769453605402,
+  "max_overlap_20_60_100deg_mm3": 0.0
+ },
+ {
+  "tab_radius_mm": 13.0,
+  "reason": "Dil sekmesi katlanma taraf\u0131ndaki kanat kenar\u0131n\u0131n (ve yanaklar\u0131n) d\u0131\u015f\u0131na ta\u015f\u0131yor."
+ }
+]
