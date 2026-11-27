@@ -9,7 +9,10 @@ rotor turns counter-clockwise seen from +z, so the leading edge leads. Fold angl
 Hinge frame at the pin point P: u along the chord toward the trailing edge, v along the span outboard, w along n.
 ``axis = "chord_normal"`` tilts n about the span axis by the section twist at the hinge, so the joint's layers lie
 in the local chord plane of the thin, pitched blade; ``"shaft"`` keeps n parallel to the rotor axis (the engineer's
-file). The centrifugal force is along v, so it has no component along n in either case.
+file). The centrifugal field is Ω²(x, y, 0) dm. Its span-wise part has no component along n. Its chord-wise part
+does when the axis is tilted: about m·Ω²·x_cg·n_x along the pin (1.9 N for CT1 at 6000 rpm), reported by ``loads``
+as ``pin_axial_force_n``. It is not a shear load on the pin: it reaches the clevis through a tongue face on a cheek
+(after the axial gap closes) or through friction on the pin.
 
 Why the lap radius matters (``travel_law``): outside the lap radius R both blades are full thickness in the same
 plane. At radius r from the pin the blade leaves a free gap of 180° − 2·asin(d/r) on the side whose edge is d from
@@ -55,6 +58,14 @@ class ClevisSpec:
     tab_radius_mm: float = 11.0           # the tongue around the pin, inboard of the split: its ligaments carry the pin load
     tail_reach_mm: float = 3.0            # stop tail on the tongue, beyond R_t
     tail_half_angle_deg: float = 12.0
+    # "plates" (CT1): flat cheeks and a root block that stand proud of the blade. "blended": the blade section is
+    # thickened smoothly around the joint and the cheeks and the root are cut from it, so nothing stands proud of
+    # that (modified) surface. The fields below shape the thickened zone and are used by "blended" only.
+    skin: str = "plates"
+    zone_in_mm: float = 16.0              # blend length inboard of the root, back to the reference section
+    zone_out_mm: float = 10.0             # blend length outboard of the wall radius
+    rim_cheek_mm: float = 0.8             # cheek thickness on the pin's chord line at the outboard rim
+    cheek_min_mm: float = 0.4             # cheeks are cut off where they would be thinner (one extrusion width)
 
     @property
     def thickness_mm(self):               # the knuckle: tongue + two gaps + two cheeks
@@ -69,10 +80,17 @@ class ClevisSpec:
         return self.pin_diameter_mm + self.hole_clearance_mm
 
 
+BLEND_FIELDS = ("skin", "zone_in_mm", "zone_out_mm", "rim_cheek_mm", "cheek_min_mm")
+SEAT_RADIUS_MM = 5.0                       # spot faces for the pin head (Ø8) and the clip on a blended knuckle
+
+
 def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
-    """Kit identity: the blade the joint is cut from (planform, print model) and the joint."""
+    """Joint identity: the blade the joint is cut from (planform, print model) and the joint."""
+    joint = asdict(spec)
+    if spec.skin == "plates":                                # fields added after CT1: left out, so CT1 keeps its identity
+        joint = {k: v for k, v in joint.items() if k not in BLEND_FIELDS}
     key = {"kind": KIT_SCHEMA, "planform": asdict(d.planform), "print": asdict(d.print_model),
-           "hub": [d.hub_radius_mm, d.hub_height_mm, d.hub_bore_mm], "spec": asdict(spec)}
+           "hub": [d.hub_radius_mm, d.hub_height_mm, d.hub_bore_mm], "spec": joint}
     return hashlib.sha256(json.dumps(key, sort_keys=True, default=list).encode()).hexdigest()
 
 
@@ -82,6 +100,11 @@ def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
         errs.append("axis: 'chord_normal' veya 'shaft' olmalı.")
     if spec.fold not in (1, -1):
         errs.append("fold: +1 (ileri) veya −1 (geri) olmalı.")
+    if spec.skin not in ("plates", "blended"):
+        errs.append("skin: 'plates' veya 'blended' olmalı.")
+    for k in ("zone_in_mm", "zone_out_mm", "rim_cheek_mm", "cheek_min_mm"):
+        if not (math.isfinite(getattr(spec, k)) and getattr(spec, k) > 0):
+            errs.append(f"{k} pozitif olmalı.")
     for k in ("lap_radius_mm", "tongue_mm", "cheek_mm", "pin_diameter_mm", "root_length_mm", "tab_radius_mm", "tail_reach_mm",
               "tail_half_angle_deg", "axial_gap_mm", "radial_gap_mm", "face_gap_mm", "hole_clearance_mm", "hinge_radius_mm"):
         if not (math.isfinite(getattr(spec, k)) and getattr(spec, k) > 0):
@@ -216,6 +239,147 @@ def study_row(d: PrototypeDesign, spec: ClevisSpec, target_deg: float = 140.0, r
             "seating_moment_nmm": seating, "cf_float_deg": float_deg, "seated": bool(seating > 0.0),
             "knuckle_thickness_mm": spec.thickness_mm, "bump_each_side_mm": 0.5 * (spec.thickness_mm - fr["blade_thickness_at_pin_mm"]),
             "folded": env, "reason": " · ".join(reasons)}
+
+
+# --- blended skin: a locally thickened section ---------------------------------------------------------------------
+def zone_scale(d: PrototypeDesign, spec: ClevisSpec, fr: dict | None = None):
+    """Thickness scale of the blade section against the radius for the blended skin, and its control points
+    [(v from the hinge radius, scale)]. The section is as thick as the knuckle from the root to just past the hole,
+    thins to slot + rim cheek at the wall radius (so the cheek rim and the outer blade's shoulder share one surface)
+    and returns to the reference section over the two blend lengths. Cosine blends: no step, no kink. The root, the
+    pin and the station just past the hole each get the scale they need (the twisted section's middle drifts off the
+    flat hinge plane along the span, so they differ a little)."""
+    fr = frame(d, spec) if fr is None else fr
+    slot = 0.5 * spec.tongue_mm + spec.axial_gap_mm
+
+    def need(v, half):
+        """Scale that leaves ``half`` of section on the thinner side of the hinge plane at the pin's chord line."""
+        sec = scaled_section(d, spec.hinge_radius_mm + v) - fr["P"]
+        u, w = sec @ fr["e1"], sec @ fr["n"]
+        m = len(sec) // 2
+        up, lo = float(np.interp(0.0, u[:m + 1][::-1], w[:m + 1][::-1])), float(np.interp(0.0, u[m:], w[m:]))
+        return max(1.0, (half + abs(0.5 * (up + lo))) / (0.5 * (up - lo)))    # the section's middle drifts off the plane
+    Rw_ = spec.wall_radius_mm
+    # each station gets the scale it needs and no more: the section's drag rises steeply with its thickness
+    stations = (-(Rw_ + 2.0), 0.0, 0.5 * spec.hole_diameter_mm + 3.0)
+    full = [(v, need(v, 0.5 * spec.thickness_mm)) for v in stations]
+    k_rim = min(full[-1][1], need(Rw_, slot + spec.rim_cheek_mm))
+    Rw = spec.wall_radius_mm
+    pts = [(-(Rw + 2.0 + spec.zone_in_mm), 1.0), *full, (Rw, k_rim), (Rw + spec.zone_out_mm, 1.0)]
+
+    def scale(r):
+        v = r - spec.hinge_radius_mm
+        if v <= pts[0][0] or v >= pts[-1][0]:
+            return 1.0
+        for (v0, s0), (v1, s1) in zip(pts, pts[1:]):
+            if v0 <= v <= v1:
+                return s0 + (s1 - s0) * 0.5 * (1.0 - math.cos(math.pi * (v - v0) / (v1 - v0)))
+        return 1.0
+    return scale, pts
+
+
+def scaled_profile(d: PrototypeDesign, chord_mm: float, scale: float = 1.0) -> np.ndarray:
+    """``cad.printable_profile`` (x/c, z/c) with the thickness about the camber line multiplied by ``scale``. The
+    scale fades to 1 over the last quarter of the chord, so the trailing edge keeps its printable thickness."""
+    prof = cad.printable_profile(d, chord_mm)
+    n = (len(prof) + 1) // 2                                 # Selig order: upper TE→LE, lower LE→TE, same stations
+    if not np.allclose(prof[:n, 0], prof[::-1][:n, 0], atol=1e-9):
+        raise RuntimeError("The section's two sides do not share their chord stations.")
+    half = 0.5 * (prof[:n, 1] + prof[::-1][:n, 1])
+    camber = np.concatenate([half, half[::-1][1:]])
+    f = np.clip((1.0 - prof[:, 0]) / 0.25, 0.0, 1.0)
+    k = 1.0 + (scale - 1.0) * f * f * (3.0 - 2.0 * f)
+    return np.column_stack([prof[:, 0], camber + k * (prof[:, 1] - camber)])
+
+
+def scaled_section(d: PrototypeDesign, radius_mm: float, chord_mm=None, scale: float = 1.0) -> np.ndarray:
+    """``cad.section_points`` through ``scaled_profile``."""
+    chord, twist = d.section(radius_mm)
+    chord = chord if chord_mm is None else chord_mm
+    prof = scaled_profile(d, chord, scale)
+    X, Z = (prof[:, 0] - 0.25) * chord, prof[:, 1] * chord
+    b = math.radians(twist)
+    c, s = math.cos(b), math.sin(b)
+    return np.column_stack([X * c + Z * s, np.full(len(prof), radius_mm), -X * s + Z * c])
+
+
+def _zone_loft(d: PrototypeDesign, radii, chord_of, scale_of):
+    """``cad._loft`` through the scaled sections (the same shared spline parameters)."""
+    b3d = cad._b3d()
+    secs = [scaled_section(d, r, None if chord_of is None else chord_of(r), scale_of(r)) for r in radii]
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(secs[0], axis=0), axis=1))])
+    params = [float(x) for x in s / s[-1]]
+    return b3d.Solid.make_loft([cad._wire(sec, params) for sec in secs], ruled=False)
+
+
+def _cheek_span(d, spec, fr, scale_of, v: float):
+    """Chord-wise extent (u0, u1) in the hinge frame over which a cheek cut from the thickened section at span
+    position v is at least ``cheek_min`` thick, and the mean thickness of the thinner cheek over it; or None."""
+    sec = scaled_section(d, spec.hinge_radius_mm + v, None, scale_of(spec.hinge_radius_mm + v)) - fr["P"]
+    u, w = sec @ fr["e1"], sec @ fr["n"]
+    m = len(sec) // 2
+    grid = np.linspace(u.min() + 1e-6, u.max() - 1e-6, 400)
+    up = np.interp(grid, u[:m + 1][::-1], w[:m + 1][::-1])
+    lo = np.interp(grid, u[m:], w[m:])
+    need = 0.5 * spec.tongue_mm + spec.axial_gap_mm + spec.cheek_min_mm
+    ok = (up >= need) & (lo <= -need)
+    if not ok.any():
+        return None
+    i = np.flatnonzero(ok)
+    slot = need - spec.cheek_min_mm
+    return float(grid[i[0]]), float(grid[i[-1]]), float(np.minimum(up - slot, -lo - slot)[ok].mean())
+
+
+def cheek_band(d: PrototypeDesign, spec: ClevisSpec, fr: dict, scale_of) -> list:
+    """Polygon (u, v) inside which the blended cheeks exist: where the thickened section leaves at least
+    ``cheek_min`` of material over the slot. Outside it, inside the wall radius, the inner body is cut away: no
+    feather edges."""
+    Rt, Rw = spec.lap_radius_mm, spec.wall_radius_mm
+    spans = {v: _cheek_span(d, spec, fr, scale_of, v) for v in (-(Rw + 1.0), 0.0, Rt)}
+    if any(s is None for s in spans.values()):
+        raise ValueError("Kalınlaştırılmış kesit yanaklar için yeterli et bırakmıyor (rim_cheek_mm / cheek_min_mm).")
+    (a0, a1, _), (b0, b1, _), (c0, c1, _) = spans[-(Rw + 1.0)], spans[0.0], spans[Rt]
+    return [(a0, -(Rw + 1.0)), (a1, -(Rw + 1.0)), (b1, 0.0), (c1, Rt + 1.0), (c0, Rt + 1.0), (b0, 0.0)]
+
+
+def surface_report(d: PrototypeDesign, spec: ClevisSpec) -> dict:
+    """How the deployed surface differs from the reference blade around the joint (geometry only).
+
+    "plates": the flat cheeks and the root block stand proud of the blade by a step. "blended": the surface is the
+    thickened section; what is reported is its smooth deviation from the reference section, the span it covers and
+    the thickness ratio it reaches. The slot's openings at the leading and trailing edge, the gaps and the recess
+    beside the cheeks remain in both and are listed."""
+    fr = frame(d, spec)
+    t_n = fr["blade_thickness_at_pin_mm"] * math.cos(math.radians(fr["tilt_deg"]))
+    gaps = {"axial_gap_mm": spec.axial_gap_mm, "radial_gap_mm": spec.radial_gap_mm, "face_gap_mm": spec.face_gap_mm}
+    if spec.skin == "plates":
+        step = 0.5 * (spec.thickness_mm - t_n)
+        return {"skin": "plates", "abrupt_step_mm": step, "smooth_deviation_mm": 0.0, "max_thickness_ratio": t_n / fr["chord_mm"],
+                "affected_span_mm": spec.lap_radius_mm + spec.wall_radius_mm + spec.root_length_mm,
+                "affected_chord_mm": min(2.0 * spec.lap_radius_mm, fr["chord_mm"]), "thickness_at_pin_mm": t_n,
+                "reference_thickness_at_pin_mm": t_n, "sections": [], **gaps,
+                "note": "flat plates and a root block proud of both blade surfaces by the step, with sharp edges"}
+    scale_of, pts = zone_scale(d, spec, fr)
+    rows, worst, ratio = [], 0.0, 0.0
+    for v in np.arange(pts[0][0], pts[-1][0] + 1e-9, 2.0):
+        r = spec.hinge_radius_mm + float(v)
+        chord, _ = d.section(r)
+        ref, new = cad.printable_profile(d, chord), None
+        k = scale_of(r)
+        n = (len(ref) + 1) // 2
+        half = 0.5 * (ref[:n, 1] - ref[::-1][:n, 1])           # half thickness of the reference at each station
+        f = np.clip((1.0 - ref[:n, 0]) / 0.25, 0.0, 1.0)
+        dev = float(((k - 1.0) * f * f * (3.0 - 2.0 * f) * half).max() * chord)
+        tc = float((2.0 * (1.0 + (k - 1.0) * f * f * (3.0 - 2.0 * f)) * half).max())
+        worst, ratio = max(worst, dev), max(ratio, tc)
+        rows.append({"v_mm": float(v), "radius_mm": r, "scale": float(k), "deviation_each_side_mm": dev, "thickness_ratio": tc})
+    recess = spec.axial_gap_mm + spec.cheek_min_mm            # beside the cheeks: section surface down to the tongue's face
+    return {"skin": "blended", "abrupt_step_mm": 0.0, "smooth_deviation_mm": worst, "max_thickness_ratio": ratio,
+            "affected_span_mm": pts[-1][0] - pts[0][0], "affected_chord_mm": 0.75 * fr["chord_mm"],
+            "thickness_at_pin_mm": spec.thickness_mm, "reference_thickness_at_pin_mm": t_n, "zone_points": pts,
+            "recess_beside_cheeks_mm": recess, "sections": rows, **gaps,
+            "note": "smooth thickening of the section about its camber line; not an unchanged airfoil. The slot stays "
+                    "open at both edges, and beside the cheeks the surface drops to the tongue's face by the recess"}
 
 
 # --- solids -----------------------------------------------------------------------------------------------------
@@ -356,8 +520,17 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
         r_in, r_out = hub_r - 1.5, tip
     else:
         r_in, r_out = rj - Rw - s.root_length_mm - stub_mm[0], rj + Rw + stub_mm[1]
-    blade_in = cad._loft(d, cad._radii(d, max(r_in - 2.0, hub_r - 1.5), rj + Rw + 6.0), 0.0, chord_of=_root_chord(d))
-    blade_out = cad._loft(d, cad._radii(d, rj - Rw - 6.0, min(r_out + 2.0, tip)), 0.0)
+    blended = s.skin == "blended"
+    if blended:
+        scale_of, zone = zone_scale(d, s, fr)
+        loft = lambda radii, chord_of=None: _zone_loft(d, radii, chord_of, scale_of)        # noqa: E731
+    else:
+        zone = None
+        loft = lambda radii, chord_of=None: cad._loft(d, radii, 0.0, chord_of=chord_of)     # noqa: E731
+    # the blends are 10-16 mm long; at 2 mm spacing the kernel returned empty intersections with this loft
+    step = 3.0 if blended else 4.0
+    blade_in = loft(cad._radii(d, max(r_in - 2.0, hub_r - 1.5), rj + Rw + 6.0, step), _root_chord(d))
+    blade_out = loft(cad._radii(d, rj - Rw - 6.0, min(r_out + 2.0, tip), step))
     f = s.fold
     # the fold-side edge line: cheeks, tongue and root block stop just inside it (a flat for printing, and no
     # paddle beyond the blade edge)
@@ -376,7 +549,8 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     tongue = _bool("+", disc(s.tab_radius_mm, -0.5 * tt, 0.5 * tt), tail)
     outer = _bool("&", blade_out, g(box(-BIG, BIG, 0.5 * s.face_gap_mm, BIG, -BIG, BIG)))
     outer = _bool("-", outer, g(_bool("-", lap_all, tongue_layer)))
-    outer = _bool("-", _bool("+", outer, g(tongue)), g(hole))
+    # blended: the tab and the tail stay inside the section, like the rest of the tongue layer
+    outer = _bool("-", _bool("+", outer, _bool("&", g(tongue), blade_in) if blended else g(tongue)), g(hole))
 
     # inner: blade inboard of the split without the lap disc; thick root block; two cheeks; slot; tail pocket
     root = box(u0, u1, -(Rw + s.root_length_mm), -0.5 * s.face_gap_mm, -0.5 * T, 0.5 * T)
@@ -384,8 +558,20 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     lo, hi = sorted((psi_t - f * dl, psi_t + f * (dl + design_travel + 8.0)))
     pocket = sector(Rt - 0.6, Rt + s.tail_reach_mm + s.radial_gap_mm, lo - (0.0 if f > 0 else 0.6), hi + (0.6 if f > 0 else 0.0),
                     -slot, slot)
-    inner = _bool("-", _bool("&", blade_in, g(box(-BIG, BIG, -BIG, -0.5 * s.face_gap_mm, -BIG, BIG))), g(lap_all))
-    inner = _bool("+", inner, g(_bool("+", root, cheeks)))
+    inboard = _bool("&", blade_in, g(box(-BIG, BIG, -BIG, -0.5 * s.face_gap_mm, -BIG, BIG)))
+    if blended:
+        # the cheeks are the thickened section itself inside the lap radius; inside the wall radius the body exists
+        # only where a cheek is thick enough (the band), so no feather edge is left beside the slot
+        band = cheek_band(d, s, fr, scale_of)
+        prism = b3d.Pos(0.0, 0.0, -BIG) * b3d.extrude(b3d.Polygon(*band, align=None), 2 * BIG)
+        inner = _bool("+", inboard, _bool("&", blade_in, g(disc(Rt, -BIG, BIG))))
+        inner = _bool("-", inner, g(_bool("-", lap_all, prism)))
+        # flat seats for the pin head and the clip at the knuckle faces: the section is curved there, and it is at
+        # least as thick as the knuckle on the pin's chord line, so these cuts take a few tenths at most
+        inner = _bool("-", inner, g(disc(SEAT_RADIUS_MM, 0.5 * T, BIG)), g(disc(SEAT_RADIUS_MM, -BIG, -0.5 * T)))
+    else:
+        band = None
+        inner = _bool("+", _bool("-", inboard, g(lap_all)), g(_bool("+", root, cheeks)))
     # the slot and the tail's pocket are cut from everything, the blade's own material included
     inner = _bool("-", inner, g(disc(Rw, -slot, slot)), g(pocket), g(hole))
     if stub_mm is not None:                                  # flat cut ends of the specimen
@@ -403,11 +589,23 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     neck = min(volume(_bool("&", outer, g(box(-BIG, BIG, v, v + slab, -BIG, BIG)))) / slab for v in cuts)
     if not neck > 0:
         raise RuntimeError("tongue (outer): no section between the pin and the shoulder")
+    # both cheeks across the holes, measured the same way (just outboard of the pin line: the cylinders' seams lie
+    # on that line and a slab across them came back empty)
+    cheek_net = volume(_bool("&", inner, g(box(-BIG, BIG, 0.4, 0.4 + slab, -BIG, BIG)))) / slab
+    if not cheek_net > 0:
+        raise RuntimeError("clevis (inner): no cheek section at the pin")
+    # a blended cheek where it leaves the root (the wall radius, inboard): width of its band and its mean thickness
+    root_wt = None
+    if blended:
+        r0, r1, mean = _cheek_span(d, s, fr, scale_of, -Rw)
+        root_wt = (r1 - r0, mean)
     meta = {"frame": fr, "design_travel_deg": design_travel, "stop_tail_psi_deg": psi_t,
             # the wall exists only beyond the slot disc, so the tail bears on (reach − radial gap); the lever is
             # taken at mid-reach (0.15 mm inside the face centre)
             "stop_lever_mm": Rt + 0.5 * s.tail_reach_mm, "stop_face_mm2": (s.tail_reach_mm - s.radial_gap_mm) * tt,
             "tail_root_width_mm": 2.0 * s.tab_radius_mm * math.sin(math.radians(dl)), "tongue_neck_mm2": float(neck),
+            "cheek_net_mm2": float(cheek_net), "cheek_root_wt_mm": root_wt, "skin": s.skin, "zone_points": zone,
+            "cheek_band_uv_mm": band,
             "stub_mm": stub_mm, "axis": b3d.Axis(tuple(P), tuple(n)), "location": loc}
     return {"design": d, "spec": s, "inner": inner, "outer": outer, "hub": hub, "pin": pin, "meta": meta}
 
@@ -416,7 +614,8 @@ def outer_at(joint: dict, fold_deg: float, shape=None):
     return (joint["outer"] if shape is None else shape).rotate(joint["meta"]["axis"], float(fold_deg))
 
 
-def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, others: tuple = ()) -> dict:
+def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, others: tuple = (),
+          stop_at_contact: bool = False) -> dict:
     """Solid interference of the outer body with the inner body (and ``others``) through the fold, both directions.
 
     A pose is blocked when a body overlaps **or the pose is unresolved** (``contact`` returns None). The free range
@@ -424,7 +623,10 @@ def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, ot
     can shorten the reported range and never extend it. Unresolved poses are listed in ``failed_poses_deg``.
 
     The overlap just behind the open pose is the stop engaging: it is reported as the stop, not as interference,
-    and only when it lies where the tail meets its wall (``stop_contact_*``)."""
+    and only when it lies where the tail meets its wall (``stop_contact_*``).
+
+    ``stop_at_contact``: the fold poses are solved only up to the first blocked one (the rows end there). The free
+    range is the same; poses that cannot be reached are not solved."""
     s, f = joint["spec"], joint["spec"].fold
     limit = joint["meta"]["design_travel_deg"] + 12.0 if limit_deg is None else limit_deg
     bodies = [("inner", joint["inner"])] + list(others)
@@ -437,7 +639,11 @@ def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, ot
         return vols
     back = [[float(-f * a)] + at(-f * a) for a in (3.0, 2.0, 1.0)]
     opened = [0.0] + at(0.0)
-    fold_rows = [[float(f * a)] + at(f * a) for a in np.arange(step_deg, limit + 1e-9, step_deg)]
+    fold_rows = []
+    for a in np.arange(step_deg, limit + 1e-9, step_deg):
+        fold_rows.append([float(f * a)] + at(f * a))
+        if stop_at_contact and blocked(fold_rows[-1][1:]):
+            break
     for i in range(1, len(fold_rows) - 1):                   # an empty pose between two overlapping ones
         if not blocked(fold_rows[i][1:]) and blocked(fold_rows[i - 1][1:]) and blocked(fold_rows[i + 1][1:]):
             failed.append(fold_rows[i][0])
@@ -467,6 +673,13 @@ def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, ot
                                  and not any(v is not None and v > OVERLAP_MM3 for r in back for v in r[2:])),
             "stop_contact_radius_mm": where[0] if where else None, "stop_contact_psi_deg": where[1] if where else None,
             "stop_overlap_at_1deg_mm3": back[-1][1], "law_travel_deg": joint["meta"]["design_travel_deg"]}
+
+
+def sweep_to_contact(joint: dict, step_deg: float = 2.0, others: tuple = ()) -> dict:
+    """``sweep`` up to the first contact, looked for up to 60 deg past the default window: a specimen with a print
+    flat cut along its fold-side edge folds well past the law's angle. One pass; no pose past the first blocked one
+    is solved."""
+    return sweep(joint, step_deg, limit_deg=joint["meta"]["design_travel_deg"] + 72.0, others=others, stop_at_contact=True)
 
 
 def _stop_contact(joint: dict):
@@ -573,6 +786,9 @@ def strength(joint: dict, load: dict) -> list[dict]:
     face = C / (Rt + joint["meta"]["stop_lever_mm"])          # face-contact pair: cheek rim outboard, tail inboard
     meta = joint["meta"]
     w_tail = meta["tail_root_width_mm"]                       # tail width where it leaves the tab
+    # one cheek at its root, as a plate: flat plates have their width and thickness; a blended cheek is thicker in
+    # the middle than at its edges, and the width of its band with its mean thickness is used
+    root_w, root_t = (width, tc) if meta.get("cheek_root_wt_mm") is None else meta["cheek_root_wt_mm"]
     area_pin = math.pi * dp * dp / 4.0
     ligament = s.tab_radius_mm - dh / 2.0                     # tab material beside and behind the hole
     rows = [
@@ -584,9 +800,9 @@ def strength(joint: dict, load: dict) -> list[dict]:
         ("neck_tongue", "Dil boynu (pim ile omuz arası en küçük kesit)", P / meta["tongue_neck_mm2"], mat["tensile_xy_mpa"]),
         ("net_tongue", "Net kesit (dil tablası, deliğin iki yanı)", P / (2.0 * ligament * tt), mat["tensile_xy_mpa"]),
         ("shear_out_tongue", "Kenar yırtılması (dil tablası)", P / (2.0 * ligament * tt), mat["shear_mpa"]),
-        ("net_cheeks", "Net kesit (iki yanak)", P / (2.0 * (width - dh) * tc), mat["tensile_xy_mpa"]),
+        ("net_cheeks", "Net kesit (iki yanak)", P / meta["cheek_net_mm2"], mat["tensile_xy_mpa"]),
         ("cheek_root", "Yanak kökü (çekme + yüz temasıyla eğilme)",
-         P / (2.0 * width * tc) + 6.0 * face * (Rt + s.wall_radius_mm) / (width * tc * tc), mat["tensile_xy_mpa"]),
+         P / (2.0 * root_w * root_t) + 6.0 * face * (Rt + s.wall_radius_mm) / (root_w * root_t * root_t), mat["tensile_xy_mpa"]),
         ("stop_face", "Stop yüzü basıncı", load["stop_force_n"] / meta["stop_face_mm2"], mat["compressive_mpa"]),
         ("stop_tail_bending", "Stop kuyruğu kök eğilmesi",
          6.0 * load["stop_force_n"] * (meta["stop_lever_mm"] - s.tab_radius_mm) / (tt * w_tail * w_tail), mat["tensile_xy_mpa"]),
@@ -628,9 +844,9 @@ def others(joint: dict) -> tuple:
     return tuple(out)
 
 
-def outer_played(joint: dict, tilt: tuple = (0.0, 0.0), shift_w_mm: float = 0.0, shape=None):
+def outer_played(joint: dict, tilt: tuple = (0.0, 0.0), shift_w_mm: float = 0.0, shape=None, shift_uv_mm: tuple = (0.0, 0.0)):
     """The outer body (or ``shape``) with the joint's play taken up, before folding: rocked about the hinge-frame u
-    and v axes [deg] and moved along the pin."""
+    and v axes [deg], moved along the pin, and moved in the hinge plane (the pin's float in its holes)."""
     b3d = cad._b3d()
     fr = joint["meta"]["frame"]
     P = tuple(fr["P"])
@@ -639,9 +855,74 @@ def outer_played(joint: dict, tilt: tuple = (0.0, 0.0), shift_w_mm: float = 0.0,
         o = o.rotate(b3d.Axis(P, tuple(fr["e1"])), tilt[0])
     if tilt[1]:
         o = o.rotate(b3d.Axis(P, tuple(fr["e2"])), tilt[1])
-    if shift_w_mm:
-        o = o.translate(b3d.Vector(*(shift_w_mm * fr["n"])))
+    move = shift_w_mm * fr["n"] + shift_uv_mm[0] * fr["e1"] + shift_uv_mm[1] * fr["e2"]
+    if np.any(move):
+        o = o.translate(b3d.Vector(*move))
     return o
+
+
+def play_footprint(joint: dict) -> np.ndarray:
+    """Points (u, v) of the tongue, in its own open-pose coordinates, that lie under a cheek or under the pocket's
+    roof **at some angle of the fold**: the set over which the axial gap bounds a pose that is held through the
+    whole fold. Outboard of the split the tongue layer fills the lap circle across the blade; inboard it is the tab
+    and the stop tail. Open, the cheeks cover only part of it (their clip, or their band when blended); folding
+    turns the rest under them, so the cheeks' own outline does not limit this set. Polar grid (0.16 mm, 1 deg)."""
+    s, fr = joint["spec"], joint["meta"]["frame"]
+    Rt, tail = s.lap_radius_mm, s.lap_radius_mm + s.tail_reach_mm
+    radii = np.unique(np.concatenate([np.linspace(0.0, tail, 140), [Rt, s.tab_radius_mm]]))
+    r, t = np.meshgrid(radii, np.radians(np.arange(0.0, 360.0, 1.0)))
+    u, v = (r * np.cos(t)).ravel(), (r * np.sin(t)).ravel()
+    rr = np.hypot(u, v)
+    in_tail = np.abs(np.degrees(np.arctan2(u, -v))) <= s.tail_half_angle_deg     # about the inboard span line
+    tongue = (u >= -fr["to_le_mm"]) & (u <= fr["to_te_mm"]) & (((v >= 0.0) & (rr <= Rt)) | (rr <= s.tab_radius_mm))
+    keep = tongue | in_tail
+    return np.column_stack([u[keep], v[keep]])
+
+
+def admissible_play(joint: dict, fraction: float = 0.95) -> dict:
+    """Extreme poses that the joint's clearances allow **together**, by name.
+
+    Along the pin a point (u, v) of the tongue moves by w + rx·v − ry·u (axial float w, rocking rx about u and ry
+    about v). A pose is admissible while that stays inside the axial gap at every point of the tongue that comes
+    under a cheek anywhere in the fold (``play_footprint``): the pose is one the joint can hold through the whole
+    fold. The single maxima cannot simply be added: full axial float leaves no rocking.
+    Each of the 26 sign combinations of (w, rx, ry) is scaled to that boundary, times ``fraction`` so the faces stay
+    just clear. The radial float of the pin in its holes (tongue hole and cheek holes together: one diametral
+    clearance) is independent of those and is added in four in-plane directions, alone and with each rocking sign."""
+    s, m = joint["spec"], joint["meta"]
+    fr, gap, rho = m["frame"], s.axial_gap_mm, s.hole_clearance_mm
+    u0, u1 = -min(s.lap_radius_mm, fr["to_le_mm"]), min(s.lap_radius_mm, fr["to_te_mm"])
+    Rt = s.lap_radius_mm
+    pu, pv = play_footprint(joint).T
+    out = {"nominal": {"tilt": (0.0, 0.0), "shift_w_mm": 0.0, "shift_uv_mm": (0.0, 0.0)}}
+    signs = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) if (a, b, c) != (0, 0, 0)]
+    for a, b, c in signs:
+        # unit direction in (w [mm], rx [rad], ry [rad]) with comparable parts: gap, gap / Rt, gap / half width
+        w, rx, ry = a * gap, b * gap / Rt, c * gap / (0.5 * (u1 - u0))
+        k = fraction * gap / float(np.abs(w + rx * pv - ry * pu).max())
+        out[f"w{a:+d} rx{b:+d} ry{c:+d}"] = {"tilt": (math.degrees(k * rx), math.degrees(k * ry)), "shift_w_mm": k * w,
+                                             "shift_uv_mm": (0.0, 0.0)}
+    for name, uv in (("+u", (rho, 0.0)), ("-u", (-rho, 0.0)), ("+v", (0.0, rho)), ("-v", (0.0, -rho))):
+        out[f"radial {name}"] = {"tilt": (0.0, 0.0), "shift_w_mm": 0.0, "shift_uv_mm": uv}
+        for b in (-1, 1):
+            base = out[f"w+0 rx{b:+d} ry+0"]
+            out[f"radial {name}, rx{b:+d}"] = {**base, "shift_uv_mm": uv}
+    return out
+
+
+def path_check(joint: dict, poses: dict, angles, extra: tuple = ()) -> dict:
+    """The assembled joint along the fold path with play: for each pose and each fold angle [deg, magnitudes] the
+    overlap of the whole outer body, tongue, tab and tail included, with the inner body and with ``extra`` bodies
+    (pin, clip, hub, the other blade). Nothing is left out here, so a pose in which the tongue binds between the
+    cheeks or on the pin shows as an overlap. None is an unresolved pose."""
+    f, v_outer = joint["spec"].fold, volume(joint["outer"])
+    bodies = [("inner", joint["inner"])] + list(extra)
+    out = {}
+    for name, pose in poses.items():
+        played = outer_played(joint, pose["tilt"], pose["shift_w_mm"], shift_uv_mm=pose["shift_uv_mm"])
+        rows = [[float(a)] + [contact(outer_at(joint, f * a, played), b, v_outer) for _, b in bodies] for a in angles]
+        out[name] = {"pose": pose, "rows": rows, "blocked_at_deg": [r[0] for r in rows if blocked(r[1:])]}
+    return {"names": [n for n, _ in bodies], "poses": out}
 
 
 def body_clearance(joint: dict, fold_deg: float, tilt: tuple = (0.0, 0.0), shift_w_mm: float = 0.0) -> dict:
@@ -688,14 +969,16 @@ def blade_only(joint: dict):
 
 
 def play_limit(joint: dict, clear_to_deg: float, cases: dict, step_deg: float = 0.5, back_deg: float = 8.0) -> dict:
-    """Free fold with the joint's play taken up. For each case (name → (tilt, shift)) the blade bodies
+    """Free fold with the joint's play taken up. For each case (name → (tilt, shift), or a pose of
+    ``admissible_play``) the blade bodies
     (``blade_only``) are checked against the whole inner body from the nominal limit downward, in ``step_deg``
     steps: the first pose that is neither overlapping nor unresolved is that case's limit (None: still blocked
     ``back_deg`` below the nominal limit)."""
     f, bare, out = joint["spec"].fold, blade_only(joint), {}
     v_bare = volume(bare)
-    for name, (tilt, shift) in cases.items():
-        played = outer_played(joint, tilt, shift, shape=bare)
+    for name, case in cases.items():
+        pose = case if isinstance(case, dict) else {"tilt": case[0], "shift_w_mm": case[1], "shift_uv_mm": (0.0, 0.0)}
+        played = outer_played(joint, pose["tilt"], pose["shift_w_mm"], shape=bare, shift_uv_mm=pose["shift_uv_mm"])
         rows, clear, a = [], None, float(clear_to_deg)
         while a >= clear_to_deg - back_deg - 1e-9 and a > 0.0:
             v = contact(outer_at(joint, f * a, played), joint["inner"], v_bare)
@@ -721,7 +1004,8 @@ def specimen(d: PrototypeDesign, spec: ClevisSpec) -> dict:
       Ø3.2 hole for a tension pull. It is cut flat just inside the fold-side edge line, so it prints standing on
       that face: the slot is then vertical and needs no support, and the layers run along the span.
     - Tongue part: the tongue, 14 mm of blade outboard of the shoulder, and a load tab with a Ø3.2 hole on the span
-      line through the pin. It is cut flat at the tongue's lower face, so it prints flat without support.
+      line through the pin. With plates it is cut flat at the tongue's lower face and prints flat. With the blended
+      skin it keeps its whole section and stands on the same edge flat as the clevis.
 
     Neither cut touches the cheeks, the tongue, the stop or the hole. The fixtures sit on the cut ends, away from
     the knuckle, so they do not brace it or limit the fold."""
@@ -732,7 +1016,10 @@ def specimen(d: PrototypeDesign, spec: ClevisSpec) -> dict:
     g = lambda shape: _w(shape).Moved(j["meta"]["location"].wrapped)            # noqa: E731
     a, b, T, tt, Rw = fr["to_le_mm"], fr["to_te_mm"], s.thickness_mm, s.tongue_mm, s.wall_radius_mm
     v_in, v_out = -(Rw + s.root_length_mm + SPECIMEN_STUB_MM[0]), Rw + SPECIMEN_STUB_MM[1]
-    edge = -(a - s.edge_clip_mm) if s.fold > 0 else (b - s.edge_clip_mm)
+    # the print flat: the plates' clipped edge, or 1.5 mm cut off the blended section's edge (specimen only: the
+    # rounded edge would give no face to stand on; the cheeks begin further in than that)
+    clip = s.edge_clip_mm if s.skin == "plates" else max(s.edge_clip_mm, 1.5)
+    edge = -(a - clip) if s.fold > 0 else (b - clip)
     u0, u1 = sorted((edge, (b - 1.0) if s.fold > 0 else -(a - 1.0)))
     clamp = _bool("-", box(u0, u1, v_in - CLAMP_MM, v_in, -0.5 * T, 0.5 * T),
                   (b3d.Pos(0.5 * (u0 + u1), v_in - 0.5 * CLAMP_MM, -BIG) * b3d.Solid.make_cylinder(0.5 * TAB_HOLE_MM, 2 * BIG)))
@@ -740,12 +1027,22 @@ def specimen(d: PrototypeDesign, spec: ClevisSpec) -> dict:
     inner = _solid(_bool("&", _bool("+", j["inner"], g(clamp)), g(base)), "clevis specimen")
     w, length, t = TAB_MM
     lever = v_out + 0.5 * length
-    tab = _bool("-", box(-0.5 * w, 0.5 * w, v_out - 1.0, v_out + length, -0.5 * tt, -0.5 * tt + t),
-                (b3d.Pos(0.0, lever, -BIG) * b3d.Solid.make_cylinder(0.5 * TAB_HOLE_MM, 2 * BIG)))
-    floor = box(-BIG, BIG, -BIG, BIG, -0.5 * tt, BIG)
-    outer = _solid(_bool("&", _bool("+", j["outer"], g(tab)), g(floor)), "tongue specimen")
+    hole = b3d.Pos(0.0, lever, -BIG) * b3d.Solid.make_cylinder(0.5 * TAB_HOLE_MM, 2 * BIG)
+    if s.skin == "blended":
+        # the thickened section has no flat face to lie on, and cutting one at the tongue's lower face would take
+        # away the lower half of the outer blade's root: the tongue part stands on the same edge flat as the clevis,
+        # and its tab reaches that flat so that it stands on the bed too
+        ta, tb = sorted((edge, 0.5 * w if s.fold > 0 else -0.5 * w))
+        tab = _bool("-", box(ta, tb, v_out - 1.0, v_out + length, -0.5 * tt, -0.5 * tt + t), hole)
+        outer = _solid(_bool("&", _bool("+", j["outer"], g(tab)), g(base)), "tongue specimen")
+        print_base = "fold-side edge face (both parts)"
+    else:
+        tab = _bool("-", box(-0.5 * w, 0.5 * w, v_out - 1.0, v_out + length, -0.5 * tt, -0.5 * tt + t), hole)
+        floor = box(-BIG, BIG, -BIG, BIG, -0.5 * tt, BIG)
+        outer = _solid(_bool("&", _bool("+", j["outer"], g(tab)), g(floor)), "tongue specimen")
+        print_base = "fold-side edge face (clevis), tongue lower face (tongue)"
     meta = {**j["meta"], "tab_lever_mm": float(lever), "clamp_hole_to_pin_mm": float(-(v_in - 0.5 * CLAMP_MM)),
-            "print_base": "fold-side edge face (clevis), tongue lower face (tongue)", "edge_u_mm": float(edge)}
+            "print_base": print_base, "edge_u_mm": float(edge)}
     return {**j, "inner": inner, "outer": outer, "meta": meta}
 
 
@@ -758,6 +1055,8 @@ def print_oriented(sp: dict) -> tuple:
     inner, outer = back * sp["inner"], back * sp["outer"]
     # clevis: the edge face (normal ∓u) down: rotate about v so that −u (forward fold) or +u becomes −z
     inner = inner.rotate(b3d.Axis.Y, -90.0 if s.fold > 0 else 90.0)
+    if s.skin == "blended":                                 # the tongue part stands on the same flat
+        outer = outer.rotate(b3d.Axis.Y, -90.0 if s.fold > 0 else 90.0)
     out = []
     for shape in (inner, outer):
         bb = shape.bounding_box()

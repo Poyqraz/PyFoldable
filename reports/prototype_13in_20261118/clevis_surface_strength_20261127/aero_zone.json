@@ -1,0 +1,1145 @@
+{
+ "candidate": "CT4",
+ "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+ "hinge_radius_mm": 99.0,
+ "chord_mm": 30.3856,
+ "zone_points": [
+  [
+   -36.8,
+   1.0
+  ],
+  [
+   -20.8,
+   1.9378372639828854
+  ],
+  [
+   0.0,
+   1.9270557926449705
+  ],
+  [
+   5.6,
+   2.056843417491647
+  ],
+  [
+   18.8,
+   1.7857280706730525
+  ],
+  [
+   28.8,
+   1.0
+  ]
+ ],
+ "full_scale": 2.056843417491647,
+ "mach": 0.15,
+ "reynolds": [
+  60000.0,
+  90000.0,
+  115000.0
+ ],
+ "alpha_deg": [
+  -4,
+  -2,
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12
+ ],
+ "evidence": "XFOIL 2-D numerical polars through the pinned route, unqualified; attached-flow validity only",
+ "physical_qualification": false,
+ "sections": [
+  {
+   "scale": 1.0,
+   "thickness_ratio": 0.11982669132246132,
+   "polars": [
+    {
+     "reynolds": 60000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2775,
+       "cd": 0.02367,
+       "cm": -0.044
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.1159,
+       "cd": 0.01979,
+       "cm": -0.028
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.1169,
+       "cd": 0.02393,
+       "cm": -0.0433
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.515,
+       "cd": 0.02378,
+       "cm": -0.0781
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7428,
+       "cd": 0.02559,
+       "cm": -0.0715
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9488,
+       "cd": 0.02778,
+       "cm": -0.0603
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1105,
+       "cd": 0.03173,
+       "cm": -0.0466
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.205,
+       "cd": 0.0456,
+       "cm": -0.0323
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.2391,
+       "cd": 0.06749,
+       "cm": -0.0177
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 90000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.268,
+       "cd": 0.01958,
+       "cm": -0.0447
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.0852,
+       "cd": 0.01765,
+       "cm": -0.0374
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2551,
+       "cd": 0.01707,
+       "cm": -0.0646
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.5146,
+       "cd": 0.01726,
+       "cm": -0.0671
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7335,
+       "cd": 0.01948,
+       "cm": -0.0623
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9435,
+       "cd": 0.02078,
+       "cm": -0.0561
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1236,
+       "cd": 0.02681,
+       "cm": -0.0507
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2465,
+       "cd": 0.03749,
+       "cm": -0.0388
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.2638,
+       "cd": 0.05525,
+       "cm": -0.0222
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 115000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2648,
+       "cd": 0.01764,
+       "cm": -0.0446
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.0754,
+       "cd": 0.01668,
+       "cm": -0.0403
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2794,
+       "cd": 0.01407,
+       "cm": -0.066
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.5041,
+       "cd": 0.01501,
+       "cm": -0.0618
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7296,
+       "cd": 0.01714,
+       "cm": -0.0598
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9439,
+       "cd": 0.01866,
+       "cm": -0.056
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1298,
+       "cd": 0.02525,
+       "cm": -0.0524
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2756,
+       "cd": 0.03402,
+       "cm": -0.0425
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.3067,
+       "cd": 0.04938,
+       "cm": -0.0246
+      }
+     ],
+     "failed_alpha_deg": []
+    }
+   ]
+  },
+  {
+   "scale": 1.25,
+   "thickness_ratio": 0.14978336415307664,
+   "polars": [
+    {
+     "reynolds": 60000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.359,
+       "cd": 0.02684,
+       "cm": -0.0314
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.201,
+       "cd": 0.02729,
+       "cm": -0.0247
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2235,
+       "cd": 0.02654,
+       "cm": -0.0647
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.4972,
+       "cd": 0.02723,
+       "cm": -0.073
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7266,
+       "cd": 0.02899,
+       "cm": -0.0689
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9403,
+       "cd": 0.03234,
+       "cm": -0.0623
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1401,
+       "cd": 0.03429,
+       "cm": -0.0527
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2746,
+       "cd": 0.04137,
+       "cm": -0.0388
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.308,
+       "cd": 0.05646,
+       "cm": -0.019
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 90000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.3498,
+       "cd": 0.02272,
+       "cm": -0.0331
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.0354,
+       "cd": 0.02092,
+       "cm": -0.0541
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2921,
+       "cd": 0.01866,
+       "cm": -0.0669
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.5047,
+       "cd": 0.01859,
+       "cm": -0.0623
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7319,
+       "cd": 0.02105,
+       "cm": -0.0609
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9541,
+       "cd": 0.02342,
+       "cm": -0.0585
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1449,
+       "cd": 0.02574,
+       "cm": -0.0519
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2671,
+       "cd": 0.03383,
+       "cm": -0.0385
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.2765,
+       "cd": 0.04978,
+       "cm": -0.0209
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 115000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.347,
+       "cd": 0.02094,
+       "cm": -0.0334
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": 0.0263,
+       "cd": 0.01748,
+       "cm": -0.0642
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2848,
+       "cd": 0.01568,
+       "cm": -0.061
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.4976,
+       "cd": 0.016,
+       "cm": -0.0579
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7301,
+       "cd": 0.01831,
+       "cm": -0.0587
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9543,
+       "cd": 0.02011,
+       "cm": -0.0575
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1506,
+       "cd": 0.02322,
+       "cm": -0.0531
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2755,
+       "cd": 0.03116,
+       "cm": -0.0407
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.3135,
+       "cd": 0.04512,
+       "cm": -0.0247
+      }
+     ],
+     "failed_alpha_deg": []
+    }
+   ]
+  },
+  {
+   "scale": 1.5,
+   "thickness_ratio": 0.17974003698369198,
+   "polars": [
+    {
+     "reynolds": 60000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.4697,
+       "cd": 0.03266,
+       "cm": -0.0183
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.1243,
+       "cd": 0.03233,
+       "cm": -0.044
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.1922,
+       "cd": 0.03325,
+       "cm": -0.0504
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.4942,
+       "cd": 0.03091,
+       "cm": -0.0691
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.6937,
+       "cd": 0.03357,
+       "cm": -0.0635
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.886,
+       "cd": 0.03907,
+       "cm": -0.058
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.0856,
+       "cd": 0.04316,
+       "cm": -0.0514
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2521,
+       "cd": 0.04757,
+       "cm": -0.0407
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 0.8542,
+       "cd": 0.12504,
+       "cm": -0.0415
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 90000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.319,
+       "cd": 0.02579,
+       "cm": -0.0447
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": 0.0286,
+       "cd": 0.02309,
+       "cm": -0.0663
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2185,
+       "cd": 0.02165,
+       "cm": -0.048
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.5299,
+       "cd": 0.02088,
+       "cm": -0.0628
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7226,
+       "cd": 0.02311,
+       "cm": -0.0577
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9441,
+       "cd": 0.02619,
+       "cm": -0.0572
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1528,
+       "cd": 0.02855,
+       "cm": -0.0538
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.3018,
+       "cd": 0.03299,
+       "cm": -0.0427
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.3477,
+       "cd": 0.04298,
+       "cm": -0.0227
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 115000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2439,
+       "cd": 0.02182,
+       "cm": -0.0568
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": 0.044,
+       "cd": 0.0194,
+       "cm": -0.0656
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2378,
+       "cd": 0.0175,
+       "cm": -0.0503
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.5289,
+       "cd": 0.01813,
+       "cm": -0.0596
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7235,
+       "cd": 0.01975,
+       "cm": -0.0555
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9519,
+       "cd": 0.02214,
+       "cm": -0.0566
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1571,
+       "cd": 0.02434,
+       "cm": -0.0536
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2918,
+       "cd": 0.02947,
+       "cm": -0.0411
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.3375,
+       "cd": 0.04074,
+       "cm": -0.0232
+      }
+     ],
+     "failed_alpha_deg": []
+    }
+   ]
+  },
+  {
+   "scale": 1.75,
+   "thickness_ratio": 0.20969670981430732,
+   "polars": [
+    {
+     "reynolds": 60000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.4105,
+       "cd": 0.03872,
+       "cm": -0.0336
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.1257,
+       "cd": 0.0384,
+       "cm": -0.0455
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.0677,
+       "cd": 0.0406,
+       "cm": -0.0327
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.6086,
+       "cd": 0.03699,
+       "cm": -0.0804
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.6157,
+       "cd": 0.04381,
+       "cm": -0.0555
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      }
+     ],
+     "failed_alpha_deg": [
+      6.0,
+      8.0,
+      10.0,
+      12.0
+     ]
+    },
+    {
+     "reynolds": 90000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2502,
+       "cd": 0.02857,
+       "cm": -0.0581
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": 0.0097,
+       "cd": 0.02595,
+       "cm": -0.0609
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.229,
+       "cd": 0.02322,
+       "cm": -0.0504
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.4773,
+       "cd": 0.02487,
+       "cm": -0.0464
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7715,
+       "cd": 0.02646,
+       "cm": -0.0644
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.93,
+       "cd": 0.02905,
+       "cm": -0.0539
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1255,
+       "cd": 0.03244,
+       "cm": -0.05
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2941,
+       "cd": 0.03617,
+       "cm": -0.0424
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.3492,
+       "cd": 0.04455,
+       "cm": -0.023
+      }
+     ],
+     "failed_alpha_deg": []
+    },
+    {
+     "reynolds": 115000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2042,
+       "cd": 0.02393,
+       "cm": -0.0631
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": 0.0273,
+       "cd": 0.02082,
+       "cm": -0.0597
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2508,
+       "cd": 0.01875,
+       "cm": -0.0535
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.439,
+       "cd": 0.02092,
+       "cm": -0.0386
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7842,
+       "cd": 0.02249,
+       "cm": -0.064
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9485,
+       "cd": 0.02431,
+       "cm": -0.0546
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1383,
+       "cd": 0.0271,
+       "cm": -0.0499
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2921,
+       "cd": 0.03056,
+       "cm": -0.0405
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.3426,
+       "cd": 0.03914,
+       "cm": -0.0217
+      }
+     ],
+     "failed_alpha_deg": []
+    }
+   ]
+  },
+  {
+   "scale": 2.0568,
+   "thickness_ratio": 0.2464595387120384,
+   "polars": [
+    {
+     "reynolds": 60000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.4412,
+       "cd": 0.04808,
+       "cm": -0.0286
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.2,
+       "cd": 0.04661,
+       "cm": -0.0337
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": -0.0312,
+       "cd": 0.0493,
+       "cm": -0.0255
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.0784,
+       "cd": 0.05866,
+       "cm": -0.0044
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.2223,
+       "cd": 0.09607,
+       "cm": -0.0165
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 0.291,
+       "cd": 0.11886,
+       "cm": -0.0205
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 0.3843,
+       "cd": 0.13864,
+       "cm": -0.0248
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 0.4604,
+       "cd": 0.16015,
+       "cm": -0.0327
+      }
+     ],
+     "failed_alpha_deg": [
+      4.0
+     ]
+    },
+    {
+     "reynolds": 90000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2694,
+       "cd": 0.03277,
+       "cm": -0.0519
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": -0.011,
+       "cd": 0.02811,
+       "cm": -0.0534
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2297,
+       "cd": 0.02608,
+       "cm": -0.0519
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.4238,
+       "cd": 0.03008,
+       "cm": -0.0389
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.7398,
+       "cd": 0.03266,
+       "cm": -0.053
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 0.9811,
+       "cd": 0.03508,
+       "cm": -0.0635
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.0039,
+       "cd": 0.04162,
+       "cm": -0.0351
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": false,
+       "cl": null,
+       "cd": null,
+       "cm": null
+      }
+     ],
+     "failed_alpha_deg": [
+      10.0,
+      12.0
+     ]
+    },
+    {
+     "reynolds": 115000.0,
+     "points": [
+      {
+       "alpha_deg": -4.0,
+       "usable": true,
+       "cl": -0.2308,
+       "cd": 0.02625,
+       "cm": -0.0545
+      },
+      {
+       "alpha_deg": -2.0,
+       "usable": true,
+       "cl": 0.0178,
+       "cd": 0.02196,
+       "cm": -0.054
+      },
+      {
+       "alpha_deg": 0.0,
+       "usable": true,
+       "cl": 0.2521,
+       "cd": 0.02185,
+       "cm": -0.054
+      },
+      {
+       "alpha_deg": 2.0,
+       "usable": true,
+       "cl": 0.4553,
+       "cd": 0.02422,
+       "cm": -0.0447
+      },
+      {
+       "alpha_deg": 4.0,
+       "usable": true,
+       "cl": 0.6806,
+       "cd": 0.02675,
+       "cm": -0.0404
+      },
+      {
+       "alpha_deg": 6.0,
+       "usable": true,
+       "cl": 1.0321,
+       "cd": 0.02843,
+       "cm": -0.0686
+      },
+      {
+       "alpha_deg": 8.0,
+       "usable": true,
+       "cl": 1.1436,
+       "cd": 0.03165,
+       "cm": -0.0518
+      },
+      {
+       "alpha_deg": 10.0,
+       "usable": true,
+       "cl": 1.2139,
+       "cd": 0.03553,
+       "cm": -0.0289
+      },
+      {
+       "alpha_deg": 12.0,
+       "usable": true,
+       "cl": 1.2908,
+       "cd": 0.04245,
+       "cm": -0.0142
+      }
+     ],
+     "failed_alpha_deg": []
+    }
+   ]
+  }
+ ],
+ "provider": {
+  "name": "xfoil-subprocess",
+  "adapter_version": "2",
+  "backend_name": "XFOIL",
+  "backend_version": "6.99"
+ },
+ "settings": {
+  "n_crit": 9.0,
+  "xtr_upper": 1.0,
+  "xtr_lower": 1.0,
+  "max_iterations": 160,
+  "timeout_s": 30.0,
+  "options": {
+   "repanel": true
+  }
+ }
+}

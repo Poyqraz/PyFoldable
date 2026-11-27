@@ -9,6 +9,26 @@ F1S and F1S-R1 stay as comparison baselines.
 geometry, a hand calculation, or a linear contact solution with exploratory material values. Speeds are reference
 cases or screening estimates; none is a limit or a permitted speed.
 
+> **Corrections of 2026-11-27** (the text below is kept as issued; the
+> [follow-up record](../clevis_surface_strength_20261127/README.md) has the corrected work):
+>
+> - **"No flush fixed-axis candidate / joint can reach 140°"** (§1, §4, §5, §12) is too broad as worded. What §4 shows:
+>   within the **672 law candidates** searched — pin normal to the local chord plane, circular lap disc of at most
+>   1.5 chords, straight parallel blade edges — none reaches 140° and stays seated. Tilted pin axes (a tilted axis is
+>   still a fixed axis) and other lap contours were not searched. The travel law is a screening relation under those
+>   assumptions, not a proof about every flush joint.
+> - **The centrifugal load does have a component along the pin.** The pin is normal to the local chord plane and so
+>   tilted from the shaft; the chord-wise part of the field Ω²(x, y, 0) acts along it: about 1.9 N for CT1 at
+>   6000 RPM (`pin_axial_force_n`). The follow-up record traces where it goes.
+> - **"102.25° with the joint's play taken up"** came from seven single perturbations, each at its own maximum. It is
+>   not a worst case: the clearances act together. The follow-up record uses combined extreme poses.
+> - **"≈ 5180 RPM"** was a linear extrapolation of one pull case with the pin at the hole diameter (no clearance) and
+>   the load tab held sideways. With the pin at its real diameter and no constraint at the tab the same quantity is
+>   higher (28.8 MPa at 188 N instead of 26.9 MPa); see §5 of the follow-up record. Neither figure is a limit.
+> - **Protocol control.** `clevis_kit.classify` compared every pull with the metal-pin maximum, so a printed-pin
+>   record at 60 or 80 N carried no warning. Fixed; a record of this kit (schema `/1`) above the printed-pin step is
+>   now always flagged, because its free-text pin entry cannot be verified.
+
 ## 1. Result in brief
 
 | Question | Answer |

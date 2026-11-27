@@ -554,15 +554,18 @@ stay as comparison baselines. The record, its data and its scripts are in
   changes sign 3.87 mm aft of the quarter chord. A forward fold needs the pin aft of that point (leading edge then
   12 mm away); a backward fold needs it ahead (trailing edge then 20 mm away).
 - Together: 140° needs a lap disc of 2.3 chords (forward) or 3.8 chords (backward). Of 672 law candidates none meets
-  140°, centrifugal seating and a disc of at most 1.5 chords. **The 140° working target is not reachable in this
-  family on this blade.** The nearest alternatives and the constraint each relaxes are tabulated in the record; the
-  one that already reaches 140° backward is F1S-R1, which gives up flushness.
+  140°, centrifugal seating and a disc of at most 1.5 chords. **Within the candidates searched, the 140° working
+  target is not reached on this blade.** The search covered a pin normal to the chord plane, a circular lap disc and
+  straight parallel edges; tilted pin axes and other lap contours were not searched, so this is not a statement about
+  every flush joint (corrected 2026-11-27). The nearest alternatives and the constraint each relaxes are tabulated
+  in the record; the one that already reaches 140° backward is F1S-R1, which gives up flushness.
 
 **Selected revision: CT1** (joint `03bb91cae741`, specimen kit `c94aa763f6f1`, on the 13×5.5-class reference blade, unshaped). Flush, hinge at
 99 mm, pin normal to the local chord plane, **forward fold**; tongue 2.4 mm between two 1.6 mm cheeks; one Ø4 pin
 through three Ø4.2 holes with a head and a clip; the open stop is a tail on the tongue against the clevis wall at a
 20 mm lever, pressed on by the centrifugal load. On the solids the full rotor is clear to 103.75° with no unresolved
-pose, and to 102.25° with the joint's play taken up. The knuckle is 6.1 mm thick on a
+pose, and to 102.25° with the joint's play taken up one perturbation at a time (seven cases; not a worst case, see
+the next section). The knuckle is 6.1 mm thick on a
 3.6 mm section, so it stands 1.2 mm proud of each surface. Folded: circumscribed Ø235 mm (F1S-R1: about 209 mm).
 
 **Evidence and its limits.** Hand screening rows, a frictional contact solution of the specimen in ANSYS MAPDL
@@ -577,6 +580,64 @@ four-question protocol (assembly/rotation/stop/fold; fit and play before and aft
 onset under stepped loads; rejection criteria). The load steps are checked against the model before a package is
 written; the pull test stops at 40 N with a printed pin, which is the specimen's weak part. It is shown on *Prototip → Çatal–dil mafsalı* beside the engineer's
 original and the comparison with F1S-R1, each with its own identity. Its records are observations of that kit only.
+
+## Clevis joint for a smooth surface and strength: from CT1 to CT4 (2026-11-27)
+
+Owner decision of 2026-11-27: **a smooth deployed blade surface and structural strength are the priorities; fold
+direction and travel are trade-offs.** The record, its data and its scripts are in
+`reports/prototype_13in_20261118/clevis_surface_strength_20261127/` (start with its `README.md`; the contact model
+and its checks are in `FE_NOTES.md`). Nothing in it is a physical result.
+
+**Corrected first.** `clevis_kit.classify` compared every pull with the metal-pin maximum, so a printed-pin record at
+60 or 80 N carried no warning. Records now list **load trials** (schema `/2`), each with its pin type and diameters,
+and each trial is judged against the step of its own pin; unknown hardware is flagged and held to the printed-pin
+step; an over-limit trial stays in the record with its flag. The archived CT1 kit keeps schema `/1` and its identity;
+above the printed-pin step its record is always flagged. Three statements of the earlier record are corrected there
+and here: the 140° claim (scope of the search), the centrifugal component along the tilted pin (about 2 N at
+6000 RPM), and "102.25° with play" (single perturbations, not a worst case).
+
+**The blended skin.** `ClevisSpec.skin = "blended"` thickens the blade section smoothly about its camber line around
+the joint and cuts the cheeks and the root from it: no plate or block stands proud. It is **not an unchanged
+airfoil**: the section reaches 24.6 % thickness (reference 12 %), 1.85 mm from the reference surface on each side,
+over 66 mm of span. In the 2-D polars the profile drag at 4° and Re 90 000 rises from 0.0195 to 0.0327 at the
+thickest station, and at Re 60 000 the thickest sections do not stay attached.
+
+**Three rounds, and what the contact solutions changed.** Two rounds of hand rows selected CT2 (tongue 3.0, cheeks
+1.5 mm, Ø5 pin 6.0 mm aft). Its contact solutions (ANSYS MAPDL: pin with its real clearance, face and stop contacts,
+force and moment balance over all supports) put the highest stress in the cheeks and at the stop pocket, not at the
+tongue hole: a blended cheek is a skin that follows the airfoil, thin away from the pin's chord line (net section
+33 mm² against 84 mm² for CT1's plates), and the stop tail's pocket is cut through the root where that skin is
+thinnest. CT2 was rejected. The third round kept its outer surface and changed the inside: more of the stack in the
+cheeks, a shorter stop tail (a narrower pocket), a wider one (more section at its root).
+
+**Selected: CT4** (joint `3294b58688e6`, specimen kit `b18c479d89c6`): blended skin, tongue 2.4 mm between two
+1.8 mm cheeks, Ø5 pin in Ø5.2 holes 6.0 mm aft of the quarter chord, stop tail ±22° with 2 mm reach, forward fold.
+
+| At the 6000 RPM reference case | CT1 | CT4 |
+|---|---|---|
+| Step in the deployed surface | 1.29 mm on each side | none (smooth thickening, above) |
+| Outer blade mass / pin force | 4.04 g / 188 N | 4.46 g / 207 N |
+| Seating lever e = M / P (÷ pin friction lever at μ = 0.3) | 0.50 mm (0.83) | 1.61 mm (2.14) |
+| Highest tensile peak, combined reference case (contact FE) | 27.9 MPa, side of the tongue hole | 28.1 MPa, side of the tongue hole and stop tail root |
+| Highest tensile peak, pull alone | 28.8 MPa, side of the tongue hole | 29.9 MPa, roof edge of the stop pocket (sharp edge) |
+| Pin bending (hand row) | 26.5 MPa | 15.7 MPa |
+| Free fold, full rotor (nominal / with the joint's play) | 103.75° / 102.25° (single perturbations) | 90.0° / 89.5° (39 combined poses) |
+| Folded circumscribed diameter | 235 mm | 238 mm |
+
+**CT4 is selected for the surface and for the seating margin; it is not stronger than CT1** in the contact
+solutions, it is level with it. CT1's seating lever is below the pin's friction lever at μ = 0.3, so the centrifugal
+load alone cannot be relied on to seat it; CT4's is twice the friction lever. The costs are the thicker section, 10 %
+more centrifugal load on the pin and about 14° of travel. Peaks are nodal values with assumed material properties; a peak at a
+sharp edge grows with the mesh. None is a limit.
+
+**Specimen.** `reports/prototype_13in_20261118/CT4_clevis_specimen/` (Turkish, self-contained; not sliced, not
+printed, **not sent to anyone**): both parts stand on a flat cut 1.5 mm into the fold-side edge; printed pins
+Ø4.7 / 4.8 / 4.9 with clips; a Ø5 metal pin only for the two higher pull steps. The protocol records every load trial
+with its pin, measures stiffness and contact onset as tab deflection under hung weights along the pin, loads the stop,
+and pulls last; after each pull step the cheek hole edges and the roof of the stop pocket are inspected, because that
+is where the model puts the doubt. The joint's own contact solutions stand behind the largest step of each test,
+and a step they do not carry stops the package. *Prototip → Çatal–dil mafsalı* shows CT4 (default), CT1, the
+engineer's original and the comparison, each with its own identity and evidence.
 
 ## Next full-size prototype: from the measurements to the print
 
