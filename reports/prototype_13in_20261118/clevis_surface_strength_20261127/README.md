@@ -9,6 +9,27 @@ prepares its short specimen. F1S-R1 stays the reference of the offset family.
 Every number is geometry, a hand calculation with exploratory material values, a contact solution with the same
 values, or a 2-D numerical polar. Speeds are reference cases; none is a limit or a permitted speed.
 
+> **Corrections of 2026-11-27, later record** ([ct4_test_readiness_20261127](../ct4_test_readiness_20261127/README.md)).
+> The text below is kept as issued; these points of it are superseded:
+>
+> 1. **Print axis of the tongue (§5, FE_NOTES.md).** The contact model took the layer direction from a constant that
+>    fits CT1's flat tongue. The blended candidates' tongues are printed on edge, so their layers stack along the
+>    chord (x), not along the pin (z). The tongue's across-layer stresses and every orthotropic run of the blended
+>    candidates in this record are therefore misoriented. Isotropic displacements, contacts and principal stresses
+>    stand. CT4 and CT1 are solved again with each body's own axis in the later record.
+> 2. **Screening against one value (§5, §9).** A principal peak was compared with the 40 MPa in-plane value although
+>    20 MPa is declared across the layers. The later record compares in-plane tension and across-layer tension each
+>    with its own declared value.
+> 3. **Steps checked with another pin (§9, the issued protocol).** The stop and pin-axis steps of the printed-pin
+>    protocol were checked with steel-pin runs, and the 2.53 mm quoted for 1 N along the pin is the steel Ø5 value.
+> 4. **Aerodynamics (§6).** "+68 %" is the section drag coefficient at one point, not rotor power. The "about 20 %"
+>    strip estimate is the profile-power term only and is not a bound. "Below roughly 4000 RPM" is wrong: without
+>    induction the joint station is at Re 60 000 below 3000 RPM. A cell that did not converge is not by itself
+>    evidence of separation; the later record adds a solver-sensitivity study with boundary-layer output and a
+>    rotor-level comparison.
+> 5. **The issued CT4 kit is unchanged.** Its parts are valid; the protocol to follow is the updated package
+>    `CT4_clevis_specimen_p2` (the same parts, protocol revision 2).
+
 ## 1. Decision
 
 **Selected: CT4** (joint `3294b58688e6`, specimen kit `b18c479d89c6`). It keeps CT1's layout

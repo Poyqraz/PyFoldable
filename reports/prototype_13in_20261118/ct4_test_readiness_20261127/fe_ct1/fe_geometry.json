@@ -1,0 +1,61 @@
+{
+ "kit_sha256": "03bb91cae7414f7ad13beb7eae350643dfd324c8e18279c915d19a48707a241a",
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "units": "mm",
+ "hole_diameter_mm": 4.2,
+ "pin_diameter_mm": 4.0,
+ "tongue_mm": 2.4,
+ "cheek_mm": 1.6,
+ "axial_gap_mm": 0.25,
+ "thickness_mm": 6.1,
+ "lap_radius_mm": 18.5,
+ "wall_radius_mm": 18.8,
+ "root_length_mm": 8.0,
+ "tab_lever_mm": 40.3,
+ "clamp_hole_to_pin_mm": 48.8,
+ "clamp_from_v_mm": -38.8,
+ "tab_hole_mm": 3.2,
+ "stop_lever_mm": 20.0,
+ "volumes_mm3": {
+  "catal": 9336.028033196184,
+  "dil": 2842.882971457959
+ },
+ "candidate": "CT1",
+ "skin": "plates",
+ "print": {
+  "clevis": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": -90.0
+  },
+  "tongue": {
+   "axis": 2,
+   "bed_normal_hinge": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "turn_about_v_deg": 0.0
+  },
+  "pin": {
+   "axis": 2,
+   "bed_normal_hinge": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "turn_about_v_deg": 0.0
+  }
+ },
+ "step_folder": "../../clevis_development_20261126/fe",
+ "print_note": "bed normal of each body in the hinge frame (x chord toward the trailing edge, y span outboard, z pin axis); the layers stack along it. From clevis.print_layer_axes, i.e. the rotation clevis.print_oriented applies",
+ "printed_pin_diameters_mm": [
+  3.7,
+  3.8,
+  3.9
+ ]
+}

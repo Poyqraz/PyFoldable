@@ -7,8 +7,10 @@ for a metal pin, for a full blade or for any operating speed. Physical qualifica
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 import math
+import zipfile
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -46,10 +48,39 @@ FLAP_STEPS_N = (0.5, 1.0, 2.0)                        # at the load tab, along t
 # a blended cheek is a thinner skin: CT4's contact solution gives 11 MPa at a sharp edge at 1 N and has no converged
 # solution at 2 N, so the largest step is 1 N; 0.25 N is added below the contact onset so that the knee is bracketed
 FLAP_STEPS_BLENDED_N = (0.25, 0.5, 1.0)
+# Protocol revision 2 of a blended kit: the same parts, with steps below the first ones of revision 1 so that free
+# play and elastic compliance can be told apart, and the largest steps unchanged. Revision 1 is the kit as first issued
+# and stays the default of every function here: a later protocol is named by its caller, so code written for the
+# issued kit keeps producing the issued kit. The identity of a revision covers its steps and its number: a change of
+# the protocol's text that should separate records needs a new number.
+PROTOCOL = 2
+STOP_STEPS_P2_N = (0.25, 0.5, 1.0, 2.0, 4.0, 6.0)
+FLAP_STEPS_P2_N = (0.1, 0.25, 0.5, 0.75, 1.0)
+GRAVITY = 9.81
+# chosen, not measured: one reading of the tab against a reference block with a caliper's depth rod on a compliant
+# plastic part. The operator's own scatter over the repeats replaces it once there is one.
+READING_UNCERTAINTY_MM = 0.05
 
 
-def flap_steps(spec: clevis.ClevisSpec) -> tuple:
-    return FLAP_STEPS_BLENDED_N if spec.skin == "blended" else FLAP_STEPS_N
+def protocol_of(spec: clevis.ClevisSpec, protocol: int | None = None) -> int:
+    """Protocol revision of a kit: 1, as first issued, unless a later one is named. A plates kit (CT1) was only
+    issued at 1."""
+    if spec.skin == "plates":
+        return 1
+    rev = 1 if protocol is None else protocol
+    if rev not in (1, 2):
+        raise ValueError(f"protokol sürümü tanınmıyor: {rev!r}")
+    return rev
+
+
+def stop_steps(spec: clevis.ClevisSpec, protocol: int | None = None) -> tuple:
+    return STOP_STEPS_P2_N if protocol_of(spec, protocol) >= 2 else STOP_STEPS_N
+
+
+def flap_steps(spec: clevis.ClevisSpec, protocol: int | None = None) -> tuple:
+    if spec.skin != "blended":
+        return FLAP_STEPS_N
+    return FLAP_STEPS_P2_N if protocol_of(spec, protocol) >= 2 else FLAP_STEPS_BLENDED_N
 # chosen values, not model results: margins and thresholds of the acceptance table
 JUDGEMENT = {"fold_margin_deg": 5.0, "end_play_margin_mm": 0.4, "play_growth_max_mm": 0.2, "tension_residual_max_mm": 0.1}
 
@@ -107,19 +138,25 @@ PIN_TYPES = ("basılı", "metal")
 PARTS = ("pim", "dil", "çatal", "klips")
 MAX_TRIALS = 40
 PIN_MEASURED_TOL_MM = 0.15                           # a measured pin this far from its nominal diameter is another pin
+MAX_READINGS = 60                                     # loading and unloading points of one trial
+OFF_AXIS_TOL_DEG = 10.0                               # a stop or pin-axis load further off its protocol direction is not validated
 TRIAL_FIELDS = {                                      # key -> (kind, range, required)
     "test": ("test", None, True), "pin_type": ("pin_type", None, False),
     "pin_nominal_mm": ("num", (1.0, 10.0), False), "pin_measured_mm": ("num", (1.0, 10.0), False),
     "force_n": ("num", (0.0, 500.0), True), "lever_mm": ("num", (1.0, 500.0), False), "repeats": ("int", (1, 1000), False),
     "residual_mm": ("num", (0.0, 5.0), False), "deflection_mm": ("num", (0.0, 50.0), False),
     "stop_held": ("bool", None, False), "damaged_part": ("part", None, False), "damage": ("text", None, False),
-    "note": ("text", None, False)}
+    "note": ("text", None, False),
+    # added to /2 (optional, so earlier records stay valid): the direction of the load against the protocol's, how the
+    # specimen was held, and every loading and unloading point as [force N, reading mm]
+    "off_axis_deg": ("num", (0.0, 90.0), False), "fixture": ("text", None, False), "readings": ("readings", None, False)}
 FIELDS = {**{k: v for k, v in FIELDS_V1.items() if k not in ("load_test_pin", "tension_max_n", "tension_residual_mm",
                                                            "stop_max_n", "flap_deflection_note")},
           "load_trials": ("trials", None, False, "yük denemeleri: her biri {test: " + " / ".join(TESTS) + ", pin_type: "
-                          + " / ".join(PIN_TYPES) + ", pin_nominal_mm, pin_measured_mm, force_n, lever_mm, repeats, "
-                          "residual_mm (çekme), deflection_mm (pim ekseni), stop_held (stop), damaged_part: "
-                          + " / ".join(PARTS) + ", damage, note}")}
+                          + " / ".join(PIN_TYPES) + ", pin_nominal_mm, pin_measured_mm, force_n, lever_mm (pim eksenine dik kol), "
+                          "off_axis_deg (yükün protokol yönünden sapması), fixture (bağlama ve yerçekimi yönü), repeats, "
+                          "readings ([[kuvvet N, okuma mm], …]: yükleme ve boşaltma noktaları), residual_mm (çekme), "
+                          "deflection_mm (pim ekseni), stop_held (stop), damaged_part: " + " / ".join(PARTS) + ", damage, note}")}
 
 
 def _schema(pred: dict) -> str:
@@ -159,6 +196,9 @@ def _trials(raw) -> list:
                     errs.append(f"load_trials[{k}].{key}: zorunlu")
                 continue
             ok = {"test": v in TESTS, "pin_type": v in PIN_TYPES, "part": v in PARTS, "bool": isinstance(v, bool),
+                  "readings": isinstance(v, list) and len(v) <= MAX_READINGS and all(
+                      isinstance(q, list) and len(q) == 2 and fit._number(q[0]) and fit._number(q[1])
+                      and 0.0 <= q[0] <= TRIAL_FIELDS["force_n"][1][1] and -50.0 <= q[1] <= 50.0 for q in v),
                   "text": isinstance(v, str) and len(v) <= 500,
                   "num": fit._number(v) and rng is not None and rng[0] <= v <= rng[1],
                   "int": isinstance(v, int) and not isinstance(v, bool) and rng is not None and rng[0] <= v <= rng[1]}[kind]
@@ -209,6 +249,10 @@ def _load_flags(rec: dict, pred: dict) -> tuple[list, list]:
     limits = {"çekme": {"basılı": max(tp["tension_steps_n"]), "metal": max(tp["tension_steps_metal_pin_n"])},
               "stop": {k: max(tp["stop_steps_n"]) for k in PIN_TYPES}, "pim ekseni": {k: max(tp["flap_steps_n"]) for k in PIN_TYPES}}
     metal_mm = pred["spec"]["pin_diameter_mm"]
+    # a stop or pin-axis load acts on the joint as a moment about the pin: the budget is the protocol's largest
+    # force at the protocol's own arm (the load tab). A span-wise pull is collinear with the pin and has no such arm.
+    tab = pred["geometry"]["tab_lever_mm"]
+    budget = {"stop": max(tp["stop_steps_n"]) * tab, "pim ekseni": max(tp["flap_steps_n"]) * tab}
     warnings, rows = [], []
     for k, tr in enumerate(rec.get("load_trials") or [], start=1):
         pin, test, force, state = tr["pin_type"], tr["test"], tr["force_n"], []
@@ -219,10 +263,38 @@ def _load_flags(rec: dict, pred: dict) -> tuple[list, list]:
         if pin is None:
             state.append("pim türü bilinmiyor")
             warnings.append(f"{what}: pim türü bildirilmedi; bilinmeyen donanım basılı pim sınırıyla değerlendirildi.")
+        peak = max([q[0] for q in tr.get("readings") or []], default=0.0)
+        if peak > force + 1e-9:                               # the stated largest force must cover its own readings
+            state.append("okumalarda daha büyük kuvvet")
+            warnings.append(f"{what}: okumalarda {peak:g} N var, bildirilen en büyük kuvvet {force:g} N. Değerlendirme "
+                            "okumalardaki en büyük kuvvete göre yapıldı; kaydı düzeltin.")
+            force = peak                                      # judged on the largest force the trial reports anywhere
         if force > limit + 1e-9:
             state.append(f"sınır {limit:g} N aşıldı")
             warnings.append(f"{what}: {force:g} N, bu pim için protokol sınırının ({limit:g} N) üstünde. Gözlem kayıtta "
                             + ("çekme denemesi olarak " if test == "çekme" else "") + "kalır; onay değildir.")
+        off, moment = tr.get("off_axis_deg"), "—"
+        if test in budget:
+            arm = tr["lever_mm"]
+            m = force * (tab if arm is None else arm)
+            moment = pp._tr(m, 1) + (" (kol varsayıldı)" if arm is None else "")
+            if arm is None:
+                state.append("kol yazılmadı")
+                warnings.append(f"{what}: kuvvetin pim eksenine dik kolu yazılmadı; moment doğrulanamadı (tırnak deliği, "
+                                f"{pp._tr(tab, 1)} mm, varsayılırsa {pp._tr(m, 1)} N·mm).")
+            elif m > budget[test] * (1.0 + 1e-9):
+                state.append("moment sınırı aşıldı")
+                warnings.append(f"{what}: {force:g} N × {pp._tr(arm, 1)} mm = {pp._tr(m, 1)} N·mm, bu deneme için protokol "
+                                f"momentinin ({pp._tr(budget[test], 1)} N·mm) üstünde. Gözlem kayıtta kalır; onay değildir.")
+            if off is not None and off > OFF_AXIS_TOL_DEG:
+                state.append("yük yönü protokolden sapmış")
+                warnings.append(f"{what}: yük yönü protokol yönünden {off:g}° sapmış; bu yükleme doğrulanmış bir yük durumu değildir.")
+        elif off:                                             # a pull off its line loads the joint sideways as well
+            side = force * math.sin(math.radians(off))
+            state.append("çekme hattı sapmış")
+            warnings.append(f"{what}: çekme hattı {off:g}° sapmış: yaklaşık {pp._tr(side, 1)} N yanal bileşen, tırnakta pim "
+                            f"çevresinde {pp._tr(side * tab, 0)} N·mm kadar moment (yönü bildirilmedi). Bu bileşen doğrulanmış "
+                            "bir yük durumu değildir.")
         if pin == "basılı" and tr["pin_nominal_mm"] is not None and not any(abs(tr["pin_nominal_mm"] - c) < 1e-9 for c in pred["pin_diameters_mm"]):
             state.append("pim çapı paketten değil")
             warnings.append(f"{what}: basılı pim çapı paketteki pimlerden biri değil.")
@@ -252,8 +324,9 @@ def _load_flags(rec: dict, pred: dict) -> tuple[list, list]:
         rows.append({"Deneme": k, "Tür": test, "Pim": pin or "bilinmiyor",
                      "Pim Ø (nominal / ölçülen) [mm]": " / ".join("—" if v is None else pp._tr(v) for v in
                                                                  (tr["pin_nominal_mm"], tr["pin_measured_mm"])),
-                     "Kuvvet [N]": f"{force:g}", "Kol [mm]": pp._tr(tr["lever_mm"], 1) if tr["lever_mm"] is not None else
+                     "Kuvvet [N]": f"{tr['force_n']:g}" + (f" (okumalarda {peak:g})" if peak > tr["force_n"] + 1e-9 else ""), "Kol [mm]": pp._tr(tr["lever_mm"], 1) if tr["lever_mm"] is not None else
                      pp._tr(pred["geometry"]["tab_lever_mm"], 1) + " (yazılmadı: tırnak)",
+                     "Moment [N·mm]": moment, "Okuma sayısı": len(tr.get("readings") or []),
                      "Tekrar": tr["repeats"] if tr["repeats"] is not None else "yazılmadı",
                      "Durum": "; ".join(state) or "uyarı yok"})
     return warnings, rows
@@ -333,23 +406,29 @@ def hardware_posed(joint: dict) -> dict:
             "clip": place(pp.clip_solid(hw), z_head + pp._groove_z(T, hw)[0])}
 
 
-def kit_identity(d: PrototypeDesign, spec: clevis.ClevisSpec) -> str:
+def kit_identity(d: PrototypeDesign, spec: clevis.ClevisSpec, protocol: int | None = None) -> str:
     """Identity of the printed kit: the joint (``clevis.identity``) and everything else that shapes the parts and the
-    protocol a record answers to: the specimen's fixtures, the pin set and clip, the load steps and the thresholds."""
+    protocol a record answers to: the specimen's fixtures, the pin set and clip, the load steps and the thresholds.
+    A later protocol revision of the same parts is another identity: a record answers to the protocol it followed.
+    Revision 1 keeps the key it was issued with."""
     key = {"kind": SCHEMA, "joint": clevis.identity(d, spec),
            "fixtures": [clevis.SPECIMEN_STUB_MM, clevis.CLAMP_MM, clevis.TAB_MM, clevis.TAB_HOLE_MM],
            "layout": "both parts on the edge flat",
            "pins": printed_pins(spec), "pin_spec": asdict(pin_hardware(spec)), "reference_rpm": REFERENCE_RPM,
-           "steps": [TENSION_STEPS_N, TENSION_STEPS_METAL_PIN_N, STOP_STEPS_N, flap_steps(spec)], "judgement": JUDGEMENT}
+           "steps": [TENSION_STEPS_N, TENSION_STEPS_METAL_PIN_N, stop_steps(spec, protocol), flap_steps(spec, protocol)],
+           "judgement": JUDGEMENT}
+    if protocol_of(spec, protocol) >= 2:
+        key["protocol"] = protocol_of(spec, protocol)
     if spec.skin == "plates":                                # the form the CT1 kit was issued in: its hash must not change
         key["kind"] = SCHEMA_V1
         del key["layout"]
     return hashlib.sha256(json.dumps(key, sort_keys=True, default=list).encode()).hexdigest()
 
 
-def step_checks(d: PrototypeDesign, spec: clevis.ClevisSpec, joint: dict, tab_lever_mm: float) -> list[dict]:
-    """The model's own stresses at the largest step of each load test, with the design's safety factor: a step the
-    model cannot carry is not offered (``predictions`` refuses it). Hand rows only; they do not bound a real part."""
+def step_checks(d: PrototypeDesign, spec: clevis.ClevisSpec, joint: dict, tab_lever_mm: float, protocol: int | None = None) -> list[dict]:
+    """The model's own stresses at the largest step of each load test of a protocol revision, with the design's safety
+    factor: a step the model cannot carry is not offered (``predictions`` refuses it). Hand rows only; they do not
+    bound a real part."""
     mat, sf = clevis.MATERIALS[d.print_model.material], d.operating.safety_factor
     lever = joint["meta"]["stop_lever_mm"]
     arm = spec.cheek_mm / 2.0 + spec.axial_gap_mm + spec.tongue_mm / 4.0
@@ -374,14 +453,42 @@ def step_checks(d: PrototypeDesign, spec: clevis.ClevisSpec, joint: dict, tab_le
     F = TENSION_STEPS_METAL_PIN_N[-1]
     rows(f"çekme {F:g} N, metal pim", force=F, keys=("bearing_tongue", "bearing_cheeks", "net_tongue", "shear_out_tongue",
                                                     "neck_tongue", "net_cheeks", "cheek_root"))
-    Fs = STOP_STEPS_N[-1] * tab_lever_mm / lever
-    rows(f"stop {STOP_STEPS_N[-1]:g} N", stop=Fs, keys=("stop_face", "stop_tail_bending", "stop_tail_root"))
-    flap = flap_steps(spec)[-1]
+    stop = stop_steps(spec, protocol)[-1]
+    Fs = stop * tab_lever_mm / lever
+    rows(f"stop {stop:g} N", stop=Fs, keys=("stop_face", "stop_tail_bending", "stop_tail_root"))
+    flap = flap_steps(spec, protocol)[-1]
     rows(f"pim eksenine paralel {flap:g} N", couple=flap * tab_lever_mm, keys=("cheek_root", "bearing_cheeks"))
     return out
 
 
-def predictions(d: PrototypeDesign, spec: clevis.ClevisSpec, kit: dict, sweep: dict, joint: dict, contact_solution=None) -> dict:
+def fixture(d: PrototypeDesign, spec: clevis.ClevisSpec, kit: dict) -> dict:
+    """How the specimen is held in each load test, in the hinge frame and against gravity, and the loads that act
+    before any weight is hung: the tongue part's own weight and its moment about the pin. Geometry and the declared
+    density only; the hook and string are weighed by the operator."""
+    b3d = cad._b3d()
+    sp = kit["specimen"]
+    c = sp["outer"].center()
+    at = (sp["meta"]["location"].inverse() * b3d.Location((c.X, c.Y, c.Z))).position      # hinge frame
+    grams = sp["outer"].volume * clevis.MATERIALS[d.print_model.material]["density_g_cm3"] * 1e-3
+    weight = grams * 1e-3 * GRAVITY
+    lever = sp["meta"]["tab_lever_mm"]
+    return {"frame": "menteşe çerçevesi: u veter boyunca firar kenarına, v açıklık boyunca dışa, w pim ekseni (pim başından klipse)",
+            "tongue_part_mass_g": grams, "tongue_part_weight_n": weight, "tongue_part_centroid_hinge_mm": [at.X, at.Y, at.Z],
+            "own_weight_moment_about_pin_nmm": weight * at.Y, "own_weight_as_tab_force_n": weight * at.Y / lever,
+            "basis": "dil parçasının CAD hacmi ve beyan edilen yoğunluk (dolu kesit varsayımı: gerçek parça daha hafiftir)",
+            "tests": {
+                "pim ekseni": {"load_hinge": [0.0, 0.0, 1.0], "gravity_hinge": [0.0, 0.0, 1.0],
+                               "hold": "kıskaç bloğu mengenede; pim ekseni düşey, pim başı üstte, klips altta (montajdaki duruşun tersi); "
+                                       "açıklık yatay"},
+                "stop": {"load_hinge": [1.0, 0.0, 0.0], "gravity_hinge": [1.0, 0.0, 0.0],
+                         "hold": "kıskaç bloğu mengenede; pim ekseni yatay, açıklık yatay; tablaya basılan düz yüz (hücum kenarı tarafı) "
+                                 "yukarı bakar, firar kenarı aşağıda"},
+                "çekme": {"load_hinge": [0.0, 1.0, 0.0], "gravity_hinge": [0.0, 1.0, 0.0],
+                          "hold": "kıskaç bloğu mengenede; açıklık düşey, yük tırnağı aşağıda"}}}
+
+
+def predictions(d: PrototypeDesign, spec: clevis.ClevisSpec, kit: dict, sweep: dict, joint: dict, contact_solution=None,
+                protocol: int | None = None) -> dict:
     """``joint``: the full-blade joint (``clevis.build``). The reference case is the full outer blade's load: the
     specimen's short stub is never spun and its own mass is not the load the joint is sized for.
     ``contact_solution``: an optional FE summary of this joint ({force_n, tab_displacement_mm, source, checks,
@@ -391,7 +498,7 @@ def predictions(d: PrototypeDesign, spec: clevis.ClevisSpec, kit: dict, sweep: d
     ld = clevis.loads(joint, REFERENCE_RPM)
     lever = sp["meta"]["tab_lever_mm"]
     rows = clevis.strength(joint, ld)
-    checks = step_checks(d, spec, joint, lever)
+    checks = step_checks(d, spec, joint, lever, protocol)
     over = [c for c in checks if not c["utilisation_with_safety_factor"] <= 1.0]
     if over:
         raise ValueError("Yük adımı modelin taşıyabildiğinin üstünde: " + "; ".join(f"{c['step']}: {c['label']}" for c in over))
@@ -405,8 +512,19 @@ def predictions(d: PrototypeDesign, spec: clevis.ClevisSpec, kit: dict, sweep: d
            "play_growth_max_mm": JUDGEMENT["play_growth_max_mm"], "tension_residual_max_mm": JUDGEMENT["tension_residual_max_mm"],
            "basis": "katlanma ve eksenel boşluk eşiği modelden (katı tarama, yuva boşluğu) ve seçilmiş bir paydan; "
                     "boşluk artışı ve kalıcı uzama eşikleri seçilmiş değerlerdir (kumpas çözünürlüğünün birkaç katı)"}
+    rev = protocol_of(spec, protocol)
+    stops, flaps = stop_steps(spec, rev), flap_steps(spec, rev)
     return {
-        "schema": clevis.KIT_SCHEMA, "record_schema": SCHEMA, "kit_design_sha256": kit_identity(d, spec),
+        **({} if rev < 2 else {
+            "protocol_revision": rev, "fixture": fixture(d, spec, kit),
+            "measurement": {"single_reading_uncertainty_mm": READING_UNCERTAINTY_MM,
+                            "basis": "seçilmiş değer (kumpas derinlik çubuğu, esnek plastik parça); ölçülmüş değildir"},
+            "pin_retention": {"groove_root_mm": pin_hardware(spec).groove_root_mm, "head_diameter_mm": pin_hardware(spec).head_diameter_mm,
+                              "clip_thickness_mm": pin_hardware(spec).clip_thickness_mm, "clip_seat_mm": pin_hardware(spec).clip_seat_mm,
+                              "allowable_across_layers_mpa": clevis.MATERIALS[d.print_model.material]["tensile_z_mpa"],
+                              "model": "temas çözümünde pim bir ucundan eksen boyunca tutulur (baş ve klipsin yerine); klipsin "
+                                       "kanaldan yana doğru çıkması ve başın yanağa oturması modellenmedi"}}),
+        "schema": clevis.KIT_SCHEMA, "record_schema": SCHEMA, "kit_design_sha256": kit_identity(d, spec, rev),
         "joint_sha256": clevis.identity(d, spec),
         "kit_design_name": f"{d.name}-{spec.name}",
         "design_sha256": d.identity, "evidence": EVIDENCE, "physical_qualification": False, "operating_envelope": None,
@@ -435,8 +553,8 @@ def predictions(d: PrototypeDesign, spec: clevis.ClevisSpec, kit: dict, sweep: d
                            "stop_force_n": ld["stop_force_n"], "pin_force_n": ld["pin_force_inplane_n"],
                            "screening": {r["key"]: {"stress_mpa": r["stress_mpa"], "allowable_mpa": r["allowable_mpa"]} for r in rows}},
         "test_plan": {"tension_steps_n": list(TENSION_STEPS_N), "tension_steps_metal_pin_n": list(TENSION_STEPS_METAL_PIN_N),
-                      "stop_steps_n": list(STOP_STEPS_N), "flap_steps_n": list(flap_steps(spec)),
-                      "stop_moment_at_max_nmm": STOP_STEPS_N[-1] * lever, "flap_moment_at_max_nmm": flap_steps(spec)[-1] * lever,
+                      "stop_steps_n": list(stops), "flap_steps_n": list(flaps),
+                      "stop_moment_at_max_nmm": stops[-1] * lever, "flap_moment_at_max_nmm": flaps[-1] * lever,
                       "largest_tension_over_reference": TENSION_STEPS_METAL_PIN_N[-1] / ld["cf_force_n"],
                       "safety_factor": d.operating.safety_factor, "checks": checks,
                       "basis": "adımlar seçilmiş sabit değerlerdir; model her adımın en büyüğünü emniyet katsayısıyla denetler"},
@@ -482,7 +600,8 @@ def _figures(d, spec, kit, sweep, folder: Path) -> list:
         ax.view_init(elev=elev, azim=azim)
         ax.set_xlabel("u, veter [mm]"); ax.set_ylabel("v, açıklık [mm]"); ax.set_zlabel("w, pim ekseni [mm]")
         ax.set_title(sub, fontsize=10)
-    fig.suptitle(f"{d.name}-{spec.name} çatal–dil numunesi — montajlı, açık konum (θ = 0°), pim Ø3,80\n"
+    fig.suptitle(f"{d.name}-{spec.name} çatal–dil numunesi — montajlı, açık konum (θ = 0°), "
+                 f"pim Ø{pp._tr(printed_pins(spec)[1])} (gösterilen: ortadaki basılı pim)\n"
                  "CAD önizleme (montaj katıları) — dilimleyici önizlemesi değil", fontsize=11)
     fig.tight_layout()
     p = folder / "gorseller" / "montaj_acik.png"
@@ -651,48 +770,243 @@ def fe_screening(fe: dict | None, safety_factor: float = 2.0) -> dict | None:
             "rpm_screening": REFERENCE_RPM * math.sqrt(allow / (safety_factor * best["s1_mpa"]))}
 
 
-def fe_step_checks(fe: dict | None, tab_lever_mm: float, safety_factor: float = 2.0, *, flap_n: float) -> list[dict]:
-    """The largest step of each load test against this joint's contact solutions: the runs with that load in the
-    base model (isotropic, friction 0.2, pilot-node load, large displacement, the pin at its nominal diameter; every
-    one of these must be stated by the run), on the finest mesh on offer for each pin diameter; of those the highest
-    tensile peak, and its share of the in-plane exploratory allowable. A step without such a run is listed with ``run`` None: unsolved,
-    not passed. A sensitivity run (another fit, friction, material or boundary condition) never stands for a step.
-    ``flap_n``: the kit's largest load along the pin (its test plan's)."""
+def _fe_allowables(fe: dict):
+    """(in-plane, across-layer) exploratory allowables a contact-solution file declares, or None unless it declares both."""
+    a = ((fe or {}).get("materials") or {}).get("exploratory_allowables") or {}
+    ip, il = a.get("in_plane_mpa"), a.get("interlayer_mpa")
+    return (float(ip), float(il)) if _finite(ip) and ip > 0 and _finite(il) and il > 0 else None
+
+
+# material-axis demands of a printed body: the stress entry of each zone and whether the largest or the smallest counts
+FE_DEMANDS = {"in_plane_tension": ("s_in_plane_max", 1.0), "across_layer_tension": ("s_across_layers_max", 1.0),
+              "across_layer_compression": ("s_across_layers_min", -1.0), "interlayer_shear": ("tau_interlayer_max", 1.0)}
+FE_CRITERIA = {"in_plane_tension": "katman düzleminde çekme", "across_layer_tension": "katmanlar arası çekme",
+               "pin_across_layer_tension": "basılı pimde katmanlar arası çekme"}
+PIN_TR = {"pla": "basılı", "steel": "metal"}
+
+
+def fe_demands(r: dict, allowables: tuple) -> dict | None:
+    """Material-axis demands of one run over the structural zones of the two printed bodies, and of the pin when it
+    is printed: tension within the layer plane, tension and compression across the layers, shear on the layer plane.
+    ``governing`` is the larger of the two ratios the declared values allow: in-plane tension against the in-plane
+    allowable and across-layer tension against the across-layer one (for a printed pin, its across-layer tension
+    too). Compression and shear are reported as demands only: the files declare no allowable for them, and none is
+    invented here. None for a run that does not carry its layer axes and these stresses (the first contact model):
+    such a run is not judged by direction."""
+    if not isinstance(r, dict) or not isinstance(r.get("layer_axis"), dict):
+        return None
+    out = {}
+    for name, (key, sign) in FE_DEMANDS.items():
+        best = None
+        for zk, z in (r.get("stress") or {}).items():
+            zone = zk[:-4] if zk.endswith(("_pos", "_neg")) else zk
+            v = (z or {}).get(key)
+            if zone in FE_ZONES and isinstance(v, list) and v and _finite(v[0]) and (best is None or sign * v[0] > sign * best["mpa"]):
+                best = {"mpa": float(v[0]), "zone": zone, "label": FE_ZONES[zone], "at_mm": v[1:4]}
+        if best is None:
+            return None
+        out[name] = best
+    ip, il = allowables
+    ratios = {"in_plane_tension": out["in_plane_tension"]["mpa"] / ip, "across_layer_tension": out["across_layer_tension"]["mpa"] / il}
+    allow = {"in_plane_tension": ip, "across_layer_tension": il, "pin_across_layer_tension": il}
+    if (r.get("pin") or {}).get("material") == "pla":        # upright printed pin: bending pulls across its layers
+        z = (r.get("stress") or {}).get("pin") or {}
+        ten, tau = z.get("s_across_layers_max"), z.get("tau_interlayer_max")
+        if not (isinstance(ten, list) and ten and _finite(ten[0]) and isinstance(tau, list) and tau and _finite(tau[0])):
+            return None
+        out["pin_across_layer_tension"] = {"mpa": float(ten[0]), "zone": "pin", "label": "basılı pim", "at_mm": ten[1:4]}
+        out["pin_interlayer_shear"] = {"mpa": float(tau[0]), "zone": "pin", "label": "basılı pim", "at_mm": tau[1:4]}
+        ratios["pin_across_layer_tension"] = out["pin_across_layer_tension"]["mpa"] / il
+    crit = max(ratios, key=ratios.get)
+    out["governing"] = {"criterion": crit, "ratio_to_allowable": ratios[crit], "allowable_mpa": allow[crit], **out[crit]}
+    return out
+
+
+def fe_run_demands(fe: dict | None, name: str) -> dict | None:
+    """``fe_demands`` of one named run of a contact-solution file, with the allowables the file declares."""
+    allow, r = _fe_allowables(fe), ((fe or {}).get("runs") or {}).get(name)
+    return None if allow is None or not _fe_axes_ok(fe, r) else fe_demands(r, allow)
+
+
+def load_plan(spec: clevis.ClevisSpec, protocol: int | None = None) -> dict:
+    """The load steps of a kit at a protocol revision, as the predictions list them."""
+    return {"tension_steps_n": list(TENSION_STEPS_N), "tension_steps_metal_pin_n": list(TENSION_STEPS_METAL_PIN_N),
+            "stop_steps_n": list(stop_steps(spec, protocol)), "flap_steps_n": list(flap_steps(spec, protocol))}
+
+
+def fe_directional_screening(fe: dict | None, safety_factor: float = 2.0) -> dict | None:
+    """Screening at the joint's own reference loads by material axis: the governing ratio (``fe_demands``) of the
+    reference pull and, when it counts, of the combined reference case, scaled with the speed squared. None unless
+    the file is of the second contact model, declares both allowables, and its reference pull counts at the stated
+    reference force. Nodal peaks with assumed properties: a screening figure, never a limit."""
     runs = (fe or {}).get("runs")
-    allow = _fe_allowable(fe)
+    ref = ((fe or {}).get("derived") or {}).get("reference") or {}
+    allow = _fe_allowables(fe)
+    if not isinstance(runs, dict) or allow is None or not fe_run_ok(runs.get(ref.get("pull_ref"))) or not _finite(ref.get("pin_force_n")):
+        return None
+    force = (runs[ref["pull_ref"]].get("load") or {}).get("force_n")
+    if not (isinstance(force, list) and len(force) == 3 and all(_finite(x) for x in force) and force[0] == 0.0 == force[2]
+            and abs(force[1] - ref["pin_force_n"]) <= 0.01 * abs(ref["pin_force_n"])):
+        return None
+    used = [ref["pull_ref"]] + (["combined_ref"] if fe_run_ok(runs.get("combined_ref")) else [])
+    found = [(n, fe_demands(runs[n], allow)) for n in used]
+    if any(d is None for _, d in found) or not all(_fe_base_run(fe, runs[n]) for n in used):
+        return None
+    run, dem = max(found, key=lambda x: x[1]["governing"]["ratio_to_allowable"])
+    g = dem["governing"]
+    if not g["ratio_to_allowable"] > 0:
+        return None
+    # the combined reference case is the more complete load: without it the figure is the pull's alone, and says so
+    return {"run": run, "runs_used": used, "runs_missing": [] if "combined_ref" in used else ["combined_ref"],
+            "reference_pin_force_n": ref["pin_force_n"], "safety_factor": safety_factor,
+            "criterion": g["criterion"], "criterion_label": FE_CRITERIA[g["criterion"]], "zone": g["zone"], "label": g["label"],
+            "demand_mpa": g["mpa"], "allowable_mpa": g["allowable_mpa"], "at_mm": g["at_mm"],
+            "demands": {k: v for k, v in dem.items() if k != "governing"},
+            "rpm_screening": REFERENCE_RPM * math.sqrt(1.0 / (safety_factor * g["ratio_to_allowable"]))}
+
+
+BODIES = ("clevis", "tongue", "pin")
+
+
+def _fe_axes_ok(fe: dict | None, r: dict) -> bool:
+    """The run carries, for every body, the layer axis its file's geometry states (``print``, from the print
+    transform). A run solved with other axes, or a file that does not state them, is not judged by direction."""
+    frames, axes = ((fe or {}).get("geometry") or {}).get("print"), (r or {}).get("layer_axis")
+    return (isinstance(frames, dict) and isinstance(axes, dict)
+            and all(isinstance(frames.get(b), dict) and frames[b].get("axis") in (0, 1, 2) and axes.get(b) == frames[b]["axis"] for b in BODIES))
+
+
+def _fe_base_run(fe: dict | None, r: dict, diameters: dict | None = None) -> bool:
+    """A run of the base model: counted, isotropic, friction 0.2, pilot-node load, large displacement, its layer axes
+    the file's, its material-axis stresses present. ``diameters``: {pin material: nominal diameters} the pin must be
+    one of (None: any diameter)."""
+    allow = _fe_allowables(fe)
+    if allow is None or not fe_run_ok(r):
+        return False
+    load, pin = r.get("load") or {}, r.get("pin") or {}
+    return (r.get("material_model") == "isotropic" and _finite(r.get("friction")) and abs(r["friction"] - 0.2) < 1e-9
+            and isinstance(load.get("force_n"), list) and len(load["force_n"]) == 3 and all(_finite(x) for x in load["force_n"])
+            and load.get("bc") == "pilot" and str((r.get("solver_settings") or {}).get("analysis", "")).startswith("static, large")
+            and pin.get("material") in PIN_TR and _finite(pin.get("diameter_mm")) and _finite((r.get("mesh") or {}).get("h_contact_mm"))
+            and (diameters is None or any(abs(pin["diameter_mm"] - d) < 1e-6 for d in diameters.get(pin["material"], [])))
+            and _fe_axes_ok(fe, r) and fe_demands(r, allow) is not None)
+
+
+def _same_force(a, b) -> bool:
+    """Two load vectors within 1 % of the load: the 6 N stop step is solved as a whole number of N.mm (6.005 N)."""
+    return math.dist(a, b) <= 0.01 * math.hypot(*b) + 1e-6
+
+
+def _closed_contacts(r: dict) -> list[str]:
+    """Names of the contact pairs of a run that carry load (some element sticking or sliding)."""
+    return sorted(k for k, c in (r.get("contacts") or {}).items() if isinstance(c, dict)
+                  and sum((c.get("status_elements") or {}).get(s, 0) for s in ("sticking", "sliding")) > 0)
+
+
+def _pin_axial_n(r: dict):
+    """Force along the pin that the model's axial restraint of the pin (it stands for the head and the clip) carries."""
+    f = ((((r.get("equilibrium") or {}).get("reactions") or {}).get("pin_axial_restraint") or {}).get("force_n") or [None] * 3)[2]
+    return abs(f) if _finite(f) else None
+
+
+def fe_step_checks(fe: dict | None, tab_lever_mm: float, safety_factor: float = 2.0, *, flap_n: float,
+                   wanted: list | None = None) -> list[dict]:
+    """The largest step of each load test against this joint's contact solutions, **with the pin that test uses**:
+    the printed-pin pull, the stop load and the load along the pin with the kit's printed pins, the metal-pin pull
+    with the metal pin. A printed-pin step is solved for every printed pin diameter of the kit that the file holds;
+    the diameters without a run are listed as missing and the step is then not complete.
+
+    A run stands for a step only as the base model (isotropic, friction 0.2, pilot-node load, large displacement,
+    the pin at a nominal diameter of the kit, each of these stated by the run), on the finest mesh on offer for its
+    pin diameter, and only if it carries its material-axis stresses (``fe_demands``). The step's figure is the
+    largest governing ratio of those runs: in-plane tension against the in-plane allowable, across-layer tension
+    against the across-layer one, with the printed pin's own across-layer tension. A step without such a run has
+    ``run`` None: unsolved, not passed. ``flap_n``: the kit's largest load along the pin."""
+    runs = (fe or {}).get("runs")
+    allow = _fe_allowables(fe)
     if not isinstance(runs, dict) or allow is None:
         return []
     geo = fe.get("geometry") or {}
     nominal = {"steel": [geo.get("pin_diameter_mm")], "pla": list(geo.get("printed_pin_diameters_mm") or [])}
+    nominal = {k: sorted(float(d) for d in v if _finite(d)) for k, v in nominal.items()}
 
-    def is_base(r):
-        load, pin = r.get("load") or {}, r.get("pin") or {}
-        return (fe_run_ok(r) and r.get("material_model") == "isotropic" and _finite(r.get("friction")) and abs(r["friction"] - 0.2) < 1e-9
-                and isinstance(load.get("force_n"), list) and len(load["force_n"]) == 3 and all(_finite(x) for x in load["force_n"])
-                and load.get("bc") == "pilot" and str((r.get("solver_settings") or {}).get("analysis", "")).startswith("static, large")
-                and _finite(pin.get("diameter_mm")) and _finite((r.get("mesh") or {}).get("h_contact_mm"))
-                and any(_finite(d) and abs(pin["diameter_mm"] - d) < 1e-6 for d in nominal.get(pin.get("material"), [])))
-    base = {n: r for n, r in runs.items() if is_base(r)}
+    base = {n: r for n, r in runs.items() if _fe_base_run(fe, r, nominal)}
     stop_n = STOP_STEPS_N[-1]
-    wanted = [(f"çekme {TENSION_STEPS_METAL_PIN_N[-1]:g} N, metal pim", "steel", (0.0, TENSION_STEPS_METAL_PIN_N[-1], 0.0)),
-              (f"çekme {TENSION_STEPS_N[-1]:g} N, basılı pim", "pla", (0.0, TENSION_STEPS_N[-1], 0.0)),
-              (f"stop {stop_n:g} N", "steel", (round(stop_n * tab_lever_mm) / tab_lever_mm, 0.0, 0.0)),
-              (f"pim eksenine paralel {flap_n:g} N", "steel", (0.0, 0.0, flap_n))]
+    wanted = wanted or [(f"çekme {TENSION_STEPS_N[-1]:g} N, basılı pim", "pla", (0.0, TENSION_STEPS_N[-1], 0.0)),
+                        (f"stop {stop_n:g} N, basılı pim", "pla", (stop_n, 0.0, 0.0)),
+                        (f"pim eksenine paralel {flap_n:g} N, basılı pim", "pla", (0.0, 0.0, flap_n)),
+                        (f"çekme {TENSION_STEPS_METAL_PIN_N[-1]:g} N, metal pim", "steel", (0.0, TENSION_STEPS_METAL_PIN_N[-1], 0.0))]
     out = []
     for step, pin, force in wanted:
-        hits = [(n, r) for n, r in base.items() if (r.get("pin") or {}).get("material") == pin
-                and all(abs(a - b) <= 0.02 for a, b in zip(r["load"]["force_n"], force)) and fe_peak(r)]
+        hits = [(n, r) for n, r in base.items() if r["pin"]["material"] == pin and _same_force(r["load"]["force_n"], force)]
+        head = {"step": step, "pin_type": PIN_TR[pin], "force_n": list(force)}
         if not hits:
-            out.append({"step": step, "run": None, "utilisation_with_safety_factor": None})
+            out.append({**head, "run": None, "utilisation_with_safety_factor": None, "pins_solved_mm": [], "pins_missing_mm": nominal[pin]})
             continue
         finest = {}                                          # per pin diameter: a finer mesh of another pin does not replace it
         for _, r in hits:
             dia = round(r["pin"]["diameter_mm"], 6)
             finest[dia] = min(finest.get(dia, math.inf), r["mesh"]["h_contact_mm"])
-        n, r = max(((n, r) for n, r in hits if r["mesh"]["h_contact_mm"] == finest[round(r["pin"]["diameter_mm"], 6)]),
-                   key=lambda x: fe_peak(x[1])["s1_mpa"])
-        out.append({"step": step, "run": n, **fe_peak(r), "allowable_mpa": allow, "tab_along_load_mm": (r.get("tab") or {}).get("along_load_mm"),
-                    "utilisation_with_safety_factor": safety_factor * fe_peak(r)["s1_mpa"] / allow})
+        used = [(n, r, fe_demands(r, allow)) for n, r in hits if r["mesh"]["h_contact_mm"] == finest[round(r["pin"]["diameter_mm"], 6)]]
+        n, r, dem = max(used, key=lambda x: x[2]["governing"]["ratio_to_allowable"])
+        g = dem["governing"]
+        moved, closed = {}, {}
+        for _, q, _ in used:                                 # tab displacement along the load, per pin (the larger of equal-mesh variants)
+            u = (q.get("tab") or {}).get("along_load_mm")
+            key = f"{q['pin']['diameter_mm']:g}"
+            closed[key] = sorted(set(closed.get(key, [])) | set(_closed_contacts(q)))
+            if _finite(u):
+                moved[key] = max(moved.get(key, u), u)
+        axial = [a for a in (_pin_axial_n(q) for _, q, _ in used) if a is not None]
+        worst = lambda key, pick: pick(d[key]["mpa"] for _, _, d in used if key in d) if any(key in d for _, _, d in used) else None   # noqa: E731
+        out.append({**head, "run": n, "pins_solved_mm": sorted(finest), "pins_missing_mm": [d for d in nominal[pin] if round(d, 6) not in finest],
+                    "criterion": g["criterion"], "criterion_label": FE_CRITERIA[g["criterion"]], "zone": g["zone"], "label": g["label"],
+                    "demand_mpa": g["mpa"], "at_mm": g["at_mm"], "allowable_mpa": g["allowable_mpa"],
+                    "utilisation_with_safety_factor": safety_factor * g["ratio_to_allowable"],
+                    "in_plane_tension_mpa": worst("in_plane_tension", max), "across_layer_tension_mpa": worst("across_layer_tension", max),
+                    "across_layer_compression_mpa": worst("across_layer_compression", min), "interlayer_shear_mpa": worst("interlayer_shear", max),
+                    "pin_across_layer_tension_mpa": worst("pin_across_layer_tension", max), "pin_interlayer_shear_mpa": worst("pin_interlayer_shear", max),
+                    "tab_along_load_mm": moved, "displacement_range_mm": [min(moved.values()), max(moved.values())] if moved else None,
+                    "closed_contacts": closed, "pin_axial_force_n": max(axial) if axial else None})
+    return out
+
+
+TEST_LOAD = {"çekme": (0.0, 1.0, 0.0), "stop": (1.0, 0.0, 0.0), "pim ekseni": (0.0, 0.0, 1.0)}   # unit load at the tab, hinge frame
+
+
+def fe_load_steps(fe: dict | None, tab_lever_mm: float, safety_factor: float, plan: dict) -> list[dict]:
+    """Every load step of a kit's plan with the pin it is run with: ``fe_step_checks`` rows with the test, the force,
+    its perpendicular arm about the pin and the moment. A span-wise pull has no arm (its line passes through the
+    pin). The largest stop and pin-axis steps are listed once more with the metal pin: a separate configuration,
+    not a stand-in for the printed one. A step without a run of its own stays in the list as unsolved."""
+    steps = ([("çekme", F, "pla") for F in plan["tension_steps_n"]] + [("çekme", F, "steel") for F in plan["tension_steps_metal_pin_n"]]
+             + [("pim ekseni", F, "pla") for F in plan["flap_steps_n"]] + [("stop", F, "pla") for F in plan["stop_steps_n"]]
+             + [("pim ekseni", plan["flap_steps_n"][-1], "steel"), ("stop", plan["stop_steps_n"][-1], "steel")])
+    wanted = [(f"{t} {F:g} N, {PIN_TR[pin]} pim", pin, tuple(F * e for e in TEST_LOAD[t])) for t, F, pin in steps]
+    rows = fe_step_checks(fe, tab_lever_mm, safety_factor, flap_n=plan["flap_steps_n"][-1], wanted=wanted)
+    for row, (t, F, _) in zip(rows, steps):
+        arm = None if t == "çekme" else tab_lever_mm
+        row.update(test=t, load_n=F, arm_mm=arm, moment_nmm=None if arm is None else F * arm)
+    return rows
+
+
+def fe_pin_material_effect(fe: dict | None) -> list[dict]:
+    """Runs of a steel pin at a printed pin's diameter (not a hardware configuration) beside the printed-pin run of
+    the same load and mesh: what the pin's own flexibility adds to the tab displacement at the same fit."""
+    runs, out = (fe or {}).get("runs"), []
+    if not isinstance(runs, dict):
+        return out
+    printed = [float(x) for x in (fe.get("geometry") or {}).get("printed_pin_diameters_mm") or [] if _finite(x)]
+    ok = {n: r for n, r in runs.items() if isinstance(r, dict) and _fe_base_run(fe, r) and _finite((r.get("tab") or {}).get("along_load_mm"))}
+    for n, r in ok.items():                                  # the same base model on both sides: only the pin's material differs
+        dia = r["pin"]["diameter_mm"]
+        if r["pin"]["material"] != "steel" or not any(abs(dia - x) < 1e-6 for x in printed):
+            continue
+        twin = next(((m, q) for m, q in ok.items() if q["pin"]["material"] == "pla" and abs(q["pin"]["diameter_mm"] - dia) < 1e-6
+                     and math.dist(q["load"]["force_n"], r["load"]["force_n"]) <= 1e-6 and q["mesh"]["h_contact_mm"] == r["mesh"]["h_contact_mm"]), None)
+        if twin:
+            out.append({"force_n": r["load"]["force_n"], "pin_mm": dia, "printed_run": twin[0], "steel_run": n,
+                        "tab_printed_mm": twin[1]["tab"]["along_load_mm"], "tab_steel_mm": r["tab"]["along_load_mm"]})
     return out
 
 
@@ -700,24 +1014,39 @@ def fe_refusals(contact_solution: dict | None) -> list[dict]:
     """The contact-solution step checks that exceed the allowable with the safety factor. An unsolved step (no
     figure) is not a refusal: the protocol and the page show it as unsolved, and the operator is told that the model
     says nothing about it. That is a choice: a step is refused on a result, never on the absence of one."""
-    return [c for c in (contact_solution or {}).get("checks") or [] if c.get("utilisation_with_safety_factor") is not None
-            and not c["utilisation_with_safety_factor"] <= 1.0]
+    cs, out, seen = contact_solution or {}, [], set()
+    for c in [*(cs.get("checks") or []), *(cs.get("steps") or [])]:      # the largest steps are in both lists: named once
+        key = (c.get("pin_type"), tuple(c.get("force_n") or ()) or c.get("step"))
+        if c.get("utilisation_with_safety_factor") is not None and not c["utilisation_with_safety_factor"] <= 1.0 and key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out
 
 
-def contact_summary(fe: dict | None, joint_sha256: str, tab_lever_mm: float, safety_factor: float, flap_n: float, source: str) -> dict | None:
-    """What a package takes from its joint's contact solutions: the step checks, the screening figure and, from the
-    very runs behind those checks, the tab displacement at the largest metal-pin pull and at the largest load along
-    the pin. None when the file is not this joint's."""
+def contact_summary(fe: dict | None, joint_sha256: str, tab_lever_mm: float, safety_factor: float, flap_n: float, source: str,
+                    plan: dict | None = None) -> dict | None:
+    """What a package takes from its joint's contact solutions: the hardware-specific step checks, the screening by
+    material axis and, from the very runs behind those checks, the tab displacement at the metal-pin pull and the
+    range of the tab displacement over the printed pins at the largest load along the pin. None when the file is
+    not this joint's."""
     if not isinstance(fe, dict) or (fe.get("geometry") or {}).get("kit_sha256") != joint_sha256:
         return None
     checks = fe_step_checks(fe, tab_lever_mm, safety_factor, flap_n=flap_n)
-    out = {"source": source, "joint_sha256": joint_sha256, "checks": checks, "screening": fe_screening(fe, safety_factor)}
-    pull = next((c for c in checks if c["run"] and "metal" in c["step"]), None)
-    if pull:
-        out.update(force_n=TENSION_STEPS_METAL_PIN_N[-1], tab_displacement_mm=pull["tab_along_load_mm"])
-    if checks and checks[-1]["run"]:
-        out["flap"] = {"force_n": flap_n, "deflection_mm": checks[-1]["tab_along_load_mm"],
-                       "note": "sıfırdan başlayan toplam sehim; pim ortalanmış, yuva boşluğu modelde"}
+    out = {"source": source, "joint_sha256": joint_sha256, "checks": checks, "screening": fe_directional_screening(fe, safety_factor),
+           "print_frames": (fe.get("geometry") or {}).get("print")}
+    allow = _fe_allowables(fe)
+    if allow is not None:
+        out["allowables_mpa"] = {"in_plane": allow[0], "across_layers": allow[1]}
+    if plan is not None:                                     # every step of the plan, and the pin's own flexibility at the same fit
+        out.update(steps=fe_load_steps(fe, tab_lever_mm, safety_factor, plan), pin_material_effect=fe_pin_material_effect(fe))
+    pull = next((c for c in checks if c["run"] and c["pin_type"] == "metal"), None)
+    if pull and pull["displacement_range_mm"]:
+        out.update(force_n=TENSION_STEPS_METAL_PIN_N[-1], tab_displacement_mm=pull["displacement_range_mm"][1])
+    flap = next((c for c in checks if c["run"] and c["step"].startswith("pim eksenine paralel")), None)
+    if flap and flap["displacement_range_mm"]:
+        out["flap"] = {"force_n": flap_n, "deflection_mm": flap["displacement_range_mm"], "by_pin_mm": flap["tab_along_load_mm"],
+                       "pin_type": flap["pin_type"], "pins_missing_mm": flap["pins_missing_mm"],
+                       "note": "pim deliklerin ortasından, dil yuvanın ortasından başlar: toplam yer değiştirme, serbest oynama dahil"}
     return out
 
 
@@ -726,7 +1055,8 @@ def contact_faults(contact_solution: dict | None, joint_sha256: str) -> list[str
     if contact_solution is None:
         return []
     out = [] if contact_solution.get("joint_sha256") == joint_sha256 else ["temas çözümü bu mafsalın kimliğine ait değil"]
-    return out + [f"{c['step']}: {c['label']}, {c['s1_mpa']:.1f} MPa, temas çözümünün taşıyabildiğinin üstünde" for c in fe_refusals(contact_solution)]
+    return out + [f"{c['step']}: {c.get('criterion_label', '')} {c.get('demand_mpa', c.get('s1_mpa', float('nan'))):.1f} MPa ({c.get('label', '')}), "
+                  "temas çözümünün taşıyabildiğinin üstünde" for c in fe_refusals(contact_solution)]
 
 
 def sweep_faults(sweep: dict) -> list[str]:
@@ -745,17 +1075,52 @@ def sweep_faults(sweep: dict) -> list[str]:
     return out
 
 
+GEOMETRY_DIRS = ("3mf", "stl", "step")
+
+
+def _printable_content(path: Path):
+    """What a printable file holds, apart from what an export stamps on it: an STL's bytes; for a 3MF the payload of
+    every archive member with the random ``p:UUID`` values left out (the archive's timestamps are not content)."""
+    if path.suffix != ".3mf":
+        return path.read_bytes()
+    with zipfile.ZipFile(path) as z:
+        return {i.filename: re.sub(rb'p:UUID="[0-9a-fA-F-]+"', b'p:UUID=""', z.read(i.filename)) for i in z.infolist()}
+
+
+def geometry_changes(folder: Path, issued: Path, names: list) -> list:
+    """The geometry files of a package that the issued kit lacks, and the printable ones (3MF, STL) whose content
+    differs from the issued file's: every vertex and triangle of every object, its name and its placement on the
+    plate. A STEP file is not compared: its header carries the time of the export."""
+    out = []
+    for n in names:
+        old, new = Path(issued) / n, Path(folder) / n
+        try:
+            same = old.is_file() and new.is_file() and (n.endswith(".step") or _printable_content(old) == _printable_content(new))
+        except (OSError, zipfile.BadZipFile):
+            same = False
+        if not same:
+            out.append(n)
+    return out
+
+
 def export_package(d: PrototypeDesign, spec: clevis.ClevisSpec, folder: Path, sweep: dict | None = None,
-                   contact_solution: dict | None = None) -> dict:
+                   contact_solution: dict | None = None, protocol: int | None = None, issued: Path | None = None) -> dict:
     """Self-contained Turkish operator package of the short test joint: two plates (3MF, print orientation), STL per
     part, STEP per part (assembly frame, open), views, guides, the test protocol, the form and the record template.
     ``sweep``: the fold sweep of this specimen (computed when not given). A specimen whose model is not clean (an
     overlap or an unresolved pose when open, a stop that does not engage, an unresolved pose in the fold) is not
-    packaged."""
+    packaged.
+
+    ``issued``: the folder of the kit these parts were first issued in. The package is then a later protocol of the
+    same parts: every printable file (3MF, STL) the code writes must hold what the issued one holds (STL: the same
+    bytes; 3MF: the same archive members apart from the random object UUIDs), or nothing is packaged. The package
+    then carries the issued geometry files themselves, byte for byte, and the predictions name the issued kit."""
     if spec.fold != 1:
         raise ValueError("Paket belgeleri ileri katlanan mafsal için yazılmıştır (fold = +1).")
-    b3d = cad._b3d()
     folder = Path(folder)
+    if issued is not None and Path(issued).resolve() in (folder.resolve(), *folder.resolve().parents):
+        raise ValueError("Yayımlanan paketin klasörüne yazılmaz: güncel paket ayrı bir klasöre yazılır.")
+    b3d = cad._b3d()
     kit = build(d, spec)
     sp = kit["specimen"]
     sweep = clevis.sweep_to_contact(sp, step_deg=2.0) if sweep is None else sweep
@@ -784,11 +1149,27 @@ def export_package(d: PrototypeDesign, spec: clevis.ClevisSpec, folder: Path, sw
     files += [_plate_preview(folder, "01A_kucuk_parcalar", "Plaka 01A — pimler ve klipsler (destek yok, brim yok)"),
               _plate_preview(folder, "01B_catal_ve_dil", "Plaka 01B — çatal (kenarı üzerinde) ve dil ("
                              + ("kenarı üzerinde" if spec.skin == "blended" else "düz") + "); destek yok, 3 mm brim")]
-    pred = pp._jsonable(predictions(d, spec, kit, sweep, clevis.build(d, spec), contact_solution))
+    pred = pp._jsonable(predictions(d, spec, kit, sweep, clevis.build(d, spec), contact_solution, protocol))
+    if issued is not None:
+        issued = Path(issued)
+        old = json.loads((issued / "predictions.json").read_text(encoding="utf-8"))
+        if old["joint_sha256"] != pred["joint_sha256"]:
+            raise ValueError("Yayımlanan paket başka bir mafsala ait.")
+        geo = sorted(p for p in files if p.relative_to(folder).parts[0] in GEOMETRY_DIRS)
+        was = [p.relative_to(issued).as_posix() for sub in GEOMETRY_DIRS for p in (issued / sub).glob("*") if p.is_file()]
+        changed = geometry_changes(folder, issued, sorted({*was, *(p.relative_to(folder).as_posix() for p in geo)}))
+        if changed:
+            raise ValueError("Basılacak geometri yayımlanan paketten farklı, paket yazılmadı: " + ", ".join(changed))
+        for p in geo:
+            p.write_bytes((issued / p.relative_to(folder)).read_bytes())
+        pred["issued_kit"] = {"kit_design_sha256": old["kit_design_sha256"], "folder": issued.name,
+                              "geometry_files_identical": [p.relative_to(folder).as_posix() for p in geo]}
     from . import clevis_docs
+    second = pred.get("protocol_revision", 1) >= 2
     docs = {"00_ONCE_BENI_OKU.md": clevis_docs.start(d, spec, pred), "BASKI_REHBERI.md": clevis_docs.guide(d, spec, pred, dims_a, dims_b),
-            "MONTAJ.md": clevis_docs.assembly(d, spec, pred), "DENEME_PROTOKOLU.md": clevis_docs.protocol(d, spec, pred),
-            "BASKI_VE_DENEME_KAYDI.md": clevis_docs.form(d, spec, pred),
+            "MONTAJ.md": clevis_docs.assembly(d, spec, pred),
+            "DENEME_PROTOKOLU.md": (clevis_docs.protocol2 if second else clevis_docs.protocol)(d, spec, pred),
+            "BASKI_VE_DENEME_KAYDI.md": (clevis_docs.form2 if second else clevis_docs.form)(d, spec, pred),
             "deneme_kaydi.json": template(pred, fit.declared_prefill(d)),
             "predictions.json": json.dumps(pred, indent=1, ensure_ascii=False),
             "spec.json": json.dumps({"reference_design": json.loads(to_json(d)), "clevis": asdict(spec)}, indent=1,

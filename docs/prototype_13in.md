@@ -628,7 +628,8 @@ cheeks, a shorter stop tail (a narrower pocket), a wider one (more section at it
 solutions, it is level with it. CT1's seating lever is below the pin's friction lever at μ = 0.3, so the centrifugal
 load alone cannot be relied on to seat it; CT4's is twice the friction lever. The costs are the thicker section, 10 %
 more centrifugal load on the pin and about 14° of travel. Peaks are nodal values with assumed material properties; a peak at a
-sharp edge grows with the mesh. None is a limit.
+sharp edge grows with the mesh. None is a limit. *(2026-11-28: "level" came from principal peaks compared with one value.
+Judged by material axis, CT4 is somewhat below CT1; see the next section.)*
 
 **Specimen.** `reports/prototype_13in_20261118/CT4_clevis_specimen/` (Turkish, self-contained; not sliced, not
 printed, **not sent to anyone**): both parts stand on a flat cut 1.5 mm into the fold-side edge; printed pins
@@ -638,6 +639,45 @@ and pulls last; after each pull step the cheek hole edges and the roof of the st
 is where the model puts the doubt. The joint's own contact solutions stand behind the largest step of each test,
 and a step they do not carry stops the package. *Prototip → Çatal–dil mafsalı* shows CT4 (default), CT1, the
 engineer's original and the comparison, each with its own identity and evidence.
+
+## CT4 test readiness: the specimen's own axes and pin, a moment-based protocol, the aerodynamic trade (2026-11-28)
+
+Record: `reports/prototype_13in_20261118/ct4_test_readiness_20261127/` (`README.md`, `FE_NOTES.md`,
+`aero/AERO_NOTES.md`). **CT4 stays the experimental baseline and its geometry did not change** (joint `3294b58688e6`).
+Nothing was sliced, printed or measured; physical qualification is false.
+
+- **Print axes.** The contact model took each body's layer direction from a constant that fits CT1's flat tongue.
+  CT4's tongue is printed on edge, so its layers stack along the chord. `clevis.print_layer_axes` now derives the axes
+  from the rotation `clevis.print_oriented` applies (CT4: clevis x, tongue x, pin z; CT1: clevis x, tongue z, pin z);
+  the FE geometry file carries them and a run counts only with the axes its file states. Isotropic displacements,
+  contacts and principal stresses of the earlier record stand; its tongue across-layer stresses and its orthotropic
+  runs of the blended candidates do not.
+- **Screening by material axis.** In-plane tension against the declared 40 MPa and across-layer tension against the
+  declared 20 MPa; across-layer compression and interlayer shear are reported without a ratio (no value is declared
+  for them, and no composite criterion is applied). At each joint's own 6000 RPM reference loads: CT4 across layer tension 16.1 of 20 MPa at stop wall (4722 RPM), CT1 in plane tension 28.8 of 40 MPa at tongue hole side (4999 RPM);
+  safety factor 2, nodal peaks, never limits. **By material axis CT4 is somewhat below CT1**, not level with it:
+  the roof edge of its stop pocket is pulled across the layers of the on-edge clevis.
+- **Each experiment with its own pin.** The largest step of each test with the pin it is run with, as share of the
+  declared value with the safety factor: çekme 40 N, basılı pim: 38 % (cheek_hole); stop 6 N, basılı pim: 48 % (tail_root); pim eksenine paralel 1 N, basılı pim: 56 % (stop_wall); çekme 80 N, metal pim: 66 % (stop_wall). The steel-pin runs no longer stand for printed-pin steps.
+  All 17 steps of the plan have a run of their own (the steps below the largest with the middle pin only); a step
+  without one would be listed as unsolved, which is not a prediction of damage. Along the pin the model's pin carries
+  no load (the tongue bears on the cheek faces and the stop), so that result does not depend on the pin.
+- **Protocol revision 2 of the same parts**: `reports/prototype_13in_20261118/CT4_clevis_specimen_p2/` (kit `61a0ec8c12e5`).
+  The issued `CT4_clevis_specimen/` (kit `b18c479d89c6`) is unchanged and its parts are valid: the printable files the code
+  writes today hold exactly what the issued ones hold, and the updated package carries the issued geometry files.
+  New: low load steps (toward the stop [0.25, 0.5, 1.0, 2.0, 4.0, 6.0] N, along the pin [0.1, 0.25, 0.5, 0.75, 1.0] N; the largest
+  steps did not grow), the fixture stated by visible faces in the hinge frame with the gravity direction, the
+  tongue's own weight as the baseline, loading and unloading readings, hypotheses with what rejects them. Slicing
+  is still pending (no slicer on this machine).
+- **Records are judged by force and by moment about the pin** for the stop and pin-axis tests (6 N at a 100 mm arm
+  passed silently before); a missing arm is flagged, a span-wise pull has no bending arm, and every out-of-protocol
+  observation stays in the table with its flag.
+- **Aerodynamic trade of the thickened zone** (strip-theory BEM on 2-D polars with local Reynolds and Mach numbers,
+  exploratory RPM and advance-ratio grid): where both blades are covered fail-closed (6 points at 6000 and 7000 RPM) thrust changes by -4.8 to -1.4 % and shaft power by +0.6 to +2.6 % at equal RPM and advance ratio; at equal thrust and forward speed shaft power is +3.7 to +4.2 %. Below that speed range a thick station has no complete
+  polar cell and no fail-closed number is given. "+68 %" in the earlier text is the section drag coefficient at one
+  point, and "about 20 %" is the profile-power term alone; neither is rotor power or a bound. Thinner knuckles, a
+  better aligned hinge plane or a longer chord recover about one to two percent of shaft power on the few common
+  points: no new revision is selected.
 
 ## Next full-size prototype: from the measurements to the print
 

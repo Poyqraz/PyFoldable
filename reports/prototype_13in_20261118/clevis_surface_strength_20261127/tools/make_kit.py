@@ -16,12 +16,12 @@ from pathlib import Path
 
 from pyfoldable.prototype import clevis, clevis_kit
 
+name = sys.argv[1]
+if name in ("CT1", "CT4"):                               # issued kits: their folders are archives
+    raise SystemExit(f"{name}'s package is issued and archived; it is not regenerated. A later protocol of CT4's parts is "
+                     "written by ct4_test_readiness_20261127/tools/make_package.py to its own folder.")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import study  # noqa: E402
-
-name = sys.argv[1]
-if name == "CT1":
-    raise SystemExit("CT1's package is archived; it is not regenerated.")
 root = Path.cwd()
 spec = study.spec_of(name)
 d = clevis.reference_design(root)

@@ -13,8 +13,10 @@ from pyfoldable.prototype import clevis, clevis_kit, design as pd, explore
 
 root = Path.cwd()
 spec = clevis.ClevisSpec()
-d = clevis.reference_design(root)
 folder = root / f"reports/prototype_13in_20261118/{spec.name}_clevis_specimen"
+if (folder / "SHA256SUMS").exists():                     # the kit is issued: its folder is an archive
+    raise SystemExit(f"{spec.name}'s package is issued and archived; it is not regenerated.")
+d = clevis.reference_design(root)
 # the contact solution of this joint, when there is one: its elastic stretch goes into the protocol
 fe_path, contact = Path(__file__).resolve().parents[1] / "fe" / "fe_results.json", None
 if fe_path.exists():

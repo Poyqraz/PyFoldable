@@ -148,8 +148,20 @@ def test_screening_rows_scale_with_speed_squared_and_cover_the_double_shear_path
     assert next(r for r in b if r["key"] == "bearing_tongue")["stress_mpa"] == pytest.approx(P / (s.pin_diameter_mm * s.tongue_mm))
 
 
+def _axis_along_the_bed_normal(sp, key, printed):
+    """The hinge axis of a specimen part that ends up along the bed normal, measured on the solids: the printed
+    part's height equals the part's extent along exactly one hinge axis."""
+    bb = (sp["meta"]["location"].inverse() * sp[key]).bounding_box()
+    close = [k for k, ext in enumerate((bb.size.X, bb.size.Y, bb.size.Z)) if abs(ext - printed.bounding_box().size.Z) < 1e-3]
+    assert len(close) == 1, close
+    return close[0]
+
+
 def test_specimen_prints_on_flat_faces_and_its_fixtures_stay_off_the_knuckle(specimen, spec):
     inner, outer = clevis.print_oriented(specimen)
+    axes = clevis.print_layer_axes(spec)                               # plates: clevis on edge (u), tongue flat (w)
+    assert (_axis_along_the_bed_normal(specimen, "inner", inner), _axis_along_the_bed_normal(specimen, "outer", outer)) == (
+        axes["clevis"]["axis"], axes["tongue"]["axis"]) == (0, 2)
     for part in (inner, outer):
         bb = part.bounding_box()
         assert bb.min.Z == pytest.approx(0.0, abs=1e-6) and bb.min.X == pytest.approx(0.0, abs=1e-6)
@@ -540,6 +552,52 @@ def test_hardware_can_change_between_trials_and_each_trial_is_judged_on_its_own(
         clevis_kit.classify(clevis_kit.parse(_record2(pred, []), pred), {**pred, "record_schema": "pyfoldable.prototype.clevis_trial/9"})
 
 
+def test_stop_and_pin_axis_trials_are_judged_by_their_moment_about_the_pin_not_by_force_alone():
+    """Reproduced on the issued CT4 numbers: 6 N toward the stop at a 100 mm arm (600 N.mm against a 242 N.mm budget) and
+    1 N along the pin at 100 mm (100 against 40 N.mm) carried no warning: only the force was checked."""
+    pred = _pred2()                                                    # CT1 numbers: tab lever 40.3 mm, stop to 6 N, pin axis to 2 N
+    tab = pred["geometry"]["tab_lever_mm"]
+    judge = lambda trials: clevis_kit.classify(clevis_kit.parse(_record2(pred, trials), pred), pred)   # noqa: E731
+    stop = lambda **kw: _trial(**{"test": "stop", "force": 6.0, "residual_mm": None, "stop_held": True, **kw})   # noqa: E731
+    axis = lambda force, **kw: _trial(test="pim ekseni", force=force, residual_mm=None, **kw)           # noqa: E731
+    out = judge([stop(lever_mm=tab), stop(lever_mm=tab + 0.1), stop(lever_mm=100.0), stop(), stop(lever_mm=10.0, force=7.0),
+                 axis(2.0, lever_mm=tab), axis(1.0, lever_mm=100.0), axis(1.0, lever_mm=20.0), axis(1.0)])
+    status = [r["Durum"] for r in out["trials"]]
+    assert status[0] == "uyarı yok"                                    # the protocol's own load at its own arm: exactly the budget
+    assert "moment sınırı" in status[1] and "moment sınırı" in status[2]                       # a longer arm, the same force
+    assert "kol yazılmadı" in status[3] and "moment sınırı" not in status[3]                  # unknown arm: said, not assumed away
+    assert "sınır 6 N aşıldı" in status[4] and "moment sınırı" not in status[4]               # over in force, under in moment
+    assert status[5] == "uyarı yok" and "moment sınırı" in status[6] and status[7] == "uyarı yok" and "kol yazılmadı" in status[8]
+    moments = [r["Moment [N·mm]"] for r in out["trials"]]
+    assert moments[0].startswith("241,8") and moments[2].startswith("600") and "varsayıldı" in moments[3] and moments[6].startswith("100")
+    warned = " ".join(out["warnings"])
+    assert "Deneme 3" in warned and "600" in warned and "241,8" in warned and "Deneme 7" in warned and "Deneme 4" in warned
+    assert len(out["trials"]) == 9 and not out["applied"]             # every observation is kept, with its flag
+    # a span-wise pull is collinear with the pin: its arm is not a bending arm, whatever the distance to the load point
+    pull = judge([_trial(pin="metal", force=80.0, lever_mm=100.0), _trial(pin="metal", force=80.0, off_axis_deg=5.0),
+                  _trial(pin="metal", force=80.0, off_axis_deg=0.0), stop(lever_mm=tab, off_axis_deg=20.0)])
+    assert pull["trials"][0]["Durum"] == "uyarı yok" and pull["trials"][0]["Moment [N·mm]"] == "—"
+    assert "hattı sapmış" in pull["trials"][1]["Durum"] and pull["trials"][2]["Durum"] == "uyarı yok"   # a stated misalignment: its side load
+    assert "yön" in pull["trials"][3]["Durum"]                         # a load direction away from the protocol's: not validated
+    # different hardware per trial, the same rule
+    mixed = judge([_trial(test="stop", pin="metal", force=6.0, residual_mm=None, stop_held=True, lever_mm=100.0),
+                   _trial(test="stop", pin=None, force=2.0, residual_mm=None, stop_held=True, lever_mm=tab)])
+    assert "moment sınırı" in mixed["trials"][0]["Durum"] and mixed["trials"][1]["Durum"] == "pim türü bilinmiyor"
+    # the loading and unloading readings of a trial are part of the record: kept, bounded, and counted
+    read = judge([axis(1.0, lever_mm=tab, readings=[[0.0, 0.0], [0.25, 0.9], [0.5, 1.5], [1.0, 2.4], [0.5, 1.6], [0.0, 0.1]])])
+    assert read["trials"][0]["Okuma sayısı"] == 6 and read["trials"][0]["Durum"] == "uyarı yok"
+    over = judge([axis(1.0, lever_mm=tab, readings=[[0.0, 0.0], [3.0, 5.0]])])                 # a reading above the stated largest force
+    assert "okumalarda" in over["trials"][0]["Durum"]
+    # ... and the trial is judged on that larger force (3 N against the 2 N step and its moment), shown as stated
+    assert "sınır 2 N aşıldı" in over["trials"][0]["Durum"] and "moment sınırı aşıldı" in over["trials"][0]["Durum"]
+    assert over["trials"][0]["Kuvvet [N]"] == "1 (okumalarda 3)" and over["trials"][0]["Moment [N·mm]"].startswith(f"{3.0 * tab:.1f}".replace(".", ","))
+    for bad in ([[0.0]], [[0.0, 0.0, 0.0]], [["a", 1.0]], [[-1.0, 0.0]], [[0.0, 0.0]] * 61, "0,0", [[float("nan"), 0.0]]):
+        with pytest.raises(fit.RecordError):
+            clevis_kit.parse(_record2(pred, [axis(1.0, readings=bad)]), pred)
+    with pytest.raises(fit.RecordError):
+        clevis_kit.parse(_record2(pred, [stop(off_axis_deg=120.0)]), pred)
+
+
 def test_malformed_load_trials_are_refused_and_the_old_fields_are_not_part_of_the_new_schema():
     pred = _pred2()
     for bad in ("tek satır", [_trial(test="burulma")], [_trial(pin="çelik")], [_trial(force=-1.0)], [_trial(force=None)],
@@ -740,66 +798,157 @@ def test_fe_screening_takes_the_highest_tensile_peak_of_the_reference_runs_where
     assert clevis_kit.fe_peak(nan["runs"]["pull230"])["s1_mpa"] == 43.0
 
 
-def test_fe_step_checks_cover_the_largest_protocol_steps_and_name_the_missing_ones():
-    large = {"solver_settings": {"analysis": "static, large displacement (NLGEOM,ON): the dead load moves with the tab hole"}}
-    base = dict(friction=0.2, material_model="isotropic", mesh={"h_contact_mm": 0.6}, tab={"along_load_mm": 0.3}, **large)
-    steel, pla = {"material": "steel", "diameter_mm": 5.0, "radial_clearance_mm": 0.1}, {"material": "pla", "diameter_mm": 4.8, "radial_clearance_mm": 0.2}
-    fe = {**FE_MAT, "geometry": {"pin_diameter_mm": 5.0, "printed_pin_diameters_mm": [4.7, 4.8, 4.9]}, "runs": {
-        "pull80": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 15.0}, pin=steel, **base),
-        "pull80_fine": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 17.0}, pin=steel, **{**base, "mesh": {"h_contact_mm": 0.4}}),
-        "pull80_fine_substeps": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 18.0}, pin=steel, **{**base, "mesh": {"h_contact_mm": 0.4}}),
-        # sensitivities with the same load: none of them may stand for the step, whatever its peak
-        "pull80_mu04": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 99.0}, pin=steel, **{**base, "friction": 0.4}),
-        "pull80_zero": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 1.0}, pin={**steel, "diameter_mm": 5.2, "radial_clearance_mm": 0.0},
-                               **{**base, "mesh": {"h_contact_mm": 0.2}}),
-        "pull80_ortho": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 1.0}, pin=steel, **{**base, "material_model": "orthotropic", "mesh": {"h_contact_mm": 0.2}}),
-        "pull80_smalldisp": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 1.0}, pin=steel, **{**base, "mesh": {"h_contact_mm": 0.2},
-                                    "solver_settings": {"analysis": "static, small displacement (NLGEOM,OFF)"}}),
-        "pull80_untagged": _fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 1.0}, pin=steel, mesh={"h_contact_mm": 0.2}, **large),   # no friction, no material
-        "pull80_short": _fe_run([0.0, 80.0], {"cheek_hole_pos": 1.0}, pin=steel, **{**base, "mesh": {"h_contact_mm": 0.2}}),
-        "pull80_legacy": {**_fe_run([0.0, 80.0, 0.0], {"cheek_hole_pos": 1.0}, pin=steel, **{**base, "mesh": {"h_contact_mm": 0.2}}),
-                          "load": {"force_n": [0.0, 80.0, 0.0], "bc": "legacy"}},
-        "pla_pull40": _fe_run([0.0, 40.0, 0.0], {"tongue_hole_side": 5.0}, pin=pla, **base),
-        "pla_pull40_other_pin": _fe_run([0.0, 40.0, 0.0], {"tongue_hole_side": 1.0}, pin={**pla, "diameter_mm": 4.5}, **{**base, "mesh": {"h_contact_mm": 0.2}}),
-        "stop242": _fe_run([6.005, 0.0, 0.0], {"tail_root": 12.0}, pin=steel, **base),
-        "flap1": _fe_run([0.0, 0.0, 1.0], {"cheek_root_pos": 11.0}, pin=steel, **base),
-        "flap2": _fe_run([0.0, 0.0, 2.0], {"cheek_root_pos": 30.0}, pin=steel, **{**base, "converged": False})}}
-    checks = {c["step"]: c for c in clevis_kit.fe_step_checks(fe, tab_lever_mm=40.3, flap_n=2.0)}
-    pull = checks["çekme 80 N, metal pim"]
-    assert (pull["run"], pull["s1_mpa"], pull["zone"]) == ("pull80_fine_substeps", 18.0, "cheek_hole")   # finest base mesh, its higher peak
-    # two printed pins on offer: a finer mesh of one does not hide the higher peak of the other
-    fe["runs"]["pla_pull40_d47"] = _fe_run([0.0, 40.0, 0.0], {"tongue_hole_side": 7.0}, pin={**pla, "diameter_mm": 4.7}, **base)
-    fe["runs"]["pla_pull40_fine"] = _fe_run([0.0, 40.0, 0.0], {"tongue_hole_side": 3.0}, pin=pla, **{**base, "mesh": {"h_contact_mm": 0.3}})
-    both = clevis_kit.fe_step_checks(fe, 40.3, flap_n=2.0)[1]
-    assert (both["run"], both["s1_mpa"]) == ("pla_pull40_d47", 7.0)
-    del fe["runs"]["pla_pull40_d47"], fe["runs"]["pla_pull40_fine"]
-    assert pull["utilisation_with_safety_factor"] == pytest.approx(2.0 * 18.0 / 40.0)
-    assert checks["çekme 40 N, basılı pim"]["run"] == "pla_pull40" and checks["stop 6 N"]["s1_mpa"] == 12.0
-    flap = checks["pim eksenine paralel 2 N"]                                                                   # failed: named, no number
-    assert flap["run"] is None and flap["utilisation_with_safety_factor"] is None
-    assert clevis_kit.fe_step_checks(None, 40.3, flap_n=2.0) == [] and clevis_kit.fe_step_checks({**fe, "materials": {}}, 40.3, flap_n=2.0) == []
+FE_MAT2 = {"materials": {"exploratory_allowables": {"in_plane_mpa": 40.0, "interlayer_mpa": 20.0}}}
+LARGE = {"solver_settings": {"analysis": "static, large displacement (NLGEOM,ON): the dead load moves with the tab hole"}}
+STEEL5, PLA48 = {"material": "steel", "diameter_mm": 5.0, "radial_clearance_mm": 0.1}, {"material": "pla", "diameter_mm": 4.8, "radial_clearance_mm": 0.2}
+FE_GEO = {"print": {"clevis": {"axis": 0}, "tongue": {"axis": 0}, "pin": {"axis": 2}}}        # the file's print frames (CT4)
+FLAT_TONGUE = {"clevis": 0, "tongue": 2, "pin": 2}                                           # CT1's axes: wrong for this file
+
+
+def _fe_run2(force, zones, pin=STEEL5, pin_zone=(0.0, 0.0), tab=0.3, **over):
+    """A run of the second contact model. ``zones``: {zone: (in-plane tension, across-layer tension, across-layer
+    compression, shear on the layer plane)}; ``pin_zone``: (across-layer tension, shear) in the pin."""
+    def entry(v):
+        return {"s1": [max(v[0], v[1]), 1.0, 2.0, 3.0], "s_in_plane_max": [v[0], 1.0, 2.0, 3.0], "s_across_layers_max": [v[1], 4.0, 5.0, 6.0],
+                "s_across_layers_min": [v[2], 0.0, 0.0, 0.0], "tau_interlayer_max": [v[3], 7.0, 8.0, 9.0]}
+    stress = {z: entry(v) for z, v in zones.items()}
+    stress["pin"] = {"s_across_layers_max": [pin_zone[0], 0.0, 0.0, 1.0], "tau_interlayer_max": [pin_zone[1], 0.0, 0.0, 1.0]}
+    return {"converged": True, "equilibrium": {"residual_force_ratio": 1e-6, "residual_moment_ratio": 1e-5}, "load": {"force_n": force, "bc": "pilot"},
+            "stress": stress, "pin": pin, "layer_axis": {"clevis": 0, "tongue": 0, "pin": 2}, "friction": 0.2, "material_model": "isotropic",
+            "mesh": {"h_contact_mm": 0.6}, "tab": {"along_load_mm": tab}, **LARGE, **over}
+
+
+def test_fe_demands_are_judged_in_the_material_axes_and_only_against_the_values_the_file_declares():
+    """One comparison of a principal peak with the 40 MPa in-plane value missed that 16 MPa of tension across the layers
+    is a larger share of the 20 MPa declared for that direction."""
+    allow = (40.0, 20.0)
+    run = _fe_run2([0.0, 207.0, 0.0], {"cheek_hole_pos": (28.0, 16.1, -31.0, 9.0), "cheek_hole_neg": (24.0, 12.0, -35.0, 11.0),
+                                       "tongue_hole_side": (27.0, 3.0, -8.0, 4.0)})
+    d = clevis_kit.fe_demands(run, allow)
+    assert (d["in_plane_tension"]["mpa"], d["across_layer_tension"]["mpa"], d["across_layer_compression"]["mpa"], d["interlayer_shear"]["mpa"]) == (
+        28.0, 16.1, -35.0, 11.0)
+    g = d["governing"]
+    assert (g["criterion"], g["zone"], g["allowable_mpa"], g["at_mm"]) == ("across_layer_tension", "cheek_hole", 20.0, [4.0, 5.0, 6.0])
+    assert g["ratio_to_allowable"] == pytest.approx(16.1 / 20.0) and "governing" in d and "pin_across_layer_tension" not in d   # metal pin
+    # an upright printed pin is pulled across its layers by bending: it is judged too, and can govern
+    printed = clevis_kit.fe_demands(_fe_run2([0.0, 40.0, 0.0], {"cheek_hole_pos": (6.0, 3.0, -5.0, 2.0)}, pin=PLA48, pin_zone=(18.0, 6.0)), allow)
+    assert printed["governing"]["criterion"] == "pin_across_layer_tension" and printed["governing"]["ratio_to_allowable"] == pytest.approx(0.9)
+    assert printed["pin_interlayer_shear"]["mpa"] == 6.0
+    # no layer axes (the first contact model), a missing stress entry or a NaN: not judged, never guessed
+    assert clevis_kit.fe_demands({k: v for k, v in run.items() if k != "layer_axis"}, allow) is None
+    broken = _fe_run2([0.0, 207.0, 0.0], {"cheek_hole_pos": (28.0, 16.1, -31.0, 9.0)})
+    del broken["stress"]["cheek_hole_pos"]["tau_interlayer_max"]
+    assert clevis_kit.fe_demands(broken, allow) is None and clevis_kit.fe_demands(None, allow) is None
+    nan = _fe_run2([0.0, 40.0, 0.0], {"cheek_hole_pos": (6.0, 3.0, -5.0, 2.0)}, pin=PLA48, pin_zone=(float("nan"), 6.0))
+    assert clevis_kit.fe_demands(nan, allow) is None
+    # screening at the reference loads: the governing ratio, with the speed squared
+    fe = {**FE_MAT2, "geometry": FE_GEO, "derived": {"reference": {"pin_force_n": 207.0, "pull_ref": "pull207"}},
+          "runs": {"pull207": run, "combined_ref": _fe_run2([8.0, 207.0, 3.0], {"tail_root": (30.0, 2.0, -4.0, 5.0)})}}
+    s = clevis_kit.fe_directional_screening(fe)
+    assert s["runs_used"] == ["pull207", "combined_ref"] and s["runs_missing"] == []
+    alone = clevis_kit.fe_directional_screening({**fe, "runs": {"pull207": run}})                       # the pull alone: said, not hidden
+    assert alone["runs_used"] == ["pull207"] and alone["runs_missing"] == ["combined_ref"]
+    # a run solved with other layer axes than its file states (the original defect) is not judged, nor is a file without frames
+    assert clevis_kit.fe_directional_screening({**fe, "runs": {"pull207": {**run, "layer_axis": FLAT_TONGUE}}}) is None
+    assert clevis_kit.fe_directional_screening({k: v for k, v in fe.items() if k != "geometry"}) is None
+    assert clevis_kit.fe_directional_screening({**fe, "runs": {"pull207": {**run, "friction": 0.4}}}) is None      # a sensitivity run is no reference
+    assert clevis_kit.fe_run_demands(fe, "pull207")["governing"]["zone"] == "cheek_hole" and clevis_kit.fe_run_demands(fe, "none") is None
+    assert clevis_kit.fe_run_demands({**fe, "runs": {"pull207": {**run, "layer_axis": FLAT_TONGUE}}}, "pull207") is None
+    assert (s["run"], s["criterion"], s["zone"], s["demand_mpa"], s["allowable_mpa"]) == ("pull207", "across_layer_tension", "cheek_hole", 16.1, 20.0)
+    assert s["rpm_screening"] == pytest.approx(6000.0 * math.sqrt(1.0 / (2.0 * 16.1 / 20.0))) and s["demands"]["interlayer_shear"]["mpa"] == 11.0
+    fe["runs"]["combined_ref"]["stress"]["tail_root"]["s_in_plane_max"][0] = 36.0                       # 0.9 > 0.805: the combined case governs
+    assert clevis_kit.fe_directional_screening(fe)["criterion"] == "in_plane_tension"
+    assert clevis_kit.fe_directional_screening({**fe, "materials": {"exploratory_allowables": {"in_plane_mpa": 40.0}}}) is None   # one value only
+    old = {**fe, "runs": {"pull207": {k: v for k, v in run.items() if k != "layer_axis"}}}
+    assert clevis_kit.fe_directional_screening(old) is None and clevis_kit.fe_directional_screening(None) is None
+
+
+def test_fe_step_checks_use_the_pin_each_test_uses_and_name_the_unsolved_ones():
+    """The stop and pin-axis steps of a printed-pin protocol were checked with steel-pin runs, and the 2.53 mm quoted
+    for 1 N along the pin was the steel-pin value. A step is solved only with its own hardware."""
+    z = {"cheek_hole_pos": (15.0, 3.0, -9.0, 2.0)}
+    pla47, pla49 = {**PLA48, "diameter_mm": 4.7, "radial_clearance_mm": 0.25}, {**PLA48, "diameter_mm": 4.9, "radial_clearance_mm": 0.15}
+    fe = {**FE_MAT2, "geometry": {**FE_GEO, "pin_diameter_mm": 5.0, "printed_pin_diameters_mm": [4.7, 4.8, 4.9]}, "runs": {
+        # the right pin and load, solved with the flat tongue's axes: it does not stand for the step
+        "pla480_flap1_flat_axes": _fe_run2([0.0, 0.0, 1.0], z, pin=PLA48, pin_zone=(1.0, 1.0), layer_axis=FLAT_TONGUE),
+        # printed-pin pull: all three pins; the loosest carries the highest ratio; a finer mesh of one pin does not hide it
+        "pla480_pull40": _fe_run2([0.0, 40.0, 0.0], {"cheek_hole_pos": (6.0, 3.0, -5.0, 2.0)}, pin=PLA48, pin_zone=(5.0, 2.0), tab=0.45),
+        "pla480_pull40_fine": _fe_run2([0.0, 40.0, 0.0], {"cheek_hole_pos": (5.0, 3.0, -5.0, 2.0)}, pin=PLA48, pin_zone=(4.0, 2.0), tab=0.46,
+                                       mesh={"h_contact_mm": 0.4}),
+        "pla470_pull40": _fe_run2([0.0, 40.0, 0.0], {"cheek_hole_pos": (7.0, 9.0, -5.0, 2.0)}, pin=pla47, pin_zone=(6.0, 2.0), tab=0.55),
+        "pla490_pull40": _fe_run2([0.0, 40.0, 0.0], {"cheek_hole_pos": (5.0, 2.0, -5.0, 2.0)}, pin=pla49, pin_zone=(4.0, 2.0), tab=0.35),
+        # stop: one printed pin only; the steel run with the same load must not stand in for the others
+        "pla480_stop242": _fe_run2([6.005, 0.0, 0.0], {"tail_root": (12.0, 1.0, -2.0, 3.0)}, pin=PLA48, pin_zone=(8.0, 3.0), tab=0.9),
+        "stop242": _fe_run2([6.005, 0.0, 0.0], {"tail_root": (1.0, 1.0, -2.0, 3.0)}, tab=0.8),
+        # along the pin: only the steel pin was solved: the printed-pin step is unsolved, whatever the steel run says
+        "flap1": _fe_run2([0.0, 0.0, 1.0], {"cheek_root_pos": (11.0, 2.0, -3.0, 1.0)}, tab=2.53),
+        # metal-pin pull, and runs that are not the base model
+        "pull80": _fe_run2([0.0, 80.0, 0.0], z, tab=0.285),
+        "pull80_mu04": _fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}, friction=0.4),
+        "pull80_zero": _fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}, pin={**STEEL5, "diameter_mm": 5.2, "radial_clearance_mm": 0.0}),
+        "pull80_ortho": _fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}, material_model="orthotropic"),
+        "pull80_smalldisp": _fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)},
+                                     solver_settings={"analysis": "static, small displacement (NLGEOM,OFF)"}),
+        "pull80_short": _fe_run2([0.0, 80.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}),
+        "pull80_legacy": {**_fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}), "load": {"force_n": [0.0, 80.0, 0.0], "bc": "legacy"}},
+        "pull80_first_model": {k: v for k, v in _fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}).items() if k != "layer_axis"},
+        "pull80_failed": _fe_run2([0.0, 80.0, 0.0], {"cheek_hole_pos": (39.0, 19.0, -9.0, 2.0)}, converged=False)}}
+    checks = {c["step"]: c for c in clevis_kit.fe_step_checks(fe, tab_lever_mm=40.3, flap_n=1.0)}
+    assert list(checks) == ["çekme 40 N, basılı pim", "stop 6 N, basılı pim", "pim eksenine paralel 1 N, basılı pim", "çekme 80 N, metal pim"]
+    pull = checks["çekme 40 N, basılı pim"]
+    assert (pull["run"], pull["pin_type"], pull["pins_solved_mm"], pull["pins_missing_mm"]) == ("pla470_pull40", "basılı", [4.7, 4.8, 4.9], [])
+    assert (pull["criterion"], pull["demand_mpa"], pull["allowable_mpa"]) == ("across_layer_tension", 9.0, 20.0)
+    assert pull["utilisation_with_safety_factor"] == pytest.approx(2.0 * 9.0 / 20.0)
+    assert pull["tab_along_load_mm"] == {"4.7": 0.55, "4.8": 0.46, "4.9": 0.35} and pull["displacement_range_mm"] == [0.35, 0.55]   # the fit moves the reading
+    assert pull["pin_across_layer_tension_mpa"] == 6.0 and pull["interlayer_shear_mpa"] == 2.0 and pull["across_layer_compression_mpa"] == -5.0
+    stop = checks["stop 6 N, basılı pim"]
+    assert (stop["run"], stop["pins_solved_mm"], stop["pins_missing_mm"], stop["zone"]) == ("pla480_stop242", [4.8], [4.7, 4.9], "pin")
+    assert stop["criterion"] == "pin_across_layer_tension" and stop["demand_mpa"] == 8.0 and stop["displacement_range_mm"] == [0.9, 0.9]
+    assert stop["in_plane_tension_mpa"] == 12.0                       # the body's own demand stays on the row (8 / 20 of the pin governs 12 / 40)
+    axis = checks["pim eksenine paralel 1 N, basılı pim"]
+    assert axis["run"] is None and axis["utilisation_with_safety_factor"] is None and axis["pins_missing_mm"] == [4.7, 4.8, 4.9]
+    metal = checks["çekme 80 N, metal pim"]
+    assert (metal["run"], metal["pin_type"], metal["demand_mpa"], metal["criterion"]) == ("pull80", "metal", 15.0, "in_plane_tension")
+    assert clevis_kit.fe_step_checks(None, 40.3, flap_n=1.0) == [] and clevis_kit.fe_step_checks({**fe, "materials": {}}, 40.3, flap_n=1.0) == []
     with pytest.raises(TypeError):                                                                              # the kit's own step must be given
         clevis_kit.fe_step_checks(fe, 40.3)
-    one = clevis_kit.fe_step_checks(fe, 40.3, flap_n=1.0)[-1]                                                   # a kit whose largest step is 1 N
-    assert (one["step"], one["run"], one["s1_mpa"]) == ("pim eksenine paralel 1 N", "flap1", 11.0)
     # a step the contact solution does not carry stops the package; an unsolved step does not (it is shown as unsolved)
     assert clevis_kit.fe_refusals({"checks": list(checks.values())}) == [] and clevis_kit.fe_refusals(None) == []
     over = {**pull, "utilisation_with_safety_factor": 1.01}
-    assert clevis_kit.fe_refusals({"checks": [over, flap]}) == [over]
+    assert clevis_kit.fe_refusals({"checks": [over, axis]}) == [over]
     assert clevis_kit.fe_refusals({"checks": [{**pull, "utilisation_with_safety_factor": float("nan")}]})        # not a number: refused
-    # what a package takes from a file: only its own joint's, the displacements from the very runs behind the checks
+    # what a package takes from a file: only its own joint's, each displacement from the very runs behind its check
     fe["geometry"]["kit_sha256"] = "a" * 64
     assert clevis_kit.contact_summary(fe, "b" * 64, 40.3, 2.0, 1.0, "src") is None
     cs = clevis_kit.contact_summary(fe, "a" * 64, 40.3, 2.0, 1.0, "src")
-    assert cs["joint_sha256"] == "a" * 64 and cs["force_n"] == 80.0 and cs["tab_displacement_mm"] == 0.3 and cs["flap"]["force_n"] == 1.0
-    assert [c["run"] for c in cs["checks"]] == ["pull80_fine_substeps", "pla_pull40", "stop242", "flap1"]
+    assert cs["joint_sha256"] == "a" * 64 and cs["force_n"] == 80.0 and cs["tab_displacement_mm"] == 0.285
+    assert "flap" not in cs                                                                                     # no printed-pin run: no value, not the steel one
+    fe["runs"]["pla480_flap1"] = _fe_run2([0.0, 0.0, 1.0], {"cheek_root_pos": (11.0, 2.0, -3.0, 1.0)}, pin=PLA48, pin_zone=(1.0, 0.5), tab=2.9)
+    cs = clevis_kit.contact_summary(fe, "a" * 64, 40.3, 2.0, 1.0, "src")
+    assert cs["flap"]["deflection_mm"] == [2.9, 2.9] and cs["flap"]["pin_type"] == "basılı" and cs["flap"]["pins_missing_mm"] == [4.7, 4.9]
     assert clevis_kit.contact_faults(cs, "a" * 64) == [] and clevis_kit.contact_faults(None, "a" * 64) == []
     assert "kimliğine ait değil" in clevis_kit.contact_faults(cs, "b" * 64)[0]                                  # another joint's solution
     assert "kimliğine ait değil" in clevis_kit.contact_faults({"checks": []}, "a" * 64)[0]                      # or one that names none
     refused = clevis_kit.contact_faults({**cs, "checks": [over]}, "a" * 64)
-    assert len(refused) == 1 and "çekme 80 N, metal pim" in refused[0] and "üstünde" in refused[0]
-    two_n = clevis_kit.contact_summary(fe, "a" * 64, 40.3, 2.0, 2.0, "src")                                     # an unsolved largest step: no value
-    assert "flap" not in two_n and two_n["checks"][-1]["run"] is None
+    assert len(refused) == 1 and "çekme 40 N, basılı pim" in refused[0] and "üstünde" in refused[0]
+
+
+def test_print_layer_axes_follow_the_print_transform_of_each_part(spec):
+    """The contact model's layer axes were a constant written for CT1's flat tongue; CT4's tongue prints on its edge."""
+    plates = clevis.print_layer_axes(spec)
+    assert (plates["clevis"]["axis"], plates["tongue"]["axis"], plates["pin"]["axis"]) == (0, 2, 2)      # CT1: clevis on its edge, tongue flat
+    assert plates["clevis"]["bed_normal_hinge"] == [1.0, 0.0, 0.0] and plates["tongue"]["bed_normal_hinge"] == [0.0, 0.0, 1.0]
+    blended = clevis.print_layer_axes(clevis.with_spec(spec, name="B", **B))
+    assert (blended["clevis"]["axis"], blended["tongue"]["axis"], blended["pin"]["axis"]) == (0, 0, 2)   # both bodies on the edge flat
+    assert blended["tongue"]["bed_normal_hinge"] == [1.0, 0.0, 0.0] and blended["tongue"]["turn_about_v_deg"] == -90.0
+    back = clevis.print_layer_axes(clevis.with_spec(spec, name="Bb", **{**B, "fold": -1, "pin_x_mm": 3.0}))   # the other edge down
+    assert back["clevis"]["bed_normal_hinge"] == [-1.0, 0.0, 0.0] and back["clevis"]["axis"] == 0
+    # the stated normal is the hinge-frame vector that the print rotation turns into the bed normal (+z)
+    for axes in (plates, blended, back):
+        for part in axes.values():
+            th = math.radians(part["turn_about_v_deg"])
+            x, _, z = part["bed_normal_hinge"]
+            assert (x * math.cos(th) + z * math.sin(th), -x * math.sin(th) + z * math.cos(th)) == pytest.approx((0.0, 1.0), abs=1e-12)
 
 
 def test_play_is_bounded_over_the_whole_tongue_because_folding_brings_all_of_it_under_the_cheeks(spec):
@@ -842,14 +991,18 @@ def _fe(name):
     return json.loads((STUDY2 / f"fe_{name.lower()}" / "fe_cases.json").read_text(encoding="utf-8"))
 
 
-def test_selected_package_matches_the_code_and_separates_printed_and_metal_pin_trials(ref):
+def test_issued_selected_package_is_a_frozen_archive_at_protocol_1_and_separates_printed_and_metal_pin_trials(ref):
+    """The kit as first issued. It is not regenerated: its contact-solution block is the first model's (principal
+    stress; steel-pin runs behind the stop and pin-axis steps) and stays as issued. The updated package of the same
+    parts is checked against the code below."""
     for line in (KIT2 / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         h, name = line.split("  ", 1)
         assert hashlib.sha256((KIT2 / name).read_bytes()).hexdigest() == h, name
     s = _sel(ref)
     p = json.loads((KIT2 / "predictions.json").read_text(encoding="utf-8"))
     assert s.skin == "blended" and s.name == SEL != "CT1" and s.pin_diameter_mm == 5.0
-    assert p["kit_design_sha256"] == clevis_kit.kit_identity(ref, s) and p["joint_sha256"] == clevis.identity(ref, s)
+    assert p["kit_design_sha256"] == clevis_kit.kit_identity(ref, s, 1) and p["joint_sha256"] == clevis.identity(ref, s)
+    assert p["kit_design_sha256"].startswith("b18c479d89c6") and "protocol_revision" not in p
     assert p["record_schema"] == clevis_kit.SCHEMA and p["pin_diameters_mm"] == [4.7, 4.8, 4.9] == list(clevis_kit.printed_pins(s))
     assert p["physical_qualification"] is False and p["operating_envelope"] is None and p["rpm_limit"] is None
     assert clevis_kit.sweep_faults(p["fold"]) == [] and p["fold"]["open_overlap_mm3"] == 0.0             # clean over its free range
@@ -857,14 +1010,11 @@ def test_selected_package_matches_the_code_and_separates_printed_and_metal_pin_t
     tp = p["test_plan"]
     assert all(c["utilisation_with_safety_factor"] <= 1.0 for c in tp["checks"]) and tp["largest_tension_over_reference"] < 1.0
     assert p["reference_case"]["seated"] and p["reference_case"]["seating_moment_nmm"] / p["reference_case"]["pin_force_n"] > 1.2
-    # the joint's own contact solutions stand behind every largest step, and none of them refuses it
-    checks = p["contact_solution"]["checks"]
-    assert len(checks) == 4 and all(c["run"] for c in checks) and clevis_kit.fe_refusals(p["contact_solution"]) == []
-    assert checks == clevis_kit.fe_step_checks(_fe(SEL), p["geometry"]["tab_lever_mm"], tp["safety_factor"], flap_n=tp["flap_steps_n"][-1])
-    # the largest load along the pin is the one this kit's contact solution carries; the plates kit keeps its own steps
-    assert tp["flap_steps_n"] == list(clevis_kit.flap_steps(s)) == [0.25, 0.5, 1.0] and clevis_kit.flap_steps(clevis.ClevisSpec()) == (0.5, 1.0, 2.0)
-    over_2n = clevis_kit.fe_step_checks(_fe(SEL), p["geometry"]["tab_lever_mm"], tp["safety_factor"], flap_n=2.0)[-1]   # the plates' 2 N step
-    assert over_2n["run"] is None or over_2n["utilisation_with_safety_factor"] > 1.0
+    checks = p["contact_solution"]["checks"]                 # as issued: principal peaks of the first model, none refused
+    assert len(checks) == 4 and all(c["run"] and "s1_mpa" in c for c in checks) and clevis_kit.fe_refusals(p["contact_solution"]) == []
+    # protocol 1 of this kit and the plates kit keep the steps they were issued with
+    assert tp["flap_steps_n"] == list(clevis_kit.flap_steps(s, 1)) == [0.25, 0.5, 1.0] and clevis_kit.flap_steps(clevis.ClevisSpec()) == (0.5, 1.0, 2.0)
+    assert tp["stop_steps_n"] == list(clevis_kit.stop_steps(s, 1)) == [1.0, 2.0, 4.0, 6.0]
     tpl = json.loads((KIT2 / "deneme_kaydi.json").read_text(encoding="utf-8"))
     assert tpl["schema"] == clevis_kit.SCHEMA and tpl["load_trials"] == [] and "tension_max_n" not in tpl
     # the committed kit's own record: a printed-pin pull above its step is flagged, the same pull with the metal pin is not
@@ -933,6 +1083,9 @@ def test_blended_specimen_keeps_the_outer_root_whole_and_both_parts_stand_on_the
     b = clevis.with_spec(spec, name="B", **B)
     sp = clevis.specimen(ref, b)
     inner, outer = clevis.print_oriented(sp)
+    axes = clevis.print_layer_axes(b)                                  # blended: both parts on edge, layers stack along the chord
+    assert (_axis_along_the_bed_normal(sp, "inner", inner), _axis_along_the_bed_normal(sp, "outer", outer)) == (
+        axes["clevis"]["axis"], axes["tongue"]["axis"]) == (0, 0)
     for part in (inner, outer):
         bb = part.bounding_box()
         assert bb.min.Z == pytest.approx(0.0, abs=1e-6) and bb.size.X < b.thickness_mm + 2.5     # standing on the edge flat
@@ -941,3 +1094,209 @@ def test_blended_specimen_keeps_the_outer_root_whole_and_both_parts_stand_on_the
     hinge = sp["meta"]["location"].inverse() * sp["outer"]
     assert hinge.bounding_box().min.Z < -0.5 * b.tongue_mm - 0.5
     assert sp["meta"]["tab_lever_mm"] > b.wall_radius_mm + 10.0
+
+
+# ------------------------------------------------------------------------------- protocol revision 2 of the same parts
+def test_protocol_revision_2_is_another_identity_of_the_same_parts_and_adds_low_steps(ref):
+    s, plates = _sel(ref), clevis.ClevisSpec()
+    issued = json.loads((KIT2 / "predictions.json").read_text(encoding="utf-8"))["kit_design_sha256"]
+    # unnamed, a kit is the one first issued: code written for the issued kit keeps producing it
+    assert clevis_kit.kit_identity(ref, s) == clevis_kit.kit_identity(ref, s, 1) == issued != clevis_kit.kit_identity(ref, s, 2)
+    assert clevis_kit.kit_identity(ref, plates) == clevis_kit.kit_identity(ref, plates, 2)        # a plates kit was only issued at 1
+    assert clevis_kit.protocol_of(plates, 2) == 1 and clevis_kit.protocol_of(s) == 1 and clevis_kit.protocol_of(s, 2) == 2 == clevis_kit.PROTOCOL
+    with pytest.raises(ValueError):
+        clevis_kit.protocol_of(s, 3)
+    assert clevis_kit.load_plan(s) == clevis_kit.load_plan(s, 1) != clevis_kit.load_plan(s, 2)
+    plan = clevis_kit.load_plan(s, 2)
+    assert plan["flap_steps_n"] == [0.1, 0.25, 0.5, 0.75, 1.0] and plan["stop_steps_n"] == [0.25, 0.5, 1.0, 2.0, 4.0, 6.0]
+    assert plan["tension_steps_n"] == [20.0, 40.0] and plan["tension_steps_metal_pin_n"] == [60.0, 80.0]
+    # low steps were added; the largest step of each test did not grow
+    assert max(plan["flap_steps_n"]) == max(clevis_kit.flap_steps(s, 1)) and max(plan["stop_steps_n"]) == max(clevis_kit.stop_steps(s, 1))
+
+
+def test_a_later_protocol_is_refused_when_a_printable_file_differs_from_the_issued_kit(tmp_path):
+    new, old = tmp_path / "new", tmp_path / "old"
+    for base in (new, old):
+        for sub in ("3mf", "stl", "step"):
+            (base / sub).mkdir(parents=True)
+        (base / "stl/a.stl").write_bytes(b"solid")
+        (base / "step/a.step").write_bytes(b"exported at " + base.name.encode())
+    names = ["stl/a.stl", "step/a.step"]
+    assert clevis_kit.geometry_changes(new, old, names) == []          # a STEP header carries its export time: not compared
+    (new / "stl/a.stl").write_bytes(b"solid.")
+    assert clevis_kit.geometry_changes(new, old, names) == ["stl/a.stl"]
+    (old / "step/a.step").unlink()
+    assert clevis_kit.geometry_changes(new, old, names) == names       # a file the issued kit does not have
+    assert clevis_kit.geometry_changes(new, old, ["stl/gone.stl"]) == ["stl/gone.stl"]     # nor one that neither side has
+    (old / "stl/only_issued.stl").write_bytes(b"solid")
+    assert clevis_kit.geometry_changes(new, old, ["stl/only_issued.stl"]) == ["stl/only_issued.stl"]   # issued, no longer written
+    # a 3MF plate is compared by content: the exporter stamps random object UUIDs and the archive carries timestamps
+    import zipfile
+
+    def plate(path, uuid, vertex, when):
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr(zipfile.ZipInfo("3D/3dmodel.model", date_time=when),
+                       f'<object name="dil" id="1" p:UUID="{uuid}"><vertex x="{vertex}" y="0" z="0"/></object>')
+            z.writestr(zipfile.ZipInfo("_rels/.rels", date_time=when), "<rels/>")
+    plate(old / "3mf/b.3mf", "b32259b1-e7b0-4cf8-acc7-f957e194c6ff", "1.5", (2026, 11, 27, 19, 0, 18))
+    plate(new / "3mf/b.3mf", "b57efb16-7bdd-412f-c7ad-e7434100f9c9", "1.5", (2026, 11, 27, 23, 8, 36))
+    assert (old / "3mf/b.3mf").read_bytes() != (new / "3mf/b.3mf").read_bytes() and clevis_kit.geometry_changes(new, old, ["3mf/b.3mf"]) == []
+    plate(new / "3mf/b.3mf", "b57efb16-7bdd-412f-c7ad-e7434100f9c9", "1.6", (2026, 11, 27, 23, 8, 36))     # one vertex moved by 0.1 mm
+    assert clevis_kit.geometry_changes(new, old, ["3mf/b.3mf"]) == ["3mf/b.3mf"]
+    (new / "3mf/b.3mf").write_bytes(b"not an archive")
+    assert clevis_kit.geometry_changes(new, old, ["3mf/b.3mf"]) == ["3mf/b.3mf"]                             # unreadable: not the same
+
+
+def test_fe_load_steps_list_every_step_of_the_plan_with_its_own_pin_and_keep_unsolved_steps_unsolved():
+    plan = {"tension_steps_n": [20.0, 40.0], "tension_steps_metal_pin_n": [60.0, 80.0], "stop_steps_n": [1.0, 6.0], "flap_steps_n": [0.25, 1.0]}
+    z = {"cheek_hole_pos": (6.0, 3.0, -5.0, 2.0)}
+
+    def closed(*names):
+        return {**{n: {"status_elements": {"sticking": 3, "sliding": 1}} for n in names}, "edge": {"status_elements": {"sticking": 0, "sliding": 0, "open_near": 9}}}
+
+    def axial(f):
+        return {"residual_force_ratio": 1e-6, "residual_moment_ratio": 1e-5, "reactions": {"pin_axial_restraint": {"force_n": [0.0, 0.1, f]}}}
+    fe = {**FE_MAT2, "geometry": {**FE_GEO, "pin_diameter_mm": 5.0, "printed_pin_diameters_mm": [4.8]}, "runs": {
+        # 1.5 % off the 1 N step: not that step (the tolerance is 1 % of the load, not a fixed 0.02 N)
+        "pla480_stop_1p015": _fe_run2([1.015, 0.0, 0.0], z, pin=PLA48, pin_zone=(1.0, 0.5), tab=0.5),
+        "pla480_pull40": _fe_run2([0.0, 40.0, 0.0], z, pin=PLA48, pin_zone=(5.0, 2.0), tab=0.45, contacts=closed("pin_tongue", "pin_cheek_pos"),
+                                  equilibrium=axial(-0.7)),
+        "pla480_flap0p25": _fe_run2([0.0, 0.0, 0.25], z, pin=PLA48, pin_zone=(1.0, 0.5), tab=0.60, contacts=closed("pin_tongue")),
+        "pla480_flap1": _fe_run2([0.0, 0.0, 1.0], z, pin=PLA48, pin_zone=(3.0, 1.0), tab=1.50, contacts=closed("pin_tongue", "face_pos"),
+                                 equilibrium=axial(1.9)),
+        "pla480_stop242": _fe_run2([6.005, 0.0, 0.0], {"tail_root": (12.0, 1.0, -2.0, 3.0)}, pin=PLA48, pin_zone=(2.0, 1.0), tab=0.9),
+        "flap1": _fe_run2([0.0, 0.0, 1.0], z, tab=2.53), "pull80": _fe_run2([0.0, 80.0, 0.0], z, tab=0.285),
+        # a sensitivity run (friction 0.4) at the printed pin's diameter is not the base model: it is not paired with the printed run
+        "steel480_flap1_mu04": _fe_run2([0.0, 0.0, 1.0], z, pin={**STEEL5, "diameter_mm": 4.8}, tab=9.9, friction=0.4),
+        # a steel pin at the printed pin's diameter is not a hardware configuration: never a step's run
+        "steel480_flap1": _fe_run2([0.0, 0.0, 1.0], z, pin={**STEEL5, "diameter_mm": 4.8}, tab=1.20)}}
+    rows = clevis_kit.fe_load_steps(fe, 40.3, 2.0, plan)
+    by = {(r["test"], r["load_n"], r["pin_type"]): r for r in rows}
+    assert len(rows) == len(by) == 10                         # each step once; the metal pin's stop and pin-axis steps apart
+    pull = by["çekme", 40.0, "basılı"]
+    assert pull["arm_mm"] is None and pull["moment_nmm"] is None and pull["force_n"] == [0.0, 40.0, 0.0]      # collinear: no bending arm
+    assert pull["closed_contacts"] == {"4.8": ["pin_cheek_pos", "pin_tongue"]} and pull["pin_axial_force_n"] == 0.7
+    flap = by["pim ekseni", 1.0, "basılı"]
+    assert (flap["run"], flap["arm_mm"], flap["moment_nmm"], flap["displacement_range_mm"]) == ("pla480_flap1", 40.3, 40.3, [1.5, 1.5])
+    assert flap["closed_contacts"] == {"4.8": ["face_pos", "pin_tongue"]} and flap["pin_axial_force_n"] == 1.9
+    assert by["pim ekseni", 0.25, "basılı"]["run"] == "pla480_flap0p25"
+    metal = by["pim ekseni", 1.0, "metal"]                    # the steel-pin 2.53 mm belongs to the metal configuration only
+    assert metal["run"] == "flap1" and metal["displacement_range_mm"] == [2.53, 2.53]
+    stop = by["stop", 6.0, "basılı"]
+    assert stop["run"] == "pla480_stop242" and stop["moment_nmm"] == pytest.approx(241.8) and stop["force_n"] == [6.0, 0.0, 0.0]
+    # no run of their own: unsolved, with the missing pins named; another pin's result is not borrowed
+    for key in (("çekme", 20.0, "basılı"), ("stop", 1.0, "basılı"), ("çekme", 60.0, "metal"), ("stop", 6.0, "metal")):
+        assert by[key]["run"] is None and by[key]["utilisation_with_safety_factor"] is None, key
+    assert by["stop", 1.0, "basılı"]["pins_missing_mm"] == [4.8] and by["stop", 6.0, "metal"]["pins_missing_mm"] == [5.0]
+    # the pin's own flexibility at the same fit: the printed run beside the steel pin of the same diameter
+    assert clevis_kit.fe_pin_material_effect(fe) == [{"force_n": [0.0, 0.0, 1.0], "pin_mm": 4.8, "printed_run": "pla480_flap1",
+                                                      "steel_run": "steel480_flap1", "tab_printed_mm": 1.5, "tab_steel_mm": 1.2}]
+    summary = clevis_kit.contact_summary({**fe, "geometry": {**fe["geometry"], "kit_sha256": "j"}}, "j", 40.3, 2.0, 1.0, "test", plan=plan)
+    assert summary["steps"] == rows and summary["allowables_mpa"] == {"in_plane": 40.0, "across_layers": 20.0}
+    assert "steps" not in clevis_kit.contact_summary({**fe, "geometry": {**fe["geometry"], "kit_sha256": "j"}}, "j", 40.3, 2.0, 1.0, "test")
+    # a step of the plan above its declared value refuses the package, whichever list it is in (here the metal pin's pin-axis step)
+    assert clevis_kit.fe_refusals(summary) == []
+    fe["runs"]["flap1"]["stress"]["cheek_hole_pos"]["s_across_layers_max"][0] = 14.0                 # 2 x 14 / 20 > 1
+    hot = clevis_kit.contact_summary({**fe, "geometry": {**fe["geometry"], "kit_sha256": "j"}}, "j", 40.3, 2.0, 1.0, "test", plan=plan)
+    assert [c["step"] for c in clevis_kit.fe_refusals(hot)] == ["pim ekseni 1 N, metal pim"] and clevis_kit.contact_faults(hot, "j")
+    both = {"checks": [{"step": "stop 6 N, basılı pim", "pin_type": "basılı", "force_n": [6.0, 0.0, 0.0], "utilisation_with_safety_factor": 1.2}],
+            "steps": [{"step": "stop 6 N, basılı pim", "pin_type": "basılı", "force_n": [6.0, 0.0, 0.0], "utilisation_with_safety_factor": 1.2}]}
+    assert len(clevis_kit.fe_refusals(both)) == 1                      # a step named in both lists is refused once
+    # a run without its mesh or pin entry is skipped by the pin comparison, not a crash
+    broken = {**fe, "runs": {**fe["runs"], "steel480_flap1": {k: v for k, v in fe["runs"]["steel480_flap1"].items() if k != "mesh"}}}
+    assert clevis_kit.fe_pin_material_effect(broken) == [] and clevis_kit.fe_pin_material_effect({"runs": {"x": {}}}) == []
+
+
+KIT3 = KIT2.with_name(KIT2.name + "_p2")
+READY = ROOT / "reports/prototype_13in_20261118/ct4_test_readiness_20261127"
+
+
+def test_updated_package_matches_the_code_keeps_the_issued_parts_and_gives_each_step_its_own_pin(ref):
+    from pyfoldable.prototype import clevis_docs
+    sums = lambda kit: dict(reversed(line.split("  ", 1)) for line in (kit / "SHA256SUMS").read_text(encoding="utf-8").splitlines())   # noqa: E731
+    new, was = sums(KIT3), sums(KIT2)
+    for name, h in new.items():
+        assert hashlib.sha256((KIT3 / name).read_bytes()).hexdigest() == h, name
+    s = _sel(ref)
+    p = json.loads((KIT3 / "predictions.json").read_text(encoding="utf-8"))
+    old = json.loads((KIT2 / "predictions.json").read_text(encoding="utf-8"))
+    assert json.loads((KIT3 / "spec.json").read_text(encoding="utf-8")) == json.loads((KIT2 / "spec.json").read_text(encoding="utf-8"))
+    assert p["protocol_revision"] == 2 and p["kit_design_sha256"] == clevis_kit.kit_identity(ref, s, 2) != old["kit_design_sha256"] == clevis_kit.kit_identity(ref, s)
+    assert p["joint_sha256"] == old["joint_sha256"] == clevis.identity(ref, s) and p["issued_kit"]["kit_design_sha256"] == old["kit_design_sha256"]
+    assert p["physical_qualification"] is False and p["operating_envelope"] is None and p["rpm_limit"] is None
+    assert p["fold"] == old["fold"] and p["geometry"] == old["geometry"] and p["surface"] == old["surface"]      # the same specimen
+    # the parts are the issued ones: every geometry file, byte for byte
+    geo = sorted(n for n in new if n.split("/")[0] in clevis_kit.GEOMETRY_DIRS)
+    assert geo == sorted(n for n in was if n.split("/")[0] in clevis_kit.GEOMETRY_DIRS) == p["issued_kit"]["geometry_files_identical"]
+    assert len(geo) >= 10 and all(new[n] == was[n] for n in geo) and clevis_kit.geometry_changes(KIT3, KIT2, geo) == []
+    # the plan: low steps added, the largest ones as issued
+    tp, cs, plan = p["test_plan"], p["contact_solution"], clevis_kit.load_plan(s, 2)
+    assert {k: tp[k] for k in plan} == plan and tp["stop_moment_at_max_nmm"] == old["test_plan"]["stop_moment_at_max_nmm"]
+    assert tp["flap_moment_at_max_nmm"] == old["test_plan"]["flap_moment_at_max_nmm"]
+    # model values: the second contact model's file, each body's layers on the axis the print transform gives
+    fe = json.loads((READY / "fe_ct4" / "fe_cases.json").read_text(encoding="utf-8"))
+    lever = p["geometry"]["tab_lever_mm"]
+    frames = json.loads(json.dumps(clevis.print_layer_axes(s)))
+    assert fe["geometry"]["print"] == frames == cs["print_frames"] and {k: v["axis"] for k, v in frames.items()} == {"clevis": 0, "tongue": 0, "pin": 2}
+    counted = [r for r in fe["runs"].values() if clevis_kit.fe_run_ok(r)]
+    assert len(counted) >= 10 and all(r["layer_axis"] == {"clevis": 0, "tongue": 0, "pin": 2} for r in counted)
+    assert cs["checks"] == clevis_kit.fe_step_checks(fe, lever, tp["safety_factor"], flap_n=tp["flap_steps_n"][-1])
+    assert cs["steps"] == clevis_kit.fe_load_steps(fe, lever, tp["safety_factor"], plan) and clevis_kit.fe_refusals(cs) == []
+    assert cs["screening"] == clevis_kit.fe_directional_screening(fe, tp["safety_factor"]) and cs["screening"]["rpm_screening"] > 0
+    assert cs["pin_material_effect"] == clevis_kit.fe_pin_material_effect(fe)
+    # the largest step of every test is solved with all three printed pins of the kit, and the metal pull with the metal pin
+    for c in cs["checks"]:
+        assert c["run"] and c["pins_missing_mm"] == [] and c["utilisation_with_safety_factor"] <= 1.0, c["step"]
+        assert c["pins_solved_mm"] == ([5.0] if c["pin_type"] == "metal" else [4.7, 4.8, 4.9]), c["step"]
+    # a step without a run of its own is unsolved in the package; it is not filled from another pin
+    by = {(c["test"], c["load_n"], c["pin_type"]): c for c in cs["steps"]}
+    assert len(by) == len(cs["steps"]) == 2 + 2 + len(plan["flap_steps_n"]) + len(plan["stop_steps_n"]) + 2
+    for c in cs["steps"]:
+        if c["run"] is not None:
+            assert fe["runs"][c["run"]]["pin"]["material"] == {"basılı": "pla", "metal": "steel"}[c["pin_type"]], c["step"]
+    # documents: the code's own text for this package
+    proto = (KIT3 / "DENEME_PROTOKOLU.md").read_text(encoding="utf-8")
+    form = (KIT3 / "BASKI_VE_DENEME_KAYDI.md").read_text(encoding="utf-8")
+    start = (KIT3 / "00_ONCE_BENI_OKU.md").read_text(encoding="utf-8")
+    assert proto == clevis_docs.protocol2(ref, s, p) and form == clevis_docs.form2(ref, s, p) and start == clevis_docs.start(ref, s, p)
+    assert "Geometri değişmedi" in start and "bayt bayt" in start and "yeniden basmak gerekmez" in start and "dilimlenmedi" in start
+    for text in ("kuvvete dik", "`readings`", "`off_axis_deg`", "pim başı üstte", "firar kenarı aşağıda", "Durma koşulları", "bu protokolde yoktur",
+                 "metal pimli çözüm basılı pimli", "kendi ağırlığıyla dururken", "Varsayım H1", "Varsayım H4", "modellenmedi", "garanti edilmez",
+                 "rotoru doğrulamaz", "pimin sonucudur", "bu deneme referans yüke ulaşmaz", "koruyucu gözlük", "Kanca ve ipin kütlesini tartın"):
+        assert text in proto, text
+    assert "Okuma sayfası: 3c" in form and "boşaltma" in form and "Kol [mm]" in form and "Klips yerinde mi" in form
+    fx = p["fixture"]
+    assert 3.0 < fx["tongue_part_mass_g"] < 6.0 and 0.0 < fx["own_weight_as_tab_force_n"] < 0.05 and fx["tests"]["stop"]["gravity_hinge"] == [1.0, 0.0, 0.0]
+    # the blank record is this package's, and a record follows its own protocol: the same hardware, judged by moment
+    tpl = json.loads((KIT3 / "deneme_kaydi.json").read_text(encoding="utf-8"))
+    assert tpl["schema"] == clevis_kit.SCHEMA and tpl["kit_design_sha256"] == p["kit_design_sha256"] and tpl["load_trials"] == []
+    pin = {"pin_nominal_mm": 4.8, "pin_measured_mm": 4.82, "residual_mm": None}
+    stop = lambda **kw: _trial(**{"test": "stop", "force": 6.0, "stop_held": True, **pin, **kw})   # noqa: E731
+    axis = lambda **kw: _trial(**{"test": "pim ekseni", "force": 1.0, **pin, **kw})                # noqa: E731
+    out = clevis_kit.classify(clevis_kit.parse(_record2(p, [stop(lever_mm=lever), stop(lever_mm=100.0), axis(lever_mm=lever), axis(lever_mm=60.0)],
+                                                      pin_variant_mm=4.8, pin_diameter_a_mm=4.82), p), p)
+    # CT4's own budgets (242 and 40.3 N.mm): 1 N along the pin at 60 mm is inside the plates kit's 2 N budget, not inside this one
+    assert [r["Durum"] for r in out["trials"]] == ["uyarı yok", "moment sınırı aşıldı", "uyarı yok", "moment sınırı aşıldı"]
+    with pytest.raises(clevis_kit.fit.RecordError):                    # a record written for the kit as first issued stays with that kit
+        clevis_kit.parse(_record2(old, [], pin_variant_mm=4.8, pin_diameter_a_mm=4.82), p)
+
+
+def test_a_later_protocol_is_never_written_into_the_issued_folder(ref):
+    s = _sel(ref)
+    for target in (KIT2, KIT2 / "yeni" / "paket"):
+        with pytest.raises(ValueError, match="Yayımlanan paketin klasörüne yazılmaz"):
+            clevis_kit.export_package(ref, s, target, issued=KIT2)         # refused before anything is built or written
+    assert not (KIT2 / "yeni").exists()
+
+
+def test_the_tools_that_made_the_issued_kits_refuse_to_regenerate_them():
+    import subprocess
+    import sys
+    base = ROOT / "reports/prototype_13in_20261118"
+    sums = lambda: [(base / k / "SHA256SUMS").read_bytes() for k in ("CT1_clevis_specimen", "CT4_clevis_specimen")]   # noqa: E731
+    before = sums()
+    for tool, args in (("clevis_development_20261126/tools/make_kit.py", []), ("clevis_surface_strength_20261127/tools/make_kit.py", ["CT1"]),
+                       ("clevis_surface_strength_20261127/tools/make_kit.py", ["CT4"])):
+        r = subprocess.run([sys.executable, str(base / tool), *args], cwd=ROOT, capture_output=True, text=True)
+        assert r.returncode != 0 and "not regenerated" in r.stderr, (tool, args, r.stderr[-300:])
+    assert sums() == before and not list(base.glob("*_clevis_specimen.new"))

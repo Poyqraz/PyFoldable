@@ -1046,17 +1046,38 @@ def specimen(d: PrototypeDesign, spec: ClevisSpec) -> dict:
     return {**j, "inner": inner, "outer": outer, "meta": meta}
 
 
+def _print_turn_deg(spec: ClevisSpec, part: str) -> float:
+    """Rotation about the hinge-frame span axis v that brings a specimen part into its print pose (0: printed as it
+    is modelled). On its edge: the edge face (normal ∓u) goes down, so −u (forward fold) or +u becomes −z."""
+    on_edge = part == "clevis" or (part == "tongue" and spec.skin == "blended")
+    return (-90.0 if spec.fold > 0 else 90.0) if on_edge else 0.0
+
+
+def print_layer_axes(spec: ClevisSpec) -> dict:
+    """For each printed body, the hinge-frame direction of the bed normal, i.e. the direction along which its layers
+    stack: {part: {axis (0 u, 1 v, 2 w), bed_normal_hinge, turn_about_v_deg}}. Derived from the print transform that
+    ``print_oriented`` applies, so a material frame built from this follows the real print. The pin prints upright,
+    its head on the bed: its layers stack along the pin axis w."""
+    out = {}
+    for part in ("clevis", "tongue", "pin"):
+        deg = _print_turn_deg(spec, part)
+        th = math.radians(deg)
+        # R_y(th): (x, y, z) -> (x cos + z sin, y, -x sin + z cos); the bed normal is the vector it turns into +z
+        n = [round(-math.sin(th), 12) + 0.0, 0.0, round(math.cos(th), 12) + 0.0]
+        out[part] = {"axis": int(np.argmax(np.abs(n))), "bed_normal_hinge": n, "turn_about_v_deg": deg}
+    return out
+
+
 def print_oriented(sp: dict) -> tuple:
     """The two specimen parts in their print frames (z up, on the bed, x, y ≥ 0): the clevis standing on its
-    fold-side edge face, the tongue lying on its lower tongue face."""
+    fold-side edge face; the tongue lying on its lower tongue face (plates) or standing on the same edge flat
+    (blended). The rotations are ``_print_turn_deg``; ``print_layer_axes`` states the layer directions they give."""
     b3d = cad._b3d()
     s, fr = sp["spec"], sp["meta"]["frame"]
     back = sp["meta"]["location"].inverse()                 # blade frame → hinge frame (u, v, w)
     inner, outer = back * sp["inner"], back * sp["outer"]
-    # clevis: the edge face (normal ∓u) down: rotate about v so that −u (forward fold) or +u becomes −z
-    inner = inner.rotate(b3d.Axis.Y, -90.0 if s.fold > 0 else 90.0)
-    if s.skin == "blended":                                 # the tongue part stands on the same flat
-        outer = outer.rotate(b3d.Axis.Y, -90.0 if s.fold > 0 else 90.0)
+    inner = inner.rotate(b3d.Axis.Y, _print_turn_deg(s, "clevis")) if _print_turn_deg(s, "clevis") else inner
+    outer = outer.rotate(b3d.Axis.Y, _print_turn_deg(s, "tongue")) if _print_turn_deg(s, "tongue") else outer
     out = []
     for shape in (inner, outer):
         bb = shape.bounding_box()
