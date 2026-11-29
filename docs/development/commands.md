@@ -24,6 +24,9 @@ environment's NumPy/PyArrow binaries.
 The printable-prototype CAD (`pyfoldable/prototype`, *Prototip* page) needs the optional extra
 `./venv/bin/python -m pip install -e ".[cad]"` (build123d 0.9.1 on OpenCASCADE, about 180 MB of wheels; licences
 in `THIRD_PARTY_NOTICES.md`). CI installs it; without it the CAD tests skip and the page reports the missing extra.
+The extra holds `ocpsvg` below 0.7: on Python 3.11 and later pip otherwise picks 0.7, with which build123d 0.9.1 does
+not import, and the CAD tests then skip as if the extra were missing (the Python 3.11 CI job ran that way until
+2026-11-29). CI now imports build123d right after the install and fails if it cannot.
 
 | Operation | Canonical command / status |
 | --- | --- |
