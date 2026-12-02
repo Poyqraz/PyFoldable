@@ -22,7 +22,7 @@ import streamlit as st
 
 from pyfoldable.core.profile_catalog import PROJECT_AIRFOIL_IDS
 from pyfoldable.prototype import (cad, checks, clevis, clevis_kit, design, explore, export, fit, loads, printed_pin,
-                                  strength, study)
+                                  rotor_family, strength, study)
 
 from . import figure_style
 from . import research_ui as rui
@@ -52,15 +52,27 @@ SELECTED_CLEVIS = "CT4"                                  # the derivative select
 _READY = _P13 / "ct4_test_readiness_20261127"            # contact solutions with each body's own print (layer) axis
 CLEVIS_KITS = {
     # the issued CT4_clevis_specimen stays in the repository unchanged; this is the later protocol of the same parts
-    f"{SELECTED_CLEVIS} · seçilen türev (yüzeye uyumlu, basılmadı)": {
+    f"{SELECTED_CLEVIS} · seçilen türev (yüzeye uyumlu)": {
         "kit": _P13 / f"{SELECTED_CLEVIS}_clevis_specimen_p2", "study": _P13 / "clevis_surface_strength_20261127" / "clevis_study.json",
         "fe": _READY / f"fe_{SELECTED_CLEVIS.lower()}" / "fe_cases.json"},
-    "CT1 · referans (plakalı, basılmadı)": {
+    "CT1 · referans (plakalı, baskı bildirilmedi)": {
         "kit": _P13 / "CT1_clevis_specimen", "study": _P13 / "clevis_development_20261126" / "clevis_study.json",
         "fe": _P13 / "clevis_development_20261126" / "fe" / "fe_results.json",
         # the same contact model as the selected derivative's, for the comparison only (the kit's page shows its own record)
         "fe_cases": _READY / "fe_ct1" / "fe_cases.json"},
 }
+# one reported print of the selected derivative's parts (operator video): qualitative, nothing measured
+CT4_PRINT = _P13 / "full_rotor_20261202" / "ct4_print_observation.json"
+PRINT_OBSERVATION = "pyfoldable.prototype.print_observation/1"
+# full-rotor candidates: the four dimensional families, the stored study and the solid records of retained candidates
+FULL_ROTOR = _P13 / "full_rotor_20261202"
+_FR = "_proto_fr_study"
+FR_FAMILIES = {"A": "A · 13 inç çaptır (D = 330,2 mm)", "B": "B · 13 inç yarıçaptır (R = 330,2 mm)",
+               "C": "C · 13 inç sabit iç rotordur (h = 165,1 mm), dış kanat eklenir",
+               "D": "D · tek taraftaki sabit bölüm 13 inçtir (h = 330,2 mm veya b + 330,2 mm)"}
+FR_ORIGINS = {"shaft": "şaft merkezinden", "hub_edge": "göbek kenarından"}
+FR_HARDWARE = {"ct4": "CT4 mafsalı olduğu gibi", "interface": "CT4 pim/dil/yanak arayüzü, düzlem ölçüleri ölçekli",
+               "scaled": "mafsalın tamamı ölçekli"}
 ENGINEER_VIEW, COMPARE_VIEW = "Mühendisin özgün konsepti (yalnız CAD değerlendirmesi)", "Karşılaştırma"
 CLEVIS_VIEWS = (*CLEVIS_KITS, ENGINEER_VIEW, COMPARE_VIEW)
 _CL, _CL_ERROR, _CL_BUILD = "_proto_cl_record", "_proto_cl_error", "_proto_cl_build"
@@ -792,6 +804,22 @@ def _owner_report(root):
     return r if ok else None
 
 
+def _print_observation(root):
+    """A reported print of a kit's parts: seen and said, nothing measured. None when the file is absent or malformed,
+    or when it carries a measurement, a process value or a qualification: those arrive through the kit's trial record,
+    never through this note."""
+    try:
+        r = json.loads((Path(root) / CT4_PRINT).read_text(encoding="utf-8"))
+        ok = (r["schema"] == PRINT_OBSERVATION and r["physical_qualification"] is False
+              and all(len(r[k]) == 64 for k in ("joint_sha256", "kit_design_sha256"))
+              and all(isinstance(r[k], str) and r[k] for k in ("reported", "state", "kit_confirmation", "instance"))
+              and all(v is None for v in (*r["measurements"].values(), *r["process"].values()))
+              and "not a brim" in r["terms"]["supports"])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+    return r if ok else None
+
+
 def _printed_pin(root: Path):
     st.subheader("Basılı pim gösterici (geçici, elle deneme)")
     st.caption("Metal pim alınmadan önce elle montaj ve katlanma denemesi: başlı PLA pim (dik, kafa tablada), distal lug "
@@ -1105,8 +1133,19 @@ def _cl_selected(root: Path, where: dict):
                + ("" if not pred.get("issued_kit") else f" Protokol sürümü {pred.get('protocol_revision')}: parçalar yayımlanan "
                   f"{pred['issued_kit']['kit_design_sha256'][:12]} paketiyle bayt bayt aynıdır (geometri değişmedi); yalnız protokol, "
                   "kayıt alanları ve model değerleri güncellendi."))
-    st.info("**Bu kit için fiziksel gözlem yok** (basılmadı, dilimlenmedi). F1S ve F1S-R1 kitlerinin gözlemleri bu kite "
-            "aktarılmaz. Aşağıdaki her değer modeldir; devirler referans durumdur, izin verilen devir değildir.")
+    obs = _print_observation(root)
+    obs = obs if obs is not None and obs["joint_sha256"] == joint else None
+    if obs is None:
+        st.info("**Bu kit için fiziksel gözlem yok** (bildirilmiş bir baskı yok). F1S ve F1S-R1 kitlerinin gözlemleri bu kite "
+                "aktarılmaz. Aşağıdaki her değer modeldir; devirler referans durumdur, izin verilen devir değildir.")
+    else:
+        st.info(f"**Bu parçaların bir baskısı bildirildi ({obs['reported']}, operatör videosu; nitel gözlem):** numune basıldı, monte "
+                "edildi ve elle açılıp katlandı. Operatör, baskı altındaki desteklerin (parçaların altına basılan destek; kenar "
+                "eteği değil) kolay söküldüğünü, yüzey kalitesinin özellikle iç bölgelerde kötü kaldığını bildirdi. **Ölçüm yok:** "
+                "katlanma açısı, boyutlar, kuvvet–yer değiştirme, dayanım, yorulma ve devir verilmedi; parçaların eğik basıldığı söylendi, "
+                "ancak baskı açısı, destek ayarları, takılan pim ve hangi paketten basıldığı bildirilmedi. Bu gözlem bir deneme kaydı değildir ve aşağıdaki model "
+                "değerlerini doğrulamaz veya değiştirmez; devirler referans durumdur, izin verilen devir değildir. F1S ve F1S-R1 "
+                "gözlemleri bu kite aktarılmaz. Fiziksel yeterlilik: yok.")
     study_js, fe = _json(Path(root) / where["study"]) or {}, _json(Path(root) / where["fe"])
     sel = study_js.get("selected") or {}
     # the study and the FE runs are shown only when they belong to this package's joint
@@ -1199,7 +1238,8 @@ def _cl_selected(root: Path, where: dict):
                  f"tırnak uzaması {_f(finest['tab_displacement_y_mm'], 3)} mm; sıfır boşluklu pim, tepe değerleri ağa bağlıdır"
                  + ("" if mesh is None else f" (dil deliğindeki asal gerilme kaba → ince ağda %{100.0 * mesh:+.0f})")) if finest else "çözüm yok"),
         _status("Dilimleme", False, "dilimleyici kurulu değil; operatör önizlemesi bekleniyor"),
-        _status("Fiziksel deneme", False, "basılmadı"),
+        _status("Fiziksel deneme", False, "bildirilmiş baskı yok" if obs is None else
+                "bir kez basıldı ve elle katlandı (video, nitel); ölçüm ve deneme kaydı yok"),
     ], hide_index=True, **figure_style.dataframe_width_kwargs())
     if steps:
         st.markdown("**Protokolün en büyük adımları: her biri o denemede kullanılan pimle (model, izin değil)**")
@@ -1354,7 +1394,7 @@ def _cl_column(sel, fe=None):
     surf = sel.get("surface") or {}
     step = 0.5 * (sel["spec"]["thickness_mm"] - sel["frame"]["blade_thickness_at_pin_mm"] * math.cos(math.radians(sel["frame"]["tilt_deg"])))
     play = (sel.get("play_limit_summary") or {}).get("lowest_deg")
-    return {"Kanıt": "CAD, elle hesap, temas SE; basılmadı",
+    return {"Kanıt": "CAD, elle hesap, temas SE; baskı bildirilmedi",
             "Katlanma (tam rotor, katı tarama)": f"ileri {_f(sel['sweep']['clear_to_deg'], 2)}°" + ("" if play is None else f"; boşlukla en az {_f(play, 2)}°"),
             "Açık yüzey": (f"ani basamak yok; yumuşak kalınlaşma ±{_f(surf['smooth_deviation_mm'], 1)} mm, kalınlık oranı %{100.0 * surf['max_thickness_ratio']:.0f}"
                            if surf.get("skin") == "blended" else f"plakalar her yüzden {_f(step)} mm taşar (ani basamak)"),
@@ -1381,6 +1421,10 @@ def _cl_compare(root: Path):
             st.warning(f"{k.split(' · ')[0]}: çalışma dosyası gösterilen paketin mafsal kimliğine ait değil veya yok; sütunu gösterilmedi.")
     fes = {k.split(" · ")[0]: _cl_fe_bound(root, w) for k, w in CLEVIS_KITS.items()}
     cols = {k.split(" · ")[0]: _cl_column(v, fes[k.split(" · ")[0]]) for k, v in sels.items() if v}
+    obs = _print_observation(root)
+    for k, v in sels.items():                                # the reported print belongs to its own joint's column only
+        if v and obs is not None and obs["joint_sha256"] == v.get("identity"):
+            cols[k.split(" · ")[0]]["Kanıt"] = "CAD, elle hesap, temas SE; bir kez basıldı ve elle katlandı (nitel, ölçüm yok)"
     scr = {k: clevis_kit.fe_directional_screening(v) for k, v in fes.items()}
     if all(scr.values()) and not any(s["runs_missing"] for s in scr.values()):    # stated from the data, and only on equal load cases
         new, ref = scr[SELECTED_CLEVIS], scr["CT1"]
@@ -1433,6 +1477,141 @@ def _clevis(root: Path):
         _cl_guard(_cl_engineer if view == ENGINEER_VIEW else _cl_compare)(root)
 
 
+# ------------------------------------------------------------------------------------------ full-rotor candidates
+def _fr_download_name(rec: dict) -> str:
+    return f"{rec['name']}_{rec['identity'][:12]}.json"
+
+
+def _fr_row(row: dict, selected: str) -> dict:
+    """One candidate of the bounded study as text. A candidate without a speed has no load: a dash, never a zero."""
+    load = row.get("rpm") is not None
+    reasons = [*row.get("reasons", []), *row.get("reasons_load", [])]
+    return {"Seçili": "●" if row["candidate"] == selected else "", "Aday": row["candidate"], "h [mm]": _f(row["hinge_radius_mm"], 1),
+            "h/R": _f(row["hinge_fraction"], 2), "Devir [dev/dk]": _f(row["rpm"], 0) if load else "kapsam dışı",
+            "Katlanma [°]": _f(row["travel_deg"], 0) if "travel_deg" in row else "—",
+            "Merkezkaç [N]": _f(row["cf_force_n"], 0) if load and "cf_force_n" in row else "—",
+            "Oturma kolu [mm]": _f(row["seating_lever_mm"]) if "seating_lever_mm" in row else "—",
+            "Kalınlık oranı": f"%{100.0 * row['max_thickness_ratio']:.0f}" if "max_thickness_ratio" in row else "—",
+            "Yüzey sapması [mm]": _f(row["smooth_deviation_mm"]) if "smooth_deviation_mm" in row else "—",
+            "Dil yatak basıncı [MPa]": _f(row["bearing_tongue_mpa"], 1) if load and "bearing_tongue_mpa" in row else "—",
+            "Eleme nedeni": " · ".join(reasons) or "—"}
+
+
+def _fr_study(root, base, family, hardware, origin, speeds: dict) -> list:
+    """The bounded study of one family and joint variant: every hinge fraction of the grid, each at the speed at which
+    its own rotor gives the comparison thrust (from the stored study). No speed, no load."""
+    rows = []
+    for x in rotor_family.HINGE_FRACTIONS:
+        dims, d, spec = rotor_family.candidate(root, base, family, x, hardware, origin)
+        rows.append(rotor_family.screen(d, spec, dims, speeds.get(round(dims.tip_radius_mm, 3))))
+    return rows
+
+
+def _fr_solid(rec: dict):
+    """The stored solid record of a candidate: what was built and checked, with its limits."""
+    m, a, sw, sc = rec["mass"], rec["aero"], rec["sweep"], rec["screening"]
+    c, w = rec["loads"]["centrifugal"], rec["loads"]["with_aero"]
+    st.markdown(f"**Katı modelden** (`{rec['name']}`, kimlik {rec['identity'][:12]}; tasarım modeli, baskı değil)")
+    blocked = rec["path_check"]["blocked"]
+    st.dataframe([
+        {"Büyüklük": "Kütle (dış kanat / iç kanat / tam rotor)", "Değer": f"{_f(m['outer_g'])} / {_f(m['inner_g'])} / {_f(m['rotor_g'])} g"},
+        {"Büyüklük": "Eşit itki noktası", "Değer": f"{_f(a['rpm'], 0)} dev/dk, {_f(a['forward_speed_m_s'], 0)} m/s; itki {_f(a['rotor_thrust_n'])} N, "
+                                                   f"mil torku {_f(a['rotor_torque_nm'], 3)} N·m, mil gücü {_f(a['rotor_power_w'], 1)} W"},
+        {"Büyüklük": "Merkezkaç / pim kuvveti", "Değer": f"{_f(c['cf_force_n'], 0)} N / {_f(w['pin_force_inplane_n'], 0)} N (aero dahil)"},
+        {"Büyüklük": "Stopa oturma momenti (aero dahil)", "Değer": f"{_f(w['seating_moment_nmm'], 0)} N·mm"
+                                                                  + (" — oturuyor" if w["seated"] else " — OTURMUYOR")
+                                                                  + f"; sürtünme momentinin {_f(w['seating_over_friction'], 1)} katı (μ = 0,3 keşif değeri)"},
+        {"Büyüklük": "En düşük elle tarama satırı (yalnız merkezkaç)", "Değer": f"{sc['governing_row']}: {_f(sc['rpm_screening_centrifugal'], 0)} dev/dk "
+                                                                               f"(eşit itki devrinin {_f(sc['ratio_to_equal_thrust_rpm'], 1)} katı)"},
+        {"Büyüklük": "Katlanma (katı tarama)", "Değer": f"{_f(sw['clear_to_deg'], 1)}°; stop " + ("oturuyor" if sw["stop_engages"] else "OTURMUYOR")},
+        {"Büyüklük": "Tam rotor (göbek, karşı kanat, pim, klips; 5° adımlarla)",
+         "Değer": ("örtüşme yok" if rec["rotor_sweep"]["clear"] else "ÖRTÜŞME veya çözülemeyen poz")
+                  + f"; denenen son poz {_f(max(abs(r[0]) for r in rec['rotor_sweep']['rows']), 0)}°"},
+        {"Büyüklük": "İki kanat birlikte katlı (" + ", ".join(_f(r[0], 0) for r in rec["both_folded"]["rows"]) + "°)",
+         "Değer": "örtüşme yok" if rec["both_folded"]["clear"] else "ÖRTÜŞME veya çözülemeyen poz"},
+        {"Büyüklük": "Boşluklu yol kontrolü", "Değer": f"{rec['path_check']['poses']} poz; " + ("takılan poz yok" if not blocked else
+                                                                                               f"{len(blocked)} pozda temas (pim uyumu sorusu)")},
+        {"Büyüklük": "Katlı zarf", "Değer": f"{_f(rec['folded_envelope']['length_mm'], 0)} × {_f(rec['folded_envelope']['width_mm'], 0)} mm "
+                                             f"(açık çap {_f(rec['folded_envelope']['deployed_diameter_mm'], 0)} mm)"},
+        {"Büyüklük": "Tablaya sığma (256 mm, sınır kutusu)", "Değer": "; ".join(
+            f"{k}: {_f(v['longest_mm'], 0)} mm " + ("eksen boyunca" if v["fits_axis"] else "köşegende" if v["fits_diagonal"] else "SIĞMIYOR")
+            for k, v in rec["print_fit"]["parts"].items())},
+    ], hide_index=True, **figure_style.dataframe_width_kwargs())
+    st.caption("Elle tarama satırları keşif malzeme değerleriyle hesaplanır; bu aday için temas çözümü yoktur ve CT4 temas sonuçları bu adaya "
+               "aktarılmaz. Kısa numunenin hareketi tam rotor açıklığının kanıtı değildir. Devirler karşılaştırma noktasıdır, izin verilen devir değildir.")
+
+
+def _full_rotor(root: Path):
+    st.subheader("Tam rotor adayı (dört boyut ailesi)")
+    st.caption("“13 inç” her ailede başka bir ölçüdür; program ölçü başlangıcını kendisi seçmez. R: şaft merkezinden uca, h: şaft "
+               "merkezinden mafsala, b: göbek yarıçapı. Ana kanat, proje şablonunun geometrik benzeridir (üretici CAD'i değildir). "
+               "Yayımlanan CT4 kitleri ve mafsal kimliği değişmez; her aday yeni bir kimliktir. Fiziksel yeterlilik: yok.")
+    a, b, c = st.columns(3)
+    family = a.selectbox("Boyut ailesi", list(FR_FAMILIES), format_func=FR_FAMILIES.get, key="proto_fr_family")
+    fraction = b.selectbox("Mafsal konumu h/R", list(rotor_family.HINGE_FRACTIONS), index=2, key="proto_fr_fraction")
+    hardware = c.selectbox("Mafsal", list(FR_HARDWARE), format_func=FR_HARDWARE.get, key="proto_fr_hardware")
+    origin = None
+    if family == "D":
+        origin = st.radio("Sabit bölümün 13 inçi nereden ölçülüyor?", list(FR_ORIGINS), format_func=FR_ORIGINS.get, index=None,
+                          key="proto_fr_origin", horizontal=True)
+    study = _json(Path(root) / FULL_ROTOR / "families.json")
+    try:
+        base = clevis.ClevisSpec(**json.loads((Path(root) / CLEVIS_KITS[next(iter(CLEVIS_KITS))]["kit"] / "spec.json").read_text(encoding="utf-8"))["clevis"])
+        dims, d, spec = rotor_family.candidate(root, base, family, fraction, hardware, origin)
+    except rotor_family.DimensionError as exc:
+        st.info(str(exc))
+        st.button("Aileyi tara (katı model yok, ≈ 5 s)", key="proto_fr_run", disabled=True)
+        return
+    ident = rotor_family.identity(d, spec, dims)
+    st.caption(f"`{spec.name}` · kimlik {ident[:12]} · D = {_f(dims.diameter_mm, 1)} mm · R = {_f(dims.tip_radius_mm, 1)} mm · "
+               f"h = {_f(dims.hinge_radius_mm, 1)} mm · b = {_f(dims.hub_radius_mm, 1)} mm · göbek dışı sabit bölüm {_f(dims.fixed_span_mm, 1)} mm · "
+               f"hareketli bölüm {_f(dims.outer_span_mm, 1)} mm" + ("" if origin is None else f" · 13 inç {FR_ORIGINS[origin]} ölçüldü"))
+    key = (family, hardware, origin)
+    if study is None:
+        st.info("Kayıtlı aile çalışması bulunamadı: eşit itki devirleri olmadan yük hesaplanmaz.")
+    speeds = {}
+    try:
+        for p in (study or {}).get("parents", []):
+            eq = next((r for r in p["equal_thrust"] if r.get("status") == "ok" and [r["speed_m_s"], r.get("reference_rpm")] == study["ranges"]["screen_at"]), None)
+            if eq is not None:
+                speeds[round(p["tip_radius_mm"], 3)] = float(eq["rpm"])
+    except (KeyError, TypeError, AttributeError, ValueError):
+        st.warning("Kayıtlı aile çalışması bozuk veya eksik: eşit itki devirleri okunamadı, yük hesaplanmaz.")
+        speeds = {}
+    if st.button("Aileyi tara (katı model yok, ≈ 5 s)", key="proto_fr_run",
+                 help="Seçilen aile ve mafsal için bütün mafsal konumları: katlanma, oturma, kalınlaşma, elle gerilmeler, tablaya sığma."):
+        st.session_state[_FR] = {"key": key, "rows": _fr_study(root, base, family, hardware, origin, speeds)}
+    held = st.session_state.get(_FR)
+    if held is None:
+        st.info("Bu oturumda tarama henüz çalıştırılmadı: düğmeyle başlatın.")
+    elif held["key"] != key:
+        st.warning("Girdiler değişti: son tarama başka bir aile veya mafsal içindir; tablo gizlendi, yeniden çalıştırın.")
+    else:
+        st.dataframe([_fr_row(r, spec.name) for r in held["rows"]], hide_index=True, **figure_style.dataframe_width_kwargs())
+        st.caption("Her aday, kendi rotorunun 13 inç referansla aynı itkiyi (8 m/s ileri hızda, referans 6000 dev/dk noktası) verdiği devirde "
+                   "yüklenir; bu devir karşılaştırma noktasıdır, izin verilen devir değildir. Kütle ve yük kesit şeritlerinden gelir "
+                   "(mafsal gövdesi dahil değil); elenen adaylar nedenleriyle tabloda kalır.")
+    rec = _json(Path(root) / FULL_ROTOR / "candidates" / spec.name / "candidate.json")
+    if rec is None:
+        st.info("Bu aday için katı model sonucu yok (yalnız tarama). Katı model, yük ve katlanma kontrolü "
+                "`full_rotor_20261202/tools/candidate.py` ile üretilir.")
+    elif not isinstance(rec, dict) or rec.get("identity") != ident or rec.get("name") != spec.name or rec.get("physical_qualification") is not False:
+        st.warning("Kayıtlı katı model sonucu başka bir adaya ait (kimlik uyuşmuyor): gösterilmedi.")
+    elif not isinstance(rec.get("aero"), dict) or speeds.get(round(dims.tip_radius_mm, 3)) is None \
+            or abs(float(rec["aero"].get("rpm", float("nan"))) - speeds[round(dims.tip_radius_mm, 3)]) > 1e-6:
+        st.warning("Kayıtlı katı model sonucu, aile çalışmasındaki güncel eşit itki devriyle hesaplanmamış: gösterilmedi "
+                   "(candidate.py yeniden çalıştırılmalı).")
+    else:
+        def shown(_root):
+            _fr_solid(rec)
+            image = Path(root) / FULL_ROTOR / "candidates" / spec.name / "rotor.png"
+            if image.is_file():
+                st.image(str(image), caption="Açık ve katlı rotor (katı modelden; tasarım modeli)")
+            st.download_button("Aday kaydını indir (JSON)", json.dumps(rec, ensure_ascii=False, indent=1).encode("utf-8"), _fr_download_name(rec),
+                               "application/json", key="proto_fr_json")
+        _cl_guard(shown)(root)
+
+
 # ---------------------------------------------------------------------------------------------------------- page
 def render_prototype(root: Path):
     head = st.container()
@@ -1480,4 +1659,5 @@ def render_prototype(root: Path):
     _exploration(root, d, errors)
     _measurement(root, d0)
     _clevis(root)
+    _full_rotor(root)
     _printed_pin(root)

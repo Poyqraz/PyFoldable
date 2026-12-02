@@ -997,7 +997,7 @@ TAB_MM = (12.0, 15.0, 3.0)                 # load tab on the tongue part: width,
 TAB_HOLE_MM = 3.2
 
 
-def specimen(d: PrototypeDesign, spec: ClevisSpec) -> dict:
+def specimen(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple = SPECIMEN_STUB_MM) -> dict:
     """The short test joint with its fixtures, as two printable parts.
 
     - Clevis part: the knuckle, 12 mm of blade inboard of the root block, and a clamp block on the cut end with a
@@ -1007,15 +1007,17 @@ def specimen(d: PrototypeDesign, spec: ClevisSpec) -> dict:
       line through the pin. With plates it is cut flat at the tongue's lower face and prints flat. With the blended
       skin it keeps its whole section and stands on the same edge flat as the clevis.
 
+    ``stub_mm``: (inboard, outboard) blade lengths kept; the issued kits use the default.
+
     Neither cut touches the cheeks, the tongue, the stop or the hole. The fixtures sit on the cut ends, away from
     the knuckle, so they do not brace it or limit the fold."""
     b3d = cad._b3d()
-    j = build(d, spec, stub_mm=SPECIMEN_STUB_MM)
+    j = build(d, spec, stub_mm=stub_mm)
     s, fr = spec, j["meta"]["frame"]
     disc, box, _ = _local(b3d)
     g = lambda shape: _w(shape).Moved(j["meta"]["location"].wrapped)            # noqa: E731
     a, b, T, tt, Rw = fr["to_le_mm"], fr["to_te_mm"], s.thickness_mm, s.tongue_mm, s.wall_radius_mm
-    v_in, v_out = -(Rw + s.root_length_mm + SPECIMEN_STUB_MM[0]), Rw + SPECIMEN_STUB_MM[1]
+    v_in, v_out = -(Rw + s.root_length_mm + stub_mm[0]), Rw + stub_mm[1]
     # the print flat: the plates' clipped edge, or 1.5 mm cut off the blended section's edge (specimen only: the
     # rounded edge would give no face to stand on; the cheeks begin further in than that)
     clip = s.edge_clip_mm if s.skin == "plates" else max(s.edge_clip_mm, 1.5)

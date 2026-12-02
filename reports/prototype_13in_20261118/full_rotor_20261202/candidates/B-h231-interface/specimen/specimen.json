@@ -1,0 +1,96 @@
+{
+ "kind": "pyfoldable.prototype.specimen_draft/1",
+ "status": "design draft: not an issued kit, not sliced by the operator, not printed",
+ "name": "B-h231-interface",
+ "identity": "70da8751829deb3bb9a4ba39a62e02dc83c199fb3881f07698870803cd212353",
+ "joint_sha256": "518caa66b6f5a446cde36b85686d3136255249bf20ed6c165f4556cb7623fa6c",
+ "stub_mm": [
+  12.0,
+  15.0
+ ],
+ "print": {
+  "clevis": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": -90.0
+  },
+  "tongue": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": -90.0
+  },
+  "pin": {
+   "axis": 2,
+   "bed_normal_hinge": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "turn_about_v_deg": 0.0
+  }
+ },
+ "print_base": "fold-side edge face (both parts)",
+ "print_pose_size_mm": {
+  "catal": [
+   10.946963836763297,
+   122.3000001000004,
+   60.00248543969311
+  ],
+  "dil": [
+   6.736529124940093,
+   108.3000002,
+   51.305031723597736
+  ]
+ },
+ "volume_mm3": {
+  "catal": 24902.51681851743,
+  "dil": 10839.464619987484
+ },
+ "tab_lever_mm": 59.8,
+ "clamp_hole_to_pin_mm": 75.3,
+ "sweep": {
+  "names": [
+   "inner"
+  ],
+  "failed_poses_deg": [],
+  "step_deg": 5.0,
+  "open_overlap_mm3": 0.0,
+  "clear_to_deg": 101.875,
+  "first_contact_deg": 105.0,
+  "first_blocked_unresolved": false,
+  "limit_checked_deg": 106.83841684198687,
+  "stop_engages": true,
+  "stop_contact_radius_mm": 39.176497719074774,
+  "stop_contact_psi_deg": 247.49984570805907,
+  "stop_overlap_at_1deg_mm3": 6.060522754056349,
+  "law_travel_deg": 94.83841684198687
+ },
+ "hardware": "the printed pins (Ø4.7 / 4.8 / 4.9) and clip of the CT4 kit's plate 01A: pin, hole, tongue, cheek and slot gap are the issued CT4 values",
+ "files": {
+  "B-h231-interface_catal.step": {
+   "sha256": "11323f59f76539da93660fa907d9e3be80092c75764594fff438434b8da61870",
+   "bytes": 5744037
+  },
+  "B-h231-interface_dil.step": {
+   "sha256": "3637fd3b6b91fc5ca7154d92e24b2fbebbde1e6a0888294827d3f8d7a918781f",
+   "bytes": 3457874
+  },
+  "B-h231-interface_catal.stl": {
+   "sha256": "cf69fd995abaa84f4d1abdcbed2d47dd7b9eb27cf5912a998c7a33074e5d65dc",
+   "bytes": 197184
+  },
+  "B-h231-interface_dil.stl": {
+   "sha256": "7041b67e3a08379c9ef42857c3f5a3f765ccc4ef495a1f0190c507070f7ad5c1",
+   "bytes": 316784
+  }
+ },
+ "physical_qualification": false
+}

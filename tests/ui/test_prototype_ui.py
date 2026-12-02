@@ -461,6 +461,31 @@ def test_owner_report_is_ignored_when_it_is_missing_or_malformed(tmp_path):
         assert prototype_ui._owner_report(tmp_path) is None
 
 
+def test_print_observation_is_qualitative_bound_to_its_joint_and_ignored_when_malformed(tmp_path, fake, monkeypatch):
+    good = json.loads((ROOT / prototype_ui.CT4_PRINT).read_text(encoding="utf-8"))
+    obs = prototype_ui._print_observation(ROOT)
+    assert obs["joint_sha256"].startswith("3294b58688e6") and obs["physical_qualification"] is False
+    # nothing measured or assumed about the process: every field is empty until the operator supplies it
+    assert all(v is None for v in obs["measurements"].values()) and all(v is None for v in obs["process"].values())
+    assert "not a brim" in obs["terms"]["supports"]
+    assert prototype_ui._print_observation(tmp_path) is None
+    f = tmp_path / "obs.json"
+    monkeypatch.setattr(prototype_ui, "CT4_PRINT", f)
+    for bad in ({**good, "schema": "x"}, {**good, "physical_qualification": True}, {**good, "joint_sha256": "abc"},
+                {**good, "measurements": {**good["measurements"], "fold_reached_deg": 90}},
+                {**good, "process": {**good["process"], "print_angle_deg": 45}}, {k: v for k, v in good.items() if k != "state"}):
+        f.write_text(json.dumps(bad), encoding="utf-8")
+        assert prototype_ui._print_observation(ROOT) is None
+    # a record of another joint, or none: the page falls back to "no observation"; the reference kit never takes CT4's print
+    f.write_text(json.dumps({**good, "joint_sha256": "0" * 64}), encoding="utf-8")
+    t = text(go(app(), PAGE))
+    assert "(bildirilmiş bir baskı yok)" in t and "elle açılıp katlandı" not in t
+    monkeypatch.undo()
+    at = go(app(), PAGE)
+    at.radio(key="proto_cl_view").set_value(CT1_VIEW).run()
+    assert "(bildirilmiş bir baskı yok)" in text(at) and "elle açılıp katlandı" not in text(at)
+
+
 def test_printed_pin_build_shows_the_fold_playback_on_the_real_cad():
     pytest.importorskip("build123d")
     at = go(app(), PAGE)
@@ -509,7 +534,10 @@ def test_selected_derivative_is_the_default_kit_with_its_own_identity_evidence_a
     kit = pred["kit_design_sha256"]
     assert at.radio(key="proto_cl_view").value == CT2_VIEW and list(prototype_ui.CLEVIS_VIEWS) == [CT2_VIEW, CT1_VIEW, ENGINEER_VIEW, COMPARE_VIEW]
     t = text(at)
-    assert f"Paket {kit[:12]}" in t and f"mafsal {pred['joint_sha256'][:12]}" in t and "Bu kit için fiziksel gözlem yok" in t
+    assert f"Paket {kit[:12]}" in t and f"mafsal {pred['joint_sha256'][:12]}" in t
+    # one print of these parts is reported (video): shown as a qualitative observation, never as a trial or a qualification
+    assert "(bildirilmiş bir baskı yok)" not in t and "basıldı, monte edildi ve elle açılıp katlandı" in t
+    assert "Ölçüm yok" in t and "baskı altındaki destek" in t and "kenar eteği değil" in t and "deneme kaydı değildir" in t
     assert "izin verilen devir değildir" in t and "En düşük tarama tahmini" in t and "Temas çözümleri" in t
     assert "Temas çözümlerinden tarama" in t and "ağa bağlıdır" in t        # the contact solutions' own peak, wherever it lies
     assert "katman yönüne göre" in t and "beyan edilmiş değer yoktur" in t  # judged by material axis; no invented allowable
@@ -743,3 +771,84 @@ def test_clevis_evidence_without_an_identity_is_never_bound_and_a_zero_in_the_da
     where = {"kit": tmp_path / "no_kit", "study": tmp_path / "study.json", "fe": tmp_path / "fe.json"}     # no predictions.json either
     assert prototype_ui._cl_bound(tmp_path, where) is None and prototype_ui._cl_fe_bound(tmp_path, where) is None
     prototype_ui._cl_guard(lambda root: 1.0 / 0.0)(tmp_path)          # e.g. a zero pin force in a study file: no traceback
+
+
+# ------------------------------------------------------------------------------------------- full-rotor candidates
+FR = ROOT / prototype_ui.FULL_ROTOR
+
+
+def _fr_tables(at):
+    return [df.value.to_dict("records") for df in at.dataframe if "Aday" in df.value.columns]
+
+
+def test_full_rotor_candidate_states_its_dimensions_and_screens_only_on_request(fake):
+    at = go(app(), PAGE)
+    t = text(at)
+    assert "her ailede başka bir ölçüdür" in t and "her aday yeni bir kimliktir" in t
+    assert any("Tam rotor adayı" in h.value for h in at.subheader)
+    # family A by default: 13 in is the diameter; nothing is screened until the button is pressed
+    assert at.selectbox(key="proto_fr_family").value == "A" and "D = 330,2 mm" in t and "tarama henüz çalıştırılmadı" in t
+    assert not _fr_tables(at)
+    at.selectbox(key="proto_fr_family").set_value("B").run()
+    at.selectbox(key="proto_fr_fraction").set_value(0.70).run()
+    at.selectbox(key="proto_fr_hardware").set_value("interface").run()
+    assert "D = 660,4 mm" in text(at) and "h = 231,1 mm" in text(at)
+    at.button(key="proto_fr_run").click().run()
+    rows = _fr_tables(at)[0]
+    assert [r["Aday"] for r in rows] == [f"B-h{0.01 * x * 330.2:.0f}-interface" for x in (50, 55, 60, 65, 70, 75, 80)]
+    mine = next(r for r in rows if r["Aday"] == "B-h231-interface")
+    assert mine["Seçili"] == "●" and mine["Eleme nedeni"] == "—" and float(mine["Devir [dev/dk]"]) == pytest.approx(2004, abs=3)
+    assert any(r["Eleme nedeni"] != "—" for r in rows)                  # excluded candidates stay in the table with the reason
+    assert "izin verilen devir değildir" in text(at)
+    # a changed input makes the shown study stale: hidden, never relabelled
+    at.selectbox(key="proto_fr_hardware").set_value("scaled").run()
+    assert not _fr_tables(at) and "Girdiler değişti" in text(at)
+
+
+def test_full_rotor_family_d_needs_its_length_origin_and_uncovered_rotors_get_no_load(fake):
+    at = go(app(), PAGE)
+    at.selectbox(key="proto_fr_family").set_value("D").run()
+    assert "nereden ölçüldüğü" in text(at) and at.button(key="proto_fr_run").disabled
+    at.radio(key="proto_fr_origin").set_value("hub_edge").run()
+    assert "göbek kenarından" in text(at) and not at.button(key="proto_fr_run").disabled
+    at.button(key="proto_fr_run").click().run()
+    rows = _fr_tables(at)[0]
+    # no equal-thrust speed inside the polar data for these rotors: no load is computed, and it is said, not zeroed
+    assert all(r["Devir [dev/dk]"] == "kapsam dışı" and r["Merkezkaç [N]"] == "—" for r in rows)
+    assert all("eşit itki devri" in r["Eleme nedeni"] for r in rows) and len({r["Aday"] for r in rows}) == len(rows)
+    assert sum(r["Seçili"] == "●" for r in rows) == 1                   # names are unique where h is the same for the whole family
+
+
+def test_full_rotor_solid_results_and_download_belong_to_the_selected_identity(fake, tmp_path, monkeypatch):
+    stored = json.loads((FR / "candidates/B-h231-interface/candidate.json").read_text(encoding="utf-8"))
+    at = go(app(), PAGE)
+    assert "katı model sonucu yok" in text(at)                          # family A default: no solid record of that candidate
+    at.selectbox(key="proto_fr_family").set_value("B").run()
+    at.selectbox(key="proto_fr_fraction").set_value(0.70).run()
+    at.selectbox(key="proto_fr_hardware").set_value("interface").run()
+    t = text(at)
+    assert f"kimlik {stored['identity'][:12]}" in t and "Katı modelden" in t and "katı model sonucu yok" not in t
+    assert any(b.key == "proto_fr_json" for b in at.get("download_button"))
+    assert prototype_ui._fr_download_name(stored) == f"B-h231-interface_{stored['identity'][:12]}.json"
+    # a record whose identity is not the selected candidate's is not shown
+    copy = tmp_path / "full_rotor"
+    (copy / "candidates/B-h231-interface").mkdir(parents=True)
+    (copy / "families.json").write_text((FR / "families.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (copy / "candidates/B-h231-interface/candidate.json").write_text(json.dumps({**stored, "identity": "0" * 64}), encoding="utf-8")
+    monkeypatch.setattr(prototype_ui, "FULL_ROTOR", copy)
+    at = go(app(), PAGE)
+    at.selectbox(key="proto_fr_family").set_value("B").run()
+    at.selectbox(key="proto_fr_fraction").set_value(0.70).run()
+    at.selectbox(key="proto_fr_hardware").set_value("interface").run()
+    assert "başka bir adaya ait" in text(at) and "Katı modelden" not in text(at)
+    # a record computed at another speed than the study's current equal-thrust speed is not shown either; nor a wrong-shaped file
+    for bad, said in (({**stored, "aero": {**stored["aero"], "rpm": stored["aero"]["rpm"] + 5.0}}, "güncel eşit itki devriyle"), ([1, 2], "başka bir adaya ait")):
+        (copy / "candidates/B-h231-interface/candidate.json").write_text(json.dumps(bad), encoding="utf-8")
+        at = go(app(), PAGE)
+        at.selectbox(key="proto_fr_family").set_value("B").run()
+        at.selectbox(key="proto_fr_fraction").set_value(0.70).run()
+        at.selectbox(key="proto_fr_hardware").set_value("interface").run()
+        assert not at.exception and said in text(at) and "Katı modelden" not in text(at)
+    (copy / "families.json").write_text(json.dumps({"parents": [{"oops": 1}]}), encoding="utf-8")
+    at = go(app(), PAGE)
+    assert not at.exception and "bozuk veya eksik" in text(at)

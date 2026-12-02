@@ -679,6 +679,50 @@ Nothing was sliced, printed or measured; physical qualification is false.
   better aligned hinge plane or a longer chord recover about one to two percent of shaft power on the few common
   points: no new revision is selected.
 
+## From the printed CT4 specimen to a full-rotor candidate (2026-12-02)
+
+Record: `reports/prototype_13in_20261118/full_rotor_20261202/` (`README.md`, `manufacturing/MANUFACTURING_NOTES.md`).
+Physical qualification is false; nothing was sent, printed or spun for it.
+
+- **CT4 has been printed once.** State: printed, assembled, manually articulated; qualitative evidence only;
+  dimensions and load measurements not supplied; physical qualification absent
+  (`ct4_print_observation.json`, from the operator's video). The operator reports poor surface quality inside the
+  joint and easily removed supports; "supports" are printed supports under the parts, not a brim. Orientation,
+  support settings, the pin fitted and every measurement are unknown and stay empty. The *Prototip* page shows this
+  as an observation, never as a trial record.
+- **The issued printing instructions were sliced for the first time** (Bambu Studio 02.09.02.62, command line of
+  the official portable build; a labelled reference case, not a reconstruction of the operator's print). On edge, the
+  slot and the pin holes need no support, as the guide says. The guide's "supports off" however leaves the tongue's
+  stop tail starting in air: its lower flank, which is the flank that bears on the stop wall, is an unsupported 18.6°
+  overhang, and the slicer warns about it. Flat or inclined placements, and generic supports on edge, put support on
+  the running faces, in the holes or in the closed slot root. Provisional choice: the issued on-edge orientation with
+  Arachne walls and tree supports from the build plate only (0.18 g, none in the slot or holes).
+- **Material axes by orientation.** The on-edge choice keeps the issued print transform, so the stored material-axis
+  results stand. For the flat alternative the three reference contact cases were solved again with layers along the
+  pin axis: across-layer tension falls from 14–16 MPa to 3–7 MPa while the in-plane maximum rises to 29.2 MPa, so the
+  governing screening ratio moves from 16.1/20 to 29.2/40. Flat is modestly better for the layer bonds and worse for
+  the running faces; the allowables are literature screening values.
+- **Four meanings of 13 inches** (`pyfoldable/prototype/rotor_family.py`, `families.json`): A diameter, B radius,
+  C fixed inner rotor with outer extensions, D fixed length per side with an explicit origin. 105 candidates were
+  screened at the speed at which each rotor gives the 13-inch reference's thrust at the same forward speed; 26 pass,
+  the others keep their reasons, and family D is outside the polar data (no load is computed for it). At equal
+  thrust (7.41 N at 8 m/s) a 26-inch rotor needs 2004 RPM and 90.7 W against 6000 RPM and 108.7 W.
+- **Leading candidate B-h231-interface** (D = 660.4 mm, hinge at 0.70 R, the CT4 pin, hole, tongue, cheek and gap
+  values with the planar dimensions scaled): the 6.5 mm knuckle fits the 12 % section with 0.6 mm of smooth
+  deviation (CT4 in the 13-inch blade: 25 % thickness ratio, 1.9 mm). As solids
+  at its equal-thrust point (2004 RPM, 8 m/s): rotor 298.6 g, centrifugal force 188.9 N, seating moment 4.9 times
+  the pin friction moment, fold clear to 96° through the whole rotor, folded length 536 mm. The governing hand row
+  (tongue bearing) puts the screening speed at 2250 RPM, only 1.12 times the equal-thrust speed; no contact
+  solution exists for it. A specimen draft (not an issued kit) was built and sliced.
+- **The genuine PE0 file** was parsed with the current importer; it and its full report stay private. The source
+  blade was not reconstructed (no E63 or APC12 coordinates in the repository): the candidates use the declared
+  project template.
+- **Next physical object (recommended, not started):** one more short on-edge print with Arachne walls
+  and tree supports from the build plate only: CT4 again with unchanged geometry (to separate the roughness
+  hypotheses, with the slicer project and named-face photographs recorded this time) and, once issued as a kit, the
+  B-h231-interface specimen draft, which reuses the CT4 pins. No full 660 mm rotor and no spin test before the
+  printed fit is measured.
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be
