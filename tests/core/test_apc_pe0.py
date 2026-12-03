@@ -100,3 +100,8 @@ def test_pe0_parser_refuses_a_station_table_with_other_columns():
     swapped = with_header.replace(b"SWEEP(Y) RAKE(Z)", b"RAKE(Z) SWEEP(Y)")
     with pytest.raises(APCPE0Error, match="other columns"):
         parse_apc_pe0(swapped, source_url=SOURCE_URL)
+    # the same fourteen columns under the other spellings the project's own tables use are the same table
+    other = b" STATION CHORD PITCH_A PITCH_B PITCH_C SWEEP RAKE THICKNESS TWIST MAX_THICK AREA ZHIGH CGY CGZ"
+    assert len(parse_apc_pe0(with_header.replace(good, other), source_url=SOURCE_URL).stations) == 4
+    with pytest.raises(APCPE0Error, match="other columns"):                        # a column short
+        parse_apc_pe0(with_header.replace(b" CGY CGZ", b" CGY"), source_url=SOURCE_URL)

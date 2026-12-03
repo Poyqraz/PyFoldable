@@ -92,10 +92,13 @@ class APCPE0Geometry:
 
 
 _FLOAT_ROW = re.compile(r"^\s*[-+0-9]")
-# the station table's header as the vendor writes it: the fourteen columns are read by position, so another header
-# is refused instead of being read into the wrong fields (a file without the header line is read as before)
-_COLUMNS = ["STATION", "CHORD", "PITCH", "PITCH", "PITCH", "SWEEP(Y)", "RAKE(Z)", "THICKNESS", "TWIST", "MAX-THICK", "CROSS-SECTION",
-            "ZHIGH", "CGY", "CGZ"]
+# the station table's header: the fourteen columns are read by position, so a header with other columns, or these in
+# another order, is refused instead of being read into the wrong fields (a file without the header line is read as
+# before). Each column is accepted under the vendor's spelling and under the ones the project's own tables use
+# (``application.apc_pe0_geometry_report`` reads the same names).
+_COLUMNS = (("STATION",), ("CHORD",), ("PITCH", "PITCH_A", "PITCH_1"), ("PITCH", "PITCH_B", "PITCH_2"), ("PITCH", "PITCH_C", "PITCH_3"),
+            ("SWEEP(Y)", "SWEEP"), ("RAKE(Z)", "RAKE"), ("THICKNESS", "THICKNESS_RATIO"), ("TWIST",), ("MAX-THICK", "MAX_THICK"),
+            ("CROSS-SECTION", "AREA"), ("ZHIGH",), ("CGY",), ("CGZ",))
 _AIRFOIL = re.compile(
     r"^\s*AIRFOIL\d+:\s*([0-9.]+)\s*,\s*(\S+)", re.IGNORECASE
 )
@@ -154,7 +157,7 @@ def parse_apc_pe0(
                 )
 
     header = next((line.split() for line in lines if "STATION" in line and "CHORD" in line), None)
-    if header is not None and header != _COLUMNS:
+    if header is not None and not (len(header) == len(_COLUMNS) and all(h in names for h, names in zip(header, _COLUMNS))):
         raise APCPE0Error("PE0 station table has other columns than this importer reads: " + " ".join(header))
     stations: list[APCPE0Station] = []
     for line in lines:
