@@ -43,7 +43,7 @@ class ClevisSpec:
     name: str = "CT1"
     hinge_radius_mm: float = 99.0
     pin_x_mm: float = 4.5                 # pin chordwise position from the quarter chord (+ toward the trailing edge)
-    axis: str = "chord_normal"            # "chord_normal" | "shaft"
+    axis: str = "chord_normal"            # "chord_normal" | "shaft" | "blade_normal" (see ``frame``)
     fold: int = 1                         # +1: folds forward (stop blocks backward); −1: folds backward
     lap_radius_mm: float = 18.5           # R_t: tongue disc and cheek radius
     radial_gap_mm: float = 0.30           # slot wall and outer shoulder at R_t + this
@@ -89,15 +89,18 @@ def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
     joint = asdict(spec)
     if spec.skin == "plates":                                # fields added after CT1: left out, so CT1 keeps its identity
         joint = {k: v for k, v in joint.items() if k not in BLEND_FIELDS}
-    key = {"kind": KIT_SCHEMA, "planform": asdict(d.planform), "print": asdict(d.print_model),
+    planform = asdict(d.planform)
+    if not planform["sections"]:                             # field added after the issued kits: left out when unused
+        del planform["sections"]
+    key = {"kind": KIT_SCHEMA, "planform": planform, "print": asdict(d.print_model),
            "hub": [d.hub_radius_mm, d.hub_height_mm, d.hub_bore_mm], "spec": joint}
     return hashlib.sha256(json.dumps(key, sort_keys=True, default=list).encode()).hexdigest()
 
 
 def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
     errs = []
-    if spec.axis not in ("chord_normal", "shaft"):
-        errs.append("axis: 'chord_normal' veya 'shaft' olmalı.")
+    if spec.axis not in ("chord_normal", "shaft", "blade_normal"):
+        errs.append("axis: 'chord_normal', 'shaft' veya 'blade_normal' olmalı.")
     if spec.fold not in (1, -1):
         errs.append("fold: +1 (ileri) veya −1 (geri) olmalı.")
     if spec.skin not in ("plates", "blended"):
@@ -124,21 +127,48 @@ def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
 
 
 # --- frame, edges, laws -----------------------------------------------------------------------------------------
+def _mid_surface_point(d: PrototypeDesign, radius_mm: float, chord_fraction: float) -> np.ndarray:
+    """The blade's mid-thickness point at one radius and chord fraction (blade frame)."""
+    chord, twist = d.section(radius_mm)
+    sec = cad.section_points(d, radius_mm)
+    m = len(sec) // 2
+    qx, _ = cad.quarter_chord(d, radius_mm)
+    # shortcut: the chord fraction is projected (x cos twist) while ``frame`` places the pin at qx + pin_x_mm, so the slope
+    # line of a blade_normal pin is taken a fraction of a millimetre off the pin; unify when no stored record depends on it
+    x = qx + (chord_fraction - 0.25) * chord * math.cos(math.radians(twist))
+    zu = float(np.interp(x, sec[:m + 1, 0][::-1], sec[:m + 1, 2][::-1]))
+    zl = float(np.interp(x, sec[m:, 0], sec[m:, 2]))
+    return np.array([x, radius_mm, 0.5 * (zu + zl)])
+
+
 def frame(d: PrototypeDesign, spec: ClevisSpec) -> dict:
-    """Pin point, hinge axes and the distances from the pin to the two blade edges, in the hinge plane."""
+    """Pin point, hinge axes and the distances from the pin to the two blade edges, in the hinge plane.
+
+    ``axis``: "shaft" keeps the pin parallel to the rotor axis; "chord_normal" tilts it about the span axis by the
+    section twist, with the span axis e2 radial; "blade_normal" also turns e2 along the blade's own mid-surface at
+    the pin's chord place, so the pin is normal to the blade there. A blade whose mid-surface climbs or droops along
+    the span (rake) then needs no extra thickness to hold a flat knuckle; on a blade without rake it equals
+    "chord_normal" up to the drift of the twisted section."""
     rj = spec.hinge_radius_mm
     chord, twist = d.section(rj)
-    alpha = math.radians(twist) if spec.axis == "chord_normal" else 0.0
+    alpha = math.radians(twist) if spec.axis in ("chord_normal", "blade_normal") else 0.0
     e1 = np.array([math.cos(alpha), 0.0, -math.sin(alpha)])
     e2 = np.array([0.0, 1.0, 0.0])
     n = np.array([math.sin(alpha), 0.0, math.cos(alpha)])
     sec = cad.section_points(d, rj)
     m = len(sec) // 2                                        # Selig order: upper TE→LE, then lower LE→TE
-    zu = float(np.interp(spec.pin_x_mm, sec[:m + 1, 0][::-1], sec[:m + 1, 2][::-1]))
-    zl = float(np.interp(spec.pin_x_mm, sec[m:, 0], sec[m:, 2]))
-    if not sec[:, 0].min() < spec.pin_x_mm < sec[:, 0].max():
+    pin_x = cad.quarter_chord(d, rj)[0] + spec.pin_x_mm      # from the quarter chord, wherever the section is stacked
+    zu = float(np.interp(pin_x, sec[:m + 1, 0][::-1], sec[:m + 1, 2][::-1]))
+    zl = float(np.interp(pin_x, sec[m:, 0], sec[m:, 2]))
+    if not sec[:, 0].min() < pin_x < sec[:, 0].max():
         raise ValueError("The pin lies outside the blade section.")
-    P = np.array([spec.pin_x_mm, rj, 0.5 * (zu + zl)])
+    P = np.array([pin_x, rj, 0.5 * (zu + zl)])
+    if spec.axis == "blade_normal":
+        xi, dr = 0.25 + spec.pin_x_mm / chord, 0.5 * spec.lap_radius_mm
+        t = _mid_surface_point(d, rj + dr, xi) - _mid_surface_point(d, rj - dr, xi)
+        e2 = t - (t @ e1) * e1
+        e2 = e2 / np.linalg.norm(e2)
+        n = np.cross(e1, e2)
     u = (sec - P) @ e1
     return {"P": P, "e1": e1, "e2": e2, "n": n, "tilt_deg": math.degrees(alpha), "chord_mm": float(chord),
             "twist_deg": float(twist), "to_le_mm": float(-u.min()), "to_te_mm": float(u.max()),
@@ -278,10 +308,10 @@ def zone_scale(d: PrototypeDesign, spec: ClevisSpec, fr: dict | None = None):
     return scale, pts
 
 
-def scaled_profile(d: PrototypeDesign, chord_mm: float, scale: float = 1.0) -> np.ndarray:
+def scaled_profile(d: PrototypeDesign, chord_mm: float, scale: float = 1.0, radius_mm: float | None = None) -> np.ndarray:
     """``cad.printable_profile`` (x/c, z/c) with the thickness about the camber line multiplied by ``scale``. The
     scale fades to 1 over the last quarter of the chord, so the trailing edge keeps its printable thickness."""
-    prof = cad.printable_profile(d, chord_mm)
+    prof = cad.printable_profile(d, chord_mm, radius_mm=radius_mm)
     n = (len(prof) + 1) // 2                                 # Selig order: upper TE→LE, lower LE→TE, same stations
     if not np.allclose(prof[:n, 0], prof[::-1][:n, 0], atol=1e-9):
         raise RuntimeError("The section's two sides do not share their chord stations.")
@@ -296,11 +326,12 @@ def scaled_section(d: PrototypeDesign, radius_mm: float, chord_mm=None, scale: f
     """``cad.section_points`` through ``scaled_profile``."""
     chord, twist = d.section(radius_mm)
     chord = chord if chord_mm is None else chord_mm
-    prof = scaled_profile(d, chord, scale)
-    X, Z = (prof[:, 0] - 0.25) * chord, prof[:, 1] * chord
+    prof = scaled_profile(d, chord, scale, radius_mm)
+    pivot, x0, z0 = cad.stacking(d, radius_mm)
+    X, Z = (prof[:, 0] - pivot) * chord, prof[:, 1] * chord
     b = math.radians(twist)
     c, s = math.cos(b), math.sin(b)
-    return np.column_stack([X * c + Z * s, np.full(len(prof), radius_mm), -X * s + Z * c])
+    return np.column_stack([x0 + X * c + Z * s, np.full(len(prof), radius_mm), z0 - X * s + Z * c])
 
 
 def _zone_loft(d: PrototypeDesign, radii, chord_of, scale_of):
@@ -364,7 +395,7 @@ def surface_report(d: PrototypeDesign, spec: ClevisSpec) -> dict:
     for v in np.arange(pts[0][0], pts[-1][0] + 1e-9, 2.0):
         r = spec.hinge_radius_mm + float(v)
         chord, _ = d.section(r)
-        ref, new = cad.printable_profile(d, chord), None
+        ref, new = cad.printable_profile(d, chord, radius_mm=r), None
         k = scale_of(r)
         n = (len(ref) + 1) // 2
         half = 0.5 * (ref[:n, 1] - ref[::-1][:n, 1])           # half thickness of the reference at each station
@@ -431,6 +462,31 @@ def contact(a, b, volume_a: float | None = None):
 def blocked(volumes) -> bool:
     """A pose is blocked when a body overlaps or the pose is unresolved."""
     return any(v is None or v > OVERLAP_MM3 for v in volumes)
+
+
+def _inside(a, b, what: str, at_least: float = 0.5):
+    """``a`` cut to what lies inside ``b`` (a thin joint feature inside the lofted blade section).
+
+    The kernel has returned an empty intersection of a tongue tab with the spline loft it lies in, with no error; the
+    outer body then came out without its tab and stop tail (no stop, no material around the pin) and still passed as
+    a valid solid. So the intersection is taken in both operand orders and as a double cut, the largest result is
+    kept, and a result holding less than ``at_least`` of ``a``'s volume is a failure, never a part."""
+    full, best, size = volume(a), None, -1.0
+    for make in (lambda: _bool("&", a, b), lambda: _bool("&", b, a), lambda: _bool("-", a, _bool("-", a, b))):
+        try:
+            piece = make()
+        except KernelFailure:
+            continue
+        v = volume(piece)
+        if v > full * (1.0 + 1e-6) + OVERLAP_MM3:              # more than the feature itself: not an intersection
+            continue
+        if v > size:
+            best, size = piece, v
+        if size >= at_least * full:
+            break
+    if best is None or size < at_least * full:
+        raise RuntimeError(f"{what}: the kernel returned {max(size, 0.0):.1f} of {full:.1f} mm³ inside the blade section")
+    return best
 
 
 def _solid(shape, what):
@@ -550,7 +606,7 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     outer = _bool("&", blade_out, g(box(-BIG, BIG, 0.5 * s.face_gap_mm, BIG, -BIG, BIG)))
     outer = _bool("-", outer, g(_bool("-", lap_all, tongue_layer)))
     # blended: the tab and the tail stay inside the section, like the rest of the tongue layer
-    outer = _bool("-", _bool("+", outer, _bool("&", g(tongue), blade_in) if blended else g(tongue)), g(hole))
+    outer = _bool("-", _bool("+", outer, _inside(g(tongue), blade_in, "tongue tab and stop tail") if blended else g(tongue)), g(hole))
 
     # inner: blade inboard of the split without the lap disc; thick root block; two cheeks; slot; tail pocket
     root = box(u0, u1, -(Rw + s.root_length_mm), -0.5 * s.face_gap_mm, -0.5 * T, 0.5 * T)
@@ -594,6 +650,17 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     cheek_net = volume(_bool("&", inner, g(box(-BIG, BIG, 0.4, 0.4 + slab, -BIG, BIG)))) / slab
     if not cheek_net > 0:
         raise RuntimeError("clevis (inner): no cheek section at the pin")
+    # the finished outer body must still carry its tab around the pin, inboard of the split: half the tab ring at least
+    ring = _bool("-", disc(s.tab_radius_mm, -0.5 * tt, 0.5 * tt), disc(0.5 * s.hole_diameter_mm, -BIG, BIG))
+    tab_in = volume(_bool("&", outer, g(_bool("&", ring, box(-BIG, BIG, -BIG, -0.5 * s.face_gap_mm, -BIG, BIG)))))
+    tab_want = 0.5 * math.pi * (s.tab_radius_mm ** 2 - (0.5 * s.hole_diameter_mm) ** 2) * tt
+    if tab_in < 0.5 * tab_want:
+        raise RuntimeError(f"tongue (outer): the tab around the pin is missing ({tab_in:.1f} of {tab_want:.1f} mm³ inboard of the split)")
+    # and its stop tail beyond the lap radius: the stop is that body's function
+    tail_zone = sector(Rt + 0.25 * s.tail_reach_mm, Rt + s.tail_reach_mm, psi_t - dl, psi_t + dl, -0.5 * tt, 0.5 * tt)
+    tail_in, tail_want = volume(_bool("&", outer, g(tail_zone))), volume(tail_zone)
+    if tail_in < 0.5 * tail_want:
+        raise RuntimeError(f"tongue (outer): the stop tail is missing ({tail_in:.1f} of {tail_want:.1f} mm³ beyond the lap radius)")
     # a blended cheek where it leaves the root (the wall radius, inboard): width of its band and its mean thickness
     root_wt = None
     if blended:
@@ -614,8 +681,16 @@ def outer_at(joint: dict, fold_deg: float, shape=None):
     return (joint["outer"] if shape is None else shape).rotate(joint["meta"]["axis"], float(fold_deg))
 
 
+def sweep_angles(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None) -> list:
+    """The signed poses [deg] ``sweep`` solves before it refines: three behind the open pose, the open pose and the
+    fold in ``step_deg`` steps to the limit (the limit itself when the steps reach it)."""
+    f = joint["spec"].fold
+    limit = joint["meta"]["design_travel_deg"] + 12.0 if limit_deg is None else limit_deg
+    return [float(-f * a) for a in (3.0, 2.0, 1.0)] + [0.0] + [float(f * a) for a in np.arange(step_deg, limit + 1e-9, step_deg)]
+
+
 def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, others: tuple = (),
-          stop_at_contact: bool = False) -> dict:
+          stop_at_contact: bool = False, precomputed: dict | None = None) -> dict:
     """Solid interference of the outer body with the inner body (and ``others``) through the fold, both directions.
 
     A pose is blocked when a body overlaps **or the pose is unresolved** (``contact`` returns None). The free range
@@ -626,14 +701,28 @@ def sweep(joint: dict, step_deg: float = 2.0, limit_deg: float | None = None, ot
     and only when it lies where the tail meets its wall (``stop_contact_*``).
 
     ``stop_at_contact``: the fold poses are solved only up to the first blocked one (the rows end there). The free
-    range is the same; poses that cannot be reached are not solved."""
+    range is the same; poses that cannot be reached are not solved.
+
+    ``precomputed``: {signed pose [deg]: overlap volumes in the order (inner, *others)} for every pose of
+    ``sweep_angles`` (solved elsewhere, e.g. in parallel, with ``contact``). They are used as they are; a planned
+    pose that is missing is an error, and the refinement poses are still solved here."""
     s, f = joint["spec"], joint["spec"].fold
     limit = joint["meta"]["design_travel_deg"] + 12.0 if limit_deg is None else limit_deg
     bodies = [("inner", joint["inner"])] + list(others)
     failed, v_outer = [], volume(joint["outer"])
 
+    planned = None if precomputed is None else {round(float(a), 9) for a in sweep_angles(joint, step_deg, limit_deg)}
+
     def at(a):
-        vols = [contact(outer_at(joint, a), b, v_outer) for _, b in bodies]
+        key = round(float(a), 9)
+        if planned is not None and key in planned:
+            if key not in {round(float(k), 9) for k in precomputed}:
+                raise KeyError(f"The precomputed sweep has no pose at {a:g} deg: a missing pose is not a clear one.")
+            vols = list(next(v for k, v in precomputed.items() if round(float(k), 9) == key))
+            if len(vols) != len(bodies):
+                raise ValueError("A precomputed pose does not have one overlap per body.")
+        else:
+            vols = [contact(outer_at(joint, a), b, v_outer) for _, b in bodies]
         if any(v is None for v in vols):
             failed.append(float(a))
         return vols
@@ -708,12 +797,17 @@ def mass_properties(joint: dict) -> dict:
     return {"inner": mass.printed(joint["inner"], d), "outer": mass.printed(joint["outer"], d)}
 
 
-def loads(joint: dict, rpm: float, thrust_n: float = 0.0, drag_n: float = 0.0, aero_radius_mm: float | None = None) -> dict:
+def loads(joint: dict, rpm: float, thrust_n: float = 0.0, drag_n: float = 0.0, aero_radius_mm: float | None = None, *,
+          aero_force_n=None, aero_moment_nmm=None) -> dict:
     """Free body of the outer blade about the pin point at one speed (rigid, frictionless pin):
 
     - centrifugal field Ω²(x, y, 0) dm of its own mass (from the solid);
     - optional aerodynamic resultants on the outer blade at ``aero_radius``: thrust along +z, drag along +x
-      (drag pushes the blade backward);
+      (drag pushes the blade backward), both on the span line through the pin's height: a lumped load with no
+      torsion; or
+    - the complete aerodynamic resultant: ``aero_force_n`` (x, y, z) and ``aero_moment_nmm`` **about the pin point**
+      (``rotor_family.outer_aero_resultant``: each annulus at its own aerodynamic centre, pitching moment
+      included). The vectors of every term and the equilibrium residuals are then returned too;
     - the stop reaction at the tail, tangential, at the stop lever: it exists only when the moment about n pushes
       the blade against the stop (opposite to the fold direction);
     - the pin reaction balances the rest.
@@ -729,7 +823,13 @@ def loads(joint: dict, rpm: float, thrust_n: float = 0.0, drag_n: float = 0.0, a
     J = o.second_moments() / 1000.0
     cf = centrifugal_moment(S[:2], float(J[2, 0]), float(J[2, 1]), P, n, rpm)
     F_a, M_a = np.zeros(3), np.zeros(3)
-    if thrust_n or drag_n:
+    full = aero_force_n is not None or aero_moment_nmm is not None
+    if full:
+        if aero_force_n is None or aero_moment_nmm is None or thrust_n or drag_n or aero_radius_mm is not None:
+            raise ValueError("A complete aerodynamic resultant is a force and its moment about the pin point, with no lumped load beside it.")
+        F_a, M_a = np.asarray(aero_force_n, dtype=float), np.asarray(aero_moment_nmm, dtype=float)
+        thrust_n, drag_n = float(F_a[2]), float(F_a[0])
+    elif thrust_n or drag_n:
         if aero_radius_mm is None:
             raise ValueError("Aerodynamic forces need their radius.")
         F_a = np.array([drag_n, 0.0, thrust_n])
@@ -742,14 +842,33 @@ def loads(joint: dict, rpm: float, thrust_n: float = 0.0, drag_n: float = 0.0, a
     # the tail sits inboard of the pin (−v): (−ℓ e2) × (c e1) = ℓ c n, so the reaction is c = −M_n/ℓ along e1
     F_stop = s.fold * f_stop * e1
     F_pin = -(cf["force_n"] + F_a + F_stop)
-    M_pin = -(M + np.cross(-lever * np.array([0.0, 1.0, 0.0]), F_stop))
+    M_pin = -(M + np.cross(-lever * np.asarray(fr["e2"], dtype=float), F_stop))
     M_pin = M_pin - (M_pin @ n) * n if seating > 0 else M_pin
-    return {"rpm": rpm, "aero_included": bool(thrust_n or drag_n), "outer_mass_g": o.mass_g, "outer_cg_mm": list(o.cg_mm),
-            "cf_force_n": float(np.linalg.norm(cf["force_n"])), "cf_about_axis_nmm": cf["about_axis_nmm"],
-            "moment_about_axis_nmm": about, "seating_moment_nmm": seating, "seated": bool(seating > 0.0),
-            "stop_force_n": f_stop, "stop_lever_mm": lever, "pin_force_n": F_pin.tolist(),
-            "pin_force_inplane_n": float(np.linalg.norm(F_pin - (F_pin @ n) * n)), "pin_axial_force_n": float(F_pin @ n),
-            "pin_couple_nmm": float(np.linalg.norm(M_pin)), "thrust_n": thrust_n, "drag_n": drag_n}
+    out = {"rpm": rpm, "aero_included": bool(full or thrust_n or drag_n), "outer_mass_g": o.mass_g, "outer_cg_mm": list(o.cg_mm),
+           "cf_force_n": float(np.linalg.norm(cf["force_n"])), "cf_about_axis_nmm": cf["about_axis_nmm"],
+           "moment_about_axis_nmm": about, "seating_moment_nmm": seating, "seated": bool(seating > 0.0),
+           "stop_force_n": f_stop, "stop_lever_mm": lever, "pin_force_n": F_pin.tolist(),
+           "pin_force_inplane_n": float(np.linalg.norm(F_pin - (F_pin @ n) * n)), "pin_axial_force_n": float(F_pin @ n),
+           "pin_couple_nmm": float(np.linalg.norm(M_pin)), "thrust_n": thrust_n, "drag_n": drag_n}
+    if full:
+        e2 = np.asarray(fr["e2"], dtype=float)
+        M_stop = np.cross(-lever * e2, F_stop)
+        out.update({
+            "cf_force_vector_n": cf["force_n"].tolist(), "cf_moment_about_pin_nmm": cf["moment_nmm"].tolist(),
+            "aero_force_n": F_a.tolist(), "aero_moment_about_pin_nmm": M_a.tolist(), "stop_force_vector_n": F_stop.tolist(),
+            "pin_moment_nmm": M_pin.tolist(),
+            # the pin couple in the hinge frame: about the chord axis (flap bending), about the span axis (torsion of the
+            # blade in its joint) and about the pin axis (only when the blade is not seated: nothing carries it)
+            "pin_couple_about_chord_nmm": float(M_pin @ e1), "pin_couple_about_span_nmm": float(M_pin @ e2),
+            "pin_couple_about_pin_axis_nmm": float(M_pin @ n),
+            "equilibrium_residual_force_n": float(np.linalg.norm(cf["force_n"] + F_a + F_stop + F_pin)),
+            # the moment balance taken again about the shaft axis origin, with the centrifugal moment computed there from
+            # the solid's second moments: it checks the transfer of every moment to the pin point, not only the closure
+            "equilibrium_residual_moment_nmm": float(np.linalg.norm(
+                centrifugal_moment(S[:2], float(J[2, 0]), float(J[2, 1]), np.zeros(3), n, rpm)["moment_nmm"] + M_a + np.cross(P, F_a)
+                + np.cross(P - lever * e2, F_stop) + np.cross(P, F_pin) + M_pin)) if seating > 0 else None,
+            "unbalanced_about_pin_axis_nmm": 0.0 if seating > 0 else about})
+    return out
 
 
 def strength(joint: dict, load: dict) -> list[dict]:

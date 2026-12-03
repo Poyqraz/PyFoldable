@@ -234,6 +234,45 @@ def screen(d: PrototypeDesign, spec: clevis.ClevisSpec, dims: RotorDimensions, r
 
 
 # ------------------------------------------------------------------------------------------------- aerodynamics
+def outer_aero_resultant(d: PrototypeDesign, polars, row: dict, about_mm, r_from_mm: float) -> dict:
+    """The complete aerodynamic load on one blade outboard of ``r_from_mm`` from a rotor point (``aero.run_point``
+    row), as a force and a moment about the point ``about_mm`` (the pin point), in the blade frame [N, N·mm].
+
+    Each annulus carries its thrust (+z) and its tangential force dQ/r (+x: against the rotation) at the section's
+    own aerodynamic centre, taken as the quarter-chord point of the section as it is stacked (sweep and rake
+    included), and its pitching moment c_m q c² about the span axis (+y nose-up) from the same polar the rotor point
+    used. Nothing is lumped at a single radius, so the drag acts at its own radius and the torsion is kept.
+    Not included: the radial (spanwise) force of a swept section and any three-dimensional effect at the joint."""
+    import numpy as np
+
+    from . import aero, cad
+    P = np.asarray(about_mm, dtype=float)
+    nb, R = d.planform.blade_count, d.planform.tip_radius_mm
+    rho, mu = aero.ATMOSPHERE["air_density_kg_m3"], aero.ATMOSPHERE["dynamic_viscosity_pa_s"]
+    F, M, M_pitch, n_el = np.zeros(3), np.zeros(3), 0.0, 0
+    thrust_r = drag_r = 0.0
+    for e in row["elements"]:
+        if e["r_mm"] < r_from_mm:
+            continue
+        w = e["width_mm"] / 1000.0
+        f = np.array([e["dQ_dr_nm_per_m"] / (e["r_mm"] / 1000.0) * w / nb, 0.0, e["dT_dr_n_per_m"] * w / nb])
+        x, z = cad.quarter_chord(d, e["r_mm"])
+        cm = polars.section(e["r_mm"] / R).query(alpha_rad=math.radians(e["alpha_deg"]), reynolds=e["reynolds"], mach=e["mach"]).cm
+        pitch = cm * 0.5 * (e["reynolds"] * mu) ** 2 / rho * w * 1000.0       # c_m q c² Δr, with q c² = (Re μ)² / (2 ρ)  [N·mm]
+        F += f
+        M += np.cross(np.array([x, e["r_mm"], z]) - P, f) + np.array([0.0, pitch, 0.0])
+        M_pitch += pitch
+        thrust_r += e["r_mm"] * f[2]
+        drag_r += e["r_mm"] * f[0]
+        n_el += 1
+    if not n_el:
+        raise ValueError("No annulus of the rotor point lies outboard of the given radius.")
+    return {"force_n": F.tolist(), "moment_about_point_nmm": M.tolist(), "thrust_n": float(F[2]), "drag_n": float(F[0]),
+            "thrust_radius_mm": thrust_r / F[2] if F[2] else None, "drag_radius_mm": drag_r / F[0] if F[0] else None,
+            "pitching_moment_nmm": M_pitch, "annuli": n_el, "from_radius_mm": r_from_mm,
+            "application": "each annulus at the quarter-chord point of its stacked section; pitching moment about the span axis"}
+
+
 def similar_polars(d: PrototypeDesign, reference: PrototypeDesign, record: dict):
     """Section polars of a geometrically similar candidate from the reference blade's stored record: each chord
     family is anchored at the same r/R, after the candidate's section at the scaled chord is shown to have the very

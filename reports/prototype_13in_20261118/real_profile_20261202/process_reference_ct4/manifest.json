@@ -1,0 +1,863 @@
+{
+ "package": "CT4 clevis specimen p2: process reference (two saved Bambu Studio projects with their G-code, and the inspection of that G-code)",
+ "status": {
+  "summary": "reference process, not the operator's print; operator nozzle, plate type, filament and settings unknown; no print made with this project",
+  "cad": "geometry is the issued CT4_clevis_specimen_p2 geometry, unchanged (see geometry_check)",
+  "slicing": "every number comes from the G-code inside the two projects or from the slicer's result file",
+  "physical": "nothing: no part was printed, measured or tested with these projects",
+  "gui": "the projects were written and re-read by the Bambu Studio command line only; they were not opened in the graphical application"
+ },
+ "slicer": {
+  "name": "Bambu Studio",
+  "version": "02.09.02.62",
+  "route": "Windows portable zip, bambu-studio.exe command line, started from WSL",
+  "portable_zip": {
+   "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_win-v02.09.02.62-20261124164959.zip",
+   "bytes": 434154787,
+   "sha256": "e99a704660a25beadfe4fb6a0ca18f9e4ecabcf044e9a8da002ed9365921d343",
+   "source_of_these_values": "reports/prototype_13in_20261118/full_rotor_20261202/manufacturing/MANUFACTURING_NOTES.md, section 1",
+   "local_copy_rehashed_now": true
+  },
+  "not_in_package": "the slicer binary; the tools expect it extracted at <repo>/outputs/tools/bambustudio_win/x"
+ },
+ "profiles": {
+  "machine": "Bambu Lab P1S 0.4 nozzle",
+  "process_parent": "0.20mm Standard @BBL X1C",
+  "filament": "Generic PLA",
+  "note": "system profiles of that release; inherits/include chain flattened by tools/flatten_profile.py; the process is stored as user preset 'CT4 process reference <plate>' inheriting the system profile"
+ },
+ "issued_inputs": {
+  "3mf/01A_kucuk_parcalar.3mf": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/3mf/01A_kucuk_parcalar.3mf",
+   "bytes": 90775,
+   "sha256": "0afe8a739e09f4baf9e939ca9c7b8b1829109e4255b3bb32aca4648695d732b1",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": true
+  },
+  "3mf/01B_catal_ve_dil.3mf": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/3mf/01B_catal_ve_dil.3mf",
+   "bytes": 185741,
+   "sha256": "18c81d78e7dbd51eb8f81511344cdcc2f81fafdf9707285eacf07d27634eefa1",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": false
+  },
+  "stl/CT4_catal.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_catal.stl",
+   "bytes": 196584,
+   "sha256": "f2927422c446bd855dbf2806cc8d66375da3f80e11ef174d861d6049259b98e9",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": true
+  },
+  "stl/CT4_dil.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_dil.stl",
+   "bytes": 572784,
+   "sha256": "7effa76d67b41a05f4764e3ed638cbf5fa3c7df96d0a873124539e93715ac645",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": true
+  },
+  "stl/CT4_klips_1.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_klips_1.stl",
+   "bytes": 33884,
+   "sha256": "d1e83f714146e724d9ca1c99da0399f54b8b1b709097e418ba21c41f77ae7445",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": false
+  },
+  "stl/CT4_klips_2.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_klips_2.stl",
+   "bytes": 33884,
+   "sha256": "00fb1fbbb8dcebc11cd2aed36c8a5e01e9ba1e26876ca239d6c01b4b8c882304",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": false
+  },
+  "stl/CT4_pim_D4.70_0centik.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_pim_D4.70_0centik.stl",
+   "bytes": 125884,
+   "sha256": "92065ab362e836f60e6eef71a500c0f843963b6d1973f105da4435e1bc450375",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": false
+  },
+  "stl/CT4_pim_D4.80_1centik.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_pim_D4.80_1centik.stl",
+   "bytes": 125884,
+   "sha256": "b6af52ab666411f73d4f0ace0fadbc0ee97a356d75a88f2dc52d6d7273dcbb7c",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": false
+  },
+  "stl/CT4_pim_D4.90_2centik.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_pim_D4.90_2centik.stl",
+   "bytes": 125884,
+   "sha256": "470c7c20c144b03e956a951a4d73f43c69e7eb09b14f3116af56b2f4af4837b8",
+   "matches_kit_SHA256SUMS": true,
+   "used_as_input": false
+  }
+ },
+ "geometry_check": {
+  "method": "largest distance from any vertex of one mesh to the nearest vertex of the other, both ways [mm]",
+  "01B CT4_catal.stl": {
+   "issued": "stl/CT4_catal.stl",
+   "issued_triangles": 3930,
+   "project_triangles": 3930,
+   "placement": "translation only (rotation 0)",
+   "translation_mm": [
+    94.967057,
+    90.0,
+    -0.0
+   ],
+   "vertex_distance_issued_plus_translation_vs_project_on_bed_mm": 1.107096500063791e-05
+  },
+  "01B CT4_dil.stl": {
+   "issued": "stl/CT4_dil.stl",
+   "issued_triangles": 11454,
+   "project_triangles": 11454,
+   "placement": "translation only (rotation 0)",
+   "translation_mm": [
+    149.999991,
+    2.699997,
+    -0.0
+   ],
+   "vertex_distance_issued_plus_translation_vs_project_on_bed_mm": 1.1022063610471493e-05
+  },
+  "01A CT4_pim_D4.70_0centik": {
+   "issued": "3mf/01A_kucuk_parcalar.3mf",
+   "issued_triangles": 2516,
+   "project_triangles": 2516,
+   "placement": "slicer arrangement: rotation about Z and translation (build item transform in the project)",
+   "build_item_transform": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625",
+   "vertex_distance_issued_about_bbox_centre_vs_project_object_frame_mm": 7.176350048732757e-07
+  },
+  "01A CT4_pim_D4.80_1centik": {
+   "issued": "3mf/01A_kucuk_parcalar.3mf",
+   "issued_triangles": 2516,
+   "project_triangles": 2516,
+   "placement": "slicer arrangement: rotation about Z and translation (build item transform in the project)",
+   "build_item_transform": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625",
+   "vertex_distance_issued_about_bbox_centre_vs_project_object_frame_mm": 1.0573594457266748e-06
+  },
+  "01A CT4_pim_D4.90_2centik": {
+   "issued": "3mf/01A_kucuk_parcalar.3mf",
+   "issued_triangles": 2516,
+   "project_triangles": 2516,
+   "placement": "slicer arrangement: rotation about Z and translation (build item transform in the project)",
+   "build_item_transform": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625",
+   "vertex_distance_issued_about_bbox_centre_vs_project_object_frame_mm": 2.615992354081063e-06
+  },
+  "01A CT4_klips_1": {
+   "issued": "3mf/01A_kucuk_parcalar.3mf",
+   "issued_triangles": 676,
+   "project_triangles": 676,
+   "placement": "slicer arrangement: rotation about Z and translation (build item transform in the project)",
+   "build_item_transform": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012",
+   "vertex_distance_issued_about_bbox_centre_vs_project_object_frame_mm": 1.003266664304278e-06
+  },
+  "01A CT4_klips_2": {
+   "issued": "3mf/01A_kucuk_parcalar.3mf",
+   "issued_triangles": 676,
+   "project_triangles": 676,
+   "placement": "slicer arrangement: rotation about Z and translation (build item transform in the project)",
+   "build_item_transform": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.7742 0.800000012",
+   "vertex_distance_issued_about_bbox_centre_vs_project_object_frame_mm": 2.4083330319084297e-06
+  },
+  "01A issued object id=\"2\" type=\"model\" p:UUID=\"4eff48dd-916": "not matched by name",
+  "01A issued object id=\"4\" type=\"model\" p:UUID=\"9bcfee91-b42": "not matched by name",
+  "01A issued object id=\"6\" type=\"model\" p:UUID=\"a0521ce6-00e": "not matched by name",
+  "01A issued object id=\"8\" type=\"model\" p:UUID=\"8424776d-6db": "not matched by name",
+  "01A issued object id=\"10\" type=\"model\" p:UUID=\"7d113202-5d": "not matched by name"
+ },
+ "projects": {
+  "01B": {
+   "file": "CT4_01B_process_reference.3mf",
+   "contains": {
+    "geometry": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/Objects/object_2.model",
+     "3D/_rels/3dmodel.model.rels"
+    ],
+    "placements": "3D/3dmodel.model (build items, components) and Metadata/model_settings.config",
+    "project_settings": "Metadata/project_settings.config",
+    "project_settings_keys": 636,
+    "gcode": "Metadata/plate_1.gcode",
+    "gcode_bytes": 3956145,
+    "gcode_sha256": "75664db677f7756c30d89f72a0d21539d3897a25229f8c288a77a1f7c5302107"
+   },
+   "zip_members": {
+    "[Content_Types].xml": 432,
+    "Metadata/plate_1.png": 9515,
+    "Metadata/plate_1_small.png": 2812,
+    "Metadata/plate_no_light_1.png": 2599,
+    "Metadata/top_1.png": 3299,
+    "Metadata/pick_1.png": 1836,
+    "Metadata/plate_1.json": 623,
+    "3D/3dmodel.model": 1924,
+    "3D/_rels/3dmodel.model.rels": 404,
+    "3D/Objects/object_1.model": 298826,
+    "3D/Objects/object_2.model": 881627,
+    "Metadata/project_settings.config": 47453,
+    "Metadata/plate_1.gcode.md5": 32,
+    "Metadata/plate_1.gcode": 3956145,
+    "Metadata/_rels/model_settings.config.rels": 255,
+    "Metadata/model_settings.config": 2560,
+    "Metadata/cut_information.xml": 219,
+    "Metadata/slice_info.config": 1673,
+    "Metadata/filament_sequence.json": 75,
+    "_rels/.rels": 673
+   },
+   "objects": {
+    "CT4_catal.stl": {
+     "triangles": 3930,
+     "mesh_to_bed_transform_rows": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       98.957302,
+       128.649384,
+       16.030733
+      ]
+     ]
+    },
+    "CT4_dil.stl": {
+     "triangles": 11454,
+     "mesh_to_bed_transform_rows": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       152.912888,
+       124.150002,
+       14.412925
+      ]
+     ]
+    }
+   },
+   "settings_identity_and_key_values": {
+    "printer_settings_id": "Bambu Lab P1S 0.4 nozzle",
+    "print_settings_id": "CT4 process reference 01B",
+    "filament_settings_id": [
+     "Generic PLA"
+    ],
+    "inherits_group": [
+     "0.20mm Standard @BBL X1C",
+     "",
+     ""
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "curr_bed_type": "Cool Plate",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "arachne",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "brim_object_gap": "0.1",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_on_build_plate_only": "1",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "elefant_foot_compensation": "0.15",
+    "ironing_type": "no ironing",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "inner_wall_line_width": "0.45",
+    "enable_arc_fitting": "1",
+    "nozzle_temperature": [
+     "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+     "220"
+    ],
+    "cool_plate_temp": [
+     "35"
+    ],
+    "filament_type": [
+     "PLA"
+    ],
+    "filament_density": [
+     "1.24"
+    ],
+    "filament_flow_ratio": [
+     "0.98"
+    ],
+    "slow_down_layer_time": [
+     "8"
+    ],
+    "slow_down_min_speed": [
+     "20"
+    ],
+    "outer_wall_speed": [
+     "200",
+     "350"
+    ],
+    "inner_wall_speed": [
+     "300",
+     "400"
+    ]
+   },
+   "flattened_inputs": {
+    "machine": "settings/01B_machine.json",
+    "process": "settings/01B_process.json",
+    "filament": "settings/01B_filament.json"
+   },
+   "flattened_input_keys_whose_value_differs_in_the_saved_project": [],
+   "flattened_input_comparison_rule": "first value of each key, number formatting ignored (1.0 = 1, 100 = 100%, 0.5x0.5 = 0.5,0.5); name/from/inherits/version and the three *_settings_id identity fields not compared",
+   "saved_project_settings_copy": "settings/01B_project_settings_as_saved.json",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    },
+    "wall_generator": {
+     "profile_default": "classic",
+     "used": "arachne"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    },
+    "support_on_build_plate_only": {
+     "profile_default": "0",
+     "used": "1"
+    }
+   },
+   "profile_default_process": "settings/01B_process_profile_default.json",
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs/manufacturing/process_reference_ct4/01B/machine.json;<repo>/outputs/manufacturing/process_reference_ct4/01B/process.json --load-filaments <repo>/outputs/manufacturing/process_reference_ct4/01B/filament.json --slice 0 --export-3mf CT4_01B_process_reference.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/01B <repo>/outputs/manufacturing/process_reference_ct4/01B/CT4_catal.stl <repo>/outputs/manufacturing/process_reference_ct4/01B/CT4_dil.stl",
+   "slicer_result": {
+    "return_code": 0,
+    "error_string": "Success.",
+    "total_time_s": 2440,
+    "model_time_s": 2035,
+    "filament_g": 14.917,
+    "warning_message": ""
+   }
+  },
+  "01A": {
+   "file": "CT4_01A_process_reference.3mf",
+   "contains": {
+    "geometry": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/Objects/object_2.model",
+     "3D/Objects/object_3.model",
+     "3D/Objects/object_4.model",
+     "3D/Objects/object_5.model",
+     "3D/_rels/3dmodel.model.rels"
+    ],
+    "placements": "3D/3dmodel.model (build items, components) and Metadata/model_settings.config",
+    "project_settings": "Metadata/project_settings.config",
+    "project_settings_keys": 636,
+    "gcode": "Metadata/plate_1.gcode",
+    "gcode_bytes": 547417,
+    "gcode_sha256": "869ab666639d7a93981497b54fbce1b74c90abf6c5a8c22d80f2e7b0d1ce9c9c"
+   },
+   "zip_members": {
+    "[Content_Types].xml": 432,
+    "Metadata/plate_1.png": 8503,
+    "Metadata/plate_1_small.png": 3173,
+    "Metadata/plate_no_light_1.png": 2849,
+    "Metadata/top_1.png": 1645,
+    "Metadata/pick_1.png": 1433,
+    "Metadata/plate_1.json": 1095,
+    "3D/3dmodel.model": 3243,
+    "3D/_rels/3dmodel.model.rels": 800,
+    "3D/Objects/object_5.model": 50859,
+    "3D/Objects/object_4.model": 50876,
+    "3D/Objects/object_1.model": 186682,
+    "3D/Objects/object_2.model": 187003,
+    "3D/Objects/object_3.model": 187179,
+    "Metadata/project_settings.config": 47450,
+    "Metadata/plate_1.gcode.md5": 32,
+    "Metadata/plate_1.gcode": 547417,
+    "Metadata/_rels/model_settings.config.rels": 255,
+    "Metadata/model_settings.config": 5926,
+    "Metadata/cut_information.xml": 459,
+    "Metadata/slice_info.config": 2063,
+    "Metadata/filament_sequence.json": 75,
+    "_rels/.rels": 673
+   },
+   "objects": {
+    "CT4_pim_D4.70_0centik": {
+     "triangles": 2516,
+     "mesh_to_bed_transform_rows": [
+      [
+       -0.542524,
+       0.84004,
+       0.0
+      ],
+      [
+       -0.84004,
+       -0.542524,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       133.49069,
+       137.83979,
+       5.625
+      ]
+     ]
+    },
+    "CT4_pim_D4.80_1centik": {
+     "triangles": 2516,
+     "mesh_to_bed_transform_rows": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       133.49074,
+       126.85081,
+       5.625
+      ]
+     ]
+    },
+    "CT4_pim_D4.90_2centik": {
+     "triangles": 2516,
+     "mesh_to_bed_transform_rows": [
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       122.50004,
+       137.83849,
+       5.625
+      ]
+     ]
+    },
+    "CT4_klips_1": {
+     "triangles": 676,
+     "mesh_to_bed_transform_rows": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       133.42633,
+       117.01102,
+       0.8
+      ]
+     ]
+    },
+    "CT4_klips_2": {
+     "triangles": 676,
+     "mesh_to_bed_transform_rows": [
+      [
+       -0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       123.78986,
+       126.7742,
+       0.8
+      ]
+     ]
+    }
+   },
+   "settings_identity_and_key_values": {
+    "printer_settings_id": "Bambu Lab P1S 0.4 nozzle",
+    "print_settings_id": "CT4 process reference 01A",
+    "filament_settings_id": [
+     "Generic PLA"
+    ],
+    "inherits_group": [
+     "0.20mm Standard @BBL X1C",
+     "",
+     ""
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "curr_bed_type": "Cool Plate",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "brim_type": "no_brim",
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_on_build_plate_only": "0",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "elefant_foot_compensation": "0.15",
+    "ironing_type": "no ironing",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "inner_wall_line_width": "0.45",
+    "enable_arc_fitting": "1",
+    "nozzle_temperature": [
+     "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+     "220"
+    ],
+    "cool_plate_temp": [
+     "35"
+    ],
+    "filament_type": [
+     "PLA"
+    ],
+    "filament_density": [
+     "1.24"
+    ],
+    "filament_flow_ratio": [
+     "0.98"
+    ],
+    "slow_down_layer_time": [
+     "8"
+    ],
+    "slow_down_min_speed": [
+     "20"
+    ],
+    "outer_wall_speed": [
+     "200",
+     "350"
+    ],
+    "inner_wall_speed": [
+     "300",
+     "400"
+    ]
+   },
+   "flattened_inputs": {
+    "machine": "settings/01A_machine.json",
+    "process": "settings/01A_process.json",
+    "filament": "settings/01A_filament.json"
+   },
+   "flattened_input_keys_whose_value_differs_in_the_saved_project": [],
+   "flattened_input_comparison_rule": "first value of each key, number formatting ignored (1.0 = 1, 100 = 100%, 0.5x0.5 = 0.5,0.5); name/from/inherits/version and the three *_settings_id identity fields not compared",
+   "saved_project_settings_copy": "settings/01A_project_settings_as_saved.json",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "no_brim"
+    }
+   },
+   "profile_default_process": "settings/01A_process_profile_default.json",
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 1 --load-settings <repo>/outputs/manufacturing/process_reference_ct4/01A/machine.json;<repo>/outputs/manufacturing/process_reference_ct4/01A/process.json --load-filaments <repo>/outputs/manufacturing/process_reference_ct4/01A/filament.json --slice 0 --export-3mf CT4_01A_process_reference.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/01A <repo>/outputs/manufacturing/process_reference_ct4/01A/01A_kucuk_parcalar.3mf",
+   "slicer_result": {
+    "return_code": 0,
+    "error_string": "Success.",
+    "total_time_s": 863,
+    "model_time_s": 458,
+    "filament_g": 1.144,
+    "warning_message": ""
+   }
+  }
+ },
+ "local_path_scan": {
+  "patterns": "wsl.localhost, wsl$, <drive>:\\Users, <drive>:/Users, /home/<name>, /mnt/<drive>/, UNC host prefix, AppData; plus 2 user name(s) of the build machines (given on the command line, not recorded here)",
+  "scope": "every file of this folder and every member (content, member name, comment, extra field) of the two .3mf zips",
+  "files_scanned": 43,
+  "zip_members_scanned": 43,
+  "hits": {},
+  "action": "none needed in the projects: the CLI wrote no path into any member (object names are bare file names); command lines are stored with the repository prefix replaced by <repo>/"
+ },
+ "files": {
+  "CT4_01A_process_reference.3mf": {
+   "bytes": 225990,
+   "sha256": "5e81ba0141eb4f68808d30451a375994e856b2bba773ea2c12134fb3e009ff40"
+  },
+  "CT4_01B_process_reference.3mf": {
+   "bytes": 1257259,
+   "sha256": "84443d5643604a33623a454fd2b0ffbbc5a10f622bc802ad5404fcc3d4c026ae"
+  },
+  "PROCESS_REFERENCE.md": {
+   "bytes": 20851,
+   "sha256": "ba7ca036e2f9a4de31405715894a0bca352478c6e23bc61e9d24f56846741126"
+  },
+  "fig_D1_omitted_thin_regions.jpg": {
+   "bytes": 140861,
+   "sha256": "8d383aa0709c92f9a05c3bbe1fab527d006ecc317badec52922357aedfac702a"
+  },
+  "fig_D2_pin_hole_roofs.jpg": {
+   "bytes": 79288,
+   "sha256": "f66621c64322289340364702d85106d8e3d2bf6f16645ad7372fa18047ccecc6"
+  },
+  "fig_D3_stop_flank.jpg": {
+   "bytes": 115781,
+   "sha256": "fbde6b9b1a4f2880181ffd22500fe85590cce3ea53a486f4d8cb02a7c6de30e2"
+  },
+  "fig_D4_cheek_lower_edges.jpg": {
+   "bytes": 121768,
+   "sha256": "61ed1dcbad89dfc08f3377addd45e903b5d40b1c38f1f828203d7925cbcffe78"
+  },
+  "fig_D5_plate_01A_pins_and_clip.jpg": {
+   "bytes": 239279,
+   "sha256": "d0e01f55a44a2cc02742b72d485362dd8ff5a64b755b10d8bedf3932b6cde012"
+  },
+  "reopen_check.json": {
+   "bytes": 46984,
+   "sha256": "2d942e67241a465e7688189ee6050603f28a95470918d551c00a3a0da8248a3d"
+  },
+  "settings/01A_cmdline.txt": {
+   "bytes": 489,
+   "sha256": "e7ac46e12ffd7e1720f2182698af35ec116256c13c1ce8125889525ebfe24415"
+  },
+  "settings/01A_filament.json": {
+   "bytes": 7633,
+   "sha256": "ce2d16e1c8d5e63c53c07ee8c985640415ea4ba86f2f3b0b4c8afa6b6ae00a5c"
+  },
+  "settings/01A_machine.json": {
+   "bytes": 19986,
+   "sha256": "8694b0e2698d8058aab1b6364952f3cb07ba45e6bf3e9dea8da1e48888a94eb7"
+  },
+  "settings/01A_overrides.json": {
+   "bytes": 255,
+   "sha256": "73cdb53ea30a096266edf418bf8ad9c20b1f1062fdeb29c782798a50e9c19cf0"
+  },
+  "settings/01A_process.json": {
+   "bytes": 8280,
+   "sha256": "b6a3a474f30663dfbedc4d4660349b7bbee01c85e52d9654901d5db8d0de47fb"
+  },
+  "settings/01A_process_profile_default.json": {
+   "bytes": 8228,
+   "sha256": "22803411b92235d67ed478f2bfaf3afdd1858752f059142d3f85ee95f189a58c"
+  },
+  "settings/01A_project_settings_as_saved.json": {
+   "bytes": 47450,
+   "sha256": "a7e34896c299fe433187db369c69769e73e0542c1b92f2e3b3e2c9daa4d393ff"
+  },
+  "settings/01A_slicer_result.json": {
+   "bytes": 5375,
+   "sha256": "405eabcec06b4abb142c33ab35d273e81b05fd87a8915436db74fa19b64795bf"
+  },
+  "settings/01B_cmdline.txt": {
+   "bytes": 547,
+   "sha256": "f3158191d54328779548811c8c5468699a63fe3cb6e6e3e212d4a904a3488f9c"
+  },
+  "settings/01B_filament.json": {
+   "bytes": 7633,
+   "sha256": "ce2d16e1c8d5e63c53c07ee8c985640415ea4ba86f2f3b0b4c8afa6b6ae00a5c"
+  },
+  "settings/01B_machine.json": {
+   "bytes": 19986,
+   "sha256": "8694b0e2698d8058aab1b6364952f3cb07ba45e6bf3e9dea8da1e48888a94eb7"
+  },
+  "settings/01B_overrides.json": {
+   "bytes": 507,
+   "sha256": "21421c84565ebb0abcbd211ed386d8a4e9fcf849b963493fd7ab882b781bbc96"
+  },
+  "settings/01B_process.json": {
+   "bytes": 8283,
+   "sha256": "d37e13ba6daed741c7168302fd6f34cbca8d7722b25b068a45e3f6364bca93c5"
+  },
+  "settings/01B_process_profile_default.json": {
+   "bytes": 8228,
+   "sha256": "22803411b92235d67ed478f2bfaf3afdd1858752f059142d3f85ee95f189a58c"
+  },
+  "settings/01B_project_settings_as_saved.json": {
+   "bytes": 47453,
+   "sha256": "bd4e0ddedd126b76ba8f7a33b344969f697542ed6971f4f0eee490e207763859"
+  },
+  "settings/01B_slicer_result.json": {
+   "bytes": 3048,
+   "sha256": "1957356c1c6895a57b262019c2608d206ffa8adde62da0c14fa009ad41f4753c"
+  },
+  "settings/CT4_catal.placement.json": {
+   "bytes": 90,
+   "sha256": "06b8c5446db434b14b08e8deddb71464b2f2f9273b9cc82a934474b1e6617cdb"
+  },
+  "settings/CT4_dil.placement.json": {
+   "bytes": 95,
+   "sha256": "a06b96c5daef328543a2e97404d0c6718230cab54bd14be8d3dd8237695faad5"
+  },
+  "toolpath_inspection.json": {
+   "bytes": 287084,
+   "sha256": "dd3e878d0263a56aaae9a6a47ee06ddbb234bffa070c38cedf4a157cf0a1b12c"
+  },
+  "tools/build_manifest.py": {
+   "bytes": 12541,
+   "sha256": "cecf88e04ecc2ab5cfd3db9fccc53643ec69404af666973a66ecb4dfc2870fcf"
+  },
+  "tools/ct4_common.py": {
+   "bytes": 4692,
+   "sha256": "f2a19d6cd3e87bebbc6dfac7d5f50c6f88dc615517076ed5e81e51d39a2036c2"
+  },
+  "tools/flatten_profile.py": {
+   "bytes": 1601,
+   "sha256": "e9545d6f586488ff733e218393883dc498e71fa7c489a07dfb909b0b150f5584"
+  },
+  "tools/gcode_parse.py": {
+   "bytes": 4286,
+   "sha256": "e9b7aea83401ab12aeae9f8ffad32d4e1008de0ed266cc30093b2609a750afd3"
+  },
+  "tools/inspect_01a.py": {
+   "bytes": 15593,
+   "sha256": "3c0fa8586cb4a7e801358f2c73a8a92678ffafe2c8382fdb3cca4c2412f40c0d"
+  },
+  "tools/inspect_01b.py": {
+   "bytes": 35777,
+   "sha256": "95523c8b29e3befbbf26774033df9fb4109dd6c44fd846cd7bff48f1b825f4c2"
+  },
+  "tools/inspect_toolpaths.py": {
+   "bytes": 1392,
+   "sha256": "39bdb3a50267d03cfcfd626c4e8e62089136f86e4e436505303bb38a4bc6458a"
+  },
+  "tools/make_stl.py": {
+   "bytes": 1094,
+   "sha256": "9ea2e23ce07aad18f9474c0985e6678fe3f14ce48ee23b484f445dde1786d8ca"
+  },
+  "tools/mesh_probe.py": {
+   "bytes": 2873,
+   "sha256": "a72ebedc31e846f652c422f51a0c862185e57ea967f659882736ef0712addbd6"
+  },
+  "tools/pr_common.py": {
+   "bytes": 13318,
+   "sha256": "b56d2b16a8d218380e139ff643d875a249ada961fa3a89ec2c6431312265ada5"
+  },
+  "tools/render_figures.py": {
+   "bytes": 12794,
+   "sha256": "7cd224e65535cbfa5c157f924144facf57f9fb2c2dd51a13e2ad6db15ea5555f"
+  },
+  "tools/reopen_check.sh": {
+   "bytes": 1499,
+   "sha256": "e0bf8344c818faa164508bf83b03612b7eb6aca9c3cf5682e5d213d249a52445"
+  },
+  "tools/reopen_compare.py": {
+   "bytes": 10060,
+   "sha256": "57fa9f4cc5860c1b92dd2d6f955fa14aad7677095b308ce98066f63ee0544c98"
+  },
+  "tools/scan_local_paths.py": {
+   "bytes": 1894,
+   "sha256": "38ce89c78df22a4013806e12b8d0282efa3c1cb13420a6fd6b8f33af98d9b78d"
+  },
+  "tools/slice_reference.sh": {
+   "bytes": 4105,
+   "sha256": "cac34325c8925c06b6b2a8c15963afa573032ea98906ca62fb94420b18ba899a"
+  }
+ }
+}

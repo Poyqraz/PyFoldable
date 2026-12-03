@@ -29,6 +29,16 @@ class APCPE0Station:
     chord_m: float
     thickness_ratio: float
     twist_rad: float
+    # The file's own datums and checks (0 when a caller builds a station by hand): the leading-edge parting line
+    # fore-aft (SWEEP, + toward the leading edge at the hub) and in elevation (RAKE), the section's largest
+    # thickness, its area, the highest point of its top surface and its mass offsets.
+    sweep_m: float = 0.0
+    rake_m: float = 0.0
+    max_thickness_m: float = 0.0
+    cross_section_m2: float = 0.0
+    zhigh_m: float = 0.0
+    cg_y_m: float = 0.0
+    cg_z_m: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -52,6 +62,7 @@ class APCPE0Geometry:
     airfoil_transitions: tuple[APCPE0AirfoilTransition, ...]
     source_url: str
     source_sha256: str
+    notes: tuple[str, ...] = ()        # the file's remarks after its airfoil lines (scaling rule, equivalences)
 
     def blade(self, *, airfoil_id: str) -> BladeGeometry:
         """Build the aerodynamic span without inventing geometry inside the hub."""
@@ -81,6 +92,10 @@ class APCPE0Geometry:
 
 
 _FLOAT_ROW = re.compile(r"^\s*[-+0-9]")
+# the station table's header as the vendor writes it: the fourteen columns are read by position, so another header
+# is refused instead of being read into the wrong fields (a file without the header line is read as before)
+_COLUMNS = ["STATION", "CHORD", "PITCH", "PITCH", "PITCH", "SWEEP(Y)", "RAKE(Z)", "THICKNESS", "TWIST", "MAX-THICK", "CROSS-SECTION",
+            "ZHIGH", "CGY", "CGZ"]
 _AIRFOIL = re.compile(
     r"^\s*AIRFOIL\d+:\s*([0-9.]+)\s*,\s*(\S+)", re.IGNORECASE
 )
@@ -138,6 +153,9 @@ def parse_apc_pe0(
                     else float(match.group(1))
                 )
 
+    header = next((line.split() for line in lines if "STATION" in line and "CHORD" in line), None)
+    if header is not None and header != _COLUMNS:
+        raise APCPE0Error("PE0 station table has other columns than this importer reads: " + " ".join(header))
     stations: list[APCPE0Station] = []
     for line in lines:
         if not _FLOAT_ROW.match(line):
@@ -155,6 +173,13 @@ def parse_apc_pe0(
                 chord_m=row[1] * INCH_TO_M,
                 thickness_ratio=row[7],
                 twist_rad=math.radians(row[8]),
+                sweep_m=row[5] * INCH_TO_M,
+                rake_m=row[6] * INCH_TO_M,
+                max_thickness_m=row[9] * INCH_TO_M,
+                cross_section_m2=row[10] * INCH_TO_M**2,
+                zhigh_m=row[11] * INCH_TO_M,
+                cg_y_m=row[12] * INCH_TO_M,
+                cg_z_m=row[13] * INCH_TO_M,
             )
         )
     transitions = tuple(
@@ -162,6 +187,8 @@ def parse_apc_pe0(
         for line in lines
         if (match := _AIRFOIL.match(line))
     )
+    last = max((i for i, line in enumerate(lines) if _AIRFOIL.match(line)), default=None)
+    notes = () if last is None else tuple(line.strip() for line in lines[last + 1:] if line.strip())
     if set(values) != {"radius", "hub", "transition", "blades"}:
         raise APCPE0Error("PE0 radius, hub, transition, or blade count is missing.")
     radius = float(values["radius"])
@@ -183,6 +210,13 @@ def parse_apc_pe0(
                 item.chord_m,
                 item.thickness_ratio,
                 item.twist_rad,
+                item.sweep_m,
+                item.rake_m,
+                item.max_thickness_m,
+                item.cross_section_m2,
+                item.zhigh_m,
+                item.cg_y_m,
+                item.cg_z_m,
             )
         )
         or item.station_m < 0.0
@@ -210,4 +244,5 @@ def parse_apc_pe0(
         airfoil_transitions=transitions,
         source_url=source_url,
         source_sha256=digest,
+        notes=notes,
     )

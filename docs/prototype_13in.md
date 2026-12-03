@@ -723,6 +723,76 @@ Physical qualification is false; nothing was sent, printed or spun for it.
   B-h231-interface specimen draft, which reuses the CT4 pins. No full 660 mm rotor and no spin test before the
   printed fit is measured.
 
+## Real profile: source-derived blade, coupled candidates, contact screening (2026-12-03)
+
+Record: `reports/prototype_13in_20261118/real_profile_20261202/` (`README.md`, `DECISION.md`, `ANSYS_HANDOFF.md`,
+`process_reference_ct4/PROCESS_REFERENCE.md`). It continues the 2026-12-02 record and corrects how that record may be
+read (`full_rotor_20261202/candidates/B-h231-interface/candidate_corrections.json`; the earlier files are unchanged).
+Physical qualification is false; nothing was printed, measured, spun, sent or bought for it.
+
+- **The source blade is reconstructed** (`pyfoldable/prototype/source_blade.py`) from the owner's PE0 station table
+  with E63 (UIUC coordinates) and NACA 4412 (the file's own equivalence note for APC12): sections turned about the
+  leading-edge parting line, sweep and rake kept, thickness scaled about the camber line, linear blend between the
+  file's transition radii. It is an equivalent-section reconstruction, not the manufacturer's CAD. The station table,
+  derived section coordinates, polars and solids stay private (`outputs/private/`); the public record carries the
+  implementation, provenance, check bands against the file's own columns and rounded results.
+- **Printable baselines per size** apply an absolute print rule (1.2 mm thickness floor, trailing edge opened to
+  0.8 mm but to no more than 40 % of the local thickness). At 13 inches 13 % of the span is thickened; at 660 mm none.
+- **Parent-reference performance is kept apart from candidate performance.** Strip-theory BEM on XFOIL polars of
+  the reconstructed sections, fail-closed on coverage. At 7.41 N and 8 m/s (a provisional comparison point) the
+  printable 13-inch parent needs 5433 rpm, 108.8 W and 0.191 N·m; the 660.4 mm parent 1802 rpm, 88.7 W and 0.470 N·m.
+  Hover is not covered for any size. No motor is known: lower speed does not establish adequate torque.
+- **The real profile changes the joint.** The outer blade is swept and drooped: the issued pin place unseats on it,
+  the centrifugal force bends the hinge about the chord axis without any thrust, and the thinner section needs a
+  larger thickening. `clevis` gains a pin normal to the blade's own mid-surface (`axis="blade_normal"`), spanwise
+  sections (`Planform.sections`, identity-neutral when empty, so the issued kits keep their identities) and a build
+  that refuses a tongue whose tab or stop tail the kernel lost.
+- **Screening** (3232 candidates, bounds and reasons, no weighted score): 1367 pass the necessary conditions. The
+  hinge couple is charged to both of its paths; built candidates are judged on the higher one.
+- **Built candidates** (`tools/candidate.py`): each gets its own zone sections and polars, its own equal-thrust
+  speed, an allowance for what the strip model omits, the complete force and moment resultant at the pin
+  (`rotor_family.outer_aero_resultant`, `clevis.loads(aero_force_n=, aero_moment_nmm=)`), hand rows, root stations,
+  a fold check and a reach test (`pyfoldable/prototype/clevis_motion.py`) that excludes the rest of the rotor for
+  every fold-angle pair. Play is taken with a named pin in the named hole.
+- **Shortlist** (bounds and open items, no weighted score; every number is in the record's section 9):
+  - *Leading:* `SB-h231-p8-t20-c18-fwd55-r73`, 660.4 mm, hinge at 0.70 R, forward fold, metal Ø8 pin. Hand rows with the
+    aerodynamic load 0.46 on the higher couple path, root 0.53, free fold 87°, folded 532 × 179 × 36 mm, 221.8 g,
+    1751 rpm / 87.7 W / 0.478 N·m at the comparison point. It pays with the surface: 2.32 mm deviation at 17 % thickness.
+  - *Alternative:* `SB-h231-p6-t20-c18-back40-r73`, backward fold, Ø6 pin: the smoothest joint found on the real
+    profile (1.47 mm, 14 %), but 1.06 on the face path of the hinge couple and with a printed pin; free fold 78.25°.
+  - *Short envelope:* `SC-h165-L71-p6-t20-c18-back40-r73`, 471.7 mm: its root governs (0.95 across the layers), its own
+    sections are outside the polar data at the comparison point, and it has no contact solution.
+  - *13 inches (330.2 mm)* is not a folding option on this blade with this joint: the built arrangement loses its
+    tongue tab in the kernel and is refused; among 104 screened arrangements inside every bound the lowest higher-path
+    utilisation is 1.00. It stays the reference size and the size of the CT4 process control.
+  - *Family D* is closed by the declared 256 mm bed. `B-h231-interface` (template) is a control branch only.
+- **Contact solutions of the candidates' own specimens** (ANSYS MAPDL; the second CT4 contact model unchanged, with
+  the candidate's own geometry, loads and pins; exploratory allowables; safety factor 2; a screening, not a validated
+  print model). One tab force realises the pin force, the seating moment and the couple about the chord axis; the
+  couple about the span axis cannot be applied and is in no case.
+  - Forward candidate, steel pin: pull 0.50, stop 0.36, combined 0.66; friction 0.05 to 0.4 gives 0.62 to 0.69,
+    orthotropic stiffness 0.73, all on the base mesh. **The mesh study does not converge:** 0.66, 0.67 and 0.82 at
+    contact-zone sizes 0.6, 0.5 and 0.4 mm, governed by in-plane tension at the root of the stop tail (+23 % in the
+    last step). No solved run is above the limit, and no margin is stated: the tail root needs a local study.
+  - Backward candidate, steel pin: pull 0.54, stop 0.56, combined 0.90, all across the layers at the stop wall;
+    friction 0.05 gives 0.89. Two mesh levels only (0.90, then 0.83 at 0.5 mm): no mesh verdict.
+  - Printed pins: with a printed pin's stiffness and clearance the printed bodies are at 0.75 (forward) and 0.91
+    (backward). The pin itself gets **no verdict** from these runs: its peak tension sits at the single node that
+    holds the pin along its axis in the model, a point-support stress, not bending.
+  - Control `B-h231-interface` at its own centrifugal load: above the exploratory limit already in the pull case
+    (1.17), so the earlier "1.12 times the speed" was never a reserve (a speed ratio r is a load factor r²). Its
+    combined runs applied 113 N·mm about the chord axis instead of its own 32 N·mm and were not rerun.
+- **Manufacturing reference.** `process_reference_ct4/` holds two saved Bambu Studio projects of the unchanged
+  issued CT4 specimen with settings and G-code, a reopen check (636 of 636 settings equal; the G-code is not
+  byte-identical) and a toolpath inspection that locates every thin interval Arachne leaves out, the hole roofs, the
+  stop flank and the cheek edges. It is a reference process, not the operator's print.
+- **Next physical object (recommended, nothing started or sent):** a reprint of the unchanged CT4 specimen from the
+  saved reference projects, returned with the checklist of `PROCESS_REFERENCE.md` section 7, as a process control.
+- **Prototip page:** *Gerçek profil çalışması* shows source geometry, parent-reference performance, candidate
+  performance, CAD motion, contact screening and the slicer reference as separate blocks; a contact summary is shown
+  only when it matches the candidate's joint identity and load record, and the downloads are hash-checked.
+
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be

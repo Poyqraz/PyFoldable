@@ -39,12 +39,47 @@ def _b3d():
     return b3d
 
 
-def printable_profile(d: PrototypeDesign, chord_mm: float, n_side: int = 48) -> np.ndarray:
-    """Normalised (x/c, z/c) Selig-order section with the trailing edge thickened to the printable minimum by a
-    smooth ramp from ``te_blend_start`` (symmetric about the camber line)."""
-    from pyfoldable.core.profile_catalog import load_project_airfoil
+def stacking(d: PrototypeDesign, radius_mm: float) -> tuple:
+    """(pivot, x0, z0): the chord fraction a section is twisted about and where that point sits in the blade frame
+    [mm]. One catalog profile: the quarter chord on the pitch axis. Spanwise sections: the leading edge, placed by
+    the planform's rows (linear in radius, held constant beyond the first and last row)."""
+    rows = d.planform.sections
+    if not rows:
+        return 0.25, 0.0, 0.0
+    r = [s[0] for s in rows]
+    return 0.0, float(np.interp(radius_mm, r, [s[1] for s in rows])), float(np.interp(radius_mm, r, [s[2] for s in rows]))
+
+
+def quarter_chord(d: PrototypeDesign, radius_mm: float) -> tuple:
+    """(x, z) of the section's quarter-chord point in the blade frame [mm]: (0, 0) for a catalog-profile blade."""
+    pivot, x0, z0 = stacking(d, radius_mm)
+    chord, twist = d.section(radius_mm)
+    X, b = (0.25 - pivot) * chord, math.radians(twist)
+    return x0 + X * math.cos(b), z0 - X * math.sin(b)
+
+
+def base_profile(d: PrototypeDesign, n_side: int = 48, radius_mm: float | None = None) -> np.ndarray:
+    """The blade's normalised section before any print change: the catalog profile, or the planform's own section at
+    ``radius_mm`` (the rows share their chord stations, so they are blended point by point)."""
     from pyfoldable.visualization.blade_surface import resample_profile
-    prof = resample_profile(load_project_airfoil(d.planform.profile_id).coordinates, n_side).copy()
+    rows = d.planform.sections
+    if not rows:
+        from pyfoldable.core.profile_catalog import load_project_airfoil
+        return resample_profile(load_project_airfoil(d.planform.profile_id).coordinates, n_side).copy()
+    if radius_mm is None:
+        raise ValueError("This blade's section changes along the span: its radius must be given, a chord alone does not name it.")
+    r = [s[0] for s in rows]
+    k = int(np.clip(np.searchsorted(r, radius_mm) - 1, 0, len(r) - 2))
+    w = float(np.clip((radius_mm - r[k]) / (r[k + 1] - r[k]), 0.0, 1.0))
+    prof = (1.0 - w) * np.asarray(rows[k][3], dtype=float) + w * np.asarray(rows[k + 1][3], dtype=float)
+    return prof if len(prof) == 2 * n_side - 1 else resample_profile(prof, n_side).copy()
+
+
+def printable_profile(d: PrototypeDesign, chord_mm: float, n_side: int = 48, radius_mm: float | None = None) -> np.ndarray:
+    """Normalised (x/c, z/c) Selig-order section with the trailing edge thickened to the printable minimum by a
+    smooth ramp from ``te_blend_start`` (symmetric about the camber line). ``radius_mm`` selects the section of a
+    blade whose sections change along the span (``Planform.sections``); it is ignored otherwise."""
+    prof = base_profile(d, n_side, radius_mm)
     up, lo = slice(0, n_side), slice(n_side - 1, 2 * n_side - 1)
     te_now = prof[0, 1] - prof[-1, 1]
     add = max(0.0, d.print_model.min_te_thickness_mm / chord_mm - te_now) / 2.0
@@ -60,11 +95,12 @@ def section_points(d: PrototypeDesign, radius_mm: float, z_offset_mm: float = 0.
                    n_side: int = 48) -> np.ndarray:
     chord, twist = d.section(radius_mm)
     chord = chord if chord_mm is None else chord_mm
-    prof = printable_profile(d, chord, n_side)
-    X, Z = (prof[:, 0] - 0.25) * chord, prof[:, 1] * chord
+    prof = printable_profile(d, chord, n_side, radius_mm)
+    pivot, x0, z0 = stacking(d, radius_mm)
+    X, Z = (prof[:, 0] - pivot) * chord, prof[:, 1] * chord
     b = math.radians(twist)
     c, s = math.cos(b), math.sin(b)
-    return np.column_stack([X * c + Z * s, np.full(len(prof), radius_mm), -X * s + Z * c + z_offset_mm])
+    return np.column_stack([x0 + X * c + Z * s, np.full(len(prof), radius_mm), z0 - X * s + Z * c + z_offset_mm])
 
 
 def _wire(pts, parameters=None):

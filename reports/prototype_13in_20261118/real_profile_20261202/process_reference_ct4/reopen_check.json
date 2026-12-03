@@ -1,0 +1,1956 @@
+{
+ "what": "each delivered project loaded alone by the Bambu Studio 02.09.02.62 CLI into a clean output directory; 'delivered' = file in this folder, 'reopened' = what the CLI wrote",
+ "delivered": {
+  "CT4_01B_process_reference.3mf": {
+   "sha256": "84443d5643604a33623a454fd2b0ffbbc5a10f622bc802ad5404fcc3d4c026ae",
+   "gcode_md5_member_matches": true
+  },
+  "CT4_01A_process_reference.3mf": {
+   "sha256": "5e81ba0141eb4f68808d30451a375994e856b2bba773ea2c12134fb3e009ff40",
+   "gcode_md5_member_matches": true
+  }
+ },
+ "plates": {
+  "01B": {
+   "reslice": {
+    "command_line": "./bambu-studio.exe --debug 2 --slice 0 --export-3mf reopened.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/reopen_01B_reslice <repo>/reports/prototype_13in_20261118/real_profile_20261202/process_reference_ct4/CT4_01B_process_reference.3mf",
+    "process_exit_code": 0,
+    "cli_return_code": 0,
+    "cli_error_string": "Success.",
+    "reopened_project_written": true,
+    "reopened_sha256": "aa3d27e79a5d1db918ad65203ecd67eacb9baf9aad76d8ac95017a743b633946",
+    "zip_members": {
+     "only_in_delivered": [],
+     "only_in_reopened": []
+    },
+    "project_settings": {
+     "keys_delivered": 636,
+     "keys_reopened": 636,
+     "differing_keys": {},
+     "differing_key_count": 0
+    },
+    "placements": {
+     "object_names_same_set": true,
+     "object_order_same": true,
+     "objects": {
+      "CT4_catal.stl": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         98.9573021,
+         128.649384,
+         16.0307331
+        ]
+       ],
+       "composed_transform_max_abs_difference": 3.800000001774606e-06,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 98.9573021 128.649384 16.0307331",
+         "build_item": "1 0 0 0 1 0 0 0 1 0 0 0"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 98.9572983 128.649384 16.0307331"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1961,
+        1961
+       ],
+       "triangles": [
+        3930,
+        3930
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 2.000000165480742e-08
+      },
+      "CT4_dil.stl": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         152.912888,
+         124.150002,
+         14.4129248
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 152.912888 124.150002 14.4129248",
+         "build_item": "1 0 0 0 1 0 0 0 1 0 0 0"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 152.912888 124.150002 14.4129248"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        5725,
+        5725
+       ],
+       "triangles": [
+        11454,
+        11454
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 0.0
+      }
+     },
+     "max_composed_transform_difference": 3.800000001774606e-06,
+     "max_vertex_difference_in_bed_coordinates_mm": 2.000000165480742e-08
+    },
+    "gcode": {
+     "byte_identical": false,
+     "identical_after_dropping_comment_lines": false,
+     "non_comment_lines": [
+      125956,
+      125957
+     ],
+     "non_comment_lines_same_multiset": false,
+     "layers": [
+      160,
+      160
+     ],
+     "header": {
+      "total layer number": [
+       "160",
+       "160"
+      ],
+      "total filament length [mm]": [
+       "5001.52",
+       "5001.73"
+      ],
+      "total filament weight [g]": [
+       "14.92",
+       "14.92"
+      ],
+      "model printing time": [
+       "34m 24s; total estimated time: 40m 40s",
+       "34m 24s; total estimated time: 40m 40s"
+      ],
+      "max_z_height": [
+       "32.00",
+       "32.00"
+      ]
+     },
+     "per_feature": {
+      "Bottom surface": {
+       "filament_mm": [
+        7.1,
+        7.1
+       ],
+       "path_mm": [
+        186.54,
+        186.54
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Bridge": {
+       "filament_mm": [
+        1.59,
+        1.59
+       ],
+       "path_mm": [
+        50.29,
+        50.29
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Brim": {
+       "filament_mm": [
+        54.102,
+        54.102
+       ],
+       "path_mm": [
+        1452.55,
+        1452.56
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Custom": {
+       "filament_mm": [
+        0.0,
+        0.0
+       ],
+       "path_mm": [
+        0.0,
+        0.0
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Floating vertical shell": {
+       "filament_mm": [
+        16.814,
+        16.814
+       ],
+       "path_mm": [
+        523.39,
+        523.39
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Gap infill": {
+       "filament_mm": [
+        0.011,
+        0.011
+       ],
+       "path_mm": [
+        1.71,
+        1.71
+       ],
+       "filament_rel_diff": 0.00089
+      },
+      "Inner wall": {
+       "filament_mm": [
+        2130.996,
+        2130.991
+       ],
+       "path_mm": [
+        62453.42,
+        62453.45
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Internal solid infill": {
+       "filament_mm": [
+        127.573,
+        127.571
+       ],
+       "path_mm": [
+        3462.01,
+        3461.94
+       ],
+       "filament_rel_diff": 1e-05
+      },
+      "Outer wall": {
+       "filament_mm": [
+        1311.66,
+        1311.66
+       ],
+       "path_mm": [
+        41997.37,
+        41997.37
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Overhang wall": {
+       "filament_mm": [
+        6.119,
+        6.119
+       ],
+       "path_mm": [
+        193.2,
+        193.2
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Sparse infill": {
+       "filament_mm": [
+        1240.865,
+        1240.865
+       ],
+       "path_mm": [
+        37407.77,
+        37407.79
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Support": {
+       "filament_mm": [
+        54.638,
+        54.862
+       ],
+       "path_mm": [
+        1670.9,
+        1676.78
+       ],
+       "filament_rel_diff": 0.00408
+      },
+      "Support interface": {
+       "filament_mm": [
+        4.327,
+        4.328
+       ],
+       "path_mm": [
+        140.68,
+        140.71
+       ],
+       "filament_rel_diff": 0.00017
+      },
+      "Top surface": {
+       "filament_mm": [
+        14.32,
+        14.32
+       ],
+       "path_mm": [
+        466.09,
+        466.09
+       ],
+       "filament_rel_diff": 0.0
+      }
+     },
+     "max_filament_rel_diff_over_features": 0.00408,
+     "max_abs_filament_diff_in_one_layer_mm": 0.247,
+     "toolpath_distance_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.001,
+      "max": 1.9925,
+      "fraction_above_0.2": 5.5e-05,
+      "samples": 3092040
+     },
+     "toolpath_distance_model_beads_only_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.001,
+      "max": 0.0752,
+      "fraction_above_0.2": 0.0,
+      "samples": 3053500
+     }
+    },
+    "slicer_result": {
+     "total_predication": [
+      2440.446533203125,
+      2440.806396484375
+     ],
+     "main_predication": [
+      2035.36572265625,
+      2035.7255859375
+     ],
+     "warning_message": [
+      "",
+      ""
+     ],
+     "filament_g": [
+      14.917267799377441,
+      14.91791820526123
+     ],
+     "sliced_time_ms": 1658
+    }
+   },
+   "reslice_again": {
+    "command_line": "./bambu-studio.exe --debug 2 --slice 0 --export-3mf reopened.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/reopen_01B_reslice_again <repo>/reports/prototype_13in_20261118/real_profile_20261202/process_reference_ct4/CT4_01B_process_reference.3mf",
+    "process_exit_code": 0,
+    "cli_return_code": 0,
+    "cli_error_string": "Success.",
+    "reopened_project_written": true,
+    "reopened_sha256": "ac97b8a0ff6f29f4c8a29c81b90e2ce0401716f2da686183fca45ea2314dc258",
+    "zip_members": {
+     "only_in_delivered": [],
+     "only_in_reopened": []
+    },
+    "project_settings": {
+     "keys_delivered": 636,
+     "keys_reopened": 636,
+     "differing_keys": {},
+     "differing_key_count": 0
+    },
+    "placements": {
+     "object_names_same_set": true,
+     "object_order_same": false,
+     "objects": {
+      "CT4_catal.stl": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         98.9573021,
+         128.649384,
+         16.0307331
+        ]
+       ],
+       "composed_transform_max_abs_difference": 3.800000001774606e-06,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 98.9573021 128.649384 16.0307331",
+         "build_item": "1 0 0 0 1 0 0 0 1 0 0 0"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 98.9572983 128.649384 16.0307331"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1961,
+        1961
+       ],
+       "triangles": [
+        3930,
+        3930
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 2.000000165480742e-08
+      },
+      "CT4_dil.stl": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         152.912888,
+         124.150002,
+         14.4129248
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 152.912888 124.150002 14.4129248",
+         "build_item": "1 0 0 0 1 0 0 0 1 0 0 0"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 152.912888 124.150002 14.4129248"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        5725,
+        5725
+       ],
+       "triangles": [
+        11454,
+        11454
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 0.0
+      }
+     },
+     "max_composed_transform_difference": 3.800000001774606e-06,
+     "max_vertex_difference_in_bed_coordinates_mm": 2.000000165480742e-08
+    },
+    "gcode": {
+     "byte_identical": false,
+     "identical_after_dropping_comment_lines": false,
+     "non_comment_lines": [
+      125956,
+      125957
+     ],
+     "non_comment_lines_same_multiset": false,
+     "layers": [
+      160,
+      160
+     ],
+     "header": {
+      "total layer number": [
+       "160",
+       "160"
+      ],
+      "total filament length [mm]": [
+       "5001.52",
+       "5001.73"
+      ],
+      "total filament weight [g]": [
+       "14.92",
+       "14.92"
+      ],
+      "model printing time": [
+       "34m 24s; total estimated time: 40m 40s",
+       "34m 24s; total estimated time: 40m 40s"
+      ],
+      "max_z_height": [
+       "32.00",
+       "32.00"
+      ]
+     },
+     "per_feature": {
+      "Bottom surface": {
+       "filament_mm": [
+        7.1,
+        7.1
+       ],
+       "path_mm": [
+        186.54,
+        186.54
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Bridge": {
+       "filament_mm": [
+        1.59,
+        1.59
+       ],
+       "path_mm": [
+        50.29,
+        50.29
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Brim": {
+       "filament_mm": [
+        54.102,
+        54.102
+       ],
+       "path_mm": [
+        1452.55,
+        1452.56
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Custom": {
+       "filament_mm": [
+        0.0,
+        0.0
+       ],
+       "path_mm": [
+        0.0,
+        0.0
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Floating vertical shell": {
+       "filament_mm": [
+        16.814,
+        16.814
+       ],
+       "path_mm": [
+        523.39,
+        523.39
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Gap infill": {
+       "filament_mm": [
+        0.011,
+        0.011
+       ],
+       "path_mm": [
+        1.71,
+        1.71
+       ],
+       "filament_rel_diff": 0.00089
+      },
+      "Inner wall": {
+       "filament_mm": [
+        2130.996,
+        2130.991
+       ],
+       "path_mm": [
+        62453.42,
+        62453.45
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Internal solid infill": {
+       "filament_mm": [
+        127.573,
+        127.571
+       ],
+       "path_mm": [
+        3462.01,
+        3461.94
+       ],
+       "filament_rel_diff": 1e-05
+      },
+      "Outer wall": {
+       "filament_mm": [
+        1311.66,
+        1311.66
+       ],
+       "path_mm": [
+        41997.37,
+        41997.37
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Overhang wall": {
+       "filament_mm": [
+        6.119,
+        6.119
+       ],
+       "path_mm": [
+        193.2,
+        193.2
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Sparse infill": {
+       "filament_mm": [
+        1240.865,
+        1240.865
+       ],
+       "path_mm": [
+        37407.77,
+        37407.79
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Support": {
+       "filament_mm": [
+        54.638,
+        54.862
+       ],
+       "path_mm": [
+        1670.9,
+        1676.78
+       ],
+       "filament_rel_diff": 0.00408
+      },
+      "Support interface": {
+       "filament_mm": [
+        4.327,
+        4.328
+       ],
+       "path_mm": [
+        140.68,
+        140.71
+       ],
+       "filament_rel_diff": 0.00017
+      },
+      "Top surface": {
+       "filament_mm": [
+        14.32,
+        14.32
+       ],
+       "path_mm": [
+        466.09,
+        466.09
+       ],
+       "filament_rel_diff": 0.0
+      }
+     },
+     "max_filament_rel_diff_over_features": 0.00408,
+     "max_abs_filament_diff_in_one_layer_mm": 0.247,
+     "toolpath_distance_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.001,
+      "max": 1.9925,
+      "fraction_above_0.2": 5.5e-05,
+      "samples": 3092039
+     },
+     "toolpath_distance_model_beads_only_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.001,
+      "max": 0.0752,
+      "fraction_above_0.2": 0.0,
+      "samples": 3053499
+     }
+    },
+    "slicer_result": {
+     "total_predication": [
+      2440.446533203125,
+      2440.783203125
+     ],
+     "main_predication": [
+      2035.36572265625,
+      2035.702392578125
+     ],
+     "warning_message": [
+      "",
+      ""
+     ],
+     "filament_g": [
+      14.917267799377441,
+      14.917917251586914
+     ],
+     "sliced_time_ms": 1890
+    }
+   },
+   "export_only": {
+    "command_line": "./bambu-studio.exe --debug 2 --export-3mf reopened.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/reopen_01B_export_only <repo>/reports/prototype_13in_20261118/real_profile_20261202/process_reference_ct4/CT4_01B_process_reference.3mf",
+    "process_exit_code": 0,
+    "cli_return_code": 0,
+    "cli_error_string": "Success.",
+    "reopened_project_written": true,
+    "reopened_sha256": "e1841dd677f3b0364de7f3cf9f1efa0a6572036bad40fe0a0ae2ca9ebcacc444",
+    "zip_members": {
+     "only_in_delivered": [
+      "Metadata/_rels/model_settings.config.rels",
+      "Metadata/plate_1.gcode",
+      "Metadata/plate_1.gcode.md5",
+      "Metadata/plate_1.json"
+     ],
+     "only_in_reopened": []
+    },
+    "project_settings": {
+     "keys_delivered": 636,
+     "keys_reopened": 636,
+     "differing_keys": {},
+     "differing_key_count": 0
+    },
+    "placements": {
+     "object_names_same_set": true,
+     "object_order_same": true,
+     "objects": {
+      "CT4_catal.stl": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         98.9573021,
+         128.649384,
+         16.0307331
+        ]
+       ],
+       "composed_transform_max_abs_difference": 3.800000001774606e-06,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 98.9573021 128.649384 16.0307331",
+         "build_item": "1 0 0 0 1 0 0 0 1 0 0 0"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 98.9572983 128.649384 16.0307331"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1961,
+        1961
+       ],
+       "triangles": [
+        3930,
+        3930
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 2.000000165480742e-08
+      },
+      "CT4_dil.stl": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         152.912888,
+         124.150002,
+         14.4129248
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 152.912888 124.150002 14.4129248",
+         "build_item": "1 0 0 0 1 0 0 0 1 0 0 0"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 152.912888 124.150002 14.4129248"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        5725,
+        5725
+       ],
+       "triangles": [
+        11454,
+        11454
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 0.0
+      }
+     },
+     "max_composed_transform_difference": 3.800000001774606e-06,
+     "max_vertex_difference_in_bed_coordinates_mm": 2.000000165480742e-08
+    },
+    "gcode": "the export-only run writes no G-code (expected: nothing was sliced)"
+   },
+   "reslice_vs_reslice_again": {
+    "byte_identical": false,
+    "identical_after_dropping_comment_lines": false,
+    "non_comment_lines_same_multiset": false,
+    "max_filament_rel_diff_over_features": 0.0,
+    "toolpath_distance_mm": {
+     "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+     "median": 0.0,
+     "p99": 0.0,
+     "max": 0.0714,
+     "fraction_above_0.2": 0.0,
+     "samples": 3092131
+    },
+    "toolpath_distance_model_beads_only_mm": {
+     "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+     "median": 0.0,
+     "p99": 0.0,
+     "max": 0.0714,
+     "fraction_above_0.2": 0.0,
+     "samples": 3053519
+    }
+   }
+  },
+  "01A": {
+   "reslice": {
+    "command_line": "./bambu-studio.exe --debug 2 --slice 0 --export-3mf reopened.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/reopen_01A_reslice <repo>/reports/prototype_13in_20261118/real_profile_20261202/process_reference_ct4/CT4_01A_process_reference.3mf",
+    "process_exit_code": 0,
+    "cli_return_code": 0,
+    "cli_error_string": "Success.",
+    "reopened_project_written": true,
+    "reopened_sha256": "1bea6b4d60a0a370bbbfa74d00f8fbb01a8e05fd7f335441e960ae31c76cf233",
+    "zip_members": {
+     "only_in_delivered": [],
+     "only_in_reopened": []
+    },
+    "project_settings": {
+     "keys_delivered": 636,
+     "keys_reopened": 636,
+     "differing_keys": {},
+     "differing_key_count": 0
+    },
+    "placements": {
+     "object_names_same_set": true,
+     "object_order_same": false,
+     "objects": {
+      "CT4_pim_D4.70_0centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         -0.5425243,
+         0.8400401,
+         0.0
+        ],
+        [
+         -0.8400401,
+         -0.5425243,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.49069,
+         137.83979,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 0.0
+      },
+      "CT4_pim_D4.80_1centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.49074,
+         126.85081,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.800000112936686e-07
+      },
+      "CT4_pim_D4.90_2centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         0.0,
+         -1.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         122.50004,
+         137.83849,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.799999970828139e-07
+      },
+      "CT4_klips_1": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.42633,
+         117.01102,
+         0.8
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        340,
+        340
+       ],
+       "triangles": [
+        676,
+        676
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.700000033608376e-07
+      },
+      "CT4_klips_2": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         -0.0,
+         1.0,
+         0.0
+        ],
+        [
+         -1.0,
+         -0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         123.78986,
+         126.7742,
+         0.8
+        ]
+       ],
+       "composed_transform_max_abs_difference": 1.0000000116860974e-06,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.7742 0.800000012"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.774201 0.800000012"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        340,
+        340
+       ],
+       "triangles": [
+        676,
+        676
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 5.000003966415534e-08
+      }
+     },
+     "max_composed_transform_difference": 1.0000000116860974e-06,
+     "max_vertex_difference_in_bed_coordinates_mm": 4.800000112936686e-07
+    },
+    "gcode": {
+     "byte_identical": false,
+     "identical_after_dropping_comment_lines": false,
+     "non_comment_lines": [
+      16601,
+      16591
+     ],
+     "non_comment_lines_same_multiset": false,
+     "layers": [
+      56,
+      56
+     ],
+     "header": {
+      "total layer number": [
+       "56",
+       "56"
+      ],
+      "total filament length [mm]": [
+       "383.49",
+       "383.49"
+      ],
+      "total filament weight [g]": [
+       "1.14",
+       "1.14"
+      ],
+      "model printing time": [
+       "8m 7s; total estimated time: 14m 23s",
+       "8m 7s; total estimated time: 14m 23s"
+      ],
+      "max_z_height": [
+       "11.20",
+       "11.20"
+      ]
+     },
+     "per_feature": {
+      "Bottom surface": {
+       "filament_mm": [
+        6.978,
+        6.979
+       ],
+       "path_mm": [
+        183.33,
+        183.34
+       ],
+       "filament_rel_diff": 7e-05
+      },
+      "Custom": {
+       "filament_mm": [
+        0.0,
+        0.0
+       ],
+       "path_mm": [
+        0.0,
+        0.0
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Gap infill": {
+       "filament_mm": [
+        5.676,
+        5.676
+       ],
+       "path_mm": [
+        166.86,
+        166.82
+       ],
+       "filament_rel_diff": 9e-05
+      },
+      "Inner wall": {
+       "filament_mm": [
+        131.828,
+        131.827
+       ],
+       "path_mm": [
+        3952.3,
+        3952.25
+       ],
+       "filament_rel_diff": 1e-05
+      },
+      "Internal solid infill": {
+       "filament_mm": [
+        96.108,
+        96.111
+       ],
+       "path_mm": [
+        3043.4,
+        3043.55
+       ],
+       "filament_rel_diff": 3e-05
+      },
+      "Outer wall": {
+       "filament_mm": [
+        96.175,
+        96.174
+       ],
+       "path_mm": [
+        3097.96,
+        3097.94
+       ],
+       "filament_rel_diff": 1e-05
+      },
+      "Overhang wall": {
+       "filament_mm": [
+        0.465,
+        0.465
+       ],
+       "path_mm": [
+        14.01,
+        14.01
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Top surface": {
+       "filament_mm": [
+        14.86,
+        14.86
+       ],
+       "path_mm": [
+        483.61,
+        483.61
+       ],
+       "filament_rel_diff": 0.0
+      }
+     },
+     "max_filament_rel_diff_over_features": 9e-05,
+     "max_abs_filament_diff_in_one_layer_mm": 0.0025,
+     "toolpath_distance_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.0284,
+      "max": 0.1689,
+      "fraction_above_0.2": 0.0,
+      "samples": 228415
+     },
+     "toolpath_distance_model_beads_only_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.0284,
+      "max": 0.1689,
+      "fraction_above_0.2": 0.0,
+      "samples": 228415
+     }
+    },
+    "slicer_result": {
+     "total_predication": [
+      863.1254272460938,
+      863.1235961914062
+     ],
+     "main_predication": [
+      458.0185241699219,
+      458.0166931152344
+     ],
+     "warning_message": [
+      "",
+      ""
+     ],
+     "filament_g": [
+      1.1437773704528809,
+      1.1437790393829346
+     ],
+     "sliced_time_ms": 1057
+    }
+   },
+   "reslice_again": {
+    "command_line": "./bambu-studio.exe --debug 2 --slice 0 --export-3mf reopened.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/reopen_01A_reslice_again <repo>/reports/prototype_13in_20261118/real_profile_20261202/process_reference_ct4/CT4_01A_process_reference.3mf",
+    "process_exit_code": 0,
+    "cli_return_code": 0,
+    "cli_error_string": "Success.",
+    "reopened_project_written": true,
+    "reopened_sha256": "f9a5ec8c6c34c50674d5451c5effe841cea100ff38d228a03a20906f74d09f0b",
+    "zip_members": {
+     "only_in_delivered": [],
+     "only_in_reopened": []
+    },
+    "project_settings": {
+     "keys_delivered": 636,
+     "keys_reopened": 636,
+     "differing_keys": {},
+     "differing_key_count": 0
+    },
+    "placements": {
+     "object_names_same_set": true,
+     "object_order_same": false,
+     "objects": {
+      "CT4_pim_D4.70_0centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         -0.5425243,
+         0.8400401,
+         0.0
+        ],
+        [
+         -0.8400401,
+         -0.5425243,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.49069,
+         137.83979,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 0.0
+      },
+      "CT4_pim_D4.80_1centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.49074,
+         126.85081,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.800000112936686e-07
+      },
+      "CT4_pim_D4.90_2centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         0.0,
+         -1.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         122.50004,
+         137.83849,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.799999970828139e-07
+      },
+      "CT4_klips_1": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.42633,
+         117.01102,
+         0.8
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        340,
+        340
+       ],
+       "triangles": [
+        676,
+        676
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.700000033608376e-07
+      },
+      "CT4_klips_2": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         -0.0,
+         1.0,
+         0.0
+        ],
+        [
+         -1.0,
+         -0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         123.78986,
+         126.7742,
+         0.8
+        ]
+       ],
+       "composed_transform_max_abs_difference": 1.0000000116860974e-06,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.7742 0.800000012"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.774201 0.800000012"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        340,
+        340
+       ],
+       "triangles": [
+        676,
+        676
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 5.000003966415534e-08
+      }
+     },
+     "max_composed_transform_difference": 1.0000000116860974e-06,
+     "max_vertex_difference_in_bed_coordinates_mm": 4.800000112936686e-07
+    },
+    "gcode": {
+     "byte_identical": false,
+     "identical_after_dropping_comment_lines": false,
+     "non_comment_lines": [
+      16601,
+      16591
+     ],
+     "non_comment_lines_same_multiset": false,
+     "layers": [
+      56,
+      56
+     ],
+     "header": {
+      "total layer number": [
+       "56",
+       "56"
+      ],
+      "total filament length [mm]": [
+       "383.49",
+       "383.49"
+      ],
+      "total filament weight [g]": [
+       "1.14",
+       "1.14"
+      ],
+      "model printing time": [
+       "8m 7s; total estimated time: 14m 23s",
+       "8m 7s; total estimated time: 14m 23s"
+      ],
+      "max_z_height": [
+       "11.20",
+       "11.20"
+      ]
+     },
+     "per_feature": {
+      "Bottom surface": {
+       "filament_mm": [
+        6.978,
+        6.979
+       ],
+       "path_mm": [
+        183.33,
+        183.34
+       ],
+       "filament_rel_diff": 7e-05
+      },
+      "Custom": {
+       "filament_mm": [
+        0.0,
+        0.0
+       ],
+       "path_mm": [
+        0.0,
+        0.0
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Gap infill": {
+       "filament_mm": [
+        5.676,
+        5.676
+       ],
+       "path_mm": [
+        166.86,
+        166.82
+       ],
+       "filament_rel_diff": 9e-05
+      },
+      "Inner wall": {
+       "filament_mm": [
+        131.828,
+        131.827
+       ],
+       "path_mm": [
+        3952.3,
+        3952.25
+       ],
+       "filament_rel_diff": 1e-05
+      },
+      "Internal solid infill": {
+       "filament_mm": [
+        96.108,
+        96.111
+       ],
+       "path_mm": [
+        3043.4,
+        3043.55
+       ],
+       "filament_rel_diff": 3e-05
+      },
+      "Outer wall": {
+       "filament_mm": [
+        96.175,
+        96.174
+       ],
+       "path_mm": [
+        3097.96,
+        3097.94
+       ],
+       "filament_rel_diff": 1e-05
+      },
+      "Overhang wall": {
+       "filament_mm": [
+        0.465,
+        0.465
+       ],
+       "path_mm": [
+        14.01,
+        14.01
+       ],
+       "filament_rel_diff": 0.0
+      },
+      "Top surface": {
+       "filament_mm": [
+        14.86,
+        14.86
+       ],
+       "path_mm": [
+        483.61,
+        483.61
+       ],
+       "filament_rel_diff": 0.0
+      }
+     },
+     "max_filament_rel_diff_over_features": 9e-05,
+     "max_abs_filament_diff_in_one_layer_mm": 0.0025,
+     "toolpath_distance_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.0284,
+      "max": 0.1689,
+      "fraction_above_0.2": 0.0,
+      "samples": 228415
+     },
+     "toolpath_distance_model_beads_only_mm": {
+      "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+      "median": 0.0,
+      "p99": 0.0284,
+      "max": 0.1689,
+      "fraction_above_0.2": 0.0,
+      "samples": 228415
+     }
+    },
+    "slicer_result": {
+     "total_predication": [
+      863.1254272460938,
+      863.1235961914062
+     ],
+     "main_predication": [
+      458.0185241699219,
+      458.0166931152344
+     ],
+     "warning_message": [
+      "",
+      ""
+     ],
+     "filament_g": [
+      1.1437773704528809,
+      1.1437790393829346
+     ],
+     "sliced_time_ms": 974
+    }
+   },
+   "export_only": {
+    "command_line": "./bambu-studio.exe --debug 2 --export-3mf reopened.3mf --outputdir <repo>/outputs/manufacturing/process_reference_ct4/reopen_01A_export_only <repo>/reports/prototype_13in_20261118/real_profile_20261202/process_reference_ct4/CT4_01A_process_reference.3mf",
+    "process_exit_code": 0,
+    "cli_return_code": 0,
+    "cli_error_string": "Success.",
+    "reopened_project_written": true,
+    "reopened_sha256": "0cb9bd090173612ca15c9f3e940b90625c5d6f50d6b6347f2e47ee606cbf7118",
+    "zip_members": {
+     "only_in_delivered": [
+      "Metadata/_rels/model_settings.config.rels",
+      "Metadata/plate_1.gcode",
+      "Metadata/plate_1.gcode.md5",
+      "Metadata/plate_1.json"
+     ],
+     "only_in_reopened": []
+    },
+    "project_settings": {
+     "keys_delivered": 636,
+     "keys_reopened": 636,
+     "differing_keys": {},
+     "differing_key_count": 0
+    },
+    "placements": {
+     "object_names_same_set": true,
+     "object_order_same": true,
+     "objects": {
+      "CT4_pim_D4.70_0centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         -0.5425243,
+         0.8400401,
+         0.0
+        ],
+        [
+         -0.8400401,
+         -0.5425243,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.49069,
+         137.83979,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-0.542524252 0.840040139 0 -0.840040139 -0.542524252 0 0 0 1 133.49069 137.83979 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 0.0
+      },
+      "CT4_pim_D4.80_1centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.49074,
+         126.85081,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.49074 126.85081 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.800000112936686e-07
+      },
+      "CT4_pim_D4.90_2centik": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         0.0,
+         -1.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         122.50004,
+         137.83849,
+         5.625
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "6.123234e-17 -1 0 1 6.123234e-17 0 0 0 1 122.50004 137.83849 5.625"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        1260,
+        1260
+       ],
+       "triangles": [
+        2516,
+        2516
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.799999970828139e-07
+      },
+      "CT4_klips_1": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         133.42633,
+         117.01102,
+         0.8
+        ]
+       ],
+       "composed_transform_max_abs_difference": 0.0,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "1 0 0 0 1 0 0 0 1 133.42633 117.01102 0.800000012"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        340,
+        340
+       ],
+       "triangles": [
+        676,
+        676
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 4.700000033608376e-07
+      },
+      "CT4_klips_2": {
+       "composed_mesh_to_bed_transform_delivered_rows": [
+        [
+         -0.0,
+         1.0,
+         0.0
+        ],
+        [
+         -1.0,
+         -0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         1.0
+        ],
+        [
+         123.78986,
+         126.7742,
+         0.8
+        ]
+       ],
+       "composed_transform_max_abs_difference": 1.0000000116860974e-06,
+       "stored_as": {
+        "delivered": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.7742 0.800000012"
+        },
+        "reopened": {
+         "component": "1 0 0 0 1 0 0 0 1 0 0 0",
+         "build_item": "-1.8369702e-16 1 0 -1 -1.8369702e-16 0 0 0 1 123.78986 126.774201 0.800000012"
+        }
+       },
+       "model_settings_part_matrix_equal": true,
+       "vertices": [
+        340,
+        340
+       ],
+       "triangles": [
+        676,
+        676
+       ],
+       "max_abs_vertex_difference_in_bed_coordinates_mm": 5.000003966415534e-08
+      }
+     },
+     "max_composed_transform_difference": 1.0000000116860974e-06,
+     "max_vertex_difference_in_bed_coordinates_mm": 4.800000112936686e-07
+    },
+    "gcode": "the export-only run writes no G-code (expected: nothing was sliced)"
+   },
+   "reslice_vs_reslice_again": {
+    "byte_identical": true,
+    "identical_after_dropping_comment_lines": true,
+    "non_comment_lines_same_multiset": true,
+    "max_filament_rel_diff_over_features": 0.0,
+    "toolpath_distance_mm": {
+     "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+     "median": 0.0,
+     "p99": 0.0,
+     "max": 0.0,
+     "fraction_above_0.2": 0.0,
+     "samples": 228402
+    },
+    "toolpath_distance_model_beads_only_mm": {
+     "method": "every extruding move sampled each 0.1 mm; distance to the nearest sample of the other file in the same layer, both ways (identical paths give at most about 0.07 from the sampling itself)",
+     "median": 0.0,
+     "p99": 0.0,
+     "max": 0.0,
+     "fraction_above_0.2": 0.0,
+     "samples": 228402
+    }
+   }
+  }
+ }
+}

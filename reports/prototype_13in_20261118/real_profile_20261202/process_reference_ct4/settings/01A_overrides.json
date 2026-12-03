@@ -1,0 +1,1 @@
+{"wall_loops": {"profile_default": "2", "used": "3"}, "sparse_infill_density": {"profile_default": "15%", "used": "100%"}, "sparse_infill_pattern": {"profile_default": "grid", "used": "zig-zag"}, "brim_type": {"profile_default": null, "used": "no_brim"}}

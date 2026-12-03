@@ -9,6 +9,7 @@ model; nothing here claims physical qualification.
 from __future__ import annotations
 
 import copy
+import hashlib
 import io
 import json
 import math
@@ -66,6 +67,8 @@ CT4_PRINT = _P13 / "full_rotor_20261202" / "ct4_print_observation.json"
 PRINT_OBSERVATION = "pyfoldable.prototype.print_observation/1"
 # full-rotor candidates: the four dimensional families, the stored study and the solid records of retained candidates
 FULL_ROTOR = _P13 / "full_rotor_20261202"
+# the real-profile study: source-derived blade, its families, built candidates, contact summaries, slicer reference
+REAL_PROFILE = _P13 / "real_profile_20261202"
 _FR = "_proto_fr_study"
 FR_FAMILIES = {"A": "A · 13 inç çaptır (D = 330,2 mm)", "B": "B · 13 inç yarıçaptır (R = 330,2 mm)",
                "C": "C · 13 inç sabit iç rotordur (h = 165,1 mm), dış kanat eklenir",
@@ -1507,22 +1510,27 @@ def _fr_study(root, base, family, hardware, origin, speeds: dict) -> list:
     return rows
 
 
-def _fr_solid(rec: dict):
+def _fr_solid(rec: dict, corrections: dict | None = None):
     """The stored solid record of a candidate: what was built and checked, with its limits."""
     m, a, sw, sc = rec["mass"], rec["aero"], rec["sweep"], rec["screening"]
     c, w = rec["loads"]["centrifugal"], rec["loads"]["with_aero"]
     st.markdown(f"**Katı modelden** (`{rec['name']}`, kimlik {rec['identity'][:12]}; tasarım modeli, baskı değil)")
+    fixes = corrections or {}
+    if fixes.get("corrections"):
+        st.warning("**Bu kaydın düzeltmeleri** (kayıt değiştirilmedi; düzeltmeler ayrı dosyada, ayrıntı *Gerçek profil çalışması* bölümünde)\n\n"
+                   + "\n".join(f"- {x['what']}" for x in fixes["corrections"] if isinstance(x, dict) and x.get("what")))
     blocked = rec["path_check"]["blocked"]
     st.dataframe([
         {"Büyüklük": "Kütle (dış kanat / iç kanat / tam rotor)", "Değer": f"{_f(m['outer_g'])} / {_f(m['inner_g'])} / {_f(m['rotor_g'])} g"},
-        {"Büyüklük": "Eşit itki noktası", "Değer": f"{_f(a['rpm'], 0)} dev/dk, {_f(a['forward_speed_m_s'], 0)} m/s; itki {_f(a['rotor_thrust_n'])} N, "
+        {"Büyüklük": "Katlanmayan ana kanadın eşit itki noktası (mafsallı adayın aerodinamik çözümü değil)", "Değer": f"{_f(a['rpm'], 0)} dev/dk, {_f(a['forward_speed_m_s'], 0)} m/s; itki {_f(a['rotor_thrust_n'])} N, "
                                                    f"mil torku {_f(a['rotor_torque_nm'], 3)} N·m, mil gücü {_f(a['rotor_power_w'], 1)} W"},
         {"Büyüklük": "Merkezkaç / pim kuvveti", "Değer": f"{_f(c['cf_force_n'], 0)} N / {_f(w['pin_force_inplane_n'], 0)} N (aero dahil)"},
         {"Büyüklük": "Stopa oturma momenti (aero dahil)", "Değer": f"{_f(w['seating_moment_nmm'], 0)} N·mm"
                                                                   + (" — oturuyor" if w["seated"] else " — OTURMUYOR")
                                                                   + f"; sürtünme momentinin {_f(w['seating_over_friction'], 1)} katı (μ = 0,3 keşif değeri)"},
         {"Büyüklük": "En düşük elle tarama satırı (yalnız merkezkaç)", "Değer": f"{sc['governing_row']}: {_f(sc['rpm_screening_centrifugal'], 0)} dev/dk "
-                                                                               f"(eşit itki devrinin {_f(sc['ratio_to_equal_thrust_rpm'], 1)} katı)"},
+                                                                               f"(ana kanat devrinin {_f(sc['ratio_to_equal_thrust_rpm'], 2)} katı = merkezkaç yükünün "
+                                                                               f"{_f(sc['ratio_to_equal_thrust_rpm'] ** 2, 2)} katı; doğrulanmış pay değil)"},
         {"Büyüklük": "Katlanma (katı tarama)", "Değer": f"{_f(sw['clear_to_deg'], 1)}°; stop " + ("oturuyor" if sw["stop_engages"] else "OTURMUYOR")},
         {"Büyüklük": "Tam rotor (göbek, karşı kanat, pim, klips; 5° adımlarla)",
          "Değer": ("örtüşme yok" if rec["rotor_sweep"]["clear"] else "ÖRTÜŞME veya çözülemeyen poz")
@@ -1542,8 +1550,9 @@ def _fr_solid(rec: dict):
 
 
 def _full_rotor(root: Path):
-    st.subheader("Tam rotor adayı (dört boyut ailesi)")
-    st.caption("“13 inç” her ailede başka bir ölçüdür; program ölçü başlangıcını kendisi seçmez. R: şaft merkezinden uca, h: şaft "
+    st.subheader("Tam rotor adayı · NACA2412 şablon kontrol dalı (dört boyut ailesi)")
+    st.caption("Bu bölüm proje şablonu (NACA2412) üzerindeki önceki çalışmadır ve kontrol dalı olarak tutulur; kaynak kanattan "
+               "türetilen adaylar aşağıdaki *Gerçek profil çalışması* bölümündedir. “13 inç” her ailede başka bir ölçüdür; program ölçü başlangıcını kendisi seçmez. R: şaft merkezinden uca, h: şaft "
                "merkezinden mafsala, b: göbek yarıçapı. Ana kanat, proje şablonunun geometrik benzeridir (üretici CAD'i değildir). "
                "Yayımlanan CT4 kitleri ve mafsal kimliği değişmez; her aday yeni bir kimliktir. Fiziksel yeterlilik: yok.")
     a, b, c = st.columns(3)
@@ -1603,13 +1612,208 @@ def _full_rotor(root: Path):
                    "(candidate.py yeniden çalıştırılmalı).")
     else:
         def shown(_root):
-            _fr_solid(rec)
+            _fr_solid(rec, _json(Path(root) / FULL_ROTOR / "candidates" / spec.name / "candidate_corrections.json"))
             image = Path(root) / FULL_ROTOR / "candidates" / spec.name / "rotor.png"
             if image.is_file():
                 st.image(str(image), caption="Açık ve katlı rotor (katı modelden; tasarım modeli)")
             st.download_button("Aday kaydını indir (JSON)", json.dumps(rec, ensure_ascii=False, indent=1).encode("utf-8"), _fr_download_name(rec),
                                "application/json", key="proto_fr_json")
         _cl_guard(shown)(root)
+
+
+# ------------------------------------------------------------------------------------------ real-profile study
+def _rp_point(row: dict, key: str) -> str:
+    p = row.get(key) or {}
+    if p.get("status") != "ok":
+        return "kapsam dışı"
+    return f"{_f(p['rpm'], 0)} dev/dk · {_f(p['power_w'], 1)} W · {_f(p['torque_nm'], 3)} N·m"
+
+
+def _rp_candidate(rec: dict, fe: dict | None):
+    """One built candidate: every block says which blade and which model it is (parent, candidate, bound; hand, solid, FE)."""
+    ident, dims = rec.get("identity", {}), rec.get("dimensions", {})
+    st.markdown(f"**`{ident.get('name')}`** · {ident.get('basis')} · kimlik {str(ident.get('candidate_sha256'))[:12]} · "
+                f"D = {_f(dims.get('diameter_mm'), 1)} mm · h = {_f(dims.get('hinge_radius_mm'), 1)} mm · tasarım modeli, baskı değil")
+    fail = rec.get("build_failure")
+    if isinstance(fail, dict):
+        st.error(f"Bu adayın mafsalı geçerli katı olarak kurulamadı: {fail.get('reason')}. Kütle, yük, katlanma ve dayanım değeri verilmez; "
+                 "aşağıdaki aerodinamik satırlar katlanmayan ana kanadındır.")
+    aero_block = rec.get("aero")
+    if isinstance(aero_block, dict):
+        st.markdown("*Aerodinamik (şerit kuramı, 2-B XFOIL polarları; ortak itki ve ileri hız)*")
+        st.dataframe([{"İleri hız [m/s]": _f(r["speed_m_s"], 0), "İtki [N]": _f(r["thrust_n"]),
+                       "Katlanmayan ana kanat": _rp_point(r, "parent"), "Aday (mafsal bölgesi kendi kesitleriyle)": _rp_point(r, "candidate"),
+                       "Modellenmeyenler için ek (mafsal açıklığı itkisiz + Cd = 1 varsayımı)": _rp_point(r, "bound"), "Askı, aday": _rp_point(r, "hover_candidate")}
+                      for r in aero_block.get("points", [])], hide_index=True, **figure_style.dataframe_width_kwargs())
+        st.caption("Modellenmeyenler: " + "; ".join(aero_block.get("not_modelled", [])) + ". Kök kesmesi: "
+                   + str(aero_block.get("root_cutout", "")) + ". “Kapsam dışı” eksik polar kapsamıdır, başarısız performans değildir.")
+    rows = []
+    for name, e in (rec.get("loads") or {}).items():
+        ld = e.get("with_aero") or e.get("centrifugal") or {}
+        rows.append({"Yük noktası": name, "Yük noktası devri [dev/dk]": _f(e.get("rpm"), 0), "Pim kuvveti [N]": _f(ld.get("pin_force_inplane_n"), 1),
+                     "Oturma momenti [N·mm]": _f(ld.get("seating_moment_nmm"), 0) + (" (oturuyor)" if ld.get("seated") else " (OTURMUYOR)"),
+                     "Pim çifti: kord / span ekseni [N·mm]": f"{_f(ld.get('pin_couple_about_chord_nmm'), 0)} / {_f(ld.get('pin_couple_about_span_nmm'), 0)}"
+                     if "pin_couple_about_chord_nmm" in ld else _f(ld.get("pin_couple_nmm"), 0),
+                     "Aero dahil": "evet (tam kuvvet ve moment)" if ld.get("aero_included") else "hayır"})
+    if rows:
+        st.markdown("*Yük seti (katı modelin kütlesiyle; her satır kendi devrinde)*")
+        st.dataframe(rows, hide_index=True, **figure_style.dataframe_width_kwargs())
+    sc = rec.get("screening") or {}
+    for case, label in (("centrifugal", "yalnız merkezkaç"), ("with_aero", "aero dahil")):
+        g = sc.get(case)
+        if isinstance(g, dict) and "status" in g:
+            st.caption(f"Elle tarama ({label}, {sc.get('load_point')}): kanat oturmuyor, el satırı kurulmadı.")
+        elif isinstance(g, dict):
+            st.caption(f"Elle tarama ({label}, {sc.get('load_point')}; keşif malzeme değerleri, güvenlik katsayısı dahil kullanım oranı; "
+                       "mafsal çifti iki yolundan yüksek olanına yazılır): "
+                       f"basılı gövdeler {g['printed_bodies']['row']} {_f(g['printed_bodies']['utilisation'], 2)} · "
+                       f"metal pimli mafsal {g['metal_pin_joint']['row']} {_f(g['metal_pin_joint']['utilisation'], 2)} · "
+                       f"basılı pim {g['printed_pin']['row']} {_f(g['printed_pin']['utilisation'], 2)}. Doğrulanmış pay değildir.")
+    sw, play, reach = rec.get("sweep"), rec.get("play"), rec.get("rotor_reach")
+    if isinstance(sw, dict):
+        facts = [{"Büyüklük": "Katlanma, anma (tam kanatlar, 1° adım, uç 0,25°'ye inceltildi)",
+                  "Değer": f"{_f(sw['clear_to_deg'], 2)}°; stop " + ("oturuyor" if sw.get("stop_engages") else "OTURMUYOR")
+                           + ("" if not sw.get("failed_poses_deg") else f"; çözülemeyen pozlar {sw['failed_poses_deg']}")}]
+        if isinstance(reach, dict):
+            near = reach.get("within_reach") or []
+            facts.append({"Büyüklük": "Rotorun geri kalanı (göbek, karşı kanat, karşı pim/klips; her katlanma açısı)",
+                          "Değer": ("erişim dışı: pim noktasından uzaklıklar erişim yarıçapından büyük" if not near else "ERİŞİM İÇİNDE: " + ", ".join(near))
+                                   + f" (rijit gövdeler, anma geometrisi; erişim {_f(reach.get('reach_mm'), 1)} mm + boşluk payı "
+                                     f"{_f(reach.get('play_allowance_mm'), 2)} mm; katı tarama değil, geometrik dışlama)"})
+        if isinstance(play, dict):
+            per = (play.get("played_travel") or {}).get("per_pose_deg") or {}
+            for label, group in (("Yanaklar arasında eğilmiş/kaymış uç pozlar: temassız katlanma",
+                                  {k: v for k, v in per.items() if not k.startswith("in-plane") and k != "nominal"}),
+                                 ("En gevşek basılı pimin tam düzlem içi kayması: temassız katlanma",
+                                  {k: v for k, v in per.items() if k.startswith("in-plane")})):
+                worst = None if not group or any(v is None for v in group.values()) else min(group, key=group.get)
+                facts.append({"Büyüklük": label + " (kısa mafsal; örneklenmiş pozlar, kanıt değil)",
+                              "Değer": "çözülemedi" if worst is None else f"{_f(group[worst], 2)}°'ye kadar (sınırlayan poz: {worst})"})
+            facts.append({"Büyüklük": "Pim uyumu: arayüz başına radyal boşluk / dış kanadın düzlem içi kayması",
+                          "Değer": "; ".join(f"{n}: {_f(v['radial_clearance_per_interface_mm'], 2)} / {_f(v['tongue_in_plane_float_mm'], 2)} mm"
+                                             for n, v in (play.get("fits") or {}).items())})
+            facts.append({"Büyüklük": "Oturmuş açık açının pime göre kayması",
+                          "Değer": "; ".join(f"{n}: {_f(v, 2)}°" for n, v in (play.get("seated_angle_shift_deg") or {}).items())})
+        env = rec.get("folded_envelope_solids")
+        if isinstance(env, dict):
+            facts.append({"Büyüklük": "Katlı zarf (katılardan)", "Değer": f"{_f(env['length_mm'], 0)} × {_f(env['width_mm'], 0)} × {_f(env['height_mm'], 0)} mm; "
+                                                                      f"boy açık çapın {_f(100 * env['length_over_deployed'], 0)} %'i"})
+        st.markdown("*Hareket (katı model)*")
+        st.dataframe(facts, hide_index=True, **figure_style.dataframe_width_kwargs())
+    bound_to = isinstance(fe, dict) and fe.get("name") == ident.get("name") and fe.get("joint_sha256") == ident.get("joint_sha256")
+    if bound_to:                                                # and to the load record it was solved at
+        rc = fe.get("reference_loads") or {}
+        e = (rec.get("loads") or {}).get(rc.get("load_point")) or {}
+        now = (e.get("with_aero") or e.get("centrifugal") or {}).get("pin_force_inplane_n")
+        bound_to = isinstance(now, (int, float)) and isinstance(rc.get("pin_force_n"), (int, float)) and abs(now - rc["pin_force_n"]) <= 0.005 * abs(now)
+    if isinstance(fe, dict) and not bound_to:
+        st.warning("Temas çözümü özeti bu adayın güncel mafsal kimliğiyle veya yük kaydıyla eşleşmiyor: gösterilmedi.")
+    elif isinstance(fe, dict) and fe.get("physical_qualification") is False:
+        done = [r for r in fe.get("runs", []) if r.get("converged")]
+        mesh = fe.get("mesh_study") or {}
+
+        def mesh_word(label):
+            m = mesh.get(label.split("_")[0]) or {}
+            v = ((m.get("quantities") or {}).get("governing_ratio_to_allowable") or {}).get("verdict")
+            return "ağ çalışması yok veya eksik: ifade yok" if not m.get("complete") or not v else \
+                ("ağdan bağımsız (son adım ≤ %5)" if v == "mesh-converged" else "ağa duyarlı (tepe değer ağla değişiyor)")
+        st.markdown(f"*Temaslı FE (bu adayın kendi numunesi; yük noktası: {rc.get('load_point')}, aero yükü "
+                    f"{'dahil' if rc.get('aero_included') else 'YOK (yalnız merkezkaç)'}; {len(done)} / {len(fe.get('runs', []))} koşu yakınsadı)*")
+        st.dataframe([{"Durum": r["label"], "Pim": f"{clevis_kit.PIN_TR.get(r['pin']['material'], r['pin']['material'])} Ø{_f(r['pin']['diameter_mm'], 2)}",
+                       "Düğüm": r.get("nodes"), "Belirleyici ölçüt": (clevis_kit.FE_CRITERIA.get(r["governing"]["criterion"], r["governing"]["criterion"])
+                                                                      + (" (yalnız basılı gövdeler; pim için hüküm yok)" if r.get("printed_pin") else "")) if r.get("governing") else "—",
+                       "Gerilme / keşif sınırı [MPa]": f"{_f(r['governing']['mpa'], 1)} / {_f(r['governing']['allowable_mpa'], 0)}" if r.get("governing") else "—",
+                       "Kullanım (güvenlik katsayılı)": _f(r.get("utilisation_with_safety_factor"), 2),
+                       "Ağ çalışması (bu yük durumu)": mesh_word(r["label"])} for r in done],
+                     hide_index=True, **figure_style.dataframe_width_kwargs())
+        open_ = (fe.get("unresolved") or {}).get("runs") or []
+        own = abs(rc.get("pin_couple_nmm") or 0.0)                 # the couple the tab really applied in the solved combined runs
+        over = sorted({round(r["applied"]["couple_about_chord_axis_nmm"]) for r in done if "combined" in r["label"] and isinstance(r.get("applied"), dict)
+                       and abs(r["applied"]["couple_about_chord_axis_nmm"] - own) > 0.05 * own})
+        st.caption("İzotrop rijitlikte çözüm, gerilmeler baskı yönünden türetilen malzeme eksenlerinde okunur (malzeme ekseni taraması; doğrulanmış "
+                   "ortotrop model değil). " + ("Çözülmeyen veya yakınsamayan koşular: " + ", ".join(open_) + ". " if open_ else "")
+                   + (f"Birleşik koşularda yük kulağı kord ekseni etrafında {', '.join(map(str, over))} N·mm vermiştir (adayın kendi çifti {_f(own, 0)} N·mm); "
+                      "düzeltilmiş yükle yeniden koşulmadı. " if over else "")
+                   + ("Basılı pimli koşuda pimdeki en yüksek çekme, modelin pimi ekseni boyunca tuttuğu tek düğümdedir (nokta mesnet gerilmesi, eğilme "
+                      "değil): basılı pim için hüküm yok, satır yalnız basılı gövdeleri değerlendirir. " if any(r.get("printed_pin") for r in done) else "")
+                   +"Span ekseni etrafındaki çift (burulma) yük kulağıyla uygulanamaz: hiçbir koşuda yoktur.")
+    elif rec.get("identity"):
+        st.info("Bu aday için temas çözümü kaydı yok: elle tarama satırları temas çözümü değildir.")
+
+
+def _real_profile(root: Path):
+    st.subheader("Gerçek profil çalışması (kaynak kanattan türetilmiş adaylar)")
+    base = Path(root) / REAL_PROFILE
+    src, study = _json(base / "source_geometry.json"), _json(base / "families_source.json")
+    if not isinstance(src, dict) or not isinstance(study, dict):
+        st.info("Gerçek profil çalışmasının kayıtları bulunamadı.")
+        return
+    try:
+        s, used = src["source"], src["sections_used"]
+        st.caption(f"Kaynak: {s['title']} ({s['version']}), SHA-256 {s['sha256'][:12]}; dosya özeldir ve depoda yoktur. Kesitler: {used['first']['id']} "
+                   f"(UIUC) → {used['second']['id']} (dosyanın kendi eşdeğerlik notu). Eşdeğer kesitli bir yeniden kurulumdur, üreticinin CAD'i "
+                   "değildir. Beş ayrı şey ayrı tutulur: kaynak geometri · katlanmayan ana kanat performansı · adayın kendi performansı · katı "
+                   "model hareketi ve FE taraması · dilimleyici kanıtı. Fiziksel ölçüm yoktur; fiziksel yeterlilik: yok.")
+        k = next(i for i, t in enumerate(study["targets"]) if [t["speed_m_s"], t["reference_rpm"]] == study["ranges"]["screen_at"])
+        asis = study["source_as_is_13in"][k]
+        rows = [{"Rotor": "13 inç, kaynak (baskı değişikliği yok)", "Çap [mm]": _f(src["baselines"]["src-asis"]["diameter_mm"], 1),
+                 "Eşit itki noktası (ana kanat)": _rp_point({"p": asis}, "p")}]
+        for p in study["parents"]:
+            rows.append({"Rotor": "basılabilir ana kanat" if p.get("polar_set") else "polar seti üretilmedi", "Çap [mm]": _f(p["diameter_mm"], 1),
+                         "Eşit itki noktası (ana kanat)": _rp_point({"p": p["equal_thrust"][k]}, "p") if p.get("polar_set") else "hesaplanmadı"})
+        t = study["targets"][k]
+        st.markdown(f"*Katlanmayan ana kanatlar, {_f(t['thrust_n'])} N itki ve {_f(t['speed_m_s'], 0)} m/s ileri hızda* (geçici karşılaştırma noktası; "
+                    "hava aracı gereksinimi değildir)")
+        st.dataframe(rows, hide_index=True, **figure_style.dataframe_width_kwargs())
+        st.caption("Ayarlanabilir devir, yeterli motor torku veya gücü demek değildir: büyük rotor daha az güç ama daha çok tork ister. Motor "
+                   f"bilinmiyor. Şerit modeli {study['aero_span_r_over_R'][0]} R'den başlar (kök kesmesi).")
+        cands = study["candidates"]
+        inside = [c for c in cands if "reasons" in c and not c["reasons"] and not c.get("reasons_load")]
+        st.markdown(f"*Mafsal taraması*: {len(cands)} aday, {len(inside)} tanesi gerekli koşulları sağlıyor (yalnız merkezkaç yüküyle el taraması), "
+                    f"{sum(bool(c.get('nondominated')) for c in cands)} tanesi baskın olmayan. Taramadan geçmek uygunluk demek değildir: itki eğilmesi "
+                    "taramada yoktur ve mafsal çifti iki yolundan düşük olanıyla kabul edilir. Ağırlıklı puan yoktur; elenenler nedenleriyle kayıttadır.")
+        sizes = sorted({round(c["diameter_mm"], 1) for c in inside})
+        size = st.selectbox("Rotor çapı [mm]", sizes, key="proto_rp_size") if sizes else None
+        shown = sorted((c for c in inside if round(c["diameter_mm"], 1) == size and c.get("nondominated")),
+                       key=lambda c: (c["max_thickness_ratio"], c["max_utilisation_metal_pin"]))[:25]
+        st.dataframe([{"Kaynak-türevi aday": c["candidate"], "h/R": _f(c["hinge_fraction"], 2), "Katlanma, yasa [°]": _f(c["travel_deg"], 0),
+                       "Oturma / sürtünme kolu": _f(c.get("seating_ratio"), 1), "Kalınlık oranı": f"%{100.0 * c['max_thickness_ratio']:.0f}",
+                       "Yüzey sapması [mm]": _f(c["smooth_deviation_mm"], 1), "Kullanım (metal pim)": _f(c["max_utilisation_metal_pin"], 2),
+                       "Çift: pim yolu / yüz yolu": f"{_f(c.get('couple_pin_path_utilisation'), 2)} / {_f(c.get('couple_face_path_utilisation'), 2)}",
+                       "Katlı boy / çap": _f(c.get("folded_length_fraction"), 2)} for c in shown], hide_index=True, **figure_style.dataframe_width_kwargs())
+        st.caption("Yüzey sapması aynı boydaki basılabilir kaynak kanada göredir (şablona göre değil). Katlanma açısı burada geometrik yasadan "
+                   "gelir; katı tarama değeri kurulan adayın kaydındadır. Yükler katlanmayan ana kanadın eşit itki devrindedir. Yeniden kurulan "
+                   "kesitlerin alanı uç bölgesinde dosyanın kendi alan sütunundan küçüktür: gerçek kanat daha ağır olabilir (kaynak geometri "
+                   "kaydında bölge bölge, aday kaydında dış kanat için oranı verilir).")
+    except (KeyError, TypeError, IndexError, StopIteration, ValueError, AttributeError):
+        st.warning("Gerçek profil çalışmasının kayıtları bozuk veya eksik: gösterilmedi.")
+        return
+    built = sorted(p.parent.name for p in (base / "candidates").glob("*/candidate.json"))
+    if built:
+        name = st.selectbox("Katı modeli kurulan aday", built, key="proto_rp_candidate")
+        rec = _json(base / "candidates" / name / "candidate.json")
+        if not isinstance(rec, dict) or rec.get("physical_qualification") is not False or (rec.get("identity") or {}).get("name") != name:
+            st.warning("Bu adayın kaydı okunamadı veya başka bir adaya ait: gösterilmedi.")
+        else:
+            def shown_candidate(_root):
+                _rp_candidate(rec, _json(base / "candidates" / name / "fe_summary.json"))
+                image = base / "candidates" / name / "rotor.png"
+                if image.is_file():
+                    st.image(str(image), caption="Açık ve katlı rotor (katı modelden; tasarım modeli)")
+                st.download_button("Aday kaydını indir (JSON)", (base / "candidates" / name / "candidate.json").read_bytes(),
+                                   f"{name}_{str(rec['identity'].get('candidate_sha256'))[:12]}.json", "application/json", key="proto_rp_json")
+            _cl_guard(shown_candidate)(root)
+    ref = base / "process_reference_ct4"
+    man = _json(ref / "manifest.json")
+    if isinstance(man, dict) and isinstance(man.get("status"), dict):
+        st.markdown("*CT4 baskı süreci referansı (kayıtlı Bambu Studio projeleri)*")
+        st.caption(f"{man['status'].get('summary', '')}. Yayımlanmış CT4 geometrisi değişmedi; değişen yalnız süreçtir ve ayrı kimlikle tutulur.")
+        for i, fn in enumerate(("CT4_01B_process_reference.3mf", "CT4_01A_process_reference.3mf")):
+            f = ref / fn
+            if f.is_file() and (man.get("files") or {}).get(fn, {}).get("sha256") == hashlib.sha256(f.read_bytes()).hexdigest():
+                st.download_button(f"{fn} (proje, ayarlar ve G-kodu)", f.read_bytes(), fn, "application/octet-stream", key=f"proto_rp_3mf_{i}")
+            else:
+                st.warning(f"{fn}: dosya yok veya kayıtlı özetle uyuşmuyor; indirme sunulmadı.")
 
 
 # ---------------------------------------------------------------------------------------------------------- page
@@ -1660,4 +1864,5 @@ def render_prototype(root: Path):
     _measurement(root, d0)
     _clevis(root)
     _full_rotor(root)
+    _real_profile(root)
     _printed_pin(root)

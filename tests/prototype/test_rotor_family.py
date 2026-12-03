@@ -142,3 +142,34 @@ def test_the_stored_study_keeps_every_candidate_and_no_vendor_table():
     assert set(src) == {"sha256", "version", "simulation_date", "stations", "airfoil_declarations", "importer", "over_hinge_fractions", "note"}
     assert all(isinstance(a, str) for a in src["airfoil_declarations"])
     assert all(not isinstance(v, list) or len(v) == 2 for v in src["over_hinge_fractions"].values())    # bands, never per-station values
+
+
+def test_outer_aero_resultant_keeps_each_force_at_its_own_place_and_the_pitching_moment():
+    """Thrust and drag centroids differ, the aerodynamic centre is off the pin's chord line and the section has a
+    pitching moment: lumping both forces at the thrust radius on the span line loses all three."""
+    import numpy as np
+
+    from pyfoldable.prototype import aero
+    d = clevis.reference_design(ROOT)
+
+    class Polars:                                           # only what the resultant asks of a schedule
+        def section(self, x):
+            return self
+
+        def query(self, **kw):
+            return type("Q", (), {"cm": -0.1})()
+    rows = [{"r_mm": 110.0, "width_mm": 10.0, "alpha_deg": 4.0, "reynolds": 80e3, "mach": 0.2, "dT_dr_n_per_m": 40.0, "dQ_dr_nm_per_m": 0.5},
+            {"r_mm": 150.0, "width_mm": 10.0, "alpha_deg": 3.0, "reynolds": 60e3, "mach": 0.3, "dT_dr_n_per_m": 20.0, "dQ_dr_nm_per_m": 0.9},
+            {"r_mm": 60.0, "width_mm": 10.0, "alpha_deg": 5.0, "reynolds": 90e3, "mach": 0.1, "dT_dr_n_per_m": 99.0, "dQ_dr_nm_per_m": 9.0}]
+    P = np.array([6.0, 99.0, 0.4])
+    got = rf.outer_aero_resultant(d, Polars(), {"elements": rows}, P, 100.0)
+    f = [np.array([r["dQ_dr_nm_per_m"] / (r["r_mm"] / 1000.0) * 0.01 / 2, 0.0, r["dT_dr_n_per_m"] * 0.01 / 2]) for r in rows[:2]]
+    rho, mu = aero.ATMOSPHERE["air_density_kg_m3"], aero.ATMOSPHERE["dynamic_viscosity_pa_s"]
+    pitch = [-0.1 * 0.5 * (r["reynolds"] * mu) ** 2 / rho * 0.01 * 1000.0 for r in rows[:2]]
+    M = sum(np.cross(np.array([0.0, r["r_mm"], 0.0]) - P, fi) + np.array([0.0, p, 0.0]) for r, fi, p in zip(rows, f, pitch))
+    assert got["annuli"] == 2 and got["force_n"] == pytest.approx(list(f[0] + f[1]))      # the inboard annulus is not the outer blade's
+    assert got["moment_about_point_nmm"] == pytest.approx(list(M))
+    assert got["pitching_moment_nmm"] == pytest.approx(sum(pitch)) and got["pitching_moment_nmm"] < 0     # nose-down
+    assert got["drag_radius_mm"] > got["thrust_radius_mm"]
+    lumped = np.cross(np.array([0.0, got["thrust_radius_mm"], P[2]]) - P, np.array(got["force_n"]))
+    assert abs(lumped[2] - M[2]) > 1e-3 and abs(lumped[1] - M[1]) > 1e-3                    # what the lumped call dropped

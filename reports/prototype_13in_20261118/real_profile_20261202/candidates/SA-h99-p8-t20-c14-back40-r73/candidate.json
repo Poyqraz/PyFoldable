@@ -1,0 +1,362 @@
+{
+ "kind": "pyfoldable.prototype.real_profile_candidate/1",
+ "physical_qualification": false,
+ "note": "rounded. For a source-derived blade the full record is private; left out here: chord, twist and section thickness, the zone's section list, section stresses from which an area follows. Kept: masses, centres of mass, loads, utilisations, the knuckle's own dimensions, motion and envelope",
+ "aero": {
+  "scope": "parent: the nonfolding printable source blade of this size. candidate: the same blade with the joint zone's own thickened sections (their own polars at their own Reynolds and Mach numbers). bound: an allowance, see its basis.",
+  "not_modelled": [
+   "slot openings at both edges",
+   "axial, radial and face gaps",
+   "pin head and clip",
+   "recess beside the cheeks",
+   "three-dimensional flow between thick and thin sections",
+   "sweep and rake in the strip model"
+  ],
+  "span_r_over_R": [
+   0.3,
+   0.98
+  ],
+  "root_cutout": "inboard of the span's start the blade gives no thrust and no torque in this model (sections outside the polars)",
+  "zone_radius_mm": [
+   62.148,
+   128.532
+  ],
+  "zone_polar_families": [
+   {
+    "complete_cells": 67,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 57,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 54,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 53,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 60,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 48,
+    "planned_cells": 80
+   }
+  ],
+  "points": [
+   {
+    "speed_m_s": 4.0,
+    "thrust_n": 1.753,
+    "template_13in_rpm": 3000.0,
+    "parent": {
+     "speed_m_s": 4.0,
+     "target_thrust_n": 1.753,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+    },
+    "candidate": {
+     "speed_m_s": 4.0,
+     "target_thrust_n": 1.753,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 3000.0
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 3000.0
+    }
+   },
+   {
+    "speed_m_s": 6.0,
+    "thrust_n": 2.877,
+    "template_13in_rpm": 4000.0,
+    "parent": {
+     "speed_m_s": 6.0,
+     "target_thrust_n": 2.877,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (5/71 grid points usable)"
+    },
+    "candidate": {
+     "speed_m_s": 6.0,
+     "target_thrust_n": 2.877,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 4000.0
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 4000.0
+    }
+   },
+   {
+    "speed_m_s": 8.0,
+    "thrust_n": 4.276,
+    "template_13in_rpm": 5000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 4572.448,
+     "J": 0.318,
+     "thrust_n": 4.276,
+     "torque_nm": 0.122,
+     "power_w": 58.624,
+     "eta": 0.584,
+     "reynolds_query": [
+      51989.546,
+      91877.776
+     ],
+     "mach_query": [
+      0.075,
+      0.227
+     ],
+     "tip_speed_m_s": 79.054
+    },
+    "candidate": {
+     "speed_m_s": 8.0,
+     "target_thrust_n": 4.276,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+    },
+    "bound": {
+     "status": "ok",
+     "rpm": 5528.932,
+     "knuckle_thrust_share": 0.452,
+     "power_w": 171.524,
+     "torque_nm": 0.296,
+     "added_drag_power_w": 55.982,
+     "assumed_cd": 1.0,
+     "knuckle_span_mm": [
+      71.401,
+      119.466
+     ],
+     "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 4572.448
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 4572.448
+    }
+   },
+   {
+    "speed_m_s": 8.0,
+    "thrust_n": 7.41,
+    "template_13in_rpm": 6000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 5433.497,
+     "J": 0.268,
+     "thrust_n": 7.41,
+     "torque_nm": 0.191,
+     "power_w": 108.792,
+     "eta": 0.545,
+     "reynolds_query": [
+      61648.718,
+      108818.863
+     ],
+     "mach_query": [
+      0.088,
+      0.269
+     ],
+     "tip_speed_m_s": 93.941
+    },
+    "candidate": {
+     "speed_m_s": 8.0,
+     "target_thrust_n": 7.41,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+    },
+    "bound": {
+     "status": "not covered",
+     "reason": "no usable bracket (27/71 grid points usable)"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 5433.497
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 5433.497
+    }
+   },
+   {
+    "speed_m_s": 10.0,
+    "thrust_n": 5.872,
+    "template_13in_rpm": 6000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 5413.856,
+     "J": 0.336,
+     "thrust_n": 5.872,
+     "torque_nm": 0.17,
+     "power_w": 96.613,
+     "eta": 0.608,
+     "reynolds_query": [
+      61594.727,
+      108925.58
+     ],
+     "mach_query": [
+      0.09,
+      0.269
+     ],
+     "tip_speed_m_s": 93.601
+    },
+    "candidate": {
+     "speed_m_s": 10.0,
+     "target_thrust_n": 5.872,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (20/71 grid points usable)"
+    },
+    "bound": {
+     "status": "ok",
+     "rpm": 6523.681,
+     "knuckle_thrust_share": 0.451,
+     "power_w": 281.048,
+     "torque_nm": 0.411,
+     "added_drag_power_w": 91.961,
+     "assumed_cd": 1.0,
+     "knuckle_span_mm": [
+      71.401,
+      119.466
+     ],
+     "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 5413.856
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 5413.856
+    }
+   }
+  ],
+  "polar_settings": {
+   "scenario_id": "real_profile_section_xfoil_v2",
+   "alpha_deg": [
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "reynolds": [
+    25000.0,
+    33000.0,
+    40000.0,
+    50000.0,
+    60000.0,
+    75000.0,
+    90000.0,
+    115000.0,
+    140000.0,
+    155000.0,
+    170000.0,
+    185000.0,
+    200000.0,
+    250000.0,
+    300000.0,
+    400000.0,
+    500000.0,
+    650000.0,
+    800000.0,
+    1000000.0
+   ],
+   "mach": [
+    0.0,
+    0.15,
+    0.3,
+    0.45
+   ],
+   "n_crit": 9.0,
+   "xtr_upper": 1.0,
+   "xtr_lower": 1.0,
+   "max_iterations": 160,
+   "timeout_s": 30.0,
+   "options": {
+    "repanel": true
+   },
+   "attempts_per_cell": 1,
+   "batch_policy": "one plan per Mach level, collect_all / complete_axes",
+   "reynolds_dense": [
+    25000.0,
+    28000.0,
+    33000.0,
+    40000.0,
+    45000.0,
+    50000.0,
+    55000.0,
+    60000.0,
+    65000.0,
+    70000.0,
+    75000.0,
+    80000.0,
+    90000.0,
+    100000.0,
+    115000.0,
+    125000.0,
+    140000.0,
+    155000.0,
+    170000.0,
+    185000.0,
+    200000.0,
+    250000.0,
+    300000.0,
+    400000.0,
+    500000.0,
+    650000.0,
+    800000.0,
+    1000000.0
+   ]
+  },
+  "polar_file_sha256": "66512e0578a67b26d6f84192147d5b7fa36d9f2ae1e8548b122b1f6d83ba868a"
+ },
+ "identity": {
+  "name": "SA-h99-p8-t20-c14-back40-r73",
+  "candidate_sha256": "41a33b10e8b0d18050c80b6a786378323fd51f877b372ba0363376e28b220e3a",
+  "joint_sha256": "5e4bb237bc46926678fa6382f274f074187545409f4f4d8a6fcbbf9624da9906",
+  "parent_design_sha256": "a6866a3449c2f85661dfb8b53b9a4816f2dcfebb568c0c050e72a7ac44db51ca",
+  "parent": "src-R165.1-print",
+  "control": false,
+  "basis": "source-derived printable blade"
+ },
+ "dimensions": {
+  "family": "A",
+  "length_origin": "shaft",
+  "tip_radius_mm": 165.1,
+  "diameter_mm": 330.2,
+  "hinge_radius_mm": 99.06,
+  "hub_radius_mm": 15.0,
+  "outer_span_mm": 66.04,
+  "scale": 1.0
+ },
+ "build_failure": {
+  "status": "failed",
+  "reason": "tongue (outer): the tab around the pin is missing (0.0 of 259.6 mm³ inboard of the split)",
+  "reading": "the solids of this joint could not be built as valid bodies; no mass, load, fold or strength number is given for it (the screening rows from sections remain)"
+ }
+}

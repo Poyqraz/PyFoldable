@@ -56,7 +56,7 @@ STEEL_SOURCE = "Keşif varsayımı: ISO 2341 pim çeliği (ör. 4.6 sınıfı) i
 
 
 # Fields added after kits were issued: left out of the identity at this value, so those kits keep their identity.
-IDENTITY_NEUTRAL = {("connection", "stop_tie"): False}
+IDENTITY_NEUTRAL = {("connection", "stop_tie"): False, ("planform", "sections"): ()}
 STOP_TIE_REACH = 0.5      # the tie ends at half the boss radius from the pin axis ...
 STOP_TIE_DEPTH = 0.85     # ... which lies inside the boss for stop blocks up to √(1 − 0.5²) ≈ 0.87 boss radii deep
 
@@ -78,6 +78,11 @@ class Planform:
     hinge_zone_center_mm: float = 0.0
     hinge_chord_factor: float = 1.0
     hinge_twist_factor: float = 1.0
+    # sections that change along the span (empty: ``profile_id`` everywhere, twisted about the quarter chord on the
+    # pitch axis). Rows (radius_mm, x_le_mm, z_le_mm, profile): the normalised Selig-order section at that radius and
+    # where its leading edge sits; the section is twisted about its leading edge. Linear in radius between rows.
+    # ``source_blade`` builds them from a station table; an empty value leaves every earlier identity unchanged.
+    sections: tuple = ()
 
     @property
     def tip_radius_mm(self):
@@ -459,7 +464,10 @@ def without_measurement(d: PrototypeDesign) -> PrototypeDesign:
 
 
 def to_json(d: PrototypeDesign) -> str:
-    return json.dumps(asdict(d), indent=2, ensure_ascii=False, default=list)
+    data = asdict(d)
+    if not data["planform"]["sections"]:                     # field added after the issued kits: their files keep their bytes
+        del data["planform"]["sections"]
+    return json.dumps(data, indent=2, ensure_ascii=False, default=list)
 
 
 def from_json(text: str) -> PrototypeDesign:
@@ -471,6 +479,11 @@ def from_json(text: str) -> PrototypeDesign:
                              "measured_process": "bilinmiyor (fit kaydı schema /2 öncesi; süreç kaydedilmedi)"}
     parts = {"planform": Planform, "connection": Connection, "hardware": Hardware, "print_model": PrintModel,
              "operating": Operating}
-    kw = {k: (parts[k](**{f: (tuple(map(tuple, v)) if f == "stations" else tuple(v) if isinstance(v, list) else v)
-                          for f, v in raw[k].items()}) if k in parts else raw[k]) for k in raw}
+    def value(f, v):
+        if f == "stations":
+            return tuple(map(tuple, v))
+        if f == "sections":
+            return tuple((r, x, z, tuple(map(tuple, prof))) for r, x, z, prof in v)
+        return tuple(v) if isinstance(v, list) else v
+    kw = {k: (parts[k](**{f: value(f, v) for f, v in raw[k].items()}) if k in parts else raw[k]) for k in raw}
     return PrototypeDesign(**kw)

@@ -48,7 +48,8 @@ def downloads(at):
     """Result downloads (the measurement kits and record templates are always offered when a package exists)."""
     return [b for b in at.get("download_button")
             if b.key not in ("proto_fit_template", "proto_fit_kit_zip", "proto_kitgen_zip", "proto_pp_zip", "proto_cl_zip",
-                             "proto_pp_template", "proto_cl_template")]
+                             "proto_pp_template", "proto_cl_template",
+                             "proto_rp_json", "proto_rp_3mf_0", "proto_rp_3mf_1")]     # stored records of the real-profile study
 
 
 def _sweep():
@@ -852,3 +853,109 @@ def test_full_rotor_solid_results_and_download_belong_to_the_selected_identity(f
     (copy / "families.json").write_text(json.dumps({"parents": [{"oops": 1}]}), encoding="utf-8")
     at = go(app(), PAGE)
     assert not at.exception and "bozuk veya eksik" in text(at)
+
+
+RP = ROOT / "reports/prototype_13in_20261118/real_profile_20261202"
+
+
+def _rp_tables(at, column):
+    import pandas as pd
+    out = []
+    for d in at.dataframe:
+        v = d.value
+        rows = v.to_dict("records") if isinstance(v, pd.DataFrame) else list(v)
+        if rows and column in rows[0]:
+            out.append(rows)
+    return out
+
+
+def test_real_profile_section_keeps_parent_candidate_and_bound_apart(fake):
+    at = go(app(), PAGE)
+    t = text(at)
+    assert any("Gerçek profil çalışması" in h.value for h in at.subheader)
+    assert "üreticinin CAD'i değildir" in t and "dosya özeldir ve depoda yoktur" in t          # an equivalent reconstruction, private source
+    assert "NACA2412 şablon kontrol dalı" in " ".join(h.value for h in at.subheader)             # the earlier study is named as the control
+    parents = _rp_tables(at, "Eşit itki noktası (ana kanat)")[0]
+    assert parents[0]["Rotor"].startswith("13 inç, kaynak") and any(r["Eşit itki noktası (ana kanat)"] == "hesaplanmadı" for r in parents)
+    assert "yeterli motor torku" in t and "kök kesmesi" in t                                     # torque is not inferred from adjustable speed
+    screened = _rp_tables(at, "Kaynak-türevi aday")[0]
+    assert screened and all("/" in r["Çift: pim yolu / yüz yolu"] for r in screened)
+    # a built candidate: its own block names the parent, the candidate and the bound separately, and the hand rows as unverified
+    built = at.selectbox(key="proto_rp_candidate")
+    assert built.options and all((RP / "candidates" / n / "candidate.json").is_file() for n in built.options)
+    source = next(n for n in built.options if n.startswith("SB-"))
+    built.set_value(source).run()
+    t = text(at)
+    assert "kaynak" in t.lower() and "Doğrulanmış pay değildir" in t and "Modellenmeyenler" in t
+    aero = _rp_tables(at, "Katlanmayan ana kanat")[0]
+    assert {"Aday (mafsal bölgesi kendi kesitleriyle)", "Modellenmeyenler için ek (mafsal açıklığı itkisiz + Cd = 1 varsayımı)"} <= set(aero[0])
+    assert any(b.key == "proto_rp_json" for b in at.get("download_button"))
+    assert {b.key for b in at.get("download_button")} >= {"proto_rp_3mf_0", "proto_rp_3mf_1"}    # the saved slicer projects, hash-checked
+    assert not at.exception
+
+
+def test_real_profile_downloads_and_records_fail_closed(fake, tmp_path, monkeypatch):
+    import shutil
+    copy = tmp_path / "real_profile"
+    (copy / "process_reference_ct4").mkdir(parents=True)
+    for name in ("source_geometry.json", "families_source.json"):
+        shutil.copy(RP / name, copy / name)
+    shutil.copy(RP / "process_reference_ct4/manifest.json", copy / "process_reference_ct4/manifest.json")
+    shutil.copy(RP / "process_reference_ct4/CT4_01A_process_reference.3mf", copy / "process_reference_ct4/CT4_01A_process_reference.3mf")
+    (copy / "process_reference_ct4/CT4_01B_process_reference.3mf").write_bytes(b"not the delivered project")
+    name = next(p.parent.name for p in (RP / "candidates").glob("SB-*/candidate.json"))
+    rec = json.loads((RP / "candidates" / name / "candidate.json").read_text(encoding="utf-8"))
+    (copy / "candidates" / name).mkdir(parents=True)
+    (copy / "candidates" / name / "candidate.json").write_text(json.dumps({**rec, "identity": {**rec["identity"], "name": "another"}}), encoding="utf-8")
+    monkeypatch.setattr(prototype_ui, "REAL_PROFILE", copy)
+    at = go(app(), PAGE)
+    t = text(at)
+    assert not at.exception and "kayıtlı özetle uyuşmuyor" in t and "başka bir adaya ait" in t
+    keys = {b.key for b in at.get("download_button")}
+    assert "proto_rp_3mf_1" in keys and "proto_rp_3mf_0" not in keys and "proto_rp_json" not in keys   # only the file that matches its hash
+    (copy / "families_source.json").write_text(json.dumps({"targets": []}), encoding="utf-8")
+    at = go(app(), PAGE)
+    assert not at.exception and "bozuk veya eksik" in text(at)
+    (copy / "source_geometry.json").unlink()
+    at = go(app(), PAGE)
+    assert not at.exception and "kayıtları bulunamadı" in text(at)
+
+
+def test_real_profile_contact_summary_is_bound_to_its_candidate_and_a_row_without_a_verdict_is_not_inside(fake, tmp_path, monkeypatch):
+    import shutil
+    name = "B-h231-interface"
+    copy = tmp_path / "real_profile"
+    (copy / "candidates" / name).mkdir(parents=True)
+    shutil.copy(RP / "source_geometry.json", copy / "source_geometry.json")
+    shutil.copy(RP / "candidates" / name / "candidate.json", copy / "candidates" / name / "candidate.json")
+    study = json.loads((RP / "families_source.json").read_text(encoding="utf-8"))
+    inside = sum(1 for c in study["candidates"] if not c["reasons"] and not c.get("reasons_load"))
+    study["candidates"].append({k: v for k, v in study["candidates"][0].items() if k not in ("reasons", "reasons_load")})
+    (copy / "families_source.json").write_text(json.dumps(study), encoding="utf-8")
+    fe = json.loads((RP / "candidates" / name / "fe_summary.json").read_text(encoding="utf-8"))
+    target = copy / "candidates" / name / "fe_summary.json"
+    monkeypatch.setattr(prototype_ui, "REAL_PROFILE", copy)
+    column = "Ağ çalışması (bu yük durumu)"
+    for stale in ({**fe, "joint_sha256": "0" * 64},                                            # another joint
+                  {**fe, "reference_loads": {**fe["reference_loads"], "pin_force_n": 1.1 * fe["reference_loads"]["pin_force_n"]}}):   # another load
+        target.write_text(json.dumps(stale), encoding="utf-8")
+        at = go(app(), PAGE)
+        assert not at.exception and "eşleşmiyor: gösterilmedi" in text(at) and not _rp_tables(at, column)
+    assert f"{inside} tanesi gerekli koşulları" in text(at)         # the row without its reasons is not counted as inside
+    target.write_text(json.dumps(fe), encoding="utf-8")
+    at = go(app(), PAGE)
+    rows = _rp_tables(at, column)
+    assert not at.exception and rows and all(r[column] for r in rows[0]) and "eşleşmiyor: gösterilmedi" not in text(at)
+    said = "yük kulağı kord ekseni etrafında"                      # the stored combined runs applied more than the candidate's own couple
+    assert said in text(at)
+    own = abs(fe["reference_loads"]["pin_couple_nmm"])
+    runs = [{**r, "applied": {**r["applied"], "couple_about_chord_axis_nmm": own}} if r.get("applied") else r for r in fe["runs"]]
+    target.write_text(json.dumps({**fe, "runs": runs}), encoding="utf-8")
+    at = go(app(), PAGE)
+    no_pin = "pim için hüküm yok"                                   # a printed-pin run whose pin peak is the model's point support
+    assert said not in text(at) and no_pin not in text(at)
+    flagged = [{**r, "printed_pin": {"verdict": "none"}} if r["converged"] and r["pin"]["material"] == "pla" else r for r in fe["runs"]]
+    target.write_text(json.dumps({**fe, "runs": flagged}), encoding="utf-8")
+    at = go(app(), PAGE)
+    cells = [r["Belirleyici ölçüt"] for r in _rp_tables(at, column)[0]]
+    assert no_pin in text(at) and sum(no_pin in c for c in cells) == sum(1 for r in flagged if r.get("printed_pin"))

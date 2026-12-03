@@ -1,0 +1,696 @@
+{
+ "kind": "pyfoldable.prototype.record_corrections/1",
+ "applies_to": {
+  "file": "candidate.json",
+  "name": "B-h231-interface",
+  "identity": "70da8751829deb3bb9a4ba39a62e02dc83c199fb3881f07698870803cd212353"
+ },
+ "note": "the earlier record is evidence of what was computed then and is not rewritten; these entries correct how it may be read",
+ "physical_qualification": false,
+ "corrections": [
+  {
+   "finding": "aero scope",
+   "what": "Eşit itki noktası (2004 dev/dk, 90.7 W, 0.432 N·m) katlanmayan şablon ana kanadınındır; kalınlaştırılmış, aralıklı mafsallı rotorun aerodinamik çözümü değildir.",
+   "earlier_record": "the 'aero' block of the candidate record, computed on the unchanged parent design with the parent's polars",
+   "now": "parent-reference performance; an actual-candidate solution (the joint zone's own sections, its own speed, a bound for what is not modelled) exists only for the source-derived candidates of real_profile_20261202",
+   "evidence": "full_rotor_20261202/tools/candidate.py (rf.similar_polars(d, ...), aero.run_point(d, ...)); real_profile_20261202/tools/candidate.py stage_aero"
+  },
+  {
+   "finding": "fold coverage",
+   "what": "Katlanma kaydı her şeyi 96°'ye kadar göstermiyordu: diğer rotor gövdeleri 5° adımla 95°'ye, iki kanat birlikte yalnız 30/60/96°'de denenmişti. Yeni denetim: kendi iç kanat 1° adımla (uç 0,25°), rotorun geri kalanı her açı için erişim testiyle.",
+   "earlier_record": {
+    "own_inner_blade": "1 deg steps",
+    "other_bodies_step_deg": 5.0,
+    "other_bodies_last_pose_deg": 95.0,
+    "both_folded_at_deg": [
+     30.0,
+     60.0,
+     96.0
+    ],
+    "play_angles_deg": [
+     0.0,
+     20.0,
+     45.0,
+     70.0,
+     94.0
+    ]
+   },
+   "now": {
+    "nominal_clear_to_deg": 96.0,
+    "stop_engages": true,
+    "reach_mm": 100.7,
+    "play_allowance_mm": 1.7,
+    "bodies": {
+     "hub": {
+      "distance_from_pin_point_mm": 201.5,
+      "out_of_reach": true,
+      "margin_mm": 99.1
+     },
+     "opposite inner blade": {
+      "distance_from_pin_point_mm": 259.7,
+      "out_of_reach": true,
+      "margin_mm": 157.3
+     },
+     "opposite pin": {
+      "distance_from_pin_point_mm": 458.4,
+      "out_of_reach": true,
+      "margin_mm": 356.0
+     },
+     "opposite clip": {
+      "distance_from_pin_point_mm": 459.6,
+      "out_of_reach": true,
+      "margin_mm": 357.2
+     },
+     "opposite outer blade (any fold angle of either)": {
+      "pin_points_apart_mm": 462.9,
+      "out_of_reach": true,
+      "margin_mm": 258.2
+     }
+    },
+    "within_reach": [],
+    "basis": "two-bladed rotor, rigid bodies: distances from the pin point, so valid for every fold angle, equal or unequal, of both blades within the stated play allowance; a geometric exclusion, not a solid sweep",
+    "played_travel": {
+     "per_pose_deg": {
+      "nominal": 96.0,
+      "w+1 rx+0 ry+0": 95.0,
+      "w-1 rx+0 ry+0": 96.0,
+      "w+0 rx+1 ry+0": 96.0,
+      "w+0 rx-1 ry+0": 96.0,
+      "w+0 rx+0 ry+1": 96.0,
+      "w+0 rx+0 ry-1": 96.0,
+      "w+1 rx+1 ry+1": 95.0,
+      "w-1 rx-1 ry-1": 96.0,
+      "in-plane 000": 96.0,
+      "in-plane 045": 96.0,
+      "in-plane 090": 96.0,
+      "in-plane 135": 95.0,
+      "in-plane 180": 95.0,
+      "in-plane 225": 15.0,
+      "in-plane 270": 96.0,
+      "in-plane 315": 96.0
+     },
+     "min_deg": 15.0,
+     "limiting_pose": "in-plane 225",
+     "resolution": "the checked angles (1 deg over the last span, the end of the nominal range included)",
+     "nominal_clear_to_deg": 96.0,
+     "sampling": "poses: the face-bounded extremes and the in-plane float at the magnitude the pose just off the stop allows; directions the stop blocks there are not followed along the fold (listed in in_plane_directions_not_followed), although the unseated blade could take them mid-fold. Angles: 15 deg apart up to 6 deg before the end, then 1 deg. A fold with play at these sampled poses, not a proof for every pose and angle"
+    }
+   },
+   "evidence": "real_profile_20261202/candidates/B-h231-interface/candidate.json (sweep, rotor_reach, play); pyfoldable/prototype/clevis_motion.py"
+  },
+  {
+   "finding": "pin clearance and the open-pose overlaps",
+   "what": "Boşluk denetiminde basılı Ø4,8 pim delik merkezinde sabit tutulmuş, kayma ise metal pimin anma boşluğuyla (0,2 mm) verilmişti; Ø4,8 pimde arayüz başına radyal boşluk 0.2 mm, dış kanadın kayması 0.4 mm'dir. Açık pozdaki 18 örtüşme temas ettiği gövdeye ve yere göre sınıflandı: tamamı iç gövdede, stop yüzeyindedir; pime veya klipse değen yoktur.",
+   "earlier_record": {
+    "radial_float_reported_mm": 0.1,
+    "poses": 39,
+    "blocked": 18
+   },
+   "now": {
+    "fits": {
+     "printed Ø4.7": {
+      "pin_diameter_mm": 4.7,
+      "hole_diameter_mm": 5.2,
+      "diametral_clearance_mm": 0.5,
+      "radial_clearance_per_interface_mm": 0.25,
+      "tongue_in_plane_float_mm": 0.5,
+      "pin_tilt_in_cheeks_deg": 4.399,
+      "tongue_tilt_on_pin_deg": 11.768,
+      "rocking_bound_by_faces_deg": 0.387,
+      "axial_float_each_way_mm": 0.25,
+      "basis": "nominal dimensions of the design model; no measured hole or pin"
+     },
+     "printed Ø4.8": {
+      "pin_diameter_mm": 4.8,
+      "hole_diameter_mm": 5.2,
+      "diametral_clearance_mm": 0.4,
+      "radial_clearance_per_interface_mm": 0.2,
+      "tongue_in_plane_float_mm": 0.4,
+      "pin_tilt_in_cheeks_deg": 3.521,
+      "tongue_tilt_on_pin_deg": 9.462,
+      "rocking_bound_by_faces_deg": 0.387,
+      "axial_float_each_way_mm": 0.25,
+      "basis": "nominal dimensions of the design model; no measured hole or pin"
+     },
+     "printed Ø4.9": {
+      "pin_diameter_mm": 4.9,
+      "hole_diameter_mm": 5.2,
+      "diametral_clearance_mm": 0.3,
+      "radial_clearance_per_interface_mm": 0.15,
+      "tongue_in_plane_float_mm": 0.3,
+      "pin_tilt_in_cheeks_deg": 2.643,
+      "tongue_tilt_on_pin_deg": 7.125,
+      "rocking_bound_by_faces_deg": 0.387,
+      "axial_float_each_way_mm": 0.25,
+      "basis": "nominal dimensions of the design model; no measured hole or pin"
+     },
+     "metal Ø5": {
+      "pin_diameter_mm": 5.0,
+      "hole_diameter_mm": 5.2,
+      "diametral_clearance_mm": 0.2,
+      "radial_clearance_per_interface_mm": 0.1,
+      "tongue_in_plane_float_mm": 0.2,
+      "pin_tilt_in_cheeks_deg": 1.762,
+      "tongue_tilt_on_pin_deg": 4.764,
+      "rocking_bound_by_faces_deg": 0.387,
+      "axial_float_each_way_mm": 0.25,
+      "basis": "nominal dimensions of the design model; no measured hole or pin"
+     }
+    },
+    "overlaps_by_contact": {
+     "stop tail on its wall: sliver under 0.05 mm³ at the zero-gap seating face (a rocked tongue on its seated stop)": 12,
+     "stop tail on its wall: an in-plane float pushed into the seated stop (not reachable without turning the blade)": 6
+    },
+    "in_plane_reach": {
+     "printed Ø4.7": {
+      "0": {
+       "in-plane 000": 0.475,
+       "in-plane 045": 0.475,
+       "in-plane 090": 0.0,
+       "in-plane 135": 0.0,
+       "in-plane 180": 0.0,
+       "in-plane 225": 0.0,
+       "in-plane 270": 0.297,
+       "in-plane 315": 0.312
+      },
+      "0.25": {
+       "in-plane 000": 0.475,
+       "in-plane 045": 0.475,
+       "in-plane 090": 0.445,
+       "in-plane 135": 0.178,
+       "in-plane 180": 0.178,
+       "in-plane 225": 0.327,
+       "in-plane 270": 0.297,
+       "in-plane 315": 0.312
+      },
+      "48": {
+       "in-plane 000": 0.475,
+       "in-plane 045": 0.475,
+       "in-plane 090": 0.475,
+       "in-plane 135": 0.475,
+       "in-plane 180": 0.475,
+       "in-plane 225": 0.312,
+       "in-plane 270": 0.304,
+       "in-plane 315": 0.475
+      },
+      "94": {
+       "in-plane 000": 0.475,
+       "in-plane 045": 0.475,
+       "in-plane 090": 0.475,
+       "in-plane 135": 0.475,
+       "in-plane 180": 0.475,
+       "in-plane 225": 0.475,
+       "in-plane 270": 0.475,
+       "in-plane 315": 0.475
+      }
+     },
+     "printed Ø4.8": {
+      "0": {
+       "in-plane 000": 0.38,
+       "in-plane 045": 0.38,
+       "in-plane 090": 0.0,
+       "in-plane 135": 0.0,
+       "in-plane 180": 0.0,
+       "in-plane 225": 0.0,
+       "in-plane 270": 0.297,
+       "in-plane 315": 0.312
+      },
+      "0.25": {
+       "in-plane 000": 0.38,
+       "in-plane 045": 0.38,
+       "in-plane 090": 0.38,
+       "in-plane 135": 0.178,
+       "in-plane 180": 0.178,
+       "in-plane 225": 0.327,
+       "in-plane 270": 0.297,
+       "in-plane 315": 0.312
+      },
+      "48": {
+       "in-plane 000": 0.38,
+       "in-plane 045": 0.38,
+       "in-plane 090": 0.38,
+       "in-plane 135": 0.38,
+       "in-plane 180": 0.38,
+       "in-plane 225": 0.312,
+       "in-plane 270": 0.304,
+       "in-plane 315": 0.38
+      },
+      "94": {
+       "in-plane 000": 0.38,
+       "in-plane 045": 0.38,
+       "in-plane 090": 0.38,
+       "in-plane 135": 0.38,
+       "in-plane 180": 0.38,
+       "in-plane 225": 0.38,
+       "in-plane 270": 0.38,
+       "in-plane 315": 0.38
+      }
+     },
+     "printed Ø4.9": {
+      "0": {
+       "in-plane 000": 0.285,
+       "in-plane 045": 0.285,
+       "in-plane 090": 0.0,
+       "in-plane 135": 0.0,
+       "in-plane 180": 0.0,
+       "in-plane 225": 0.0,
+       "in-plane 270": 0.285,
+       "in-plane 315": 0.285
+      },
+      "0.25": {
+       "in-plane 000": 0.285,
+       "in-plane 045": 0.285,
+       "in-plane 090": 0.285,
+       "in-plane 135": 0.178,
+       "in-plane 180": 0.178,
+       "in-plane 225": 0.285,
+       "in-plane 270": 0.285,
+       "in-plane 315": 0.285
+      },
+      "48": {
+       "in-plane 000": 0.285,
+       "in-plane 045": 0.285,
+       "in-plane 090": 0.285,
+       "in-plane 135": 0.285,
+       "in-plane 180": 0.285,
+       "in-plane 225": 0.285,
+       "in-plane 270": 0.285,
+       "in-plane 315": 0.285
+      },
+      "94": {
+       "in-plane 000": 0.285,
+       "in-plane 045": 0.285,
+       "in-plane 090": 0.285,
+       "in-plane 135": 0.285,
+       "in-plane 180": 0.285,
+       "in-plane 225": 0.285,
+       "in-plane 270": 0.285,
+       "in-plane 315": 0.285
+      }
+     },
+     "metal Ø5": {
+      "0": {
+       "in-plane 000": 0.19,
+       "in-plane 045": 0.19,
+       "in-plane 090": 0.0,
+       "in-plane 135": 0.0,
+       "in-plane 180": 0.0,
+       "in-plane 225": 0.0,
+       "in-plane 270": 0.19,
+       "in-plane 315": 0.19
+      },
+      "0.25": {
+       "in-plane 000": 0.19,
+       "in-plane 045": 0.19,
+       "in-plane 090": 0.19,
+       "in-plane 135": 0.178,
+       "in-plane 180": 0.178,
+       "in-plane 225": 0.19,
+       "in-plane 270": 0.19,
+       "in-plane 315": 0.19
+      },
+      "48": {
+       "in-plane 000": 0.19,
+       "in-plane 045": 0.19,
+       "in-plane 090": 0.19,
+       "in-plane 135": 0.19,
+       "in-plane 180": 0.19,
+       "in-plane 225": 0.19,
+       "in-plane 270": 0.19,
+       "in-plane 315": 0.19
+      },
+      "94": {
+       "in-plane 000": 0.19,
+       "in-plane 045": 0.19,
+       "in-plane 090": 0.19,
+       "in-plane 135": 0.19,
+       "in-plane 180": 0.19,
+       "in-plane 225": 0.19,
+       "in-plane 270": 0.19,
+       "in-plane 315": 0.19
+      }
+     }
+    },
+    "seated_angle_shift_deg": {
+     "printed Ø4.7": 0.288,
+     "printed Ø4.8": 0.23,
+     "printed Ø4.9": 0.173,
+     "metal Ø5": 0.115
+    },
+    "bodies_touched": [
+     "inner"
+    ],
+    "all_on_the_stop": true
+   },
+   "evidence": "real_profile_20261202/candidates/B-h231-interface/candidate.json (play.earlier_pose_set_at_open_pose)"
+  },
+  {
+   "finding": "screening value",
+   "what": "2250 dev/dk elle tarama değeri ana kanat devrinin 1.12 katıdır; bu, merkezkaç yükünde 1.26 kat demektir ve doğrulanmış bir pay değildir. Adayın kendi numunesinin temas çözümünde (metal pim, kendi merkezkaç yükü, birleşik durum) güvenlik katsayılı kullanım oranı 1.30; metal pimli bütün koşularda 0.46 ile 1.34 arasında (keşif malzeme değerleri). Bu birleşik koşularda kord ekseni etrafında 113 N·mm uygulanmıştır (adayın kendi değeri 32 N·mm): pim ekseni boyunca kuvvet yük tablasına eklenmişti; düzeltilmiş yükle yeniden koşulmadı.",
+   "earlier_record": {
+    "governing_row": "bearing_tongue",
+    "rpm_screening_centrifugal": 2249.79669628507,
+    "ratio": 1.1228360368103667
+   },
+   "now": {
+    "speed_ratio": 1.1228360368103667,
+    "load_factor": 1.2607607655600113,
+    "statement": "a hand row at exploratory allowables; a speed ratio r under centrifugal load is a load factor r squared",
+    "contact_solution": {
+     "combined": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 13.009,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.65045,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -0.91,
+        2.44,
+        1.94
+       ]
+      },
+      "utilisation_with_safety_factor": 1.3009,
+      "nodes": 183778
+     },
+     "stop": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "in_plane_tension",
+       "mpa": 9.1895,
+       "allowable_mpa": 40.0,
+       "ratio_to_allowable": 0.2297375,
+       "zone": "tail_root",
+       "at_mm": [
+        -8.24,
+        -20.4,
+        0.4
+       ]
+      },
+      "utilisation_with_safety_factor": 0.459475,
+      "nodes": 183778
+     },
+     "pull": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 11.683,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.58415,
+       "zone": "cheek_hole",
+       "at_mm": [
+        1.47,
+        2.14,
+        -1.91
+       ]
+      },
+      "utilisation_with_safety_factor": 1.1683,
+      "nodes": 183778
+     },
+     "combined_fine": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 12.894,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.6447,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -1.13,
+        2.34,
+        2.76
+       ]
+      },
+      "utilisation_with_safety_factor": 1.2894,
+      "nodes": 276815
+     },
+     "combined_substeps3": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 13.003,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.65015,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -0.91,
+        2.44,
+        1.94
+       ]
+      },
+      "utilisation_with_safety_factor": 1.3003,
+      "nodes": 183778
+     },
+     "combined_finer": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 12.63,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.6315000000000001,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -1.06,
+        2.37,
+        2.14
+       ]
+      },
+      "utilisation_with_safety_factor": 1.2630000000000001,
+      "nodes": 461671
+     },
+     "combined_ortho": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "in_plane_tension",
+       "mpa": 20.548,
+       "allowable_mpa": 40.0,
+       "ratio_to_allowable": 0.5136999999999999,
+       "zone": "tongue_hole_side",
+       "at_mm": [
+        -2.6,
+        -0.15,
+        -0.82
+       ]
+      },
+      "utilisation_with_safety_factor": 1.0273999999999999,
+      "nodes": 183778
+     },
+     "combined_mu005": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 13.377,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.6688500000000001,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -0.97,
+        2.41,
+        2.74
+       ]
+      },
+      "utilisation_with_safety_factor": 1.3377000000000001,
+      "nodes": 183778
+     },
+     "pla470_combined": {
+      "pin": {
+       "material": "pla",
+       "diameter_mm": 4.7,
+       "radial_clearance_mm": 0.25
+      },
+      "governing": {
+       "criterion": "pin_across_layer_tension",
+       "mpa": 15.986,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.7993,
+       "zone": "pin",
+       "at_mm": [
+        0.1,
+        2.35,
+        0.12
+       ]
+      },
+      "utilisation_with_safety_factor": 1.5986,
+      "nodes": 183121
+     },
+     "pla480_combined": {
+      "pin": {
+       "material": "pla",
+       "diameter_mm": 4.8,
+       "radial_clearance_mm": 0.2
+      },
+      "governing": {
+       "criterion": "pin_across_layer_tension",
+       "mpa": 15.191,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.7595500000000001,
+       "zone": "pin",
+       "at_mm": [
+        0.62,
+        2.32,
+        -0.21
+       ]
+      },
+      "utilisation_with_safety_factor": 1.5191000000000001,
+      "nodes": 183266
+     },
+     "pla490_combined": {
+      "pin": {
+       "material": "pla",
+       "diameter_mm": 4.9,
+       "radial_clearance_mm": 0.15
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 14.181,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.70905,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -0.91,
+        2.44,
+        1.94
+       ]
+      },
+      "utilisation_with_safety_factor": 1.4181,
+      "nodes": 183521
+     },
+     "combined_mu04": {
+      "pin": {
+       "material": "steel",
+       "diameter_mm": 5.0,
+       "radial_clearance_mm": 0.1
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "mpa": 12.569,
+       "allowable_mpa": 20.0,
+       "ratio_to_allowable": 0.6284500000000001,
+       "zone": "cheek_hole",
+       "at_mm": [
+        -0.91,
+        2.44,
+        1.94
+       ]
+      },
+      "utilisation_with_safety_factor": 1.2569000000000001,
+      "nodes": 183778
+     }
+    },
+    "mesh_study": {
+     "pull": {
+      "levels": [
+       "pull"
+      ],
+      "unresolved_levels": [
+       "pull_fine",
+       "pull_finer"
+      ]
+     },
+     "stop": {
+      "levels": [
+       "stop"
+      ],
+      "unresolved_levels": [
+       "stop_fine"
+      ]
+     },
+     "combined": {
+      "levels": [
+       "combined",
+       "combined_fine",
+       "combined_finer"
+      ],
+      "unresolved_levels": []
+     }
+    },
+    "unresolved_runs": [
+     "pull_fine",
+     "pull_finer",
+     "pull_mu005",
+     "stop_fine"
+    ]
+   },
+   "evidence": "real_profile_20261202/candidates/B-h231-interface/fe_summary.json"
+  },
+  {
+   "finding": "load condensation",
+   "what": "Aero yükü pime tek noktadan aktarılmıştı: sürükleme de itki merkezine konmuş, kesitin kord boyunca yeri ve yunuslama momenti alınmamıştı. Kaynak-türevi adaylarda yük artık tam kuvvet ve moment bileşkesiyle taşınıyor; bu şablon kontrol adayı önceki merkezkaç yük setini korur.",
+   "earlier_record": {
+    "moment_distributed_nmm": [
+     19.402153839422827,
+     4.5442683013819645,
+     -7.7405713271305085
+    ],
+    "moment_lumped_nmm": [
+     19.402153839422827,
+     4.544268301381965,
+     -6.750964504825309
+    ],
+    "difference_nmm": [
+     0.0,
+     -8.881784197001252e-16,
+     -0.9896068223051993
+    ],
+    "thrust_radius_mm": 282.37505713830075,
+    "drag_radius_mm": 289.8854746570152
+   },
+   "now": "rotor_family.outer_aero_resultant: every annulus at the quarter-chord point of its stacked section with its pitching moment; clevis.loads(aero_force_n=, aero_moment_nmm=) returns the pin couple about the chord and span axes and the equilibrium residuals. The couple about the span axis cannot be applied by the specimen's load tab and stays unresolved in the contact model",
+   "evidence": "pyfoldable/prototype/rotor_family.py, clevis.py; tests/prototype/test_rotor_family.py, test_clevis_motion.py"
+  },
+  {
+   "finding": "surface benefit",
+   "what": "0.57 mm yüzey sapması %12 kalınlıktaki şablon kesitle bulunmuştu. Kaynak kanat %8 kalınlıktadır; aynı boyda ve aynı mafsal konumunda sapma 0.7–3.5 mm aralığındadır.",
+   "earlier_record": {
+    "smooth_deviation_mm": 0.5746196581546766,
+    "max_thickness_ratio": 0.14226225504863171,
+    "baseline": "NACA2412 template blade"
+   },
+   "now": {
+    "baseline": "printable source-derived blade of the same size",
+    "candidates_inside_bounds": 130
+   },
+   "evidence": "real_profile_20261202/families_source.json"
+  },
+  {
+   "finding": "slicer handoff",
+   "what": "Önceki teslimde kayıtlı dilimleyici projesi ve G-kodu yoktu (yalnız yok sayılan klasöre atıf vardı); ince yanak kenarlarının bir bölümü Arachne ile de basılmıyor ve yerleri saptanmamıştı.",
+   "earlier_record": "projects under the git-ignored outputs/manufacturing/; '100 of 120' intervals quoted without locating the rest",
+   "now": "two saved Bambu Studio projects with settings, placements and G-code, reopened by the slicer with no differing setting; every uncovered thin interval located and classified; the stop-bearing flank, hole roofs, cheek edges and the pin plate inspected",
+   "evidence": "real_profile_20261202/process_reference_ct4/ (PROCESS_REFERENCE.md, reopen_check.json, toolpath_inspection.json, manifest.json)"
+  }
+ ]
+}
