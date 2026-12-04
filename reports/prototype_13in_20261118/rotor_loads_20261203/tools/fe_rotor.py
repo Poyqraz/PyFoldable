@@ -61,7 +61,7 @@ _spec.loader.exec_module(rfe)
 
 SCRIPT_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 SOLVER = fc.SOLVER + ", MASS21 (pilot rotations)"
-SECOND_POINT = (10.0, -20.0, 5.0)        # the loads are also compared about this point, where the translation term is not zero
+SECOND_POINT = rfe.SECOND_POINT          # the loads are also compared about this point, where the translation term is not zero
 SLAB_MM = 12.0                           # coupling region: tongue-part nodes from this far inboard of the tab hole centre outward
 COUPLING_NODES = 60                      # default number of them that carry the coupling: a constraint equation over hundreds of scattered nodes fills the factor (54 min against 9)
 H_STUDY = 0.9                            # contact-zone element size of the study runs (the second model's base was 0.6: see rotor_h06).
@@ -144,9 +144,14 @@ def build(fe: Path, work: Path, geo: dict, rc: dict, spec: dict) -> dict:
         stop_box = fc.sector_box(Rt - 2.0, tip + rgap + 1.2, lo - 4.0, hi + 4.0, -(slot + 1.0), slot + 1.0)
         zones["clevis"].append(("box", stop_box, h))
         zones["tongue"] += [("box", stop_box, h), ("box", fc.sector_box(rh + 2.5, Rt - 2.0, lo - 8.0, hi + 8.0, -0.5 * tt - 0.2, 0.5 * tt + 0.2), 1.5 * h)]
+    zones["pin"] = [("cyl", 1e3, h)]
     probes = {p["name"]: p for p in rc.get("probes", [])}
     for name, size in (spec.get("refine") or {}).items():          # a local size on a probe region, in the body the probe belongs to
         p = probes[name]
+        size = size * p.get("refine_scale", 1.0)                   # the steel side of a contact pair may be asked for a coarser share
+        if p.get("refine_shape") == "cyl":                         # a ring about the pin axis (a hole and its seats), over the body's whole height
+            zones[p["body"]].append(("cyl", p["radius_mm"], size))
+            continue
         r = p.get("refine_half_mm", p["radius_mm"] + 1.0)
         z0, z1 = p.get("z_mm") or (-0.5 * T - 0.5, 0.5 * T + 0.5)        # a probe may be limited along the pin axis (one cheek, not both)
         zones[p["body"]].append(("box", (p["at_mm"][0] - r, p["at_mm"][0] + r, p["at_mm"][1] - r, p["at_mm"][1] + r, z0, z1), size))
@@ -158,7 +163,7 @@ def build(fe: Path, work: Path, geo: dict, rc: dict, spec: dict) -> dict:
         ret = {**ret, "axial_gap_mm": spec.get("clip_gap_mm", ret["axial_gap_mm"])}
         ret["head_gap_mm"] = ret["axial_gap_mm"] / 3.0
     (z0, z1), make = pin_shape(rp, T, ret)
-    bodies["pin"] = mesh(make, fc.H_FAR, [("cyl", 1e3, h)])
+    bodies["pin"] = mesh(make, fc.H_FAR, zones["pin"])
     faces = {n: fc.exterior_faces(*bodies[n]) for n in BODIES}
 
     def on_cyl(n, R):
@@ -202,8 +207,14 @@ def build(fe: Path, work: Path, geo: dict, rc: dict, spec: dict) -> dict:
                                         0.5 * ret["clip"]["outer_diameter_mm"])):
             cf = np.flatnonzero((sgn * fp["nrm"][:, 2] > 0.7) & (np.abs(fp["cen"][:, 2] - zp) < 0.05) & (pr > rp))
             tf = np.flatnonzero((-sgn * fcl["nrm"][:, 2] > 0.7) & (np.abs(fcl["cen"][:, 2] - zs) < 0.05) & (rcen < rad + 2.0))
+            under = rcen[tf] < rad
             seats[name] = {"pin_faces": int(len(cf)), "seat_faces": int(len(tf)), "pin_face_area_mm2": float(fp["area"][cf].sum()),
-                           "seat_area_within_reach_mm2": float(fcl["area"][tf].sum()), "seat_z_mm": zs, "pin_face_z_mm": zp}
+                           "seat_area_within_reach_mm2": float(fcl["area"][tf].sum()), "seat_area_under_element_mm2": float(fcl["area"][tf][under].sum()),
+                           "seat_z_mm": zs, "pin_face_z_mm": zp, "element_radius_mm": rad,
+                           "what": "pin_face_area: the element's own annular face (nominal bearing area, as meshed). seat_area_under_element: flat cheek "
+                                   "faces on the seat plane whose centre lies under the element (the CAD-supported overlap, as meshed). "
+                                   "seat_area_within_reach: every flat cheek face selected as a possible target (2 mm beyond the element). None of "
+                                   "these is a contact area under load: see contacts.<pair>"}
             if not len(cf) or not len(tf):
                 raise RuntimeError(f"{name}: no facing surfaces found (pin faces {len(cf)}, seat faces {len(tf)}): the cheek has no flat seat there")
             pairs.append({"name": name, "cbody": "pin", "cfaces": cf, "tbody": "clevis", "tfaces": tf, "k9": 0})
@@ -272,6 +283,7 @@ def probe_stats(p: dict, pts, conn, S_in, S_across, S1, tau):
     out = {"nodes": int(inside.sum()), "elements": int(el.sum()), "edge_mm": {"mean": float(edges.mean()), "min": float(edges.min()), "max": float(edges.max())},
            "elements_across_thickness": float(p.get("thickness_mm", 0.0) / edges.mean()) if p.get("thickness_mm") else None,
            "elements_per_radius": float(p["fillet_radius_mm"] / edges.mean()) if p.get("fillet_radius_mm") else None,
+           "elements_around_hole": float(2.0 * math.pi * p["hole_radius_mm"] / edges.mean()) if p.get("hole_radius_mm") else None,
            "quality_min": float(quality.min()), "quality_mean": float(quality.mean()),
            "s_in_plane_max": top(S_in), "s_across_layers_max": top(S_across), "s1_max": top(S1), "tau_interlayer_max": top(tau),
            # averaged nodal stresses exist at corner nodes only (mid-side nodes read zero): statistics over the corner nodes
@@ -374,7 +386,7 @@ def run_case(fe: Path, work: Path, geo: dict, rc: dict, spec: dict, case: dict, 
     mats = [fc.material(1, fc.PLA, ax["clevis"] if ortho else None), fc.material(2, fc.PLA, ax["tongue"] if ortho else None),
             fc.material(3, pin_base, ax["pin"] if ortho and spec["pin_mat"] == "pla" else None)]
     cdef = "\n".join(f"ET,{10 + 2 * k},170 $ ET,{11 + 2 * k},174 $ KEYOPT,{11 + 2 * k},2,0 $ KEYOPT,{11 + 2 * k},5,0 $ "
-                     f"KEYOPT,{11 + 2 * k},9,{p['k9']} $ KEYOPT,{11 + 2 * k},10,0 $ KEYOPT,{11 + 2 * k},12,0 $ KEYOPT,{11 + 2 * k},15,1 $ "
+                     f"KEYOPT,{11 + 2 * k},9,{p['k9']} $ KEYOPT,{11 + 2 * k},10,{spec.get('contact_update', 0)} $ KEYOPT,{11 + 2 * k},12,0 $ KEYOPT,{11 + 2 * k},15,1 $ "
                      f"R,{11 + 2 * k},,,{-kn:.6g},{-fc.FTOLN_MM},,{-fc.PINB_MM}   ! {p['name']}" for k, p in enumerate(m["pairs"]))
     c0, c1 = ranges["clevis"]["nodes"]
     (local / "coupling.inp").write_text("NSEL,NONE\n" + "\n".join(f"NSEL,A,NODE,,{n}" for n in m["load_nodes"]) + "\n", encoding="ascii")
@@ -429,10 +441,14 @@ FINISH
         return f"""F,{NL},FX,{f[0]:.12g} $ F,{NL},FY,{f[1]:.12g} $ F,{NL},FZ,{f[2]:.12g}
 F,{NL},MX,{mm[0]:.12g} $ F,{NL},MY,{mm[1]:.12g} $ F,{NL},MZ,{mm[2]:.12g}
 """
-    n3 = max(n1 // 2, 2)
+    n3 = spec.get("ls2_substeps") or max(n1 // 2, 2)
     fix = "\n".join(f"D,{n},ALL,0" for n in holds)
     free = "\n".join(f"DDELE,{n},ALL,,,FORCE" for n in holds)          # the reaction is ramped to zero over the load step
-    unsym = "NROPT,UNSYM\n" if mu > 0.2 else ""
+    # Solver settings a run may ask for when its contacts chatter (a status that flips from one iteration to the next in a fixed cycle,
+    # which no smaller load increment removes): the contact stiffness updated at every iteration (KEYOPT(10) = 2), more increments in
+    # load step 2, more iterations per increment, the unsymmetric Newton matrix. None of them touches a tolerance or a check.
+    unsym = "NROPT,UNSYM\n" if mu > 0.2 or spec.get("unsym") else ""
+    unsym += f"NEQIT,{spec['neqit']}\n" if spec.get("neqit") else ""
     # with rotational freedoms in the model MAPDL also checks moments, against a tiny default reference: CNVTOL,M gives it the load's own
     solve = f"""/SOLU
 ANTYPE,0 $ NLGEOM,ON $ OUTRES,ALL,LAST $ AUTOTS,ON $ KBC,0 $ PRED,OFF $ LNSRCH,ON
@@ -487,6 +503,13 @@ ALLSEL
         U = np.column_stack([fc.varr(mapdl, ntot, f"NODE,1,U,{c}") for c in "XYZ"])
         R = np.column_stack([fc.varr(mapdl, ntot, f"NODE,1,RF,F{c}") for c in "XYZ"])
         cont = {k: fc.varr(mapdl, nc, f"ELEM,{e_c0},ETAB,{k}") for k in ("CPRES", "CSTAT", "CPENE", "CSFR")}
+        try:                                                  # the same results node by node (an element table holds one averaged value per element)
+            mapdl.run(f"ESEL,S,ELEM,,{e_c0},{e_c1}")
+            mapdl.run("NSLE,S")
+            cont["nodal"] = {k: fc.varr(mapdl, ns, f"NODE,1,CONT,{k}") for k in ("PRES", "PENE")}
+        except Exception as exc:
+            cont["nodal"] = {"error": f"{type(exc).__name__}: {' '.join(str(exc).split())[:200]}"}
+        mapdl.run("ALLSEL")
         fs = {}
         for k, p in enumerate(m["pairs"]):
             mapdl.run(f"ESEL,S,TYPE,,{11 + 2 * k}")
@@ -537,7 +560,16 @@ ALLSEL
             return files[-1].read_text(errors="ignore") if files else ""
         errs = [" ".join(e.split()) for e in re.findall(r"\*\*\* ERROR \*\*\*[^\n]*\n((?:.*\S.*\n){1,5})", text("file.err"))]
         done = re.findall(r"LOAD STEP\s+\d+\s+SUBSTEP\s+\d+\s+COMPLETED\.\s+CUM ITER =\s+\d+", text("_input_tmp_*.out"))
-        raise RuntimeError(f"{type(exc).__name__}: {' '.join(str(exc).split())[:300]} | MAPDL errors: {' / '.join(errs[-3:]) or 'none logged'} | "
+        log = (text("file.err") + text("_input_tmp_*.out")).lower()
+        if isinstance(exc, RuntimeError) and "assembled load" in str(exc):
+            kind = "load check before the solve"
+        elif re.search(r"memory|license|licens|disk|i/o error|cannot open", log):
+            kind = "process or resource (memory, licence or file error in the solver log)"
+        elif re.search(r"not converge|did not converge|unconverged|minimum time step|time step size .* below|highly distorted|excessive distortion", log):
+            kind = "nonlinear convergence (the solver log reports it)"
+        else:
+            kind = "unclassified: the solver ended without a convergence, memory or licence message in its log"
+        raise RuntimeError(f"{type(exc).__name__}: {' '.join(str(exc).split())[:300]} | failure class: {kind} | MAPDL errors: {' / '.join(errs[-3:]) or 'none logged'} | "
                            f"last completed: {' '.join(done[-1].split()) if done else 'no substep'}") from exc
     finally:
         try:
@@ -597,9 +629,29 @@ ALLSEL
         cen, nrm, area = f["cen"][idx], f["nrm"][idx], f["area"][idx]
         w = pr * area
         closed = pr > 0.02 * max(float(pr.max()), 1e-12)
+        fn = f["nodes"][idx] + off[p["cbody"]] - 1                 # the six nodes of each contact face
+        nodal = cont["nodal"]
+        if "error" in nodal:
+            by_node = {"error": nodal["error"]}
+        else:
+            pn = nodal["PRES"][fn]
+            on = pn > 0.02 * max(float(pn.max()), 1e-12) if pn.size else pn > 0
+            by_node = {"nodes_with_pressure": int(len(np.unique(fn[on]))), "faces_with_a_loaded_node": int(on.any(axis=1).sum()),
+                       "area_mm2": float((area * on.mean(axis=1)).sum()), "pressure_max_mpa": float(pn.max()) if pn.size else 0.0,
+                       "penetration_max_mm": float(nodal["PENE"][fn].max()) if pn.size else 0.0}
         c = {"contact_side": p["cbody"], "target_side": p["tbody"], "contact_elements": int(len(idx)), "target_elements": int(len(p["tfaces"])),
              "status_elements": {"sticking": int((st >= 2.5).sum()), "sliding": int(((st >= 1.5) & (st < 2.5)).sum()),
-                                 "open_near": int(((st >= 0.5) & (st < 1.5)).sum()), "open_far": int((st < 0.5).sum())},
+                                 "open_near": int(((st >= 0.5) & (st < 1.5)).sum()), "open_far": int((st < 0.5).sum()),
+                                 "between_open_and_closed": int(((st > 1.01) & (st < 1.5)).sum())},
+             "elements_with_pressure": int((pr > 0).sum()), "area_any_pressure_mm2": float(area[pr > 0].sum()),
+             "contact_edge_mean_mm": float(np.sqrt(4.0 * area.mean() / math.sqrt(3.0))) if len(area) else None,
+             "by_node": by_node,
+             "metrics": "element values are one average per contact element (ETABLE): status_elements counts elements by that averaged status "
+                        "(0 far, 1 near, 2 sliding, 3 sticking), so an element with one closed corner reads between 1 and 2, is counted open and "
+                        "listed again under between_open_and_closed; closed_area sums the faces whose averaged pressure exceeds 2 % of the pair's "
+                        "largest. by_node reads the pressure at the six nodes of each contact face: area there is each face's area times the share "
+                        "of its nodes above 2 % of the nodal maximum. All are areas of mesh faces: none is a measured footprint, and a patch of a "
+                        "few faces or nodes is not a resolved pressure",
              "pressure_max_mpa": float(pr.max()), "friction_stress_max_mpa": float(sf.max()), "penetration_max_mm": float(pe.max()),
              "closed_area_mm2": float(area[closed].sum()) if pr.max() > 0 else 0.0,
              "force_on_contact_side_n": fs[p["name"]][:3].tolist(), "moment_about_origin_nmm": fs[p["name"]][3:].tolist(),
@@ -752,7 +804,9 @@ ALLSEL
                         "held_reactions_abs_sum_n": hold.tolist(), "step1_hold_share_of_load": float(np.linalg.norm(hold) / fmag),
                         "note": "what the fixed hold nodes carried at the end of load step 2 (full load, before the release)"},
             "solver_settings": {"analysis": "static, large displacement (NLGEOM,ON), dead load on the pilot", "predictor": "off",
-                                "newton": "UNSYM" if mu > 0.2 else "program default",
+                                "newton": "UNSYM" if mu > 0.2 or spec.get("unsym") else "program default",
+                                "contact_stiffness_update": "every iteration (KEYOPT(10) = 2)" if spec.get("contact_update") == 2 else "KEYOPT(10) = 0",
+                                "equilibrium_iterations_per_substep": spec.get("neqit") or "program default",
                                 "line_search": "on", "load_steps": "1 in-plane part (Fx, Fy, Mz) with hold nodes fixed; 2 the rest added; 3 hold reactions ramped to zero; "
                                               "4 the same load again with the residual tolerance at 0.1 % (the settled state, tightened)",
                                 "substeps_initial_max_min": [[n1, 100 * n1, n1 // 5], [n3, 100 * n3, max(n3 // 5, 1)], [n2, 100 * n2, max(n2 // 2, 1)]],
@@ -787,6 +841,7 @@ def cases(geo: dict, rc: dict) -> list[dict]:
     add("rotor_slab", f"external resultant at {ref}; {metal}; the dead load travels with the coupled stub end instead of the centre of mass, contact-zone size {fc.H_COARSE:g} mm", load_at="centroid", h=fc.H_COARSE)
     add("rotor_c400", f"external resultant at {ref}; {metal}; coupling over 400 nodes instead of {COUPLING_NODES}, load at the coupling centroid, contact-zone size {fc.H_COARSE:g} mm", coupling_nodes=400, load_at="centroid", h=fc.H_COARSE)
     add("rotor_gapmax", f"external resultant at {ref}; {metal}, retainer at its largest axial clearance", clip_gap_mm=rc["retention"]["axial_gap_max_mm"])
+    add("rotor_at_coupling", f"external resultant at {ref}; {metal}; the dead load travels with the coupled stub end instead of the centre of mass", load_at="centroid")
     add("rotor_mu005", f"external resultant at {ref}; {metal}; friction 0.05", mu=0.05)
     add("rotor_mu04", f"external resultant at {ref}; {metal}; friction 0.4", mu=0.4)
     add("rotor_ortho", f"external resultant at {ref}; {metal}; across-layer stiffness x {fc.ORTHO_RATIO}", material="orthotropic")
@@ -797,7 +852,7 @@ def cases(geo: dict, rc: dict) -> list[dict]:
         if name != ref:
             add("rotor_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")[:24], f"external resultant at {name}; {metal}", point=name)
     for group, names in (rc.get("refine_groups") or {}).items():       # local sizes on fixed probe regions, contact-zone size unchanged
-        for size in rc.get("refine_sizes_mm", (0.3, 0.15, 0.075)):
+        for size in (rc.get("refine_sizes_by_group") or {}).get(group) or rc.get("refine_sizes_mm", (0.3, 0.15, 0.075)):
             add(f"rotor_{group}_{round(1000 * size):d}", f"external resultant at {ref}; {metal}; local size {size:g} mm on {', '.join(names)}",
                 refine={n: size for n in names})
     fx = rc.get("fixture")
@@ -815,6 +870,58 @@ def case_of(geo: dict, rc: dict, spec: dict) -> dict:
     return rfe.load_case(candidate=geo["candidate"], joint_sha256=geo["kit_sha256"], specimen_sha256=geo["specimen_sha256"], purpose=spec["purpose"],
                          wrench=w, origin_mm=[0.0, 0.0, 0.0], retention=retention, pin={"material": spec["pin_mat"], "diameter_mm": spec["pin_d"]},
                          source=src, load_point=spec.get("point"))
+
+
+SOLVER_OPTIONS = ("contact_update", "ls2_substeps", "neqit", "unsym")     # command-line options of the same names (integers)
+
+
+def step_hashes(fe: Path, geo: dict) -> dict | None:
+    """SHA-256 of the two solids a run reads (None when they are not there: a record read without its geometry)."""
+    out = {}
+    for name, pat in (("clevis", "*_catal_hinge.step"), ("tongue", "*_dil_hinge.step")):
+        src = next(iter(sorted(((fe / geo["step_folder"]).resolve() if geo.get("step_folder") else fe).glob(pat))), None)
+        if src is None:
+            return None
+        out[name] = hashlib.sha256(src.read_bytes()).hexdigest()
+    return out
+
+
+def physical_of(geo: dict, rc: dict, spec: dict, steps: dict | None) -> dict:
+    """The physical case of a run (``rotor_fe.physical_case``): its load case, the solids, the pin and its hole, the head
+    and the retainer with the axial travel this run uses, friction and stiffness model, where the load acts and how it is
+    coupled, the clamp. The mesh is not in it."""
+    ret = None
+    if spec["retention"] == "head_and_clip":
+        r, gap = rc["retention"], spec.get("clip_gap_mm", rc["retention"]["axial_gap_mm"])
+        ret = {"head": {k: r["head"][k] for k in ("diameter_mm", "height_mm")}, "clip": {k: r["clip"][k] for k in ("outer_diameter_mm", "thickness_mm")},
+               "axial_gap_mm": gap, "head_gap_mm": gap / 3.0, "pin_end_mm": r["pin_end_mm"], "hardware": r.get("hardware", "kit pin"),
+               "interface": r.get("interface", "one ring with the pin; the clip's seat in its groove is not modelled"),
+               "seat_radius_mm": r.get("seat_radius_mm"), "seat_land": r.get("seat_land", False)}
+    slab = spec["coupling"] != "tab_hole"
+    at_cg = slab and spec.get("load_at", "cg") == "cg"
+    app = {"coupling": spec["coupling"], "coupling_nodes": spec.get("coupling_nodes", COUPLING_NODES) if slab else None, "slab_mm": SLAB_MM if slab else None,
+           "load_at": "cg" if at_cg else "centroid", "at_mm": rc["load_application"]["at_mm"] if at_cg else None, "link": spec.get("link", "rbe3"),
+           "following": "a dead load on the load node, which travels with the coupled stub end (large displacement)"}
+    return rfe.physical_case(
+        case_sha256=case_of(geo, rc, spec)["sha256"], specimen_sha256=geo["specimen_sha256"],
+        geometry={"record_sha256": hashlib.sha256(json.dumps(geo, sort_keys=True, default=float).encode()).hexdigest(), "step_sha256": steps},
+        pin={"material": spec["pin_mat"], "diameter_mm": spec["pin_d"], "hole_diameter_mm": geo["hole_diameter_mm"]}, retention=ret, friction=spec["mu"],
+        material={"model": spec["material"], "print_axes": {n: geo["print"][n]["axis"] for n in BODIES}, "pla": list(fc.PLA), "steel": list(fc.STEEL),
+                  "across_layer_ratio": fc.ORTHO_RATIO if spec["material"] == "orthotropic" else None},
+        load_application=app, boundary={"clamp_inboard_of_v_mm": geo["clamp_from_v_mm"] - 2.0, "weak_springs": "2e-4 of the load per mm"})
+
+
+REGION_KEYS = ("body", "at_mm", "radius_mm", "z_mm", "refine_half_mm", "refine_scale", "refine_shape")
+
+
+def mesh_of(physical: dict, spec: dict, rc: dict) -> dict:
+    """The mesh identity of a run: its sizes, the regions the local sizes are put on (from the case file's probes: the same size on
+    another region is another mesh), and any solver setting it asked for."""
+    solver = {k: spec[k] for k in SOLVER_OPTIONS if spec.get(k)}                # numerical settings of the run: not the physical case
+    probes = {p["name"]: p for p in rc.get("probes", [])}
+    regions = {n: {k: probes[n][k] for k in REGION_KEYS if k in probes[n]} for n in sorted(spec.get("refine") or {}) if n in probes}
+    return rfe.mesh_identity(physical["sha256"], h_contact_mm=spec["h"], refine=spec.get("refine") or {}, h_far_mm=fc.H_FAR, substeps=spec["substeps"],
+                             **({"regions": regions} if regions else {}), **({"solver": solver} if solver else {}))
 
 
 def store(path: Path, geo: dict, rc: dict, label: str, record: dict) -> None:
@@ -856,14 +963,28 @@ def main(fe, work=None, only="list", *opts):
     if only == "list":
         for s in todo:
             c = case_of(geo, rc, s)
-            print(f"{s['label']:28s} {c['sha256'][:10]} {c['purpose']:16s} W = {[round(v, 3) for v in c['wrench']]}  {s['note']}")
+            ph = physical_of(geo, rc, s, step_hashes(fe, geo))
+            print(f"{s['label']:28s} case {c['sha256'][:10]} physical {ph['sha256'][:10]} mesh {mesh_of(ph, s, rc)['sha256'][:10]} {c['purpose']:16s} "
+                  f"W = {[round(v, 3) for v in c['wrench']]}  {s['note']}")
         return
     todo = [s for s in todo if s["label"] in only.split(",")]
     if opt.get("link") == "spider":                        # the same runs with the beam-spider coupling, stored beside the others
         todo = [{**s, "link": "spider", "label": s["label"] + "_x", "note": s["note"] + "; beam-spider coupling (no constraint equation)"} for s in todo]
+    if "substeps" in opt:                                # more load increments for a run that did not converge (a numerical setting: part of the mesh identity)
+        todo = [{**s, "substeps": int(opt["substeps"])} for s in todo]
+    todo = [{**s, **{k: int(opt[k]) for k in SOLVER_OPTIONS if k in opt}} for s in todo]
+    # runs with a solver setting are stored beside the others: k (contact stiffness updated at every iteration) and u (unsymmetric
+    # Newton matrix) follow the coupling's own ending: <label>_k, <label>_xu, <label>_xku
+    tag = ("k" if opt.get("contact_update") == "2" else "") + ("u" if opt.get("unsym") == "1" else "")
+    if tag:
+        words = {"k": "contact stiffness updated at every iteration", "u": "unsymmetric Newton matrix"}
+        todo = [{**s, "label": s["label"] + ("" if s.get("link") == "spider" else "_") + tag,
+                 "note": s["note"] + "; " + ", ".join(words[c] for c in tag)} for s in todo]
     cache = {}
+    steps = step_hashes(fe, geo)
     for spec in todo:
         case = case_of(geo, rc, spec)
+        physical = physical_of(geo, rc, spec, steps)
         try:
             r = run_case(fe, work, geo, rc, spec, case, cache, int(opt.get("nproc", 4)), opt.get("switches", "-smp"), int(opt["port"]) if "port" in opt else None)
             e, ck = r["equilibrium"], r["checks"]
@@ -874,6 +995,7 @@ def main(fe, work=None, only="list", *opts):
                  "converged": False, "spec": spec, "error": f"{type(exc).__name__}: {exc}"[:1500]}
             print(spec["label"], "FAILED", r["error"][:400], flush=True)
         r["case"] = case
+        r.update(physical=physical, physical_sha256=physical["sha256"], mesh_sha256=mesh_of(physical, spec, rc)["sha256"], model_revision=rfe.MODEL_REVISION)
         store(out, geo, rc, spec["label"], r)
 
 

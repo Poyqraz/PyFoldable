@@ -30,7 +30,7 @@ not import, and the CAD tests then skip as if the extra were missing (the Python
 
 | Operation | Canonical command / status |
 | --- | --- |
-| Full CI-equivalent test invocation | `./venv/bin/python -m pytest tests/ -q` |
+| Full CI-equivalent test invocation | `./venv/bin/python -m pytest tests/ -q` (CI adds `-ra`, so its log lists every skipped test with the reason; add it locally when the skip count matters) |
 | Focused tests | Same command with the affected test paths instead of `tests/` |
 | Research workspace (owner's entry point) | `./venv/bin/python -m streamlit run apps/pyfoldable_research.py` |
 | Legacy engineering dashboard | `./venv/bin/python -m streamlit run apps/pyfoldable_dashboard.py` |

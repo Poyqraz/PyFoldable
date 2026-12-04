@@ -1,4 +1,6 @@
 """Load transfer, case identity and summary rules of the rotor-equivalent contact model (no solver, no CAD)."""
+import copy
+
 import numpy as np
 import pytest
 
@@ -111,13 +113,50 @@ def test_case_identity_changes_with_the_load_the_purpose_the_pin_and_the_retenti
         case(purpose="rotor")
 
 
+def checked(intended, actual=None, tolerance=None, second=(10.0, -20.0, 5.0)):
+    """A load check as the contact tool stores it: about the origin and about a second point."""
+    actual = intended if actual is None else actual
+    at = lambda w: rf.about(w, [0.0, 0.0, 0.0], second)                       # noqa: E731
+    w = np.asarray(intended, dtype=float)                                     # the scales the tool uses: the load's own force and moment
+    scales = {"force_scale_n": float(np.linalg.norm(w[:3])), "moment_scale_nmm": max(float(np.linalg.norm(w[3:])), 1.0)}
+    c = rf.compare(intended, actual, **scales, tolerance=tolerance)
+    c["second_point"] = rf.compare(at(intended), at(actual), **scales, tolerance=tolerance)
+    c["ok"], c["failed"] = bool(c["ok"] and c["second_point"]["ok"]), sorted(set(c["failed"]) | set(c["second_point"]["failed"]))
+    return c
+
+
 def run(case_, label="base", converged=True, **kw):
-    r = {"model": rf.MODEL_KIND, "label": label, "case_sha256": case_["sha256"], "converged": converged,
-         "checks": {"intended_vs_applied": {"ok": True}, "intended_vs_reacted": {"ok": True}},
+    """A complete stored run of contact model 3: every check of the contract, the support shares, the free bodies."""
+    w = np.array(case_["wrench"])
+    r = {"model": rf.MODEL_KIND, "label": label, "case_sha256": case_["sha256"], "converged": converged, "solver_converged": [True, True, True, True],
+         "checks": {"intended_vs_applied": checked(w), "applied_vs_reacted": checked(w, w + [0.0, 0.0, 0.0, 0.3, -0.2, 0.1], rf.EQUILIBRIUM_TOLERANCE),
+                    "contact_force_sign": {"ok": True, "failed": []}},
+         "equilibrium": {"spring_force_ratio": 0.0013, "spring_moment_ratio": 0.0048},
+         "free_body": {"tongue_residual_ratio": 0.0008, "pin_residual_ratio": 0.0001},
          "demand": {"in_plane_tension": {"mpa": 13.2, "zone": "tail_root"}, "across_layer_tension": {"mpa": 6.5, "zone": "stop_wall"}},
          "retention": {"class": "head_and_clip_contact"}}
     r.update(kw)
     return r
+
+
+def without(d, *path):
+    """A deep copy of a record with one field removed."""
+    d = copy.deepcopy(d)
+    x = d
+    for k in path[:-1]:
+        x = x[k]
+    del x[path[-1]]
+    return d
+
+
+def having(d, value, *path):
+    """A deep copy of a record with one field set."""
+    d = copy.deepcopy(d)
+    x = d
+    for k in path[:-1]:
+        x = x[k]
+    x[path[-1]] = value
+    return d
 
 
 def test_an_archived_single_tab_run_or_another_case_is_not_accepted_as_a_current_run():
@@ -130,8 +169,126 @@ def test_an_archived_single_tab_run_or_another_case_is_not_accepted_as_a_current
     assert not other["usable"] and "another load case" in other["reasons"][0]
     failed = rf.usable(run(c, converged=False, error="MapdlExitedError"), c)
     assert not failed["usable"] and "did not converge" in failed["reasons"][0]
-    bad = rf.usable(run(c, checks={"intended_vs_applied": {"ok": False, "failed": ["Fz"]}, "intended_vs_reacted": {"ok": True}}), c)
+    wrong = np.array(c["wrench"])
+    wrong[2] = 0.0
+    bad = rf.usable(having(run(c), checked(np.array(c["wrench"]), wrong), "checks", "intended_vs_applied"), c)
     assert not bad["usable"] and "Fz" in bad["reasons"][0]
+
+
+def test_a_run_is_refused_when_a_check_of_the_contract_is_missing_or_empty():
+    c = case()
+    full = run(c)
+    assert rf.usable(full, c)["usable"]
+    for name in rf.REQUIRED_CHECKS + ("contact_force_sign",):
+        got = rf.usable(without(full, "checks", name), c)
+        assert not got["usable"] and any(name.replace("_", " ") in x and "missing" in x for x in got["reasons"]), (name, got)
+    # a bare flag is not a check: the numbers it stands for must be in the record
+    flag_only = rf.usable(having(full, {"intended_vs_applied": {"ok": True}}, "checks"), c)
+    assert not flag_only["usable"] and any("six" in x for x in flag_only["reasons"])
+    assert not rf.usable(without(full, "checks", "applied_vs_reacted", "second_point"), c)["usable"]       # both points, not one
+    assert not rf.usable(without(full, "checks"), c)["usable"]
+    for path in (("equilibrium",), ("free_body",), ("solver_converged",), ("equilibrium", "spring_moment_ratio"), ("free_body", "pin_residual_ratio")):
+        got = rf.usable(without(full, *path), c)
+        assert not got["usable"] and got["reasons"], path
+
+
+def test_stored_numbers_are_checked_again_and_a_flag_that_contradicts_them_is_refused():
+    c = case()
+    full = run(c)
+    w = np.array(c["wrench"])
+    # the flag says ok, the numbers are 30 N.mm apart
+    off = checked(w, w + [0.0, 0.0, 0.0, 30.0, 0.0, 0.0], rf.EQUILIBRIUM_TOLERANCE)
+    off["ok"], off["failed"] = True, []
+    off["second_point"]["ok"], off["second_point"]["failed"] = True, []
+    got = rf.usable(having(full, off, "checks", "applied_vs_reacted"), c)
+    assert not got["usable"] and any("Mx" in x and "contradict" in x for x in got["reasons"])
+    # a looser tolerance than the declared one is not this model's check
+    loose = checked(w, w + [0.0, 0.0, 0.0, 30.0, 0.0, 0.0], {"relative": 0.2, "abs_force_n": 0.05, "abs_moment_nmm": 1.0})
+    assert loose["ok"] and not rf.usable(having(full, loose, "checks", "applied_vs_reacted"), c)["usable"]
+    # a check of some other load is not this case's check
+    other = np.array([0.0, 85.9, 0.0, 0.0, 0.0, 0.0])
+    got = rf.usable(having(full, checked(other), "checks", "intended_vs_applied"), c)
+    assert not got["usable"] and any("not this case" in x for x in got["reasons"])
+    # malformed: a NaN, five components, a string
+    for bad in (float("nan"), None):
+        broken = having(full, [1.0, 2.0, 3.0, 4.0, 5.0, bad], "checks", "applied_vs_reacted", "actual")
+        assert not rf.usable(broken, c)["usable"]
+    assert not rf.usable(having(full, [1.0] * 5, "checks", "intended_vs_applied", "second_point", "intended"), c)["usable"]
+    assert not rf.usable(having(full, "ok", "checks", "intended_vs_applied"), c)["usable"]
+    # supports and free bodies are numbers with limits, and the summary flag cannot overrule them
+    assert any("support" in x for x in rf.usable(having(full, 0.05, "equilibrium", "spring_force_ratio"), c)["reasons"])
+    assert any("free body" in x for x in rf.usable(having(full, 0.05, "free_body", "tongue_residual_ratio"), c)["reasons"])
+    assert any("load step 2" in x for x in rf.usable(having(full, [True, False, True, True], "solver_converged"), c)["reasons"])
+    assert not rf.usable(having(full, float("nan"), "equilibrium", "spring_force_ratio"), c)["usable"]
+    # a check judged against a load scale larger than the case's own is no check: any error would pass it
+    big = checked(w, w + [0.0, 0.0, 0.0, 30.0, 0.0, 0.0], rf.EQUILIBRIUM_TOLERANCE)
+    for part in (big, big["second_point"]):
+        part.update(ok=True, failed=[], moment_scale_nmm=1.0e6)
+    got = rf.usable(having(full, big, "checks", "applied_vs_reacted"), c)
+    assert not got["usable"] and any("load scale" in x for x in got["reasons"])
+    assert any("load scale" in x for x in rf.usable(having(full, 1.0e6, "checks", "intended_vs_applied", "force_scale_n"), c)["reasons"])
+    # the second point is the model's own: a check about some other point, or one whose second-point load is not the first's, is refused
+    moved = checked(w, second=(0.0, 0.0, 0.0))
+    assert any("second point" in x for x in rf.usable(having(full, moved, "checks", "intended_vs_applied"), c)["reasons"])
+    assert any("second point" in x for x in rf.usable(having(full, [9.0] * 6, "checks", "applied_vs_reacted", "second_point", "intended"), c)["reasons"])
+    # and what was applied carries the case's force (its moment differs by the load point's travel, which is not a fault)
+    other_force = checked(w + [0.0, 20.0, 0.0, 0.0, 0.0, 0.0], tolerance=rf.EQUILIBRIUM_TOLERANCE)
+    assert any("not this case" in x for x in rf.usable(having(full, other_force, "checks", "applied_vs_reacted"), c)["reasons"])
+    # and the other way round: everything checks, but the record itself says the run failed
+    assert any("record says" in x for x in rf.usable(having(full, False, "converged"), c)["reasons"])
+
+
+PHYS = dict(case_sha256="c" * 64, specimen_sha256="b" * 64, geometry={"record_sha256": "d" * 64, "step_sha256": {"clevis": "1" * 64, "tongue": "2" * 64}},
+            pin={"material": "steel", "diameter_mm": 8.0, "hole_diameter_mm": 8.2},
+            retention={"head": {"diameter_mm": 12.0, "height_mm": 1.6}, "clip": {"outer_diameter_mm": 12.0, "thickness_mm": 1.0}, "axial_gap_mm": 0.15,
+                       "head_gap_mm": 0.05, "pin_end_mm": 1.2, "interface": "integral ring"},
+            friction=0.2, material={"model": "isotropic", "print_axes": {"clevis": 0, "tongue": 0, "pin": 2}},
+            load_application={"coupling": "stub_slab", "coupling_nodes": 60, "load_at": "cg", "at_mm": [-2.44, 27.55, -0.22], "link": "spider"},
+            boundary={"clamp_from_v_mm": -59.7})
+
+
+def test_the_physical_case_changes_with_hardware_load_following_and_geometry_and_the_mesh_does_not_change_it():
+    a = rf.physical_case(**PHYS)
+    assert a["kind"] == rf.PHYSICAL_KIND and a["sha256"] == rf.physical_case(**PHYS)["sha256"] and a["implementation"] == rf.MODEL_REVISION
+    changes = (("retention", "head", "diameter_mm", 14.0), ("retention", "clip", "thickness_mm", 0.7), ("retention", "axial_gap_mm", 0.35),
+               ("retention", "interface", "separate clip in a groove"), ("load_application", "at_mm", [-2.44, 29.55, -0.22]),
+               ("load_application", "link", "rbe3"), ("load_application", "load_at", "centroid"), ("geometry", "step_sha256", {"clevis": "9" * 64, "tongue": "2" * 64}),
+               ("friction", 0.4), ("material", "model", "orthotropic"), ("boundary", "clamp_from_v_mm", -73.7), ("pin", "material", "pla"))
+    seen = {a["sha256"]}
+    for *path, value in changes:
+        seen.add(rf.physical_case(**having(PHYS, value, *path))["sha256"])
+    assert len(seen) == len(changes) + 1                                        # every change is another physical case
+    assert rf.physical_case(**having(PHYS, None, "retention"))["sha256"] not in seen       # and so is a pin held at a node
+    # mesh levels of one physical case: the same case, different meshes
+    m = [rf.mesh_identity(a["sha256"], h_contact_mm=0.9, refine=ref, h_far_mm=2.0) for ref in ({}, {"hole": 0.6}, {"hole": 0.4})]
+    assert len({x["sha256"] for x in m}) == 3 and {x["physical_sha256"] for x in m} == {a["sha256"]}
+    assert rf.mesh_identity(a["sha256"], h_contact_mm=0.9, refine={"hole": 0.6}, h_far_mm=2.0)["sha256"] == m[1]["sha256"]
+
+
+def test_a_run_of_another_head_or_load_point_is_refused_although_the_six_components_match():
+    c = case()
+    mine = {**PHYS, "case_sha256": c["sha256"]}
+    phys = rf.physical_case(**mine)
+    stored = run(c, physical_sha256=phys["sha256"])
+    assert rf.usable(stored, c, phys) == {"usable": True, "reasons": [], "identity": "stored physical-case identity"}
+    for *path, value in (("retention", "head", "diameter_mm", 14.0), ("load_application", "at_mm", [-2.44, 29.55, -0.22]), ("retention", "axial_gap_mm", 0.35)):
+        got = rf.usable(stored, c, rf.physical_case(**having(mine, value, *path)))
+        assert not got["usable"] and "another physical case" in got["reasons"][0]
+    # a run that predates the stored identity: compared field by field with what it recorded, and said to be so
+    legacy = run(c, pin={"material": "steel", "diameter_mm": 8.0}, friction=0.2, material_model="isotropic",
+                 retention={"class": "head_and_clip_contact", "hardware": {"head": {"diameter_mm": 12.0, "height_mm": 1.6},
+                                                                         "clip": {"outer_diameter_mm": 12.0, "thickness_mm": 1.0},
+                                                                         "axial_gap_mm": 0.15, "head_gap_mm": 0.05, "pin_end_mm": 1.2}},
+                 load={"load_at_mm": [-2.44, 27.55, -0.22], "coupling": "stub_slab", "coupling_nodes": 60, "link": "beam spider (BEAM188)"})
+    got = rf.usable(legacy, c, phys)
+    assert got["usable"] and got["identity"].startswith("recorded fields only")
+    assert not rf.usable(legacy, c, phys, strict=True)["usable"]                # a new configuration's conclusions need the stored identity
+    got = rf.usable(legacy, c, rf.physical_case(**having(mine, 14.0, "retention", "head", "diameter_mm")))
+    assert not got["usable"] and any("head" in x and "12" in x and "14" in x for x in got["reasons"])
+    assert any("load point" in x for x in rf.usable(legacy, c, rf.physical_case(**having(mine, [-2.44, 29.55, -0.22], "load_application", "at_mm")))["reasons"])
+    assert any("coupling" in x for x in rf.usable(legacy, c, rf.physical_case(**having(mine, "rbe3", "load_application", "link")))["reasons"])
+    # a legacy run that recorded none of it cannot be matched to any hardware
+    assert not rf.usable(run(c), c, phys)["usable"]
 
 
 def test_utilisation_is_reported_with_and_without_the_safety_factor_for_the_criteria_that_have_an_allowable():
@@ -156,6 +313,26 @@ def test_a_mesh_verdict_needs_three_levels_and_a_last_step_that_is_small_and_not
     assert crit["levels"] == 3 and crit["last_step_percent"] == 5.0
     # a value below the allowable is not a reason to call it converged
     assert rf.mesh_verdict([1.0, 2.0, 4.0], [0.4, 0.2, 0.1])["verdict"] == "not converged"
+
+
+def test_a_mesh_verdict_needs_real_refinement_levels_of_one_physical_case():
+    vals = [9.38, 9.53, 9.58]
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17])["verdict"] == "converged"
+    for sizes, word in (([0.5, 0.5, 0.5], "distinct"), ([0.17, 0.31, 0.56], "distinct"), ([0.56, 0.31, 0.30], "distinct"), ([0.56, 0.31], "number"),
+                        ([0.56, 0.31, 0.0], "positive"), ([0.56, float("nan"), 0.17], "positive"), ([0.56, None, 0.17], "positive"), ([0.56, -0.31, 0.17], "positive")):
+        got = rf.mesh_verdict(vals, sizes)
+        assert got["verdict"] == "not a refinement study" and word in got["why"], (sizes, got)
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17], cases=["a", "a", "a"], meshes=["1", "2", "3"])["verdict"] == "converged"
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17], cases=["a", "a", "b"])["verdict"] == "not a refinement study"       # another head, say
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17], cases=["a", None, "a"])["verdict"] == "not a refinement study"
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17], cases=["a", "a", "a"], meshes=["1", "2", "2"])["verdict"] == "not a refinement study"
+    # levels solved with different solver settings are not one series either
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17], solvers=[None, None, None])["verdict"] == "converged"
+    assert rf.mesh_verdict(vals, [0.56, 0.31, 0.17], solvers=["{}", "{}", '{"unsym": 1}'])["verdict"] == "not a refinement study"
+    # zero at every level is no change, and leaving zero is a change without a ratio
+    assert rf.mesh_verdict([0.0, 0.0, 0.0], [0.56, 0.31, 0.17])["verdict"] == "converged"
+    assert rf.mesh_verdict([0.0, 0.0, 2.0], [0.56, 0.31, 0.17])["verdict"] == "not converged"
+    assert rf.MESH_CRITERION["last_step_percent"] == 5.0 and rf.MESH_CRITERION["noise_percent"] == 1.0           # the criterion itself is unchanged
 
 
 def test_pin_section_resultants_follow_from_the_forces_on_the_pin():
@@ -201,12 +378,18 @@ def tool():
     return mod
 
 
-GEO = {"candidate": "X", "kit_sha256": "a" * 64, "specimen_sha256": "b" * 64, "pin_diameter_mm": 8.0, "printed_pin_diameters_mm": [7.7, 7.8, 7.9]}
+GEO = {"candidate": "X", "kit_sha256": "a" * 64, "specimen_sha256": "b" * 64, "pin_diameter_mm": 8.0, "printed_pin_diameters_mm": [7.7, 7.8, 7.9],
+       "hole_diameter_mm": 8.2, "clamp_from_v_mm": -59.7, "print": {"clevis": {"axis": 0}, "tongue": {"axis": 0}, "pin": {"axis": 2}}}
 EXT = [1.852, 85.39, 6.326, 247.658, 5.696, -257.548]
 RC = {"reference_point": "own speed", "specimen_sha256": "b" * 64,
       "load_points": {"own speed": {"rpm": 1751.0, "wrench": {"components": EXT}}, "allowance": {"rpm": 2097.0, "wrench": {"components": [2.6, 122.5, 9.6, 388.8, 11.4, -366.4]}}},
-      "retention": {"axial_gap_mm": 0.15, "axial_gap_max_mm": 0.35}, "refine_groups": {"root": ["tail_root_low", "tail_root_high"]},
-      "refine_sizes_mm": [0.3, 0.15, 0.075], "fixture": {"wrench": [4.548, 85.856, 4.374, 247.658, 0.0, -257.548], "note": "one force at the tab"}}
+      "retention": {"axial_gap_mm": 0.15, "axial_gap_max_mm": 0.35, "head": {"diameter_mm": 12.0, "height_mm": 1.0},
+                    "clip": {"outer_diameter_mm": 12.0, "thickness_mm": 1.0}, "pin_end_mm": 1.2, "hardware": "S5", "seat_radius_mm": 6.5, "seat_land": True},
+      "load_application": {"at_mm": [-2.44, 27.55, -0.22]},
+      "refine_groups": {"root": ["tail_root_low", "tail_root_high"], "contact": ["cheek_hole_neg", "cheek_hole_pos", "tongue_hole", "pin_body"]},
+      "refine_sizes_mm": [0.3, 0.15, 0.075], "refine_sizes_by_group": {"contact": [0.6, 0.4]},
+      "fixture": {"wrench": [4.548, 85.856, 4.374, 247.658, 0.0, -257.548], "note": "one force at the tab"}}
+STEPS = {"clevis": "1" * 64, "tongue": "2" * 64}
 
 
 def test_every_run_of_the_tool_names_its_case_and_a_mesh_or_friction_change_is_not_a_new_load_case():
@@ -228,3 +411,39 @@ def test_every_run_of_the_tool_names_its_case_and_a_mesh_or_friction_change_is_n
     # a stored run of one case is refused for another: the single-node hold is not the retained pin
     stored = run(base)
     assert rf.usable(stored, base)["usable"] and not rf.usable(stored, ident["rotor_hold_node"])["usable"]
+
+
+def test_the_tool_gives_mesh_levels_one_physical_case_and_a_changed_head_load_point_or_solid_another():
+    fe = tool()
+    specs = {s["label"]: s for s in fe.cases(GEO, RC)}
+    phys = {k: fe.physical_of(GEO, RC, s, STEPS) for k, s in specs.items()}
+    mesh = {k: fe.mesh_of(phys[k], s, RC) for k, s in specs.items()}
+    levels = ("rotor", "rotor_contact_600", "rotor_contact_400", "rotor_root_300", "rotor_h06")
+    assert {"rotor_contact_600", "rotor_contact_400"} <= set(specs) and "rotor_contact_300" not in specs       # the group's own sizes
+    assert specs["rotor_contact_400"]["refine"] == {k: 0.4 for k in RC["refine_groups"]["contact"]}
+    assert len({phys[k]["sha256"] for k in levels}) == 1 and len({mesh[k]["sha256"] for k in levels}) == len(levels)
+    base = phys["rotor"]
+    # friction, the largest axial play, the load at the coupling and a pin held at a node are other physical cases
+    others = ("rotor_mu04", "rotor_gapmax", "rotor_at_coupling", "rotor_hold_node", "rotor_ortho", "rotor_pla770", "rotor_c400")
+    assert len({phys[k]["sha256"] for k in others} | {base["sha256"]}) == len(others) + 1
+    assert fe.case_of(GEO, RC, specs["rotor_at_coupling"])["sha256"] == fe.case_of(GEO, RC, specs["rotor"])["sha256"]      # with the same six components
+    # the same spec against a case file with another head, another load point, or other solids
+    for changed in (having(RC, 14.0, "retention", "head", "diameter_mm"), having(RC, [-2.44, 29.55, -0.22], "load_application", "at_mm"),
+                    having(RC, "H12", "retention", "hardware")):
+        assert fe.case_of(GEO, changed, specs["rotor"])["sha256"] == fe.case_of(GEO, RC, specs["rotor"])["sha256"]
+        other = fe.physical_of(GEO, changed, specs["rotor"], STEPS)
+        assert other["sha256"] != base["sha256"]
+        assert not rf.usable(run(fe.case_of(GEO, RC, specs["rotor"]), physical_sha256=base["sha256"]), fe.case_of(GEO, changed, specs["rotor"]), other)["usable"]
+    assert fe.physical_of(GEO, RC, specs["rotor"], {**STEPS, "clevis": "9" * 64})["sha256"] != base["sha256"]
+    assert fe.physical_of(GEO, RC, {**specs["rotor"], "link": "spider"}, STEPS)["sha256"] != base["sha256"]
+    assert fe.physical_of(GEO, RC, specs["rotor"], None)["sha256"] != base["sha256"]            # a record read without its solids is not the run's case
+    # a solver setting (how often the contact stiffness is updated, more increments) is the run's, not the physical case's
+    tuned = {**specs["rotor"], "contact_update": 2, "ls2_substeps": 20}
+    assert fe.physical_of(GEO, RC, tuned, STEPS)["sha256"] == base["sha256"]
+    assert fe.mesh_of(base, tuned, RC)["sha256"] != mesh["rotor"]["sha256"] and fe.mesh_of(base, tuned, RC)["mesh"]["solver"] == {"contact_update": 2, "ls2_substeps": 20}
+    assert "solver" not in mesh["rotor"]["mesh"]                                                 # and a run without one keeps the identity it had
+    # the regions a local size is put on are part of the mesh: the same sizes on other regions are another mesh
+    wider = {**RC, "probes": [{"name": n, "body": "clevis", "radius_mm": 9.0} for n in RC["refine_groups"]["contact"]]}
+    lvl = specs["rotor_contact_400"]
+    assert fe.mesh_of(fe.physical_of(GEO, wider, lvl, STEPS), lvl, wider)["sha256"] != fe.mesh_of(phys["rotor_contact_400"], lvl, RC)["sha256"]
+    assert fe.physical_of(GEO, wider, lvl, STEPS)["sha256"] == phys["rotor_contact_400"]["sha256"]

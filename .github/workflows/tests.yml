@@ -30,4 +30,4 @@ jobs:
         run: python -c "import build123d, ocpsvg; print('build123d', build123d.__version__)"
 
       - name: Run tests
-        run: pytest tests/ -q
+        run: pytest tests/ -q -ra   # -ra: every skipped test is listed with its reason at the end of the log

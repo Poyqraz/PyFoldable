@@ -398,6 +398,147 @@ def combined_travel(followed: dict, angles, contact_deg: float | None = None) ->
                           "its first blocked pose included); nothing is claimed between the samples"}
 
 
+# ------------------------------------------------------------------------------- each sampled state on its own
+CLEAR, SEATING, CONSTRAINED = "clear", "intended stop seating", "sliding or contact-constrained motion"
+BINDING, FOLD_END, UNRESOLVED = "binding", "nominal fold end", "unresolved geometry"
+
+
+def account(joint: dict, pose: dict, angles, hardware: tuple = (), steps: int = 4, contact_deg: float | None = None,
+            resolve_deg: float = OPEN_OFFSET_DEG) -> dict:
+    """One combined pose at sampled fold angles [deg, magnitudes, ascending], **each angle on its own**: the whole pose
+    is tried at every angle and nothing is carried from one angle to the next. (``follow`` keeps a float it had to
+    reduce to the end of the fold, so it does not say where the whole pose is clear again, and it lists an unresolved
+    state by its angle only.) ``contact_deg``, the nominal fold's first blocked pose, is added as the last angle.
+
+    ``states``: one entry per angle with its ``class``:
+
+    - "clear": the whole pose is clear (``in_plane_fraction`` 1.0);
+    - "intended stop seating": blocked by the stop tail on its wall within the seating angle of the open pose
+      (``contact_class``'s "stop contact");
+    - "sliding or contact-constrained motion": blocked with its in-plane float and, without it, clear or seated on the
+      stop: the joint takes up its own play on a face or the pin there;
+    - "binding": blocked, and blocked without the in-plane float too (a pose without float has none to give up);
+    - "nominal fold end": blocked at ``contact_deg``. No float is given up there: it is the end of the fold;
+    - "unresolved geometry": the kernel did not resolve the whole pose, or the state without float that would have
+      told sliding from binding. Never clear and never "reduced float", whatever a smaller float gives.
+
+    A blocked state names its contact and reading (``state``). For a pose with float it is solved again without the
+    float (``without_float``: "clear" or that state's reading) and, where that is clear, ``in_plane_fraction`` is the
+    largest clear fraction of the float found by bisection in ``steps`` (0.0: clear only without float). At the open
+    stop itself (0 deg) the float is not bisected: a contact there is the seated joint limiting its own play.
+    ``unresolved`` lists **every** unresolved state that was met, the bisections' included, with its angle, the
+    fraction of the float it was solved at and its stage; a bisection takes an unresolved state as blocked.
+
+    ``changes``: where the class differs between two neighbouring angles, the interval is halved (class only: no
+    bisection of the float; entries marked ``refinement``) until the change lies within ``resolve_deg``; when the
+    class at a midpoint differs from both ends, the first change is the one followed. Sampled states: a class says
+    nothing about the angles and the play between the samples."""
+    angles = [float(a) for a in angles]
+    end = [float(contact_deg)] if contact_deg is not None and contact_deg > angles[-1] else []
+    volumes = fixed_volumes(joint, hardware)
+    floats = bool(pose["shift_uv_mm"][0] or pose["shift_uv_mm"][1])
+    out = {"pose": pose, "angles_deg": angles + end, "states": [], "changes": [], "unresolved": [], "states_solved": 0}
+
+    def at(k, a, stage):
+        st = state(joint, in_plane_scaled(pose, k), a, hardware, volumes)
+        out["states_solved"] += 1
+        if not st["clear"] and (st["reading"] == "unresolved" or any(v is None for v in st["overlap_mm3"])):
+            out["unresolved"].append({"fold_deg": a, "in_plane_fraction": k if floats else None, "stage": stage, "contact": st["contact"]})
+        return st
+
+    def lost_in(st):                     # a body whose overlap the kernel did not give, whichever body the state names first
+        return st["reading"] == "unresolved" or any(v is None for v in st["overlap_mm3"])
+
+    def on_stop_only(st):                # the stop contact, and no other body overlapping in the same state
+        return st["reading"] == "stop contact" and sum(1 for v in st["overlap_mm3"] if v is None or v > clevis.OVERLAP_MM3) == 1
+
+    def read(a, quantify=True):
+        full = at(1.0, a, "whole pose")
+        if full["clear"]:
+            return {"fold_deg": a, "class": CLEAR, "in_plane_fraction": 1.0 if floats else None}
+        e = {"fold_deg": a, "class": None, "in_plane_fraction": None,
+             **{k: full.get(k) for k in ("body", "contact", "reading", "overlap_mm3", "at_radius_psi_w")}}
+        lost, seated = lost_in(full), on_stop_only(full)
+        if a in end:
+            return {**e, "class": UNRESOLVED if lost else FOLD_END}
+        quantify = quantify and a > 0.0
+        zero = at(0.0, a, "without float") if floats and (quantify or not (lost or seated)) else None
+        if zero is not None:
+            e["without_float"] = "clear" if zero["clear"] else "unresolved" if lost_in(zero) else zero["reading"]
+            if zero["clear"] and quantify:
+                lo, hi = 0.0, 1.0
+                for _ in range(steps):
+                    mid = 0.5 * (lo + hi)
+                    lo, hi = (mid, hi) if at(mid, a, "float bisection")["clear"] else (lo, mid)
+                e["in_plane_fraction"] = lo
+        if lost or (zero is not None and not seated and e["without_float"] == "unresolved"):
+            e["class"] = UNRESOLVED
+        elif seated:
+            e["class"] = SEATING
+        else:
+            # without its float the pose is clear, or seated on the stop: the float is what the joint takes up there
+            e["class"] = CONSTRAINED if zero is not None and (zero["clear"] or on_stop_only(zero)) else BINDING
+        return e
+    base, fine = [read(a) for a in angles + end], []
+    for a, b in zip(base, base[1:]):
+        if a["class"] == b["class"]:
+            continue
+        lo, hi = a["fold_deg"], b["fold_deg"]
+        while hi - lo > resolve_deg + 1e-9:
+            mid = 0.5 * (lo + hi)
+            fine.append({**read(mid, quantify=False), "refinement": True})
+            lo, hi = (mid, hi) if fine[-1]["class"] == a["class"] else (lo, mid)
+        out["changes"].append({"from": a["class"], "to": b["class"], "sampled_deg": [a["fold_deg"], b["fold_deg"]], "between_deg": [lo, hi]})
+    out["states"] = sorted(base + fine, key=lambda s: s["fold_deg"])
+    return out
+
+
+def account_summary(accounts: dict) -> dict:
+    """Three separate statements over a pose set from ``account`` (the same angles for every pose):
+
+    (a) ``whole_pose_set_clear_deg``: [from, to], the first run of sampled angles at which **every** pose is clear with
+        its whole float. None when there is no such angle before the first angle that is not passable;
+    (b) ``passable_with_reduced_float_to_deg``: the last sampled angle up to which every pose is, at every sampled
+        angle, clear, seated on the stop or clear with part of its float (``reduced`` lists each of these states with
+        its fraction and the contact that took the rest). None when the first angle is not passable;
+    (c) what stops that or is not known: ``first_not_passable`` (the first angle with a pose that binds, is at the
+        fold's end or is unresolved, and the count of each class there), ``binding``, ``fold_end`` and ``unresolved``
+        (every unresolved state of ``account``, the bisections' included).
+
+    A blocked or unresolved end is therefore never part of a "clear to" figure. ``by_angle`` counts the classes at
+    each sampled angle; ``changes_located_within_deg`` is the widest interval a change of class was narrowed to."""
+    angles = next(iter(accounts.values()))["angles_deg"]
+    if any(p["angles_deg"] != angles for p in accounts.values()):
+        raise ValueError("The poses were not sampled at the same angles: no statement over the set.")
+    by_angle = []
+    for a in angles:
+        classes = {}
+        for p in accounts.values():
+            cls = next(s["class"] for s in p["states"] if s["fold_deg"] == a and not s.get("refinement"))
+            classes[cls] = classes.get(cls, 0) + 1
+        by_angle.append({"fold_deg": a, "classes": classes})
+    stop = next((r for r in by_angle if set(r["classes"]) - {CLEAR, SEATING, CONSTRAINED}), None)
+    passable = [r for r in by_angle if stop is None or r["fold_deg"] < stop["fold_deg"]]
+    whole = None
+    for r in passable:
+        if set(r["classes"]) == {CLEAR}:
+            whole = [r["fold_deg"], r["fold_deg"]] if whole is None else [whole[0], r["fold_deg"]]
+        elif whole is not None:
+            break
+
+    def listed(*classes):
+        keys = ("fold_deg", "class", "in_plane_fraction", "body", "contact", "reading", "without_float", "overlap_mm3", "at_radius_psi_w")
+        return [{"pose": k, **{f: s.get(f) for f in keys}, "refinement": bool(s.get("refinement"))}
+                for k, p in accounts.items() for s in p["states"] if s["class"] in classes]
+    widths = [c["between_deg"][1] - c["between_deg"][0] for p in accounts.values() for c in p["changes"]]
+    return {"poses": len(accounts), "angles_deg": angles, "by_angle": by_angle, "whole_pose_set_clear_deg": whole,
+            "passable_with_reduced_float_to_deg": passable[-1]["fold_deg"] if passable else None, "first_not_passable": stop,
+            "reduced": listed(SEATING, CONSTRAINED), "binding": listed(BINDING), "fold_end": listed(FOLD_END),
+            "unresolved": [{"pose": k, **u} for k, p in accounts.items() for u in p["unresolved"]],
+            "class_changes": len(widths), "changes_located_within_deg": max(widths) if widths else None,
+            "states_solved": sum(p["states_solved"] for p in accounts.values())}
+
+
 def played_travel(path_result: dict) -> dict:
     """Free fold with play, from a ``path`` result: for each pose the last angle up to which every checked angle is
     clear, and the smallest of them. Resolution: the checked angles."""

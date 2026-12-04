@@ -355,8 +355,9 @@ def _states(monkeypatch, rule):
         hit = rule(mag, fold_deg)
         if hit is None:
             return {"fold_deg": fold_deg, "overlap_mm3": [0.0, 0.0], "clear": True}
-        return {"fold_deg": fold_deg, "overlap_mm3": [None if hit[1] == "unresolved" else 0.5, 0.0], "clear": False, "body": "inner",
-                "contact": hit[0], "reading": hit[1], "at_radius_psi_w": None}
+        # a third item scripts the second body (the pin): its overlap, or None for a kernel failure there
+        return {"fold_deg": fold_deg, "overlap_mm3": [None if hit[1] == "unresolved" else 0.5, hit[2] if len(hit) > 2 else 0.0], "clear": False,
+                "body": "inner", "contact": hit[0], "reading": hit[1], "at_radius_psi_w": None}
     monkeypatch.setattr(cm, "state", fake)
     return solved
 
@@ -451,3 +452,102 @@ def test_the_pin_turns_with_the_folded_pose(stub):
     assert clevis.contact(left, o, clevis.volume(pin)) > clevis.OVERLAP_MM3
     row = cm.path(stub, {"p": pose}, [60.0], (("pin", pin),))["poses"]["p"]["rows"][0]      # ``path`` moves it the same way
     assert row[2] is not None and row[2] <= clevis.OVERLAP_MM3
+
+
+# ------------------------------------------------------------------- each sampled state on its own
+def _base(out):
+    return {s["fold_deg"]: s for s in out["states"] if not s.get("refinement")}
+
+
+def test_account_reads_each_angle_on_its_own_and_names_what_limits_it(stub, monkeypatch):
+    pose = {"tilt": (0.1, 0.0), "shift_w_mm": 0.05, "shift_uv_mm": (0.0, 0.4), "pin_shift_uv_mm": (0.0, 0.2)}
+    angles = [0.0, 0.25, 15.0, 30.0]
+    stop, rim = (cm.STOP_CONTACT, "stop contact"), ("tongue rim or tail on the slot wall", "binding inside the joint")
+    # the seated stop takes half of the float at the open pose and just off it; in the fold the whole pose is clear again
+    # (``follow`` would have carried the half to the end and said nothing about the whole pose there)
+    _states(monkeypatch, lambda m, a: rim if a > 30.0 else stop if (a <= 0.25 and m > 0.21) else None)
+    seat = cm.account(stub, pose, angles, contact_deg=30.25)
+    got = _base(seat)
+    assert [got[a]["class"] for a in (0.0, 0.25, 15.0, 30.0, 30.25)] == [cm.SEATING, cm.SEATING, cm.CLEAR, cm.CLEAR, cm.FOLD_END]
+    assert got[0.25]["in_plane_fraction"] == pytest.approx(0.5) and got[0.25]["without_float"] == "clear" and got[0.25]["contact"] == cm.STOP_CONTACT
+    assert got[15.0]["in_plane_fraction"] == 1.0 and got[30.25]["in_plane_fraction"] is None      # no float is bisected at the fold's own end
+    first, last = seat["changes"]
+    assert (first["from"], first["to"], first["sampled_deg"]) == (cm.SEATING, cm.CLEAR, [0.25, 15.0])
+    assert first["between_deg"][0] == 0.25 and 0.0 < first["between_deg"][1] - 0.25 <= 0.25           # 14.75 deg halved six times
+    assert sum(1 for s in seat["states"] if s.get("refinement")) == 6 and last["between_deg"] == [30.0, 30.25]
+    assert seat["unresolved"] == [] and seat["angles_deg"] == angles + [30.25]
+    assert [s["fold_deg"] for s in seat["states"]] == sorted(s["fold_deg"] for s in seat["states"])
+    # a wall that takes part of the float in mid-fold: contact-constrained there, the whole pose clear on both sides of it
+    _states(monkeypatch, lambda m, a: rim if (a == 15.0 and m > 0.26) else None)
+    slide = cm.account(stub, pose, angles, contact_deg=30.25)
+    got = _base(slide)
+    assert [got[a]["class"] for a in (0.0, 0.25, 15.0, 30.0, 30.25)] == [cm.CLEAR, cm.CLEAR, cm.CONSTRAINED, cm.CLEAR, cm.CLEAR]
+    assert got[15.0]["in_plane_fraction"] == pytest.approx(0.625) and got[15.0]["reading"] == "binding inside the joint"
+    assert [c["between_deg"][1] - c["between_deg"][0] <= 0.25 for c in slide["changes"]] == [True, True] and slide["changes"][0]["between_deg"][1] == 15.0
+    # blocked whatever the float: binding, from where it starts; a pose without float has none to give up
+    _states(monkeypatch, lambda m, a: rim if a >= 15.0 else None)
+    bound = _base(cm.account(stub, pose, angles, contact_deg=30.25))
+    assert [bound[a]["class"] for a in (0.25, 15.0, 30.0, 30.25)] == [cm.CLEAR, cm.BINDING, cm.BINDING, cm.FOLD_END]
+    assert bound[15.0]["without_float"] == "binding inside the joint" and bound[15.0]["in_plane_fraction"] is None
+    faces = _base(cm.account(stub, {**pose, "shift_uv_mm": (0.0, 0.0), "pin_shift_uv_mm": (0.0, 0.0)}, angles))
+    assert faces[15.0]["class"] == cm.BINDING and faces[0.25]["in_plane_fraction"] is None and 30.25 not in faces
+    # seated on the stop without its float (a rocked tongue's sliver there) and pushed onto another face with it: the float is
+    # what the joint takes up, on top of the intended seating; giving it up leads back to the stop, so this is not binding
+    _states(monkeypatch, lambda m, a: None if a > 0.0 else rim if m > 0.0 else stop)
+    on_stop = _base(cm.account(stub, pose, angles))[0.0]
+    assert on_stop["class"] == cm.CONSTRAINED and on_stop["without_float"] == "stop contact" and on_stop["in_plane_fraction"] is None
+
+
+def test_a_stop_contact_does_not_hide_another_body_that_overlaps_or_is_unresolved(stub, monkeypatch):
+    pose = {"tilt": (0.0, 0.0), "shift_w_mm": 0.0, "shift_uv_mm": (0.4, 0.0), "pin_shift_uv_mm": (0.2, 0.0)}
+    angles = [0.0, 0.25, 15.0]
+    stop = (cm.STOP_CONTACT, "stop contact")
+    # on the stop and, in the same state, the pin overlapping: that is not the intended seating, and giving up the float does not clear it
+    _states(monkeypatch, lambda m, a: (*stop, 0.3) if a <= 0.25 else None)
+    both = cm.account(stub, pose, angles)
+    assert [_base(both)[a]["class"] for a in angles] == [cm.BINDING, cm.BINDING, cm.CLEAR]
+    assert cm.account_summary({"p": both})["passable_with_reduced_float_to_deg"] is None        # not passable from the first angle on
+    # on the stop and the pin's overlap unresolved: unresolved, and listed
+    _states(monkeypatch, lambda m, a: (*stop, None) if a <= 0.25 else None)
+    blind = cm.account(stub, pose, angles)
+    assert [_base(blind)[a]["class"] for a in angles] == [cm.UNRESOLVED, cm.UNRESOLVED, cm.CLEAR]
+    assert {(u["fold_deg"], u["stage"]) for u in blind["unresolved"]} >= {(0.0, "whole pose"), (0.25, "whole pose")}
+    # the stop alone is still the intended seating
+    _states(monkeypatch, lambda m, a: stop if a <= 0.25 else None)
+    assert [_base(cm.account(stub, pose, angles))[a]["class"] for a in angles] == [cm.SEATING, cm.SEATING, cm.CLEAR]
+
+
+def test_account_keeps_every_unresolved_state_and_its_summary_never_calls_a_blocked_end_clear(stub, monkeypatch):
+    pose = {"tilt": (0.0, 0.0), "shift_w_mm": 0.0, "shift_uv_mm": (0.4, 0.0), "pin_shift_uv_mm": (0.2, 0.0)}
+    angles = [0.0, 0.25, 15.0, 30.0]
+    rim, lost = ("tongue rim or tail on the slot wall", "binding inside the joint"), ("inner (overlap unresolved)", "unresolved")
+    # the kernel fails inside the bisection of a float a wall has taken: the smaller float found clear stands, the failures stay listed
+    _states(monkeypatch, lambda m, a: None if a != 15.0 else rim if m > 0.26 else lost if m > 0.16 else None)
+    part = cm.account(stub, pose, angles, contact_deg=30.25)
+    assert _base(part)[15.0]["class"] == cm.CONSTRAINED and _base(part)[15.0]["in_plane_fraction"] == pytest.approx(0.375)
+    assert [(u["fold_deg"], u["in_plane_fraction"], u["stage"]) for u in part["unresolved"]] == [(15.0, 0.5, "float bisection"), (15.0, 0.4375, "float bisection")]
+    # the whole pose unresolved: never clear and never "reduced float", whatever fraction is clear beside it
+    _states(monkeypatch, lambda m, a: lost if (a == 15.0 and m > 0.31) else None)
+    whole = cm.account(stub, pose, angles, contact_deg=30.25)
+    at = _base(whole)[15.0]
+    assert at["class"] == cm.UNRESOLVED and at["in_plane_fraction"] == pytest.approx(0.75) and whole["unresolved"][0]["stage"] == "whole pose"
+    assert whole["unresolved"][0]["in_plane_fraction"] == 1.0 and len(whole["unresolved"]) == 3
+    # the state without float unresolved: sliding cannot be told from binding, so it is unresolved
+    _states(monkeypatch, lambda m, a: None if a != 15.0 else rim if m > 0.0 else lost)
+    blind = cm.account(stub, pose, angles)
+    assert _base(blind)[15.0]["class"] == cm.UNRESOLVED and blind["unresolved"][0]["stage"] == "without float"
+    # ---- the summary: three separate statements
+    _states(monkeypatch, lambda m, a: rim if a > 30.0 else (cm.STOP_CONTACT, "stop contact") if (a <= 0.25 and m > 0.21) else None)
+    seat = cm.account(stub, pose, angles, contact_deg=30.25)
+    good = cm.account_summary({"seat": seat, "part": part})
+    assert good["whole_pose_set_clear_deg"] == [30.0, 30.0]             # at 15 deg one pose holds part of its float only
+    assert good["passable_with_reduced_float_to_deg"] == 30.0 and good["first_not_passable"]["classes"] == {cm.FOLD_END: 1, cm.CLEAR: 1}
+    assert good["first_not_passable"]["fold_deg"] == 30.25 and good["binding"] == []
+    assert [(u["pose"], u["fold_deg"], u["stage"]) for u in good["unresolved"]] == [("part", 15.0, "float bisection")] * 2
+    assert {(r["pose"], r["fold_deg"], r["class"]) for r in good["reduced"] if not r["refinement"]} == {
+        ("seat", 0.0, cm.SEATING), ("seat", 0.25, cm.SEATING), ("part", 15.0, cm.CONSTRAINED)}
+    assert good["by_angle"][2] == {"fold_deg": 15.0, "classes": {cm.CLEAR: 1, cm.CONSTRAINED: 1}} and good["poses"] == 2
+    bad = cm.account_summary({"seat": seat, "whole": whole})
+    assert bad["passable_with_reduced_float_to_deg"] == 0.25 and bad["first_not_passable"] == {"fold_deg": 15.0, "classes": {cm.CLEAR: 1, cm.UNRESOLVED: 1}}
+    assert bad["whole_pose_set_clear_deg"] is None and bad["unresolved"][0]["pose"] == "whole"    # 30 deg lies past an unresolved state
+    assert bad["states_solved"] == seat["states_solved"] + whole["states_solved"]

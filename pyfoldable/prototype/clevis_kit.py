@@ -40,6 +40,73 @@ def pin_hardware(spec: clevis.ClevisSpec) -> pp.PinSpec:
     return replace(pp.SPEC, head_diameter_mm=pp.SPEC.head_diameter_mm + grow, groove_root_mm=pp.SPEC.groove_root_mm + grow,
                    clip_seat_mm=pp.SPEC.clip_seat_mm + grow, clip_mouth_mm=pp.SPEC.clip_mouth_mm + grow,
                    clip_lead_mm=pp.SPEC.clip_lead_mm + grow)
+# Provisional metal pivots for a pin hole of 8.2 mm: named sizes to design the seats and the model around. Nothing is
+# purchased or measured. Where a standard is named the note says what was checked (2026-12-04, supplier sheets) and what was not.
+PIVOT_HARDWARE = {
+    # a sleeve through the knuckle, clamped between two washers by a screw and a nut: the washers are the pin's head and
+    # retainer, the sleeve's length sets the axial play, and no clip or groove is involved
+    "S5": {"name": "S5", "kind": "sleeve, screw, two washers, nut", "status": "provisional sizes: nothing purchased or measured",
+           "sleeve": {"outer_diameter_mm": 8.0, "bore_mm": 5.1, "length_over_knuckle_mm": {"nominal": 0.15, "largest": 0.35}, "material": "steel",
+                      "note": "cut to the measured knuckle thickness plus the play; a shim washer on a 6 mm spacer does the same"},
+           "washer": {"outer_diameter_mm": 12.0, "bore_mm": 5.3, "thickness_mm": 1.0,
+                      "note": "bore 5.3, outside 12, thickness 1: not the ISO 7089 M5 washer (that one is 10 mm and would seat on a 0.9 mm ring). No standard and no source was confirmed for this size: whether it can be bought is open, and the 10 mm washer is the fallback"},
+           "screw": {"thread": "M5", "head_diameter_mm": 9.5, "head_height_mm": 2.75, "note": "button head, ISO 7380-1 (head 9.5 x 2.75 as supplier sheets give it; the standard's own table was not read)"},
+           "nut": {"thread": "M5", "across_flats_mm": 8.0, "height_mm": 2.7, "note": "thin nut (ISO 4035, sizes from memory of the standard: not checked) with thread lock, or a prevailing-torque nut (taller)"},
+           "retention": "the washers are clamped on the sleeve's ends by the screw: no clip, no groove; what is left open is that the nut stays tight"},
+    # the same seats with a turned pin: lower on the blade, but its retaining ring and groove are a separate connection
+    "H12": {"name": "H12", "kind": "headed pin with a retaining ring in a groove", "status": "provisional sizes: nothing purchased or measured",
+            "pin": {"diameter_mm": 8.0, "head_diameter_mm": 12.0, "head_height_mm": 1.6, "material": "steel", "note": "a turned part: no standard pin has this head"},
+            "ring": {"outer_diameter_mm": 12.0, "thickness_mm": 0.7, "groove_diameter_mm": 6.0, "note": "retaining washer for shafts in a 6 mm groove (DIN 6799 size 6: groove width 0.74 as a supplier lists it; outside diameter and thickness not confirmed)"},
+            "retention": "the ring's seat in its groove and its opening are a connection of their own: not modelled, not assessed"},
+}
+
+
+def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm: float = 0.0) -> dict:
+    """The metal pivot ``PIVOT_HARDWARE[name]`` on a joint in the open pose, as plain round solids in the blade frame:
+    {part: solid}. The stack is drawn with the axial play ``play_mm`` (default: the nominal one) and moved ``shift_mm``
+    along w from the position where its head (the element under the -w cheek) lies on its seat. The admissible range
+    is ``-play_mm <= shift_mm <= 0``: at ``-play_mm`` the other element lies on its seat, and a positive shift would
+    push the head into the cheek."""
+    b3d = cad._b3d()
+    hw, s = PIVOT_HARDWARE[name], joint["spec"]
+    T, loc = s.thickness_mm, joint["meta"]["location"]
+
+    def cyl(r, w0, w1, r_in=0.0):
+        body = b3d.Solid.make_cylinder(r, w1 - w0)
+        if r_in:
+            body = body - b3d.Solid.make_cylinder(r_in, w1 - w0)
+        return loc * (b3d.Pos(0.0, 0.0, w0 + shift_mm) * body)
+    if name == "S5":
+        play = hw["sleeve"]["length_over_knuckle_mm"]["nominal"] if play_mm is None else play_mm
+        tw, rw = hw["washer"]["thickness_mm"], 0.5 * hw["washer"]["outer_diameter_mm"]
+        z0, z1 = -0.5 * T, 0.5 * T + play                            # the sleeve's two ends: the washers lie on them
+        return {"sleeve": cyl(0.5 * hw["sleeve"]["outer_diameter_mm"], z0, z1), "washer_head": cyl(rw, z0 - tw, z0), "washer_nut": cyl(rw, z1, z1 + tw),
+                "screw_head": cyl(0.5 * hw["screw"]["head_diameter_mm"], z0 - tw - hw["screw"]["head_height_mm"], z0 - tw),
+                "nut": cyl(hw["nut"]["across_flats_mm"] / math.sqrt(3.0), z1 + tw, z1 + tw + hw["nut"]["height_mm"])}       # across corners
+    play = 0.15 if play_mm is None else play_mm
+    hh, tr = hw["pin"]["head_height_mm"], hw["ring"]["thickness_mm"]
+    return {"pin": cyl(0.5 * hw["pin"]["diameter_mm"], -0.5 * T, 0.5 * T + play + tr + 1.0), "head": cyl(0.5 * hw["pin"]["head_diameter_mm"], -0.5 * T - hh, -0.5 * T),
+            # drawn from the pin's surface outward: the part of the ring inside its groove would overlap the plain pin drawn here
+            "ring": cyl(0.5 * hw["ring"]["outer_diameter_mm"], 0.5 * T + play, 0.5 * T + play + tr, 0.5 * hw["pin"]["diameter_mm"])}
+
+
+def pivot_retention(name: str) -> dict:
+    """What the contact model needs of a metal pivot: the two bearing elements as a head and a ring on the pin, the
+    nominal and largest axial play, and what the model's ring stands for."""
+    hw = PIVOT_HARDWARE[name]
+    if name == "S5":
+        w, play = hw["washer"], hw["sleeve"]["length_over_knuckle_mm"]
+        return {"hardware": name, "head": {"diameter_mm": w["outer_diameter_mm"], "height_mm": w["thickness_mm"]},
+                "clip": {"outer_diameter_mm": w["outer_diameter_mm"], "thickness_mm": w["thickness_mm"]}, "axial_gap_mm": play["nominal"],
+                "axial_gap_max_mm": play["largest"], "pin_end_mm": 1.2,
+                "interface": "two washers clamped on the sleeve's ends by the screw: one body with the pin in the model, as the clamped stack is; "
+                             "the solid pin stands for sleeve and screw (bending stiffness of the sleeve alone: about 84 % of it; the screw is ignored)"}
+    return {"hardware": name, "head": {"diameter_mm": hw["pin"]["head_diameter_mm"], "height_mm": hw["pin"]["head_height_mm"]},
+            "clip": {"outer_diameter_mm": hw["ring"]["outer_diameter_mm"], "thickness_mm": hw["ring"]["thickness_mm"]}, "axial_gap_mm": 0.15,
+            "axial_gap_max_mm": 0.35, "pin_end_mm": 1.0,
+            "interface": "a retaining ring in a groove, drawn as one body with the pin: the ring's seat in its groove is not modelled"}
+
+
 REFERENCE_RPM = 6000.0                                # reference case for the predictions, not a permitted speed
 TENSION_STEPS_N = (20.0, 40.0)                        # with a printed pin (upright PLA: the pin is the weak part)
 TENSION_STEPS_METAL_PIN_N = (60.0, 80.0)              # only with a metal Ø4 pin

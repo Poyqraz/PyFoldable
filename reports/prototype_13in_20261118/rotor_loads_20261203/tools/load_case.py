@@ -32,8 +32,9 @@ PROBE_RADIUS_MM = 1.0                 # the fixed region a mesh study compares
 REFINE_HALF_MM = 1.0                  # half size of the box that gets the local element size: it covers the probe region
 
 
-def main(argv, check=True):
-    """``check=False`` for a geometry variant: its mass differs from the stored candidate's, so the stored free body is not its own."""
+def main(argv, check=True, hardware=None):
+    """``check=False`` for a geometry variant: its mass differs from the stored candidate's, so the stored free body is not its own.
+    ``hardware``: a metal pivot of ``clevis_kit.PIVOT_HARDWARE`` instead of the kit's printed-pin sizes."""
     c = cd.setup(argv)
     d, spec, res = c["d"], c["spec"], cd.load(c)
     fe = (c["pub"] if c["control"] else c["priv"]) / f"fe_{spec.name.lower()}"
@@ -88,6 +89,19 @@ def main(argv, check=True):
                "path_mm": float(np.linalg.norm(across)), "path_band_mm": 0.15, **extra,
                "what": (f"middle of the {rho:g} mm fillet" if rho > 0 else "corner") + f" where the stop tail's flank at {psi + sg * dl:.0f} deg leaves "
                        f"the tab circle (radius {R:.2f} mm); the path crosses the tail root to the other side"} for sg in (-1, 1)]
+    # the regions that govern once the tail root is rounded: the three holes with their seats, and the pin that bears on them. One
+    # refinement group: both sides of every pin contact get the local size together (the steel side 1.5 times it)
+    rh, slot = 0.5 * spec.hole_diameter_mm, 0.5 * spec.tongue_mm + spec.axial_gap_mm
+    r_el = 0.5 * (clevis_kit.pivot_retention(hardware)["head"]["diameter_mm"] if hardware else hw.head_diameter_mm)
+    ring = {"at_mm": [0.0, 0.0], "refine_shape": "cyl", "hole_radius_mm": rh}
+    contact = [{"name": "cheek_hole_neg", "body": "clevis", **ring, "radius_mm": r_el + 0.3, "z_mm": [-0.5 * T - 0.05, -slot + 0.05], "thickness_mm": spec.cheek_mm,
+                "what": f"the -z cheek around the pin hole out to {r_el + 0.3:.1f} mm: hole wall, hole edges and the seat of the head"},
+               {"name": "cheek_hole_pos", "body": "clevis", **ring, "radius_mm": r_el + 0.3, "z_mm": [slot - 0.05, 0.5 * T + 0.05], "thickness_mm": spec.cheek_mm,
+                "what": f"the +z cheek around the pin hole out to {r_el + 0.3:.1f} mm: hole wall, hole edges and the seat of the retainer"},
+               {"name": "tongue_hole", "body": "tongue", **ring, "radius_mm": rh + 1.5, "thickness_mm": spec.tongue_mm,
+                "what": f"the tongue around the pin hole out to {rh + 1.5:.1f} mm"},
+               {"name": "pin_body", "body": "pin", "at_mm": [0.0, 0.0], "refine_shape": "cyl", "radius_mm": 1.0e3, "refine_scale": 1.5,
+                "what": "the pin with its head and retainer: the steel side of the hole and seat contacts, meshed at 1.5 times the local size"}]
     doc = {"kind": "pyfoldable.prototype.rotor_case/1", "candidate": spec.name, "control": bool(c["control"]), "joint_sha256": geo["kit_sha256"],
            "specimen_sha256": geo["specimen_sha256"], "fold": int(spec.fold), "frame": rotor_fe.HINGE_FRAME,
            "origin": "pin point P on the pin axis at the tongue mid-plane (the specimen's hinge origin)",
@@ -107,8 +121,14 @@ def main(argv, check=True):
                          "clip": {"outer_diameter_mm": hw.clip_seat_mm + 2.0 * hw.clip_arm_mm, "thickness_mm": hw.clip_thickness_mm,
                                   "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"},
                          "axial_gap_mm": hw.stack_allowance_mm, "axial_gap_max_mm": hw.stack_allowance_mm + hw.groove_slack_mm, "pin_end_mm": hw.end_mm,
-                         "cheek_outer_faces_mm": [-0.5 * T, 0.5 * T], "seat_radius_mm": clevis.SEAT_RADIUS_MM},
-           "probes": probes, "refine_groups": {p["name"].replace("tail_root_", "root"): [p["name"]] for p in probes}, "refine_sizes_mm": sizes, "tail_root_fillet_mm": rho,
+                         "cheek_outer_faces_mm": [-0.5 * T, 0.5 * T], "seat_radius_mm": spec.seat_radius_mm, "seat_land": bool(spec.seat_land)}
+           if hardware is None else
+           {"configuration": f"metal pivot {hardware}: bearing element under the -z cheek, bearing element beyond the +z cheek",
+            "status": clevis_kit.PIVOT_HARDWARE[hardware]["status"], **clevis_kit.pivot_retention(hardware), "parts": clevis_kit.PIVOT_HARDWARE[hardware],
+            "cheek_outer_faces_mm": [-0.5 * T, 0.5 * T], "seat_radius_mm": spec.seat_radius_mm, "seat_land": bool(spec.seat_land)},
+           "probes": probes + contact, "refine_groups": {**{p["name"].replace("tail_root_", "root"): [p["name"]] for p in probes},
+                                                         "contact": [p["name"] for p in contact]},
+           "refine_sizes_mm": sizes, "refine_sizes_by_group": {"contact": [0.6, 0.4]}, "tail_root_fillet_mm": rho,
            "fixture": {"wrench": points[ref_point]["earlier_single_tab"]["wrench"],
                        "note": f"one force at the tab hole, lever {lever:.1f} mm: the second model's combined loading of {ref_point}"},
            "frame_private": {"P": [float(v) for v in fr["P"]], "e1": axes[0].tolist(), "e2": axes[1].tolist(), "n": axes[2].tolist()},

@@ -2,6 +2,11 @@
 inputs and results, for an engineer who has to inspect and rerun the cases.
 
     ./venv/bin/python reports/prototype_13in_20261118/rotor_loads_20261203/tools/bundle.py [--work '<solver work root, Windows path>']
+    ... bundle.py --name bundle_seat_retention --specimens a,b,c --extra outputs/private/seat_specimen_20261204 --record seat_retention_20261204 [--work ...]
+
+``--name``, ``--specimens`` (comma separated), ``--extra`` (a private folder copied whole, e.g. a specimen package) and
+``--record`` (the public record whose folder is copied for reference) make a second bundle beside the first; without
+them this writes the bundle of this record exactly as before. An existing bundle of another name is never touched.
 
 Writes ``outputs/private/bundle_rotor_loads/`` (git-ignored: it holds geometry derived from the owner's PE0 file) and
 ``outputs/private/bundle_rotor_loads.zip``. Per specimen: the two hinge STEP files, ``fe_geometry.json``,
@@ -40,11 +45,18 @@ def sha(path: Path) -> str:
 
 
 def main(argv):
-    work = argv[argv.index("--work") + 1] if "--work" in argv else None       # the solver's work root, as a Windows path
+    global OUT
+
+    def arg(flag, default=None):
+        return argv[argv.index(flag) + 1] if flag in argv else default
+    work = arg("--work")                                                      # the solver's work root, as a Windows path
+    OUT = REPO / "outputs/private" / arg("--name", OUT.name)
+    specimens = tuple(arg("--specimens").split(",")) if arg("--specimens") else SPECIMENS
+    record = HERE.parent / arg("--record", HERE.name)
     if OUT.exists():
         shutil.rmtree(OUT)
     notes = {}
-    for name in SPECIMENS:
+    for name in specimens:
         src = next((b / name for b in (PRIV, PUB) if (b / name / f"fe_{name.lower()}" / "fe_rotor.json").exists()), PRIV / name)
         fe = src / f"fe_{name.lower()}"
         if not (fe / "fe_rotor.json").exists():
@@ -64,6 +76,8 @@ def main(argv):
             if (src / f).exists():
                 shutil.copy2(src / f, dst / f)
         runs = json.loads((fe / "fe_rotor.json").read_text(encoding="utf-8"))["runs"]
+        for more in sorted(fe.glob("fe_rotor_*.json")):                # a second solver lane's run file of the same specimen
+            runs.update(json.loads(more.read_text(encoding="utf-8"))["runs"])
         label = next((k for k in ("rotor_x", "rotor_h06_x", "rotor", "rotor_h06") if (runs.get(k) or {}).get("converged")), "rotor")
         ref = runs.get(label) or {}
         deck = dst / "deck_reference"
@@ -92,12 +106,22 @@ def main(argv):
                 shutil.copy2(f, tools / f.name)
         elif t.exists():
             shutil.copy2(t, tools / t.name)
+    if record != HERE:                                             # the other record's own tools and its public files, for reference
+        for f in sorted((record / "tools").glob("*.py")):
+            shutil.copy2(f, tools / f.name)
+        shutil.copytree(record, OUT / "public_record", ignore=shutil.ignore_patterns("__pycache__"))
+    if arg("--extra"):
+        extra = REPO / arg("--extra")
+        shutil.copytree(extra, OUT / extra.name, ignore=shutil.ignore_patterns("__pycache__"))
+        notes[extra.name] = "copied whole (its own MANIFEST.json and reopen_check.json are inside)"
     head = subprocess.run(["git", "-c", "safe.directory=*", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
-    (OUT / "README_BUNDLE.md").write_text(f"""# Private engineering bundle: rotor loads, pin retention, stop root (PyFoldable)
+    (OUT / "README_BUNDLE.md").write_text(f"""# Private engineering bundle: {'rotor loads, pin retention, stop root' if record == HERE else record.name} (PyFoldable)
 
 Owner-private. It holds solids and records derived from the owner's PE0 file; do not publish or forward it without the owner's decision.
 Repository commit at bundling: `{head}` (the library code, `pyfoldable/prototype/`, is in the repository at that commit; `tools/` here
-are the report tools as they were at bundling). Public report: `reports/prototype_13in_20261118/rotor_loads_20261203/README.md`.
+are the report tools as they were at bundling). Public report: `reports/prototype_13in_20261118/{record.name}/README.md`
+(a copy of that record's public folder is under `public_record/` when this bundle belongs to a later record; a private
+folder named with `--extra`, such as a specimen package, is copied whole).
 
 Per specimen folder:
 - `fe/*_catal_hinge.step` (clevis part) and `fe/*_dil_hinge.step` (tongue part): the specimen in the hinge frame (x chord toward the trailing
@@ -146,6 +170,7 @@ physical qualification is false. `reopen_check.json`: every STEP file reopened b
     print("archive sha256", sha(zpath))
     for k, v in notes.items():
         print(" ", k, v if isinstance(v, str) else v["reference_deck"])
+    return zpath
 
 
 if __name__ == "__main__":

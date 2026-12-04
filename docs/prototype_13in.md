@@ -832,6 +832,43 @@ at one node. Physical qualification is false; nothing was printed, measured, spu
   reopened by the kernel.
 - **Prototip page:** *Yük aktarımı, pim tutma ve kuyruk kökü* lists every run with whether it is counted and why not.
 
+## Head seat, retention, evidence checks and a specimen draft of the forward candidate (2026-12-05)
+
+Record: `reports/prototype_13in_20261118/seat_retention_20261204/` (`README.md`; the earlier record's files are unchanged).
+Physical qualification is false; nothing was printed, purchased, measured, run on a motor or sent.
+
+- **Evidence checks** (`pyfoldable/prototype/rotor_fe.py`). A stored contact run counts only with the complete set of
+  checks of its model, judged again from the stored numbers (a missing check, a bare flag, a looser tolerance, an
+  inflated load scale or another load are refused with the reason), and with its *physical case*: load case, the two
+  solids read (SHA-256), pin and hole, head and retainer with the axial travel used, friction, stiffness model, load
+  point and coupling, clamp. A mesh is a second identity; a mesh verdict needs distinct levels of one physical case and
+  one solver setting. The earlier record read again loses one counted run (`rotor_c400`) and no verdict.
+- **Seat** (`clevis.ClevisSpec.seat_radius_mm`, `seat_land`; `clevis.seat_support`). The knuckle is cut from a section
+  that is not flat. The issued 5 mm spot faces support about half of a 12 mm element's ring and leave skin standing
+  inside it, so a 12 mm head did not reach its seat. The revision is a whole flat ring of 6.5 mm radius: the cheek filled
+  to the knuckle plane with a 45° skirt where the skin is low, cut flat and then along a 1 mm cove where it is high. No
+  cheek under the ring is thinner than 1.8 mm. Both issued kits keep their identity.
+- **Pivot hardware** (`clevis_kit.PIVOT_HARDWARE`, provisional, nothing purchased). S5: a Ø8 sleeve clamped between two
+  12 mm washers by an M5 screw and nut; the washers are head and retainer, the sleeve's length sets the play, no clip or
+  groove. H12: a turned headed pin with a retaining washer in a groove, on the same seats, lower on the blade, its
+  groove connection unassessed.
+- **Contact runs of the revision** (`SB-h231-p8-t20-c18-fwd55-r73-rf2-s13`, linear coupling). Base mesh: governing
+  utilisation 0.69 with the safety factor. Two three-level series at the holes and seats: tension in the layer plane,
+  the pin's bearing forces and the strain energy are converged; tension across the layers at the cheek-hole wall is
+  not (6.85, 7.06, 8.23 MPa; 0.69, 0.71, 0.82 with the safety factor), nor is the head's contact pressure. The value of
+  this revision is "0.69 on the base mesh, about 0.8 at the finest level solved, rising". The beam-spider coupling was
+  slow or stuck in the second load step in four runs that were stopped by hand; the 56 mm stub run was stopped in its
+  first load step. Backward comparator: 1.53 on its base mesh, 2.3 at its finest level, rising.
+- **Folding of the exact assembly** (`clevis_motion.account`, `tools/motion.py`). Nominal fold clear to 87.00°, contact
+  at 87.25°. With play: 81 poses, 1476 states; every pose clear at each sampled angle from 15° to 86°; passable to 87°
+  with part of the in-plane float given up; no binding; three states unresolved (kernel failure inside a float
+  bisection, kept as such). Pivot parts at least 1.8 mm from the tongue; access free open and folded.
+- **Specimen draft** (owner-private `outputs/private/seat_specimen_20261204/`: STEP, STL, saved Bambu Studio projects,
+  drawings, Turkish guide, operator note, measurement protocol; hashes in `specimen/package_manifest.json`). The
+  reference slicing prints the seat rings clean; it puts the tongue's stop face and lower tail root over support, brim
+  into the slot mouth and closes the bore's crown over air. With the unconverged governing demand that makes the package
+  **a design draft, not a ready print instruction**. No static load protocol is issued.
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be

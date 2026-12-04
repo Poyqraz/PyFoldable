@@ -71,6 +71,7 @@ FULL_ROTOR = _P13 / "full_rotor_20261202"
 REAL_PROFILE = _P13 / "real_profile_20261202"
 # the same candidates under the complete external load, with the pin retained by contact, and the stop-tail root study
 ROTOR_LOADS = _P13 / "rotor_loads_20261203"
+SEAT_RETENTION = _P13 / "seat_retention_20261204"
 _FR = "_proto_fr_study"
 FR_FAMILIES = {"A": "A · 13 inç çaptır (D = 330,2 mm)", "B": "B · 13 inç yarıçaptır (R = 330,2 mm)",
                "C": "C · 13 inç sabit iç rotordur (h = 165,1 mm), dış kanat eklenir",
@@ -1746,17 +1747,75 @@ def _rp_candidate(rec: dict, fe: dict | None):
         st.info("Bu aday için temas çözümü kaydı yok: elle tarama satırları temas çözümü değildir.")
 
 
+_STUDY_TR = {"converged": "yakınsadı", "not converged": "yakınsamadı", "not a refinement study": "inceltme çalışması değil",
+             "insufficient levels": "seviye yetersiz"}
+
+
+def _seat_retention(root: Path):
+    """The seat revision: seat alternatives measured on the solids, its own contact runs with their identities, every mesh verdict apart."""
+    base = Path(root) / SEAT_RETENTION
+    alt = _json(base / "seat_alternatives.json")
+    if isinstance(alt, dict) and alt.get("kind") == "pyfoldable.prototype.seat_alternatives/1" and alt.get("physical_qualification") is False:
+        st.subheader("Pim başı yuvası ve tutma düzeni (2026-12-04)")
+        st.caption("Mafsal, kalınlaştırılmış kanat kesitinden kesilir ve bu kesit düz değildir: basılı kitlerdeki 5 mm yarıçaplı düzlükler yalnız "
+                   "yüzeyin mafsal düzleminin üstünde kaldığı yerde vardır. Tabloda her yuva tasarımı için, yuvarlak bir taşıma elemanının "
+                   "(pul, pim başı) halkasının ne kadarının altında düzleme kadar yanak bulunduğu ve halkanın içinde düzlemin üstünde kalan "
+                   "yanak hacmi çatal katısı üzerinde ölçülmüştür. Bunlar CAD örtüşmesidir; yük altındaki temas alanı değildir.")
+        rows = []
+        for design, d in (alt.get("designs") or {}).items():
+            for el, e in (d.get("elements") or {}).items():
+                p, m = e.get("plus_w") or {}, e.get("minus_w") or {}
+                rows.append({"Yuva": design, "Eleman": el,
+                             "Desteklenen pay, +w / −w [%]": f"{_f(100 * p.get('supported_share', float('nan')), 0)} / {_f(100 * m.get('supported_share', float('nan')), 0)}",
+                             "Halka içinde düzlemin üstünde kalan [mm³]": f"{_f(p.get('proud_inside_ring_mm3'), 2)} / {_f(m.get('proud_inside_ring_mm3'), 2)}",
+                             "Halka altında en ince yanak [mm]": f"{_f(p.get('mean_cheek_thinnest_wedge_mm'), 2)} / {_f(m.get('mean_cheek_thinnest_wedge_mm'), 2)}"})
+        st.dataframe(rows, hide_index=True, **figure_style.dataframe_width_kwargs())
+    for f in sorted((base / "candidates").glob("*/motion.json")) if (base / "candidates").is_dir() else []:
+        m = _json(f)
+        if not isinstance(m, dict) or m.get("kind") != "pyfoldable.prototype.played_motion/2" or m.get("physical_qualification") is not False:
+            continue
+        try:
+            p, n = m["played"], m["nominal_fold"]
+            a, b, c = p["a_whole_pose_set_clear"], p["b_passable_with_reduced_float"], p["c_stopped_or_unresolved"]
+            st.caption(f"Katlanma, `{m['name']}` (rijit anma katıları, örneklenmiş durumlar; sürekli bir aralık için kanıt değildir). Anma katlanması, tam "
+                       f"kanatlar: {_f(n['clear_to_deg'], 2)}°'ye kadar temiz, {_f(p['nominal_contact_deg'], 2)}°'de temas. Boşluklu hareket "
+                       f"({p['poses_solved']}/{p['poses_in_the_set']} poz, {p['states_solved']} durum), üç ayrı ifade: (a) her poz tüm boşluğuyla temiz: "
+                       f"{_f(a['from_deg'], 0)}°–{_f(a['to_deg'], 0)}°; (b) düzlem içi boşluğun bir kısmından vazgeçilince geçilebilir: {_f(b['to_deg'], 0)}°'ye "
+                       f"kadar; (c) sıkışan durum: {c['binding_states']}, çözülemeyen durum: {c['unresolved_states']}. Çözülemeyen ya da engellenen bir uç "
+                       "\"temiz\" sayılmaz.")
+        except (KeyError, TypeError):
+            st.warning(f"{f.parent.name}: katlanma kaydı okunamadı.")
+    sl = _json(base / "slicer_summary.json")
+    if isinstance(sl, dict) and sl.get("physical_qualification") is False and isinstance(sl.get("summary_text"), str):
+        if "FUNCTIONAL-RISK" in sl["summary_text"]:
+            st.caption("Dilimleme referansı (komut satırı; baskı ve ölçüm yok): takım yolu incelemesi işlevsel yüzeylere değen kusurlar işaretledi "
+                       "(stop yüzü ve alt kuyruk kökü destek üstünde, yarık ağzında kenarlık, delik tavanı boşluk üstünde). Numune paketi bu yüzden bir "
+                       "tasarım taslağıdır, hazır baskı talimatı değildir. Ayrıntı kaydın README dosyasındadır.")
+        else:
+            st.caption("Dilimleme referansı (komut satırı; baskı ve ölçüm yok): takım yolu incelemesi işlevsel yüzeye değen bir kusur işaretlemedi.")
+    _contact_record(base, "Yuva revizyonunun temas çözümleri (temas modeli 3, r2)",
+                    "Bu koşular kendi fiziksel durum kimliğini taşır: yük durumu, okunan iki katının özeti, pim ve deliği, baş ve tutucu ölçüleri, "
+                    "eksenel boşluk, sürtünme, yük noktası ve bağlantısı. Ağ seviyeleri aynı fiziksel durumu paylaşır, ağ kimlikleri farklıdır. "
+                    "Kök yakınsaması, temas yakınsaması, belirleyici çekme yakınsaması ve çözücü yakınsaması ayrı iddialardır; aşağıda her "
+                    "büyüklüğün hükmü ayrı verilir. Donanım geçicidir (satın alınmış ya da ölçülmüş parça yok). Fiziksel nitelik yok.",
+                    all_studies=True)
+
+
 def _rotor_loads(root: Path):
     """Contact model 3 of the candidates' specimens: what was loaded, which runs count, what the mesh studies say."""
-    base = Path(root) / ROTOR_LOADS
+    _contact_record(Path(root) / ROTOR_LOADS, "Yük aktarımı, pim tutma ve kuyruk kökü (temas modeli 3)",
+                    "Dış kanadın merkezkaç ve aerodinamik dış yükü, pim noktası etrafında altı bileşenle uygulanır (elle dengelenmiş bir pim veya stop "
+                    "tepkisi değil); pim baş ve tutucu temasıyla tutulur; yük ve denge, çözümden önce ve sonra iki nokta etrafında denetlenir. Denetimi "
+                    "geçmeyen koşu sayılmaz. Karşılaştırma koşuları (tek düğümden tutulan pim, fikstürün tek kuvveti, başka bağlantı) etiketinde "
+                    "ve Amaç sütununda ayrıdır. Fiziksel nitelik yok: keşif malzeme değerleri, ölçüm yok, izinli devir değil.")
+
+
+def _contact_record(base: Path, heading: str, caption: str, all_studies: bool = False):
     files = sorted((base / "candidates").glob("*/fe_summary.json")) if (base / "candidates").is_dir() else []
     if not files:
         return
-    st.subheader("Yük aktarımı, pim tutma ve kuyruk kökü (temas modeli 3)")
-    st.caption("Dış kanadın merkezkaç ve aerodinamik dış yükü, pim noktası etrafında altı bileşenle uygulanır (elle dengelenmiş bir pim veya stop "
-               "tepkisi değil); pim baş ve tutucu temasıyla tutulur; yük ve denge, çözümden önce ve sonra iki nokta etrafında denetlenir. Denetimi "
-               "geçmeyen koşu sayılmaz. Karşılaştırma koşuları (tek düğümden tutulan pim, fikstürün tek kuvveti, başka bağlantı) etiketinde "
-               "ve Amaç sütununda ayrıdır. Fiziksel nitelik yok: keşif malzeme değerleri, ölçüm yok, izinli devir değil.")
+    st.subheader(heading)
+    st.caption(caption)
     for f in files:
         s, name = _json(f), f.parent.name
         if (not isinstance(s, dict) or s.get("kind") != "pyfoldable.prototype.contact_summary/3" or s.get("physical_qualification") is not False
@@ -1776,11 +1835,22 @@ def _rotor_loads(root: Path):
             stop = ((r.get("sharing") or {}).get("stop") or {}).get("force_n") if ok else None
             rows.append({"Koşu": r.get("label"), "Amaç": {"rotor_equivalent": "rotor eşdeğeri", "fixture": "fikstür"}.get(r.get("purpose"), r.get("purpose") or "—"),
                          "Sayılıyor mu": "evet" if ok else "HAYIR: " + "; ".join(r.get("reasons") or ["neden kaydedilmemiş"]),
+                         **({"Kimlik": "saklı" if str(r.get("identity") or "").startswith("stored") else "kayıtlı alanlardan" if r.get("identity") else "—"}
+                            if all_studies else {}),
                          "Belirleyici ölçüt (basılı gövdeler)": f"{clevis_kit.FE_CRITERIA.get(g.get('criterion'), g.get('criterion'))} · {g.get('zone')}" if g else "—",
                          "Gerilme / keşif sınırı [MPa]": f"{_f(g['mpa'], 1)} / {_f(g['allowable_mpa'], 0)}" if g else "—",
                          "Kullanım (güvenlik katsayılı)": _f(g["utilisation_with_safety_factor"], 2) if g else "—",
                          "Stop kuvveti [N]": _f(math.sqrt(sum(x * x for x in stop)), 2) if stop else "—"})
         st.dataframe(rows, hide_index=True, **figure_style.dataframe_width_kwargs())
+        if all_studies:                                # every judged quantity with its own verdict, not one verdict for the model
+            judged = [{"Büyüklük": k, "Değerler (kabadan inceye)": ", ".join(_f(x, 2) for x in v.get("values", []) if x is not None) or "—",
+                       "Hüküm": _STUDY_TR.get(v.get("verdict"), str(v.get("verdict"))), "Neden": v.get("why") or "—"}
+                      for k, v in (s.get("mesh_studies") or {}).items() if isinstance(v, dict) and v.get("verdict") in _STUDY_TR
+                      and v.get("verdict") != "insufficient levels"]
+            if judged:
+                st.dataframe(judged, hide_index=True, **figure_style.dataframe_width_kwargs())
+                st.caption("Sınırın altındaki bir değer yakınsama değildir; bir büyüklüğün yakınsaması başka bir büyüklük için kanıt değildir.")
+            continue
         for k, v in (s.get("mesh_studies") or {}).items():
             # only the quantities the record judges: peaks of a fixed region and the governing ratio
             if isinstance(v, dict) and v.get("verdict") in ("converged", "not converged") and k.endswith(("_max", "governing_ratio")):
@@ -1913,4 +1983,5 @@ def render_prototype(root: Path):
     _full_rotor(root)
     _real_profile(root)
     _rotor_loads(root)
+    _seat_retention(root)
     _printed_pin(root)

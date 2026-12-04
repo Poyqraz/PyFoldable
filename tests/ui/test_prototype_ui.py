@@ -986,6 +986,7 @@ def test_rotor_load_summaries_show_counted_and_refused_runs_and_never_a_foreign_
     folder = tmp_path / "rotor_loads" / "candidates" / "SB-test"
     folder.mkdir(parents=True)
     monkeypatch.setattr(prototype_ui, "ROTOR_LOADS", tmp_path / "rotor_loads")
+    monkeypatch.setattr(prototype_ui, "SEAT_RETENTION", tmp_path / "none")       # the later record has tables of the same shape: not this test's
     heading = "Yük aktarımı, pim tutma ve kuyruk kökü"
     def shown(at):
         return any(heading in h.value for h in at.subheader)
@@ -1005,3 +1006,50 @@ def test_rotor_load_summaries_show_counted_and_refused_runs_and_never_a_foreign_
         (folder / "fe_summary.json").write_text(json.dumps(bad), encoding="utf-8")
         t = text(go(app(), PAGE))
         assert "gösterilmedi" in t and not _rp_tables(go(app(), PAGE), "Sayılıyor mu")
+
+
+def test_the_seat_revision_shows_seat_alternatives_run_identities_and_every_mesh_verdict_on_its_own(fake, tmp_path, monkeypatch):
+    base = tmp_path / "seat"
+    folder = base / "candidates" / "SB-test"
+    folder.mkdir(parents=True)
+    monkeypatch.setattr(prototype_ui, "SEAT_RETENTION", base)
+    monkeypatch.setattr(prototype_ui, "ROTOR_LOADS", tmp_path / "none")
+    assert "Pim başı yuvası" not in " ".join(h.value for h in go(app(), PAGE).subheader)      # no record, no block
+    side = lambda share, proud, thin: {"supported_share": share, "proud_inside_ring_mm3": proud, "mean_cheek_thinnest_wedge_mm": thin}   # noqa: E731
+    alt = {"kind": "pyfoldable.prototype.seat_alternatives/1", "physical_qualification": False, "designs": {
+        "as issued": {"elements": {"12 mm": {"plus_w": side(0.527, 6.662, 1.109), "minus_w": side(0.561, 6.568, 1.465)}}},
+        "seat revision": {"elements": {"12 mm": {"plus_w": side(1.0, 0.0, 1.8), "minus_w": side(1.0, 0.0, 1.8)}}}}}
+    (base / "seat_alternatives.json").write_text(json.dumps(alt), encoding="utf-8")
+    s = _rl_summary()
+    s["runs"][0]["identity"] = "stored physical-case identity"
+    s["mesh_studies"]["contact: retain_head.pressure_max_mpa (nodal)"] = {"values": [12.0, 19.0, 31.0], "verdict": "not converged", "why": "the last step is +63.2 %"}
+    s["mesh_studies"]["contact: one mesh three times"] = {"values": [1.0, 1.0, 1.0], "verdict": "not a refinement study", "why": "the levels are not distinct refinements"}
+    s["mesh_studies"]["contact: two levels"] = {"values": [1.0, 1.1], "verdict": "insufficient levels", "why": "fewer than three"}
+    (folder / "fe_summary.json").write_text(json.dumps(s), encoding="utf-8")
+    at = go(app(), PAGE)
+    assert any("Pim başı yuvası" in h.value for h in at.subheader) and any("Yuva revizyonunun temas çözümleri" in h.value for h in at.subheader)
+    seats = _rp_tables(at, "Yuva")[0]
+    assert [r["Desteklenen pay, +w / −w [%]"] for r in seats] == ["53 / 56", "100 / 100"]
+    assert seats[0]["Halka içinde düzlemin üstünde kalan [mm³]"] == "6,66 / 6,57" and seats[1]["Halka altında en ince yanak [mm]"] == "1,80 / 1,80"
+    runs = _rp_tables(at, "Kimlik")[0]
+    assert [r["Kimlik"] for r in runs] == ["saklı", "—"] and runs[1]["Sayılıyor mu"].startswith("HAYIR") and runs[1]["Kullanım (güvenlik katsayılı)"] == "—"
+    verdicts = {r["Büyüklük"]: r["Hüküm"] for r in _rp_tables(at, "Hüküm")[0]}
+    assert verdicts == {"rootlow: tail_root_low.s_in_plane_max": "yakınsamadı", "rootlow: stop.force_n": "yakınsadı",
+                        "contact: retain_head.pressure_max_mpa (nodal)": "yakınsamadı", "contact: one mesh three times": "inceltme çalışması değil"}
+    assert "ayrı iddialardır" in text(at) and "Donanım geçicidir" in text(at)
+    # the sampled travel as three separate statements, and an unresolved end never called clear
+    motion = {"kind": "pyfoldable.prototype.played_motion/2", "physical_qualification": False, "name": "SB-test",
+              "nominal_fold": {"clear_to_deg": 87.0, "first_contact_deg": 88.0},
+              "played": {"poses_solved": 81, "poses_in_the_set": 81, "states_solved": 1476, "nominal_contact_deg": 87.25,
+                         "a_whole_pose_set_clear": {"from_deg": 15.0, "to_deg": 86.0},
+                         "b_passable_with_reduced_float": {"to_deg": 87.0}, "c_stopped_or_unresolved": {"binding_states": 0, "unresolved_states": 3}}}
+    (folder / "motion.json").write_text(json.dumps(motion), encoding="utf-8")
+    (base / "slicer_summary.json").write_text(json.dumps({"physical_qualification": False, "summary_text": "a **FUNCTIONAL-RISK** b **FUNCTIONAL-RISK**"}), encoding="utf-8")
+    t = text(go(app(), PAGE))
+    assert "87,00°'ye kadar temiz" in t and "15°–86°" in t and "çözülemeyen durum: 3" in t and "\"temiz\" sayılmaz" in t
+    assert "87,25°'de temas" in t and "kusurlar işaretledi" in t and "tasarım taslağıdır" in t
+    (folder / "motion.json").write_text(json.dumps({**motion, "physical_qualification": True}), encoding="utf-8")
+    assert "87,00°'ye kadar temiz" not in text(go(app(), PAGE))                     # a record that claims qualification is not shown
+    # a file that claims qualification is not shown
+    (base / "seat_alternatives.json").write_text(json.dumps({**alt, "physical_qualification": True}), encoding="utf-8")
+    assert not any("Pim başı yuvası" in h.value for h in go(app(), PAGE).subheader)

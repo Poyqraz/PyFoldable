@@ -1,4 +1,6 @@
-"""A variant of a source-derived candidate's specimen: a tail-root fillet, or a longer blade stub. Its own specimen, loads, load case.
+"""A variant of a source-derived candidate's specimen: a tail-root fillet, whole seats, a longer blade stub. Its own specimen, loads, load case.
+
+    .../variant.py B 0.70 p8-t20-c18 fwd55-r73 --fillet=2 --seat=6.5 --hw=S5      (seat ring of 6.5 mm radius, metal pivot S5: suffix -rf2-s13)
 
     ./venv/bin/python reports/prototype_13in_20261118/rotor_loads_20261203/tools/variant.py B 0.70 p8-t20-c18 fwd55-r73 --fillet=2
     ./venv/bin/python .../variant.py B 0.70 p8-t20-c18 fwd55-r73 --stub=12,28        (same joint, outboard stub of 28 mm: name suffix -ls28)
@@ -32,6 +34,8 @@ def main(argv):
     spec = c["spec"]
     if "fillet" in opt:
         spec = replace(spec, name=f"{spec.name}-rf{float(opt['fillet']):g}", tail_root_fillet_mm=float(opt["fillet"]))
+    if "seat" in opt:                                      # a whole flat ring of this radius under the head and the retainer: a new joint identity
+        spec = replace(spec, name=f"{spec.name}-s{2.0 * float(opt['seat']):g}", seat_radius_mm=float(opt["seat"]), seat_land=True)
     if "stub" in opt:                                      # the same joint on a longer stub: the coupling moves further from the knuckle
         stub = tuple(float(v) for v in opt["stub"].split(","))
         spec = replace(spec, name=f"{spec.name}-ls{stub[1]:g}")
@@ -43,8 +47,9 @@ def main(argv):
     (priv / "candidate_full.json").write_text(json.dumps(record), encoding="utf-8")
     variant = {**c, "spec": spec, "priv": priv, "pub": priv / "public_draft"}
     cd.setup = lambda _argv: variant                                                   # the two tools below then work on the variant
-    specimen.main(argv)
-    load_case.main(argv, check=False)
+    if opt.get("only") != "case":                         # --only=case: the specimen exists, its load case is written again
+        specimen.main(argv)
+    load_case.main(argv, check=False, hardware=opt.get("hw"))
 
 
 if __name__ == "__main__":

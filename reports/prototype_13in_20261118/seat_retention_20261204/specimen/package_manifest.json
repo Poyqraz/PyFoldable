@@ -1,0 +1,251 @@
+{
+ "kind": "pyfoldable.prototype.seat_specimen_manifest/1",
+ "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13",
+ "joint_sha256": "caa56bd87fed0e23545169a164783c7657abe0f4ca24ad2d401087da287f2da7",
+ "specimen_sha256": "6006afcf0fb56894f45e91bcc775182913199a0d5e297cc08f14465f9012dd3b",
+ "physical_qualification": false,
+ "status": "design draft: not sliced by the operator, not printed, not measured",
+ "files": {
+  "docs/BASLANGIC.md": {
+   "sha256": "ad28bf1282032152a4ca55fcb401e17a02d28be82dc5cc36dbb6ec0167831c7a",
+   "bytes": 4771
+  },
+  "docs/OLCUM_PROTOKOLU.md": {
+   "sha256": "4a2f2fa14af1a4ff6fc76ebf974b7f183939cb4b2ad71fc7c057fc9e66486625",
+   "bytes": 8975
+  },
+  "docs/OPERATOR_NOTU.md": {
+   "sha256": "80f4abf65a3935fe5f514a0a77cb459a2b5f25255f3942c98a506f6c90bba13f",
+   "bytes": 5986
+  },
+  "drawings/drawing_1_plan.png": {
+   "sha256": "93b6809e3b5fbb7b3ac3fead7ae0f53e7c2192a2101140ffaa34922872680a7e",
+   "bytes": 197870
+  },
+  "drawings/drawing_2_section_chord.png": {
+   "sha256": "07f9d2addeb2b6176cde5ae6d24cc52065014aa73f30873ec397d62311e5d13d",
+   "bytes": 104246
+  },
+  "drawings/drawing_3_section_span.png": {
+   "sha256": "a1308f4c330dc711d2326e4e48fc52e82d1fb4301f6215a1dc98087f60082764",
+   "bytes": 94338
+  },
+  "drawings/drawing_4_stack_schematic.png": {
+   "sha256": "1e7b7509c7b0952d68de71632b8f02219b3aac44bdc023a992f3bb6f1935b5d4",
+   "bytes": 100829
+  },
+  "package.json": {
+   "sha256": "0ecf664e0c2eb53becd0f818004e30d99150cd186d24dfaee710cb7de4db2c7b",
+   "bytes": 5674
+  },
+  "reopen_check.json": {
+   "sha256": "7c178240943756d1b9e150677fdd28263013d228d6d9c4f55afd88ddcf707819",
+   "bytes": 1732
+  },
+  "slicer/PROCESS_REFERENCE_SBs13.md": {
+   "sha256": "4eacf8765cdafbbabb281c6383865a7309c25b1ae6ca7fe131d36d9409678840",
+   "bytes": 25117
+  },
+  "slicer/SBs13_plateA_blade_parts.3mf": {
+   "sha256": "b9470411de30ee12466fdb3d6da8472d022ba5c85b8c825058a675326e2e622c",
+   "bytes": 2467208
+  },
+  "slicer/SBs13_plateB_gauges.3mf": {
+   "sha256": "caab693b841a1007ea4c90af06daa803d6a015f7bfca3635a7849af4f60a34f8",
+   "bytes": 241459
+  },
+  "slicer/fig_A1_clevis_side_views.jpg": {
+   "sha256": "94f464e7d21612ec8d338baab6fcd43098af7462503d0963d0d6228ea4d99401",
+   "bytes": 188669
+  },
+  "slicer/fig_A2_holes_root_stop_faces.jpg": {
+   "sha256": "3d83a7be4bb3dee247f7c4314c67b5afc42002f4302a69fe9b14856648101370",
+   "bytes": 266073
+  },
+  "slicer/fig_A3_clevis_layers_rings_slot_first_layer.jpg": {
+   "sha256": "6c4da8e65cc65bf67b0a5be2014ef3d013d26740db02f59f4bb8d86b50232ee1",
+   "bytes": 301018
+  },
+  "slicer/fig_A4_tongue_side_view_and_stop_layer.jpg": {
+   "sha256": "6303e592db60eaba56e9dff66397b966991b7d8691de3dfea340a364d89ea0c7",
+   "bytes": 213423
+  },
+  "slicer/fig_B1_gauge_pins_and_clip.jpg": {
+   "sha256": "3a24479d204643f8637b005a658119831ba7b3f8805b23c82b84410f08b44211",
+   "bytes": 220610
+  },
+  "slicer/manifest.json": {
+   "sha256": "c9a56fc28a6866f8ed3388dd2d8ab436be2c6796956266a3bc11807766b49de9",
+   "bytes": 8891
+  },
+  "slicer/reopen_check.json": {
+   "sha256": "c98f19bd4bb793756b47a408ffe2135d091bac68a900adc0ab00832095b8968e",
+   "bytes": 47364
+  },
+  "slicer/settings/SBs13_catal.placement.json": {
+   "sha256": "16a28b218d088740ecb2fe56ba46d67d24e319e3a642c8dfabee01c721e01c74",
+   "bytes": 90
+  },
+  "slicer/settings/SBs13_dil.placement.json": {
+   "sha256": "7d679787fbce31bddf6cfba49534dc99df4494d2a404676f33df33fc1b07bd1a",
+   "bytes": 91
+  },
+  "slicer/settings/gauge_clip_1.placement.json": {
+   "sha256": "27fff5691f14cff1d458319674aeb69535e1c780bcac2f31626fe6e40a51ec15",
+   "bytes": 92
+  },
+  "slicer/settings/gauge_clip_2.placement.json": {
+   "sha256": "84c9238879fd706b202dea1f09e5a4b093eb00df9dadbcaceb9106c00f7158dd",
+   "bytes": 92
+  },
+  "slicer/settings/gauge_pin_770.placement.json": {
+   "sha256": "23a7f6aed34d061ef261a70ce38f202e0da361d597c51431b4180ced59ec8be6",
+   "bytes": 91
+  },
+  "slicer/settings/gauge_pin_780.placement.json": {
+   "sha256": "c147872328be22cbdf1906d0e2fc54b47d3d4cf783d01b693da986ce48444093",
+   "bytes": 95
+  },
+  "slicer/settings/gauge_pin_790.placement.json": {
+   "sha256": "39305f2c4bde7398a479274ffb7b633bbc3a42ffec2abd5deae8f0ad05a4d6f0",
+   "bytes": 95
+  },
+  "slicer/settings/plateA_cmdline.txt": {
+   "sha256": "b923f779b1e10016c66817a391c576c627805d4fda1730531728e4a007b27947",
+   "bytes": 466
+  },
+  "slicer/settings/plateA_filament.json": {
+   "sha256": "ce2d16e1c8d5e63c53c07ee8c985640415ea4ba86f2f3b0b4c8afa6b6ae00a5c",
+   "bytes": 7633
+  },
+  "slicer/settings/plateA_input_stl_sha256.txt": {
+   "sha256": "2b642f3302b2a50d0a5ad67db438a5733b53278f621e670bf6bd720416ae14b0",
+   "bytes": 246
+  },
+  "slicer/settings/plateA_machine.json": {
+   "sha256": "8694b0e2698d8058aab1b6364952f3cb07ba45e6bf3e9dea8da1e48888a94eb7",
+   "bytes": 19986
+  },
+  "slicer/settings/plateA_overrides.json": {
+   "sha256": "21421c84565ebb0abcbd211ed386d8a4e9fcf849b963493fd7ab882b781bbc96",
+   "bytes": 507
+  },
+  "slicer/settings/plateA_process.json": {
+   "sha256": "577032519812e8390d40b2b571e332c99f3c25dd53502a2bd9cb18732d459a6d",
+   "bytes": 8289
+  },
+  "slicer/settings/plateA_process_profile_default.json": {
+   "sha256": "22803411b92235d67ed478f2bfaf3afdd1858752f059142d3f85ee95f189a58c",
+   "bytes": 8228
+  },
+  "slicer/settings/plateA_project_settings_as_saved.json": {
+   "sha256": "cf5cb00591cfbfc6adc13ae9bcb812506229ba6c156e6f06ccc349701deb10dc",
+   "bytes": 47459
+  },
+  "slicer/settings/plateA_slicer_result.json": {
+   "sha256": "599668b868de1023b509dd992e90a5a4a723c65d090bb2653ca2f1679056168a",
+   "bytes": 3054
+  },
+  "slicer/settings/plateB_cmdline.txt": {
+   "sha256": "d99d399351a2424522bb272035e55360c52350d7c62d6c911a8e054debd5388e",
+   "bytes": 642
+  },
+  "slicer/settings/plateB_filament.json": {
+   "sha256": "ce2d16e1c8d5e63c53c07ee8c985640415ea4ba86f2f3b0b4c8afa6b6ae00a5c",
+   "bytes": 7633
+  },
+  "slicer/settings/plateB_input_stl_sha256.txt": {
+   "sha256": "f5c43573783a3d1271b005076fc2959724c09b138f6f44e77f623ac45fc2c756",
+   "bytes": 377
+  },
+  "slicer/settings/plateB_machine.json": {
+   "sha256": "8694b0e2698d8058aab1b6364952f3cb07ba45e6bf3e9dea8da1e48888a94eb7",
+   "bytes": 19986
+  },
+  "slicer/settings/plateB_overrides.json": {
+   "sha256": "73cdb53ea30a096266edf418bf8ad9c20b1f1062fdeb29c782798a50e9c19cf0",
+   "bytes": 255
+  },
+  "slicer/settings/plateB_process.json": {
+   "sha256": "0a25e20df3874d579c7742313505d10aab71a61a04d3920578835026514a12c7",
+   "bytes": 8286
+  },
+  "slicer/settings/plateB_process_profile_default.json": {
+   "sha256": "22803411b92235d67ed478f2bfaf3afdd1858752f059142d3f85ee95f189a58c",
+   "bytes": 8228
+  },
+  "slicer/settings/plateB_project_settings_as_saved.json": {
+   "sha256": "8658342561658c1a6b9fbd5be56e3cd02bf54a75e38f1f28f2f28841cdbb9246",
+   "bytes": 47456
+  },
+  "slicer/settings/plateB_slicer_result.json": {
+   "sha256": "1604a00d8ec4c9c701f2a31a2b886be2549442e819557efea639fd0ec57b9902",
+   "bytes": 2847
+  },
+  "slicer/toolpath_inspection.json": {
+   "sha256": "7de09a871b485674d206b70c07e3cfcfe575eeade1c529b3cdefd6b0c996b9a4",
+   "bytes": 342307
+  },
+  "step/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_assembly_open_with_pivot_S5.step": {
+   "sha256": "273450050b087e8244ba8ab0827bdfe1dc94d9ac722767a4dc1a92c0fc75b464",
+   "bytes": 8064202
+  },
+  "step/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_catal_assembly_frame.step": {
+   "sha256": "240f4e67be5902391ed17d92f9a22f4a0c5a4f5055672ca1b3596ddf1d2ec8d5",
+   "bytes": 5013083
+  },
+  "step/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_dil_assembly_frame.step": {
+   "sha256": "f9aca1fe30937880c5dbd697f760fb62848a2f37a0dbd0a476ad7d0c489af685",
+   "bytes": 3076216
+  },
+  "step/gauge_clip.step": {
+   "sha256": "a7af0a617de1798261195a4e228bc03d4819a0c33ad1483f44c2278da8f515d4",
+   "bytes": 32848
+  },
+  "step/gauge_pin_770.step": {
+   "sha256": "12673bec45cdd68edbf28ceb387bd10dbef02fb28fa46cc7740a7fc780174bd2",
+   "bytes": 19832
+  },
+  "step/gauge_pin_780.step": {
+   "sha256": "ceb79716cdf96a9bc27a871a6db8470bf90bcf57aa02e7c81083af99237d90c0",
+   "bytes": 34863
+  },
+  "step/gauge_pin_790.step": {
+   "sha256": "4e8aa37e5fe114394691256bcdb48bc04234f1a73c3c4d2250f8ded381b84b37",
+   "bytes": 47367
+  },
+  "step/pivot_S5_nominal_play.step": {
+   "sha256": "667cbfbff03cd71f415478f78a4092cd5551b213dab9e223061da15cadc5a449",
+   "bytes": 30109
+  },
+  "stl/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_catal_print_pose.stl": {
+   "sha256": "5f33fdfaca8fa7d56123c806494678eb59608735c749d974060fd196455ff586",
+   "bytes": 345184
+  },
+  "stl/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_dil_print_pose.stl": {
+   "sha256": "cd4fed027535204cef049d81a1ceb5ac768579b816d89b1e3cc88bd8278e70e7",
+   "bytes": 396684
+  },
+  "stl/gauge_clip_print_pose.stl": {
+   "sha256": "23a22cac3c51af3ac2b9116e6f9f63e91c340aba54d1d32b2dbdb8925c32d9a7",
+   "bytes": 32284
+  },
+  "stl/gauge_pin_770_print_pose.stl": {
+   "sha256": "09d6ccb656f2d396223b7b153f1a1d1bf84759e5e7245079aa81b8ab29e1554b",
+   "bytes": 119584
+  },
+  "stl/gauge_pin_780_print_pose.stl": {
+   "sha256": "4ed0695d9cf0c379d540013ee9c80b41f5bcd06ef67378ed2d9262fb2658e95b",
+   "bytes": 119784
+  },
+  "stl/gauge_pin_790_print_pose.stl": {
+   "sha256": "51dd3058262168ee3d0dbb991e46b424fc3efdd7fd91b40e4709ef00c41832fe",
+   "bytes": 119984
+  }
+ },
+ "reopened": {
+  "step_files": 8,
+  "projects": 2,
+  "not_reopened": []
+ }
+}

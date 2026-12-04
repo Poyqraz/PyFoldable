@@ -67,6 +67,11 @@ class ClevisSpec:
     zone_out_mm: float = 10.0             # blend length outboard of the wall radius
     rim_cheek_mm: float = 0.8             # cheek thickness on the pin's chord line at the outboard rim
     cheek_min_mm: float = 0.4             # cheeks are cut off where they would be thinner (one extrusion width)
+    # blended only: the flat seats of the pin's head and retainer on the two knuckle faces. As issued: spot faces of 5 mm
+    # radius, which only exist where the skin stands proud of the knuckle plane. ``seat_land`` also fills the cheek up to
+    # that plane where the skin lies below it (the thin side of the section), so the seat is a whole ring.
+    seat_radius_mm: float = 5.0
+    seat_land: bool = False
 
     @property
     def thickness_mm(self):               # the knuckle: tongue + two gaps + two cheeks
@@ -83,6 +88,7 @@ class ClevisSpec:
 
 BLEND_FIELDS = ("skin", "zone_in_mm", "zone_out_mm", "rim_cheek_mm", "cheek_min_mm")
 SEAT_RADIUS_MM = 5.0                       # spot faces for the pin head (Ø8) and the clip on a blended knuckle
+SEAT_COVE_MM = 1.0                         # with a seat land: radius of the concave transition from the seat ring up to the skin
 
 
 def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
@@ -92,6 +98,9 @@ def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
         joint = {k: v for k, v in joint.items() if k not in BLEND_FIELDS}
     if not joint.get("tail_root_fillet_mm"):                 # field added after the issued kits: left out when unused
         joint.pop("tail_root_fillet_mm", None)
+    if joint.get("seat_radius_mm") == SEAT_RADIUS_MM and not joint.get("seat_land"):     # likewise: the issued seats
+        joint.pop("seat_radius_mm", None)
+        joint.pop("seat_land", None)
     planform = asdict(d.planform)
     if not planform["sections"]:                             # field added after the issued kits: left out when unused
         del planform["sections"]
@@ -110,6 +119,8 @@ def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
         errs.append("tail_root_fillet_mm: 0 ile sekme yarıçapının 0,3 katı arasında olmalı.")
     if spec.skin not in ("plates", "blended"):
         errs.append("skin: 'plates' veya 'blended' olmalı.")
+    if not (math.isfinite(spec.seat_radius_mm) and 0.5 * spec.hole_diameter_mm + 0.5 <= spec.seat_radius_mm <= spec.tab_radius_mm):
+        errs.append("seat_radius_mm: pim deliğinin en az 0,5 mm dışında ve sekme yarıçapının içinde olmalı.")
     for k in ("zone_in_mm", "zone_out_mm", "rim_cheek_mm", "cheek_min_mm"):
         if not (math.isfinite(getattr(spec, k)) and getattr(spec, k) > 0):
             errs.append(f"{k} pozitif olmalı.")
@@ -587,6 +598,17 @@ def _tail_root_fill(b3d, tab_radius_mm, flank_deg, side, radius_mm, w0, w1):
     return b3d.Pos(0.0, 0.0, w0) * b3d.extrude(b3d.Polygon(*[tuple(float(v) for v in q) for q in pts], align=None), w1 - w0)
 
 
+def _seat_cut(b3d, seat_radius_mm: float, plane_mm: float, sign: float, reach_mm: float = 30.0):
+    """What is removed above a knuckle plane (w = sign x plane) for a seat with a land: everything over the flat ring,
+    and beyond it everything over a quarter-circle cove of ``SEAT_COVE_MM`` that leaves the seat plane tangentially.
+    A solid of revolution about the pin axis (the cove as 16 straight segments)."""
+    rho = SEAT_COVE_MM
+    arc = [(seat_radius_mm + rho * math.sin(a), plane_mm + rho * (1.0 - math.cos(a))) for a in np.linspace(0.0, 0.5 * math.pi, 17)]
+    profile = [(0.0, plane_mm)] + arc + [(seat_radius_mm + rho, plane_mm + reach_mm), (0.0, plane_mm + reach_mm)]
+    face = b3d.Plane.XZ * b3d.Polygon(*[(r, sign * z) for r, z in profile], align=None)
+    return b3d.revolve(face, b3d.Axis.Z, 360.0)
+
+
 def _root_chord(d):
     r_first, c_first, hub_r = d.planform.stations[0][0], d.planform.stations[0][1], d.hub_radius_mm
 
@@ -697,7 +719,19 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
         inner = _bool("-", inner, g(_bool("-", lap_all, prism)))
         # flat seats for the pin head and the clip at the knuckle faces: the section is curved there, and it is at
         # least as thick as the knuckle on the pin's chord line, so these cuts take a few tenths at most
-        inner = _bool("-", inner, g(disc(SEAT_RADIUS_MM, 0.5 * T, BIG)), g(disc(SEAT_RADIUS_MM, -BIG, -0.5 * T)))
+        sr, ch = s.seat_radius_mm, s.cheek_mm
+        if s.seat_land:
+            # Where the skin lies below a knuckle plane the cheek is filled up to it inside the seat radius, with a 45 degree
+            # skirt down to the skin, and only inside the cheek's own outline. Nothing is cut below the knuckle planes, so
+            # no cheek gets thinner than its section.
+            cone = b3d.Solid.make_cone
+            land = _bool("+", b3d.Pos(0.0, 0.0, 0.5 * T - ch) * cone(sr + ch, sr, ch), b3d.Pos(0.0, 0.0, -0.5 * T) * cone(sr, sr + ch, ch))
+            inner = _bool("+", inner, g(_bool("&", land, prism)))
+            # and where the skin stands above a plane it is cut away flat inside the seat radius and then along a cove of
+            # SEAT_COVE_MM radius, tangent to the seat: the pocket has no wall and no sharp inside corner at its foot
+            inner = _bool("-", inner, g(_seat_cut(b3d, sr, 0.5 * T, 1.0)), g(_seat_cut(b3d, sr, 0.5 * T, -1.0)))
+        else:                                               # as issued: plain spot faces
+            inner = _bool("-", inner, g(disc(sr, 0.5 * T, BIG)), g(disc(sr, -BIG, -0.5 * T)))
     else:
         band = None
         inner = _bool("+", _bool("-", inboard, g(lap_all)), g(_bool("+", root, cheeks)))
@@ -747,8 +781,45 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
             "tongue_neck_mm2": float(neck),
             "cheek_net_mm2": float(cheek_net), "cheek_root_wt_mm": root_wt, "skin": s.skin, "zone_points": zone,
             "cheek_band_uv_mm": band, "tab_cut_to": tab_skin,
+            "seat": {"radius_mm": s.seat_radius_mm, "land": bool(s.seat_land), **({"cove_mm": SEAT_COVE_MM} if s.seat_land else {})} if blended else None,
             "stub_mm": stub_mm, "axis": b3d.Axis(tuple(P), tuple(n)), "location": loc}
     return {"design": d, "spec": s, "inner": inner, "outer": outer, "hub": hub, "pin": pin, "meta": meta}
+
+
+def seat_support(joint: dict, element_radius_mm: float, offset_uv_mm: tuple = (0.0, 0.0), slab_mm: float = 0.05, reach_mm: float = 3.0) -> dict:
+    """What a round bearing element on the pin (a head, a washer, a retaining ring) finds on each knuckle face, measured
+    on the clevis solid: the area of its ring between the hole and its own radius, how much of that ring has cheek
+    material up to the knuckle plane (it is supported there), the cheek material that stands above the plane inside
+    the ring (the element would land on that instead of on its seat), and the thinnest cheek under the ring.
+
+    ``offset_uv_mm`` moves the element in the hinge plane, as a pin does in its hole clearance. Areas are volumes of
+    thin slabs divided by their height: nominal CAD overlap, not a contact area under load."""
+    b3d = cad._b3d()
+    s, loc = joint["spec"], joint["meta"]["location"]
+    T, rh, slot = s.thickness_mm, 0.5 * s.hole_diameter_mm, 0.5 * s.tongue_mm + s.axial_gap_mm
+    du, dv = offset_uv_mm
+
+    def ring(w0, w1):
+        el = b3d.Pos(du, dv, w0) * b3d.Solid.make_cylinder(element_radius_mm, w1 - w0)
+        return _w(_bool("-", el, b3d.Pos(0.0, 0.0, w0 - 1.0) * b3d.Solid.make_cylinder(rh, w1 - w0 + 2.0))).Moved(loc.wrapped)
+
+    def held(w0, w1):
+        return volume(_bool("&", joint["inner"], ring(w0, w1)))
+    out = {"element_radius_mm": element_radius_mm, "offset_uv_mm": [du, dv]}
+    for name, sg in (("plus_w", 1.0), ("minus_w", -1.0)):
+        below, above = sorted((sg * (0.5 * T - slab_mm), sg * 0.5 * T)), sorted((sg * 0.5 * T, sg * (0.5 * T + reach_mm)))
+        cheek = sorted((sg * slot, sg * 0.5 * T))
+        area = volume(ring(*below)) / slab_mm
+        # thinnest cheek under the ring: the least material in thin wedges of the ring, over the wedge's own area
+        thin = math.inf
+        for k in range(24):
+            wedge = _bool("&", ring(*cheek), _w(_local(b3d)[2](rh, element_radius_mm + abs(du) + abs(dv) + 0.1, 15.0 * k, 15.0 * (k + 1), -BIG, BIG)).Moved(loc.wrapped))
+            a_w = volume(wedge) / (cheek[1] - cheek[0])
+            if a_w > 0.05:
+                thin = min(thin, volume(_bool("&", joint["inner"], wedge)) / a_w)
+        out[name] = {"ring_mm2": area, "supported_mm2": held(*below) / slab_mm, "supported_share": held(*below) / slab_mm / area,
+                     "proud_inside_ring_mm3": held(*above), "mean_cheek_thinnest_wedge_mm": thin}
+    return out
 
 
 def outer_at(joint: dict, fold_deg: float, shape=None):

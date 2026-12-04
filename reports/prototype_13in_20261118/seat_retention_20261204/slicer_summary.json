@@ -1,0 +1,693 @@
+{
+ "kind": "pyfoldable.prototype.seat_specimen_slicer_summary/1",
+ "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13",
+ "status": "reference slicing only: nothing printed, nothing measured; not the operator's print; renderings and projects are kept in the owner-private package",
+ "physical_qualification": false,
+ "slicer": {
+  "name": "Bambu Studio",
+  "version": "02.09.02.62",
+  "route": "command line of the Windows portable build; GUI not run",
+  "portable_zip_sha256": "e99a704660a25beadfe4fb6a0ca18f9e4ecabcf044e9a8da002ed9365921d343",
+  "local_copy_rehashed_and_equal": true
+ },
+ "profiles": {
+  "machine": "Bambu Lab P1S 0.4 nozzle",
+  "filament": "Generic PLA",
+  "process_parent": "0.20mm Standard @BBL X1C",
+  "process_plate_A": "SBs13 process reference plate A",
+  "process_plate_B": "SBs13 process reference plate B"
+ },
+ "overrides_against_profile_default": {
+  "plate_A": {
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "wall_generator": "arachne",
+   "enable_support": "1",
+   "support_on_build_plate_only": "1"
+  },
+  "plate_B": {
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "zig-zag",
+   "brim_type": "no_brim"
+  },
+  "same_as_ct4_reference_01B_and_01A": true,
+  "setting_changed_for_this_geometry": "none"
+ },
+ "settings_table": {
+  "wall_loops": {
+   "profile_default": "2",
+   "plate_A": "3",
+   "plate_B": "3"
+  },
+  "sparse_infill_density": {
+   "profile_default": "15%",
+   "plate_A": "100%",
+   "plate_B": "100%"
+  },
+  "sparse_infill_pattern": {
+   "profile_default": "grid",
+   "plate_A": "zig-zag",
+   "plate_B": "zig-zag"
+  },
+  "brim_type": {
+   "profile_default": "(not set in the profile chain: slicer default, 'auto' in the CT4 record)",
+   "plate_A": "outer_only",
+   "plate_B": "no_brim"
+  },
+  "brim_width": {
+   "profile_default": "5",
+   "plate_A": "3",
+   "plate_B": "5"
+  },
+  "wall_generator": {
+   "profile_default": "classic",
+   "plate_A": "arachne",
+   "plate_B": "classic"
+  },
+  "enable_support": {
+   "profile_default": "0",
+   "plate_A": "1",
+   "plate_B": "0"
+  },
+  "support_type": {
+   "profile_default": "tree(auto)",
+   "plate_A": "tree(auto)",
+   "plate_B": "tree(auto)"
+  },
+  "support_on_build_plate_only": {
+   "profile_default": "0",
+   "plate_A": "1",
+   "plate_B": "0"
+  }
+ },
+ "unchanged_settings_that_shape_the_result": {
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2",
+  "support_top_z_distance": "0.2",
+  "support_interface_top_layers": "2",
+  "support_threshold_angle": "30",
+  "support_object_xy_distance": "0.35",
+  "xy_hole_compensation": "0",
+  "xy_contour_compensation": "0",
+  "elefant_foot_compensation": "0.15",
+  "seam_position": "aligned",
+  "curr_bed_type": "Cool Plate",
+  "outer_wall_line_width": "0.42",
+  "inner_wall_line_width": "0.45",
+  "brim_object_gap": "0.1"
+ },
+ "project_settings_keys_differing_from_ct4_projects": {
+  "plate_A_vs_01B": [
+   "print_settings_id"
+  ],
+  "plate_B_vs_01A": [
+   "print_settings_id"
+  ]
+ },
+ "input_stl_sha256": {
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_catal_print_pose.stl": "5f33fdfaca8fa7d56123c806494678eb59608735c749d974060fd196455ff586",
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_dil_print_pose.stl": "cd4fed027535204cef049d81a1ceb5ac768579b816d89b1e3cc88bd8278e70e7",
+  "gauge_clip_print_pose.stl": "23a22cac3c51af3ac2b9116e6f9f63e91c340aba54d1d32b2dbdb8925c32d9a7",
+  "gauge_pin_770_print_pose.stl": "09d6ccb656f2d396223b7b153f1a1d1bf84759e5e7245079aa81b8ab29e1554b",
+  "gauge_pin_780_print_pose.stl": "4ed0695d9cf0c379d540013ee9c80b41f5bcd06ef67378ed2d9262fb2658e95b",
+  "gauge_pin_790_print_pose.stl": "51dd3058262168ee3d0dbb991e46b424fc3efdd7fd91b40e4709ef00c41832fe"
+ },
+ "package_json_sha256": "0ecf664e0c2eb53becd0f818004e30d99150cd186d24dfaee710cb7de4db2c7b",
+ "projects": {
+  "SBs13_plateA_blade_parts.3mf": {
+   "sha256": "b9470411de30ee12466fdb3d6da8472d022ba5c85b8c825058a675326e2e622c",
+   "bytes": 2467208
+  },
+  "SBs13_plateB_gauges.3mf": {
+   "sha256": "caab693b841a1007ea4c90af06daa803d6a015f7bfca3635a7849af4f60a34f8",
+   "bytes": 241459
+  }
+ },
+ "plate_A": {
+  "layers": 256,
+  "filament_mm": 11570.37,
+  "filament_g": 34.51,
+  "time_s_model_and_total": [
+   4540.6,
+   4945.7
+  ],
+  "slicer_warning": "none",
+  "print_pose": "as given: bed normal +u, pin axis horizontal; translated only"
+ },
+ "plate_B": {
+  "layers": 54,
+  "filament_mm": 806.93,
+  "filament_g": 2.41,
+  "time_s_model_and_total": [
+   536.4,
+   941.5
+  ],
+  "slicer_warning": "none"
+ },
+ "reopen_check": {
+  "A": {
+   "cli_return_code_reslice": 0,
+   "cli_return_code_export_only": 0,
+   "project_settings_keys": 636,
+   "differing_keys": 0,
+   "composed_transform_max_difference": 8.000000008223651e-06,
+   "vertex_max_difference_mm": 3.8000001723048626e-07,
+   "object_order_same": true,
+   "gcode_byte_identical": false,
+   "gcode_identical_without_comments": false,
+   "layers": [
+    256,
+    256
+   ],
+   "filament_mm": [
+    11570.37,
+    11578.37
+   ],
+   "filament_g": [
+    34.51,
+    34.53
+   ],
+   "slicer_time_s": [
+    4945.7,
+    4955.7
+   ],
+   "largest_per_feature_filament_rel_diff": 0.01934,
+   "feature_with_largest_diff": "Support",
+   "largest_rel_diff_model_features": 0.00039,
+   "toolpath_distance_model_beads_mm_p99_max": [
+    0.0023,
+    1.2234
+   ],
+   "toolpath_distance_all_beads_mm_p99_max": [
+    0.0436,
+    2.1791
+   ],
+   "share_of_samples_above_0.2mm_all_beads": 0.005132,
+   "reopened_twice_byte_identical": true,
+   "reopened_twice_toolpath_distance_max_mm": 0.0,
+   "reopened_twice_largest_per_feature_filament_rel_diff": 0.0,
+   "gcode_md5_member_matches": true
+  },
+  "B": {
+   "cli_return_code_reslice": 0,
+   "cli_return_code_export_only": 0,
+   "project_settings_keys": 636,
+   "differing_keys": 0,
+   "composed_transform_max_difference": 8.000000008223651e-06,
+   "vertex_max_difference_mm": 3.8000001723048626e-07,
+   "object_order_same": false,
+   "gcode_byte_identical": false,
+   "gcode_identical_without_comments": false,
+   "layers": [
+    54,
+    54
+   ],
+   "filament_mm": [
+    806.93,
+    806.94
+   ],
+   "filament_g": [
+    2.41,
+    2.41
+   ],
+   "slicer_time_s": [
+    941.5,
+    941.5
+   ],
+   "largest_per_feature_filament_rel_diff": 0.00162,
+   "feature_with_largest_diff": "Floating vertical shell",
+   "largest_rel_diff_model_features": 0.00162,
+   "toolpath_distance_model_beads_mm_p99_max": [
+    0.0475,
+    0.2046
+   ],
+   "toolpath_distance_all_beads_mm_p99_max": [
+    0.0475,
+    0.2046
+   ],
+   "share_of_samples_above_0.2mm_all_beads": 2e-06,
+   "reopened_twice_byte_identical": true,
+   "reopened_twice_toolpath_distance_max_mm": 0.0,
+   "reopened_twice_largest_per_feature_filament_rel_diff": 0.0,
+   "gcode_md5_member_matches": true
+  }
+ },
+ "inspection": {
+  "1_pin_holes": {
+   "clevis cheek +w": {
+    "support_inside_hole": false,
+    "support_path_inside_hole_mm": 0.0,
+    "bridge_beads_at_hole_mm": 0.0,
+    "roof_closed_by": "walls over air (Overhang wall / Outer wall), no bridge, no support",
+    "layers_over_top_30deg_of_arc": 4,
+    "largest_unsupported_span_mm": 2.2,
+    "largest_one_sided_step_mm": 1.1,
+    "roof_bead_centreline_over_air_mm": 25.1,
+    "perimeters_wrapping_hole_wall": "Outer wall > Inner wall",
+    "perimeter_count": 2,
+    "hole_surface_is_surface_wall_on_every_layer": true,
+    "layers_through_hole": 41,
+    "loop_seams_on_hole_surface": 24,
+    "layers_with_a_seam_on_hole_surface": 24,
+    "as_sliced_size_bed_normal_mm": 8.2,
+    "as_sliced_size_in_plane_mm": 8.3,
+    "nominal_mm": 8.2,
+    "lowest_point_above_bed_mm": 20.449
+   },
+   "clevis cheek -w": {
+    "support_inside_hole": false,
+    "support_path_inside_hole_mm": 0.0,
+    "bridge_beads_at_hole_mm": 0.0,
+    "roof_closed_by": "walls over air (Overhang wall / Outer wall), no bridge, no support",
+    "layers_over_top_30deg_of_arc": 4,
+    "largest_unsupported_span_mm": 2.2,
+    "largest_one_sided_step_mm": 1.1,
+    "roof_bead_centreline_over_air_mm": 25.16,
+    "perimeters_wrapping_hole_wall": "Outer wall > Inner wall",
+    "perimeter_count": 2,
+    "hole_surface_is_surface_wall_on_every_layer": true,
+    "layers_through_hole": 41,
+    "loop_seams_on_hole_surface": 41,
+    "layers_with_a_seam_on_hole_surface": 41,
+    "as_sliced_size_bed_normal_mm": 8.2,
+    "as_sliced_size_in_plane_mm": 8.3,
+    "nominal_mm": 8.2,
+    "lowest_point_above_bed_mm": 20.449
+   },
+   "tongue": {
+    "support_inside_hole": false,
+    "support_path_inside_hole_mm": 0.0,
+    "bridge_beads_at_hole_mm": 0.0,
+    "roof_closed_by": "walls over air (Overhang wall / Outer wall), no bridge, no support",
+    "layers_over_top_30deg_of_arc": 4,
+    "largest_unsupported_span_mm": 2.25,
+    "largest_one_sided_step_mm": 1.125,
+    "roof_bead_centreline_over_air_mm": 32.5,
+    "perimeters_wrapping_hole_wall": "Outer wall > Inner wall",
+    "perimeter_count": 2,
+    "hole_surface_is_surface_wall_on_every_layer": true,
+    "layers_through_hole": 41,
+    "loop_seams_on_hole_surface": 40,
+    "layers_with_a_seam_on_hole_surface": 40,
+    "as_sliced_size_bed_normal_mm": 8.2,
+    "as_sliced_size_in_plane_mm": 8.25,
+    "nominal_mm": 8.2,
+    "lowest_point_above_bed_mm": 20.449
+   }
+  },
+  "2_seat_rings": {
+   "+w": {
+    "support_touches_ring_or_edges": false,
+    "support_path_within_9mm_of_axis_mm": 0.0,
+    "pocket_edge_present": true,
+    "pocket_edge_shape": "curved: inclination varies",
+    "pocket_edge_radial_width_mm": 0.945,
+    "pocket_edge_height_mm": 0.676,
+    "pocket_edge_overhang_past_vertical_deg": 0.0,
+    "pocket_edge_layers": 39,
+    "pocket_edge_angle_to_pin_axis_deg_min_max": [
+     14.256,
+     75.658
+    ],
+    "pocket_edge_has_wall_parallel_to_pin_axis": false,
+    "pocket_edge_area_facing_down_more_than_30deg_mm2": 0.0,
+    "land_skirt_present": true,
+    "land_skirt_inclination_deg_min_max": [
+     43.672,
+     48.268
+    ],
+    "land_skirt_faces_down": false,
+    "land_skirt_layers": 39,
+    "cad_down_facing_area_more_than_30deg_in_ring_zone_mm2": 0.0,
+    "bridge_in_ring_zone_mm": 0.0,
+    "bead_centreline_over_air_in_ring_zone_mm": 2.05,
+    "ring_layers": 65,
+    "ring_face_is_surface_wall_on_every_layer": true,
+    "ring_face_surface_wall_share": 1.0,
+    "face_position_minus_nominal_mm_median_min_max": [
+     -0.002,
+     -0.052,
+     0.048
+    ],
+    "bead_direction_on_face_share_along_v": 0.995,
+    "loop_seams_on_ring_face": 0
+   },
+   "-w": {
+    "support_touches_ring_or_edges": false,
+    "support_path_within_9mm_of_axis_mm": 0.0,
+    "pocket_edge_present": true,
+    "pocket_edge_shape": "curved: inclination varies",
+    "pocket_edge_radial_width_mm": 0.967,
+    "pocket_edge_height_mm": 0.749,
+    "pocket_edge_overhang_past_vertical_deg": 1.073,
+    "pocket_edge_layers": 41,
+    "pocket_edge_angle_to_pin_axis_deg_min_max": [
+     9.848,
+     75.832
+    ],
+    "pocket_edge_has_wall_parallel_to_pin_axis": false,
+    "pocket_edge_area_facing_down_more_than_30deg_mm2": 0.0,
+    "land_skirt_present": true,
+    "land_skirt_inclination_deg_min_max": [
+     44.325,
+     48.832
+    ],
+    "land_skirt_faces_down": false,
+    "land_skirt_layers": 34,
+    "cad_down_facing_area_more_than_30deg_in_ring_zone_mm2": 0.0,
+    "bridge_in_ring_zone_mm": 0.0,
+    "bead_centreline_over_air_in_ring_zone_mm": 0.54,
+    "ring_layers": 65,
+    "ring_face_is_surface_wall_on_every_layer": true,
+    "ring_face_surface_wall_share": 1.0,
+    "face_position_minus_nominal_mm_median_min_max": [
+     0.002,
+     -0.048,
+     0.002
+    ],
+    "bead_direction_on_face_share_along_v": 0.992,
+    "loop_seams_on_ring_face": 0
+   }
+  },
+  "3_slot_and_stop_pocket": {
+   "support_between_cheeks_mm": 0.0,
+   "support_in_slot_plane_below_cheek_edges_mm": 130.77,
+   "bridge_inside_slot_mm": 0.0,
+   "brim_between_slot_faces_mm": 49.702,
+   "cad_roof_area_inside_slot_mm2": 0.0,
+   "slot_width_nominal_mm": 2.5,
+   "slot_width_as_sliced_mm": {
+    "median": 2.5,
+    "p1": 2.477,
+    "p99": 2.5,
+    "min": 2.384,
+    "max": 3.462,
+    "samples": 19148
+   },
+   "share_within_0.05mm": 0.999,
+   "first_layer_width_median_mm": 2.649
+  },
+  "4_tail_root": {
+   "radius_fit_mm": 1.998,
+   "radius_height_bed_normal_mm": 1.061,
+   "lower_root": {
+    "faces": "the bed",
+    "layers_spanned_by_radius": 6,
+    "surface_is_surface_wall_on_each_layer": true,
+    "unsupported_span_of_closing_layer_mm": 0.5,
+    "bead_centreline_over_air_within_0.6mm_mm": 19.81,
+    "plan_area_above_support_mm2": 3.83,
+    "plan_area_above_nothing_mm2": 5.15,
+    "loop_seams_within_0.5_1_3mm": [
+     3,
+     3,
+     3
+    ]
+   },
+   "upper_root": {
+    "faces": "up",
+    "layers_spanned_by_radius": 7,
+    "surface_is_surface_wall_on_each_layer": true,
+    "loop_seams_within_0.5_1_3mm": [
+     3,
+     4,
+     7
+    ]
+   },
+   "net_section": {
+    "layers": 69,
+    "cad_width_mm": 14.073,
+    "bead_stack_most_common": "Outer wall | Inner wall | Inner wall | Inner wall | Outer wall",
+    "beads_across_thickness": {
+     "5": 69
+    },
+    "infill_in_net_section": false,
+    "share_of_bead_length_along_v": 1.0
+   },
+   "note": "a count of layers across the radius is not a strength result"
+  },
+  "5_stop_faces": {
+   "tongue_tail_flank": {
+    "faces": "the bed",
+    "angle_from_bed_plane_deg": 22.0,
+    "band_layers": 6,
+    "band_plan_area_mm2": 5.95,
+    "band_above_interface_one_empty_layer_mm2": 0.38,
+    "band_above_support_base_mm2": 2.75,
+    "band_above_nothing_mm2": 2.82,
+    "band_printed_as_overhang_wall_mm2": 4.0,
+    "support_contact": true,
+    "bead_direction_share_along_w_in_face": 0.382,
+    "bead_direction_share_along_v_ending_on_face": 0.618,
+    "loop_seams_within_1.5mm_of_band": 6
+   },
+   "clevis_stop_wall": {
+    "faces": "up",
+    "angle_from_bed_plane_deg": 22.0,
+    "layers": 6,
+    "support_contact": false,
+    "support_or_brim_in_pocket_mm": 0.0,
+    "features_within_0.6mm": {
+     "Floating vertical shell": 8.88,
+     "Inner wall": 22.97,
+     "Outer wall": 20.25,
+     "Top surface": 10.24
+    },
+    "bead_direction_share_along_w_in_face": 0.787,
+    "bead_direction_share_oblique": 0.164,
+    "loop_seams_within_1.5mm_of_wall": 6
+   }
+  },
+  "6_supports": {
+   "total_support_filament_mm": 433.014,
+   "total_support_filament_g": 1.2915,
+   "share_of_plate_filament": 0.0375,
+   "clevis_support_filament_mm": 90.212,
+   "tongue_support_filament_mm": 342.802,
+   "places_where_support_lies_beneath_a_model_surface": [
+    {
+     "object": "clevis",
+     "surface": "cheek -w lower edge",
+     "supported_plan_area_mm2": 54.73,
+     "of_which_under_interface_mm2": 12.13,
+     "down_facing_plan_area_mm2": 198.02
+    },
+    {
+     "object": "tongue",
+     "surface": "blade stub underside (v > 0)",
+     "supported_plan_area_mm2": 14.94,
+     "of_which_under_interface_mm2": 3.97,
+     "down_facing_plan_area_mm2": 229.65
+    },
+    {
+     "object": "tongue",
+     "surface": "stop flank bearing band",
+     "supported_plan_area_mm2": 3.13,
+     "of_which_under_interface_mm2": 0.38,
+     "down_facing_plan_area_mm2": 5.95
+    },
+    {
+     "object": "tongue",
+     "surface": "tab circle underside",
+     "supported_plan_area_mm2": 8.46,
+     "of_which_under_interface_mm2": 3.03,
+     "down_facing_plan_area_mm2": 32.63
+    },
+    {
+     "object": "tongue",
+     "surface": "tail lower flank inboard of the band",
+     "supported_plan_area_mm2": 18.96,
+     "of_which_under_interface_mm2": 0.0,
+     "down_facing_plan_area_mm2": 31.43
+    },
+    {
+     "object": "tongue",
+     "surface": "tail root fillet (lower)",
+     "supported_plan_area_mm2": 1.53,
+     "of_which_under_interface_mm2": 0.0,
+     "down_facing_plan_area_mm2": 4.83
+    }
+   ],
+   "support_beneath_functional_surfaces": [
+    "stop flank bearing band",
+    "tail root fillet (lower)"
+   ],
+   "cheek_lower_edge_supported": {
+    "+w": false,
+    "-w": true
+   },
+   "smallest_lateral_clear_distance_mm": {
+    "clevis": 0.233,
+    "tongue": 0.0
+   },
+   "support_closer_than_0.2mm_beside_model_mm2": {
+    "clevis": 0.0,
+    "tongue": 5.695
+   },
+   "of_which_inside_lap_radius_tongue_mm2": 0.865,
+   "of_which_beside_the_tongue_faces_inside_lap_radius_mm2": 0.218,
+   "support_inside_pin_holes": false,
+   "support_between_cheeks": false,
+   "support_in_stop_pocket": false,
+   "removal_needs_tool_inside_functional_gap": {
+    "support": false,
+    "brim_in_slot_mouth": true
+   }
+  },
+  "7_first_layers": {
+   "clevis": {
+    "cad_bed_contact_mm2": 423.291,
+    "first_layer_bead_area_mm2": 405.588,
+    "brim_type": "outer_only",
+    "brim_width_mm": 3.0,
+    "brim_path_mm": 993.1,
+    "slot_mouth_on_bed_length_mm": 12.3,
+    "slot_mouth_edges_mm": 24.6,
+    "slot_width_first_layer_mm": 2.649,
+    "slot_width_second_layer_mm": 2.495,
+    "brim_path_between_slot_faces_mm": 66.082,
+    "brim_bead_area_between_slot_faces_mm2": 33.041
+   },
+   "tongue": {
+    "cad_bed_contact_mm2": 54.036,
+    "first_layer_bead_area_mm2": 50.158,
+    "brim_path_mm": 373.124
+   },
+   "elephant_foot_compensation_mm": 0.15,
+   "pin_hole_on_bed": false,
+   "pin_hole_lowest_point_above_bed_mm": 20.449
+  },
+  "8_material_axes": {
+   "layer_normal": "+u (chord)",
+   "layer_plane": "v-w (span, pin axis)",
+   "clevis cheek +w around the hole (r < 8)": {
+    "share_of_bead_length_along_v": 0.884,
+    "along_w": 0.051,
+    "oblique": 0.066
+   },
+   "clevis cheek -w around the hole (r < 8)": {
+    "share_of_bead_length_along_v": 0.902,
+    "along_w": 0.05,
+    "oblique": 0.048
+   },
+   "tongue tail root (between the fillet crowns)": {
+    "share_of_bead_length_along_v": 0.984,
+    "along_w": 0.016,
+    "oblique": 0.0
+   }
+  },
+  "plate_B": {
+   "support_path_mm": 0.0,
+   "brim_path_mm": 0.0,
+   "pins": {
+    "gauge_pin_770": {
+     "cad_shank_diameter_mm": 7.7,
+     "layers_total": 54,
+     "head_layers": 8,
+     "head_on_bed": true,
+     "shank_layers": 31,
+     "groove_layers": 9,
+     "shank_wall_loops": 3,
+     "shank_outer_diameter_nominal_mm": 7.695,
+     "groove_root_diameter_nominal_mm": 6.99,
+     "cad_groove_root_diameter_mm": 7.0,
+     "groove_upper_flank_radial_overhang_mm": 0.35,
+     "first_layer_above_groove_outer_loop": "Outer wall",
+     "first_layer_above_groove_over_air_mm": 22.8,
+     "seam_shank_layers": 31,
+     "seam_shank_largest_deviation_deg": 0.54,
+     "seam_groove_largest_deviation_deg": 0.17,
+     "top_not_printed_mm": 0.05
+    },
+    "gauge_pin_780": {
+     "cad_shank_diameter_mm": 7.8,
+     "layers_total": 54,
+     "head_layers": 8,
+     "head_on_bed": true,
+     "shank_layers": 31,
+     "groove_layers": 9,
+     "shank_wall_loops": 3,
+     "shank_outer_diameter_nominal_mm": 7.796,
+     "groove_root_diameter_nominal_mm": 6.992,
+     "cad_groove_root_diameter_mm": 7.0,
+     "groove_upper_flank_radial_overhang_mm": 0.4,
+     "first_layer_above_groove_outer_loop": "Outer wall",
+     "first_layer_above_groove_over_air_mm": 23.12,
+     "seam_shank_layers": 31,
+     "seam_shank_largest_deviation_deg": 0.33,
+     "seam_groove_largest_deviation_deg": 0.16,
+     "top_not_printed_mm": 0.05
+    },
+    "gauge_pin_790": {
+     "cad_shank_diameter_mm": 7.9,
+     "layers_total": 54,
+     "head_layers": 8,
+     "head_on_bed": true,
+     "shank_layers": 31,
+     "groove_layers": 9,
+     "shank_wall_loops": 3,
+     "shank_outer_diameter_nominal_mm": 7.896,
+     "groove_root_diameter_nominal_mm": 6.996,
+     "cad_groove_root_diameter_mm": 7.0,
+     "groove_upper_flank_radial_overhang_mm": 0.45,
+     "first_layer_above_groove_outer_loop": "Overhang wall",
+     "first_layer_above_groove_over_air_mm": 23.43,
+     "seam_shank_layers": 31,
+     "seam_shank_largest_deviation_deg": 1.84,
+     "seam_groove_largest_deviation_deg": 0.66,
+     "top_not_printed_mm": 0.05
+    }
+   },
+   "clips": {
+    "gauge_clip_1": {
+     "layers": 8,
+     "cad_arm_width_mm": 1.324,
+     "arm_bead_stack_most_common": "Outer wall | Gap infill | Outer wall",
+     "arm_covered_fraction_mean_min": [
+      0.96,
+      0.741
+     ],
+     "opening_cad_mm": 7.099,
+     "opening_as_sliced_mm": 7.15,
+     "mouth_cad_mm": 6.7,
+     "mouth_as_sliced_mm": 6.65
+    },
+    "gauge_clip_2": {
+     "layers": 8,
+     "cad_arm_width_mm": 1.324,
+     "arm_bead_stack_most_common": "Outer wall | Gap infill | Outer wall",
+     "arm_covered_fraction_mean_min": [
+      0.961,
+      0.741
+     ],
+     "opening_cad_mm": 7.099,
+     "opening_as_sliced_mm": 7.15,
+     "mouth_cad_mm": 6.7,
+     "mouth_as_sliced_mm": 6.65
+    }
+   }
+  },
+  "functional_risk_flags": [
+   "1: bore crown of all three holes is closed over air: last layer spans 2.20 mm, one-sided step 1.10 mm",
+   "1: loop seams lie on the bore surface, at its corner with a part face (clevis cheek +w: on 24 of 41 layers, clevis cheek -w: on 41 of 41 layers, tongue: on 40 of 41 layers)",
+   "3/7: 49.7 mm of brim path lies between the slot faces at the bed (slot mouth)",
+   "3: slot face backed by a single bead: +w cheek 102.0 mm2, -w cheek 0.2 mm2",
+   "4: lower tail root (R 2, faces the bed) is built over support or air (3.83 / 5.15 mm2); 3 loop seam(s) within 0.5 mm of the radius",
+   "5: stop bearing band of the tail lies above support (3.13 of 5.95 mm2) and is printed as Overhang wall on 4.00 mm2; 6 loop seams within 1.5 mm",
+   "6: 0.22 mm2 (plan) of support lies closer than 0.2 mm beside the tongue's faces inside the lap radius"
+  ]
+ },
+ "summary_text": "### Slicer reference: Bambu Studio 02.09.02.62 command line (nothing printed, nothing measured, GUI not run)\n\nReference process, not the operator's print. `Bambu Lab P1S 0.4 nozzle`, `Generic PLA`, process parent `0.20mm Standard @BBL X1C`. Plate A (clevis + tongue in the given print pose, bed normal +u, pin axis horizontal): 256 layers, 34.51 g, 82 min. Plate B (three gauge pins, two clips): 54 layers, 2.41 g, 16 min. Overrides are those of the CT4 reference (01B for plate A, 01A for plate B); no setting was changed for this geometry.\n\n| Setting | Profile default | Plate A | Plate B |\n|---|---|---|---|\n| `wall_loops` | 2 | 3 | 3 |\n| `sparse_infill_density` | 15% | 100% | 100% |\n| `sparse_infill_pattern` | grid | zig-zag | zig-zag |\n| `brim_type` | (not set in the profile chain: slicer default, 'auto' in the CT4 record) | outer_only | no_brim |\n| `brim_width` | 5 | 3 | 5 |\n| `wall_generator` | classic | arachne | classic |\n| `enable_support` | 0 | 1 | 0 |\n| `support_type` | tree(auto) | tree(auto) | tree(auto) |\n| `support_on_build_plate_only` | 0 | 1 | 0 |\n\nReopen check (each saved project loaded alone by the command line and re-sliced):\n\n| | Plate A | Plate B |\n|---|---|---|\n| Project settings keys / differing | 636 / 0 | 636 / 0 |\n| Mesh vertices on the bed, largest difference | 3.8e-07 mm | 3.8e-07 mm |\n| Layers, saved / reopened | 256 / 256 | 54 / 54 |\n| Filament, saved / reopened | 11570.37 / 11578.37 mm | 806.93 / 806.94 mm |\n| Slicer time, saved / reopened | 4945.7 / 4955.7 s | 941.5 / 941.5 s |\n| Largest per-feature filament difference | 1.93 % (Support); model features 0.039 % | 0.16 % (Floating vertical shell); model features 0.162 % |\n| Toolpath distance of model beads, p99 / max | 0.0023 / 1.2234 mm | 0.0475 / 0.2046 mm |\n| G-code byte-identical | no | no |\n\nToolpath inspection of plate A (from the G-code; sizes are toolpath sizes at nominal line width, 0.05 mm raster):\n\n1. Pin holes (8.2, axis horizontal): support inside a hole: no; bridge beads: 0.0 mm; roof closed by walls over air, 4 layers over the top 30 deg of the arc, largest unsupported span 2.25 mm; 2 perimeters wrap the hole wall, surface wall on every layer: yes; as sliced 8.20 mm along the bed normal, 8.25 to 8.30 mm in plane. **FUNCTIONAL-RISK**: bore crown printed over air; loop seams on the bore at its corner with a part face on 24 / 41 / 40 of 41 layers (clevis +w cheek / clevis -w cheek / tongue).\n2. Seat rings (13, vertical faces): support touching ring, pocket edge or land skirt: no; pocket edge: curved: inclination varies, 10 to 76 deg to the pin axis, radial width up to 0.97 mm, 39 / 41 layers, largest lean past vertical 1.1 deg; land skirt about 45 deg, 39 / 34 layers, faces down: no; bridge beads in the ring zone: 0.0 mm; ring face is outer wall on all 65 layers: yes; loop seams on a ring face: 0. No functional-risk flag.\n3. Slot and stop pocket: support between the cheeks 0.0 mm, bridge beads 0.0 mm, support or brim in the stop pocket 0.0 mm; slot width as sliced median 2.500 mm (p1 2.477, p99 2.500) against 2.5 nominal, 2.649 mm on the first layer. **FUNCTIONAL-RISK**: 49.7 mm of brim path between the slot faces at the bed; the slot face of the +w cheek is a single bead (0.39 to 0.75 mm) on 102.0 mm2 (-w cheek 0.2 mm2); cheek intervals under 0.4 mm not printed: 0.\n4. Tongue tail root (radius 2): the radius spans 1.06 mm along the bed normal = 6 layers (root facing the bed) / 7 layers (root facing up); surface wall on each of them: yes; net section: `Outer wall | Inner wall | Inner wall | Inner wall | Outer wall` on 69 layers, no infill: yes, 100 % of the bead length along the span. **FUNCTIONAL-RISK**: the root facing the bed is built over support or air (3.83 / 5.15 mm2 plan), last layer spans 0.50 mm, loop seams within 0.5 mm of the radius: 3 (bed side) and 3 (upper side). A count of layers across the radius is not a strength result.\n5. Stop faces: the tail's bearing band faces the bed at 22 deg, 6 layers; the clevis stop wall faces up, 6 layers, no support. Beads at the band: 38 % along the pin axis (in the face), 62 % along the span (ending on it). **FUNCTIONAL-RISK**: of 5.95 mm2 band plan area 3.13 mm2 lies above support (0.2 mm gap) and 2.82 mm2 above nothing, 4.00 mm2 is Overhang wall; loop seams within 1.5 mm: 6 (band), 6 (wall).\n6. Supports (tree, from the bed only): 433 mm = 1.29 g (3.8 % of the plate). Support beneath: clevis cheek -w lower edge 54.7 mm2; tongue blade stub underside (v > 0) 14.9 mm2; tongue stop flank bearing band 3.1 mm2 (**FUNCTIONAL-RISK**); tongue tab circle underside 8.5 mm2; tongue tail lower flank inboard of the band 19.0 mm2; tongue tail root fillet (lower) 1.5 mm2 (**FUNCTIONAL-RISK**). Cheek lower edge supported: +w no, -w yes. In pin holes: no; between the cheeks: no; in the stop pocket: no. Removal needs a tool inside a functional gap: support no, brim in the slot mouth yes.\n7. First layers: bed contact (CAD) clevis 423 mm2, tongue 54 mm2; brim outer_only 3 mm; slot mouth on the bed 12.3 mm long (24.6 mm of edge), 2.649 mm wide on layer 1 (elephant-foot compensation 0.15 mm), 2.495 mm on layer 2; the pin holes are not on the bed, lowest point 20.45 mm above it. **FUNCTIONAL-RISK**: brim between the slot faces (item 3).\n8. Material axes: layers are span/pin-axis planes stacked along the chord (bed normal +u) in both parts; share of bead length along the span: cheeks around the hole 88 % / 90 %, tongue tail root 98 %. A load along the chord (stop force on the tail) crosses the interlayer bonds.\n\nPlate B: pins (head on the bed) 8 / 31 / 9 layers head / shank / groove, 3 wall loops + solid core, nominal shank 7.70 / 7.80 / 7.90 mm, one aligned seam line per pin (largest deviation 1.8 deg); the groove's upper flank (0.35 to 0.45 mm, flat) is printed over air without support; clips 8 layers, arms `Outer wall | Gap infill | Outer wall`; no support, no brim.\n\nLimits: no print, no measurement, the operator's settings are unknown, figures in the private package are renderings of the G-code, not screenshots.",
+ "limits": [
+  "no print",
+  "no measurement",
+  "operator settings unknown",
+  "figures are G-code renderings, not screenshots",
+  "GUI not run",
+  "a count of layers across the tail-root radius is not a strength result"
+ ]
+}

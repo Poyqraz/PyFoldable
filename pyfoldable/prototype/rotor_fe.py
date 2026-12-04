@@ -34,6 +34,15 @@ TOLERANCE = {"relative": 0.01, "abs_force_n": 0.02, "abs_moment_nmm": 0.5}
 # specimen's lever arms is about 1.5 % of the applied moment, so this check cannot be tighter than the solve
 EQUILIBRIUM_TOLERANCE = {"relative": 0.02, "abs_force_n": 0.05, "abs_moment_nmm": 1.0}
 SUPPORT_SHARE = 0.02          # weak springs and released hold nodes may carry at most this share of the load, summed node by node
+FREE_BODY_LIMIT = 0.02        # the tongue and the pin, each under its contact sums, may be this share of the load out of balance
+# the evidence contract of a model-3 run: these checks, each about two points, each with at most its declared tolerance
+REQUIRED_CHECKS = ("intended_vs_applied", "applied_vs_reacted")
+REQUIRED_TOLERANCE = {"intended_vs_applied": TOLERANCE, "applied_vs_reacted": EQUILIBRIUM_TOLERANCE}
+PHYSICAL_KIND = "pyfoldable.prototype.contact_physical_case/1"
+MESH_KIND = "pyfoldable.prototype.contact_mesh/1"
+MODEL_REVISION = "contact_model/3 r2"      # r2 (2026-12-04): head and retainer sizes and seats from the case file, runs carry their physical case
+LEVEL_RATIO = 0.9             # a mesh level counts as a refinement when its region size is at most this share of the level before
+SECOND_POINT = (10.0, -20.0, 5.0)   # the loads are also compared about this point of the hinge frame, where the translation term is not zero
 # declared before the mesh studies are read
 MESH_CRITERION = {"levels": 3, "last_step_percent": 5.0, "noise_percent": 1.0,
                   "rule": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the "
@@ -124,22 +133,191 @@ def load_case(*, candidate: str, joint_sha256: str, specimen_sha256: str, purpos
             "sha256": hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()}
 
 
-def usable(run: dict, case: dict) -> dict:
+def physical_case(*, case_sha256: str, specimen_sha256: str, geometry: dict, pin: dict, retention: dict | None, friction: float, material: dict,
+                  load_application: dict, boundary: dict, implementation: str = MODEL_REVISION) -> dict:
+    """Identity of the physical model a run solves: the load case and everything else that changes the answer without
+    changing the six components: the solids actually read, the pin and its hole, the head and the retainer with their
+    axial travel (``None``: the pin is held at a node), friction, stiffness model and print axes, where the load acts
+    and how it follows the blade, the coupling, the clamp. A mesh is not part of it (``mesh_identity``)."""
+    key = {"kind": PHYSICAL_KIND, "implementation": implementation, "case_sha256": case_sha256, "specimen_sha256": specimen_sha256, "geometry": geometry,
+           "pin": pin, "retention": retention, "friction": friction, "material": material, "load_application": load_application, "boundary": boundary}
+    key = json.loads(json.dumps(key, sort_keys=True, default=float))                 # tuples and numpy numbers as plain JSON values
+    return {**key, "sha256": hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()}
+
+
+def mesh_identity(physical_sha256: str, **mesh) -> dict:
+    """Identity of one run of a physical case: the case and the mesh sizes asked for. Levels of a mesh study share the
+    physical case and differ here."""
+    key = json.loads(json.dumps({"kind": MESH_KIND, "physical_sha256": physical_sha256, "mesh": mesh}, sort_keys=True, default=float))
+    return {**key, "sha256": hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()}
+
+
+def _six(x):
+    """Six finite numbers, or None."""
+    try:
+        v = [float(t) for t in x]
+    except (TypeError, ValueError):
+        return None
+    return v if len(v) == 6 and all(math.isfinite(t) for t in v) else None
+
+
+def _ratio(x):
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else None
+
+
+def _load_check(name: str, c, declared: dict, scales: tuple) -> list[str]:
+    """One stored load check judged again from its own numbers, about both points. The stored values are rounded to five
+    figures, so a component may exceed its limit by that rounding and no more. ``scales``: the case's own force and
+    moment scale; a check judged against a larger one is refused, and so is one whose second-point load is not its
+    first-point load taken about the model's second point."""
+    label = name.replace("_", " ")
+    if not isinstance(c, dict):
+        return [f"{label}: malformed (not a record)"]
+    out = []
+    first, second = _six(c.get("intended")), _six((c.get("second_point") or {}).get("intended")) if isinstance(c.get("second_point"), dict) else None
+    if first is not None and second is not None:
+        want = about(first, (0.0, 0.0, 0.0), SECOND_POINT)
+        if np.any(np.abs(np.asarray(second) - want) > 1e-3 * np.maximum(np.abs(want), 1.0)):
+            out.append(f"{label}: its second point is not the model's, or its load there is not the load checked about the origin")
+    for where, part in (("origin", c), ("second point", c.get("second_point"))):
+        if not isinstance(part, dict):
+            out.append(f"{label}: missing about the {where}")
+            continue
+        a, b = _six(part.get("intended")), _six(part.get("actual"))
+        tol, fs, ms = part.get("tolerance"), _ratio(part.get("force_scale_n")), _ratio(part.get("moment_scale_nmm"))
+        if a is None or b is None:
+            out.append(f"{label}: no six finite components about the {where}")
+            continue
+        if not isinstance(tol, dict) or any(_ratio(tol.get(k)) is None for k in declared) or fs is None or ms is None or fs <= 0 or ms <= 0:
+            out.append(f"{label}: tolerance or load scale missing about the {where}")
+            continue
+        if any(tol[k] > declared[k] * (1.0 + 1e-9) for k in declared):
+            out.append(f"{label}: judged with a looser tolerance than the declared one about the {where}")
+            continue
+        if fs > scales[0] * (1.0 + 1e-3) or ms > scales[1] * (1.0 + 1e-3):
+            out.append(f"{label}: judged against a larger load scale than the case's own about the {where}")
+            continue
+        limit = [max(declared["abs_force_n"], declared["relative"] * fs)] * 3 + [max(declared["abs_moment_nmm"], declared["relative"] * ms)] * 3
+        failed = [n for n, x, y, lim in zip(COMPONENTS, a, b, limit) if abs(y - x) > lim + 1e-4 * max(abs(x), abs(y), 1.0)]
+        if failed and part.get("ok"):
+            out.append(f"{label}: the stored flag contradicts the stored numbers about the {where} ({', '.join(failed)})")
+        elif failed or not part.get("ok"):
+            out.append(f"{label}: {', '.join(failed or part.get('failed') or ['flagged as failed'])} about the {where}")
+    if not out and not c.get("ok"):
+        out.append(f"{label}: {', '.join(c.get('failed') or ['flagged as failed'])}")
+    return out
+
+
+def _recorded_against(run: dict, physical: dict) -> list[str]:
+    """A run without a stored physical-case identity, compared with the case by the fields it recorded itself."""
+    out = []
+
+    def differ(what, got, want, tol=1e-6):
+        try:
+            same = got is not None and want is not None and all(abs(float(g) - float(w)) <= tol for g, w in zip(np.ravel(got), np.ravel(want), strict=True))
+        except (TypeError, ValueError):
+            same = got == want and got is not None
+        if not same:
+            out.append(f"{what}: the run recorded {got!r}, the case has {want!r}")
+
+    pin, ret, load = run.get("pin") or {}, run.get("retention") or {}, run.get("load") or {}
+    differ("pin diameter", pin.get("diameter_mm"), physical["pin"]["diameter_mm"])
+    differ("pin material", pin.get("material"), physical["pin"]["material"])
+    differ("friction", run.get("friction"), physical["friction"])
+    differ("material model", run.get("material_model"), physical["material"]["model"])
+    want, hw = physical["retention"], ret.get("hardware")
+    if (want is None) != (hw is None):
+        out.append("retention: the run and the case hold the pin differently")
+    elif want is not None:
+        for part, field in (("head", "diameter_mm"), ("head", "height_mm"), ("clip", "outer_diameter_mm"), ("clip", "thickness_mm")):
+            differ(f"{part} {field.replace('_mm', '').replace('_', ' ')}", (hw.get(part) or {}).get(field), want[part][field])
+        for field in ("axial_gap_mm", "head_gap_mm", "pin_end_mm"):
+            differ(field.replace("_mm", "").replace("_", " "), hw.get(field), want[field])
+    app = physical["load_application"]
+    differ("load point", load.get("load_at_mm"), app.get("at_mm") if app.get("load_at") == "cg" else load.get("pilot_at_mm"), tol=2e-3)
+    differ("coupling region", load.get("coupling"), app["coupling"])
+    if app["coupling_nodes"] is not None:                # a tab-hole coupling takes the hole's own nodes: their number follows the mesh
+        got = load.get("coupling_nodes")                 # the tool couples the number asked for, or every node of a region that has fewer
+        if not (isinstance(got, int) and 0 < got <= app["coupling_nodes"]):
+            differ("coupling nodes", got, app["coupling_nodes"])
+    # the first runs had one coupling and did not name it: their own input text carries the RBE3 command
+    link, deck = str(load.get("link") or ""), str((run.get("apdl") or {}).get("prep") or "")
+    differ("coupling link", "spider" if link.startswith("beam spider") else "rbe3" if link.startswith("RBE3") or "\nRBE3," in deck else None, app["link"])
+    return out
+
+
+def usable(run: dict, case: dict, physical: dict | None = None, strict: bool = False) -> dict:
     """Whether a stored run may be read as a solution of this case. An earlier model's run, a run of another case, a
-    failed run and a run whose loads do not check are kept in the record and never counted."""
+    failed run and a run whose evidence is missing, malformed or contradictory are kept in the record and never counted.
+
+    The evidence of a model-3 run is a fixed contract, not whatever the record happens to hold: every load step
+    converged; intended against applied and applied against reacted, six components about the origin and about a second
+    point, judged again here from the stored numbers with the declared tolerances; the share the weak supports carry;
+    the tongue and the pin as free bodies. ``physical`` (``physical_case``) also ties the run to its hardware, load
+    point and solids: by its stored identity, or for a run that predates stored identities by the fields it recorded
+    (``strict`` refuses those)."""
     if run.get("model") != MODEL_KIND:
         return {"usable": False, "reasons": ["not a run of contact model 3 (an earlier, single-tab model)"]}
     reasons = []
     if run.get("case_sha256") != case["sha256"]:
         reasons.append(f"another load case ({str(run.get('case_sha256'))[:12]}, wanted {case['sha256'][:12]})")
-    if not run.get("converged"):
-        reasons.append("did not converge: " + str(run.get("error") or "solver or equilibrium check")[:160])
-    for name, c in (run.get("checks") or {}).items():
-        if not c.get("ok"):
-            reasons.append(f"{name.replace('_', ' ')}: {', '.join(c.get('failed') or ['not checked'])}")
-    if not run.get("checks"):
-        reasons.append("loads not checked")
-    return {"usable": not reasons, "reasons": reasons}
+    if run.get("error"):
+        return {"usable": False, "reasons": reasons + ["did not converge: " + str(run["error"])[:160]]}
+    steps = run.get("solver_converged")
+    if not isinstance(steps, list) or len(steps) < 3 or not all(isinstance(s, bool) for s in steps):
+        reasons.append("no solver convergence per load step in the record")
+    else:
+        reasons += [f"the solver did not converge in load step {k + 1}" for k, s in enumerate(steps) if not s]
+    checks = run.get("checks")
+    if not isinstance(checks, dict):
+        checks = {}
+    w = np.asarray(case["wrench"], dtype=float)
+    own = (max(float(np.linalg.norm(w[:3])), 1e-9), max(float(np.linalg.norm(w[3:])), 1.0))       # the scales the tool judges against
+    for name in REQUIRED_CHECKS:
+        if name not in checks:
+            reasons.append(f"{name.replace('_', ' ')}: missing from the record")
+        else:
+            reasons += _load_check(name, checks[name], REQUIRED_TOLERANCE[name], own)
+    scale = np.array([max(own[0], 1.0)] * 3 + [own[1]] * 3)
+    # intended against applied checks the case's whole load; applied against reacted carries its force (the moment about the fixed
+    # origin differs by the load point's travel in a large-displacement run, which is why that check compares displaced positions)
+    for name, upto in (("intended_vs_applied", 6), ("applied_vs_reacted", 3)):
+        first = checks.get(name)
+        if isinstance(first, dict) and _six(first.get("intended")) is not None:
+            if np.any(np.abs(np.asarray(first["intended"], dtype=float) - w)[:upto] > 1e-3 * scale[:upto]):
+                reasons.append(f"{name.replace('_', ' ')}: the load it checked is not this case's")
+    eq, body = run.get("equilibrium"), run.get("free_body")
+    for record, keys, limit, what in ((eq, ("spring_force_ratio", "spring_moment_ratio"), SUPPORT_SHARE, "weak supports"),
+                                      (body, ("tongue_residual_ratio", "pin_residual_ratio"), FREE_BODY_LIMIT, "free body")):
+        for k in keys:
+            v = _ratio(record.get(k)) if isinstance(record, dict) else None
+            if v is None:
+                reasons.append(f"{what}: {k} missing from the record")
+            elif v > limit:
+                reasons.append(f"{what}: {k} is {v:.3g}, above {limit:g}")
+    sign = checks.get("contact_force_sign")
+    if not isinstance(sign, dict) or "ok" not in sign:
+        reasons.append("contact force sign: missing from the record")
+    elif not sign["ok"]:
+        reasons.append(f"contact force sign: {', '.join(sign.get('failed') or ['flagged as failed'])}")
+    for name, c in checks.items():                    # a check this contract does not name still counts when it fails
+        if name not in REQUIRED_CHECKS + ("contact_force_sign",) and not (isinstance(c, dict) and c.get("ok")):
+            reasons.append(f"{name.replace('_', ' ')}: failed")
+    if not reasons and not run.get("converged"):
+        reasons.append("the record says the run did not converge, although every stored check passes")
+    identity = None
+    if physical is not None:
+        if run.get("physical_sha256"):
+            identity = "stored physical-case identity"
+            if run["physical_sha256"] != physical["sha256"]:
+                reasons.append(f"another physical case ({run['physical_sha256'][:12]}, wanted {physical['sha256'][:12]}): hardware, load point, "
+                               "solids or coupling differ although the load components may match")
+        else:
+            identity = "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+            reasons += _recorded_against(run, physical)
+            if strict:
+                reasons.append("no stored physical-case identity (a run made before they were stored)")
+    return {"usable": not reasons, "reasons": reasons, **({} if identity is None else {"identity": identity})}
 
 
 def utilisation(demand: dict, allowables: dict, safety_factor: float) -> dict:
@@ -154,13 +332,36 @@ def utilisation(demand: dict, allowables: dict, safety_factor: float) -> dict:
                              "creep": "not modelled", "fatigue": "not modelled"}}
 
 
-def mesh_verdict(values, sizes) -> dict:
-    """``MESH_CRITERION`` applied to one fixed-region quantity over mesh levels (coarse to fine)."""
-    vals = list(values)
-    out = {"values": vals, "sizes_mm": list(sizes), "criterion": MESH_CRITERION["rule"], "last_step_percent": None, "previous_step_percent": None}
+def mesh_verdict(values, sizes, cases=None, meshes=None, solvers=None) -> dict:
+    """``MESH_CRITERION`` applied to one fixed-region quantity over mesh levels (coarse to fine).
+
+    The levels themselves are checked first: one size per value, each size a finite positive element size found in the
+    region and at most ``LEVEL_RATIO`` times the one before it (the same mesh three times is not a study, nor is a
+    coarsening or a misordered one), and, when given, one physical case over all levels (``cases``), a different
+    mesh at each (``meshes``) and the same solver settings at all (``solvers``). A caller that judges stored runs
+    passes all three (the summary tool does); without them only the sizes are checked. That is a rule about what
+    counts as a level; the convergence criterion is unchanged."""
+    vals, sizes = list(values), list(sizes)
+    out = {"values": vals, "sizes_mm": sizes, "criterion": MESH_CRITERION["rule"], "last_step_percent": None, "previous_step_percent": None}
+
+    def refuse(why):
+        return {**out, "verdict": "not a refinement study", "why": why}
     if len(vals) < MESH_CRITERION["levels"] or any(v is None or not math.isfinite(v) for v in vals):
         return {**out, "verdict": "insufficient levels", "why": "fewer than three solved levels with a finite value (a failed level is not passed over)"}
-    steps = [100.0 * (b - a) / abs(a) if a else math.inf for a, b in zip(vals[:-1], vals[1:])]
+    if len(sizes) != len(vals):
+        return refuse(f"the number of sizes ({len(sizes)}) is not the number of values ({len(vals)})")
+    if any(_ratio(s) is None or s <= 0 for s in sizes):
+        return refuse("every level needs a finite positive element size found in the region")
+    if any(b > LEVEL_RATIO * a for a, b in zip(sizes[:-1], sizes[1:])):
+        return refuse(f"the levels are not distinct refinements: each size must be at most {LEVEL_RATIO:g} of the one before ({', '.join(f'{s:.3g}' for s in sizes)} mm)")
+    if cases is not None and (len(cases) != len(vals) or any(c is None for c in cases) or len(set(cases)) != 1):
+        return refuse("the levels are not runs of one physical case (hardware, load point, solids or coupling differ, or a level does not say)")
+    if meshes is not None and (len(meshes) != len(vals) or any(m is None for m in meshes) or len(set(meshes)) != len(vals)):
+        return refuse("the levels do not have different meshes")
+    if solvers is not None and (len(solvers) != len(vals) or len(set(solvers)) != 1):
+        return refuse("the levels were not solved with the same solver settings")
+    # a quantity that is zero at two levels has not moved between them (a retainer that carries nothing at every level)
+    steps = [0.0 if a == b else 100.0 * (b - a) / abs(a) if a else math.inf for a, b in zip(vals[:-1], vals[1:])]
     last, prev = abs(steps[-1]), abs(steps[-2])
     out.update(last_step_percent=steps[-1], previous_step_percent=steps[-2])
     if last > MESH_CRITERION["last_step_percent"]:
