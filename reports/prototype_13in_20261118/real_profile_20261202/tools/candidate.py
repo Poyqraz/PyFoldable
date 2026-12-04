@@ -526,9 +526,9 @@ def _reach_job(job):
     return name, angle, motion.reachable_fraction(G["stub"], pose, angle)
 
 
-def _path_job(job):
-    name, pose, angles = job
-    return name, motion.path(G["stub"], {name: pose}, angles)["poses"][name]
+def _follow_job(job):
+    name, pose, angles, contact_deg = job
+    return name, motion.follow(G["stub"], pose, angles, (("pin", G["stub_pin"]),), contact_deg=contact_deg)
 
 
 def _old_job(job):
@@ -553,8 +553,10 @@ def stage_play(c, res):
     pins = pin_set(spec)
     loose = min(pins.values())
     play = {"fits": {n: motion.pin_fit(spec, dia) for n, dia in pins.items()},
-            "stub_mm": list(STUB_MM), "note": "solid checks on the short joint (the specimen's stubs): the joint's interior and the blade "
-                                               "edges that close the fold; the full blades are covered nominally by the fold stage"}
+            "stub_mm": list(STUB_MM), "stub_tab_cut_to": stub["meta"]["tab_cut_to"],
+            "note": "solid checks on the short joint (the specimen's stubs): the joint's interior and the blade edges that close the "
+                    "fold; the full blades are covered nominally by the fold stage. stub_tab_cut_to: the loft the tongue's tab and stop "
+                    "tail were cut to (the outer loft when the kernel lost their union with the body on the inner loft's skin)"}
     ssw = parallel_sweep("stub", c["workers"])
     play["stub_sweep"] = {k: v for k, v in ssw.items() if k != "rows"}
     play["stub_matches_full_blades"] = abs(ssw["clear_to_deg"] - clear_to) <= 0.5
@@ -582,35 +584,52 @@ def stage_play(c, res):
     play["seated_angle_note"] = ("pulled outboard by its float, the tail's stop flank moves into its wall, so the blade seats turned "
                                  "forward by this angle (geometry of the nominal flank; it is a lead-lag offset of the deployed blade "
                                  "that depends on the pin fitted, not a clearance)")
-    # ---- face-bounded poses along the fold, and the played travel over the last span
-    faces = {k: poses[k] for k in ("nominal", "w+1 rx+0 ry+0", "w-1 rx+0 ry+0", "w+0 rx+1 ry+0", "w+0 rx-1 ry+0", "w+0 rx+0 ry+1",
-                                   "w+0 rx+0 ry-1", "w+1 rx+1 ry+1", "w-1 rx-1 ry-1")}
-    open_reach = reach[f"{motion.OPEN_OFFSET_DEG:g}"]
-    floats = {k: motion.scaled_pose(v, open_reach[k]["fraction"]) for k, v in inplane.items() if open_reach[k]["fraction"] > 0.05}
-    play["in_plane_directions_not_followed"] = sorted(k for k in inplane if k not in floats)
-    angles = motion.fold_angles(end, first_deg=motion.OPEN_OFFSET_DEG)
-    coarse = [a for a in angles if a < end - 6.0 - 1e-9][::3]
-    jobs = [(k, v, sorted({*coarse, *[a for a in angles if a >= end - 6.0 - 1e-9]})) for k, v in {**faces, **floats}.items()]
-    with Pool(c["workers"]) as pool:
-        rows = dict(pool.map(_path_job, jobs, chunksize=1))
-    result = {"names": ["inner"], "poses": rows}
-    travel = motion.played_travel(result)
-    blocked = {}
-    for k, p in rows.items():
-        if p["blocked_at_deg"]:
-            blocked[k] = {"blocked_at_deg": p["blocked_at_deg"], "unresolved_at_deg": p["unresolved_at_deg"]}
-    play["path"] = {"poses": {k: {"pose": p["pose"], "angles_deg": [r[0] for r in p["rows"]], "overlap_mm3": [r[1] for r in p["rows"]]} for k, p in rows.items()},
-                    "blocked": blocked, "angles_deg": jobs[0][2], "first_pose_deg": motion.OPEN_OFFSET_DEG,
-                    "note": "played poses start 0.25 deg off the stop: seated, the stop flank is a zero-gap contact, which a rocked pose "
-                            "shows as a sliver and which is the stop, not an obstruction. In-plane poses are at the magnitude the open "
-                            "pose allows (the stop or a cheek rim limits the rest); face-bounded poses are 95 % of the axial gap over "
-                            "the tongue's footprint"}
-    play["played_travel"] = {**travel, "nominal_clear_to_deg": clear_to,
-                             "sampling": "poses: the face-bounded extremes and the in-plane float at the magnitude the pose just off the stop "
-                                         "allows; directions the stop blocks there are not followed along the fold (listed in "
-                                         "in_plane_directions_not_followed), although the unseated blade could take them mid-fold. "
-                                         "Angles: 15 deg apart up to 6 deg before the end, then 1 deg. A fold with play at these sampled "
-                                         "poses, not a proof for every pose and angle"}
+    # ---- combined poses followed through the fold: each sampled face-bounded state alone and with the loosest pin's float
+    # in eight directions, the pin moved with the pose. The seated pose, the fold at the sampled angles, the nominal
+    # fold's first blocked pose. Bounded: 81 poses; each the seated state, one state per angle, and at most two start
+    # searches and three reductions of the float, of six states each
+    combos = motion.combined_poses(stub, loose)
+    angles = motion.fold_angles(end, coarse_deg=15.0, first_deg=motion.OPEN_OFFSET_DEG)
+    contact_deg = None if ssw["first_contact_deg"] is None else min(ssw["first_contact_deg"], end + 0.25)
+    G.update(stub_pin=motion.pin_shank(stub, loose))
+    done = {}
+    with Pool(c["workers"]) as pool:                              # a long step: one line per pose as it ends
+        for k, p in pool.imap_unordered(_follow_job, [(k, v, angles, contact_deg) for k, v in combos.items()], chunksize=1):
+            done[k] = p
+            print(f"  pose {len(done)}/{len(combos)} {k}: clear to {p['clear_to_deg']}", flush=True)
+    rows = {k: done[k] for k in combos}
+    travel = motion.combined_travel(rows, angles, contact_deg)
+    keys = ("fold_deg", "clear", "body", "contact", "reading", "overlap_mm3", "at_radius_psi_w", "blocked_without_float", "note")
+    brief = lambda st: None if st is None else {k: st[k] for k in keys if k in st}   # noqa: E731
+    blocked = {k: {"blocked_at_deg": [rows[k]["first_blocked"]["fold_deg"]], "unresolved_at_deg": rows[k]["unresolved_at_deg"],
+                   "contact": rows[k]["first_blocked"]["contact"], "reading": rows[k]["first_blocked"]["reading"]}
+               for k in travel["blocked_before_nominal_contact"]}
+    play["in_plane_directions_not_followed"] = sorted(k for k, p in rows.items() if p["followed_from_deg"] is None)
+    play["path"] = {"poses": {k: {"pose": p.get("pose_followed", p["pose"]), "seated_open": brief(p["seated_open"]), "in_plane_fraction": p["in_plane_fraction"],
+                                  "start_limit": brief(p["start_limit"]), "followed_from_deg": p["followed_from_deg"],
+                                  "float_left": p["float_left"], "in_plane_fraction_end": p.get("in_plane_fraction_end"),
+                                  "angles_deg": [r[0] for r in p["rows"]], "overlap_mm3": [r[1] for r in p["rows"]],
+                                  "pin_overlap_mm3": [r[2] for r in p["rows"]], "clear_to_deg": p["clear_to_deg"],
+                                  "unresolved_at_deg": p["unresolved_at_deg"],
+                                  "first_blocked": brief(p["first_blocked"])} for k, p in rows.items()},
+                    "blocked": blocked, "angles_deg": angles, "first_pose_deg": motion.OPEN_OFFSET_DEG, "nominal_contact_deg": contact_deg,
+                    "bodies": ["inner", f"pin shank Ø{loose:g} (moved by half of the pose's float, turned with the fold)"],
+                    "note": "sampled states, not a proof. Each pose: the seated open pose with the whole pose (a contact there is the "
+                            "seated joint limiting its own play, named and read); then the pose with the part of its in-plane float "
+                            "that is clear 0.25 deg off the stop (bisected in 4 steps; found at the next angle when the seated stop "
+                            "leaves under 5 %), at each later angle. Where a wall of the joint leaves less float at an angle, the float "
+                            "is reduced to what is clear there and kept at that (float_left: angle, fraction, the contact that took the "
+                            "rest; at most 3 times); the path ends at the first state that stays blocked. The float is applied before "
+                            "the fold, so its direction turns with the blade. Face-bounded parts are 95 % of the axial gap over the "
+                            "tongue's footprint; the float is 95 % of the named pin's diametral clearance. A place is the centre of "
+                            "the whole overlap, which can lie between two contacts"}
+    play["played_travel"] = {**travel, "nominal_clear_to_deg": clear_to, "pin": f"Ø{loose:g} (the loosest of the named pins)",
+                             "sampling": "poses: nine face-bounded states (nominal, axial float, rocking about each axis, the two all-sign "
+                                         "corners), each alone and with the loosest pin's in-plane float in eight directions (81), the "
+                                         "float at the largest fraction the solids leave clear along the fold. Angles: 15 deg apart "
+                                         "up to 6 deg before the end, then 1 deg, then the nominal fold's first blocked pose. Tighter pins "
+                                         "are not solved separately: their poses are these with a shorter float. A fold with play at "
+                                         "these sampled states, not a proof for every pose and angle; rigid bodies, nominal geometry"}
     # ---- the earlier record's pose set, body by body, at the open pose: fixed pin at the hole centre, nominal clearance
     if c["control"]:
         old = clevis.admissible_play(stub)
@@ -634,6 +653,7 @@ def stage_play(c, res):
                        "and the blade seated on its stop; each overlap is classified above by the body and the place it touches"}
     res["play"] = play
     print(f"play: stub clear to {ssw['clear_to_deg']:.2f} (full {clear_to:.2f}); played travel {travel['min_deg']} ({travel['limiting_pose']}); "
+          f"{travel['poses']} poses, {travel['states_solved']} states, unresolved {travel['unresolved']}; "
           f"open-pose reach {json.dumps({k: round(v['reachable_mm'], 2) for k, v in reach['0'].items()})}; blocked poses {list(blocked)}", flush=True)
 
 

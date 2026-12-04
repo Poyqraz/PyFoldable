@@ -58,6 +58,7 @@ class ClevisSpec:
     tab_radius_mm: float = 11.0           # the tongue around the pin, inboard of the split: its ligaments carry the pin load
     tail_reach_mm: float = 3.0            # stop tail on the tongue, beyond R_t
     tail_half_angle_deg: float = 12.0
+    tail_root_fillet_mm: float = 0.0      # radius where the tail's flanks leave the tab circle (0: a sharp re-entrant corner, as issued)
     # "plates" (CT1): flat cheeks and a root block that stand proud of the blade. "blended": the blade section is
     # thickened smoothly around the joint and the cheeks and the root are cut from it, so nothing stands proud of
     # that (modified) surface. The fields below shape the thickened zone and are used by "blended" only.
@@ -89,6 +90,8 @@ def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
     joint = asdict(spec)
     if spec.skin == "plates":                                # fields added after CT1: left out, so CT1 keeps its identity
         joint = {k: v for k, v in joint.items() if k not in BLEND_FIELDS}
+    if not joint.get("tail_root_fillet_mm"):                 # field added after the issued kits: left out when unused
+        joint.pop("tail_root_fillet_mm", None)
     planform = asdict(d.planform)
     if not planform["sections"]:                             # field added after the issued kits: left out when unused
         del planform["sections"]
@@ -103,6 +106,8 @@ def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
         errs.append("axis: 'chord_normal', 'shaft' veya 'blade_normal' olmalı.")
     if spec.fold not in (1, -1):
         errs.append("fold: +1 (ileri) veya −1 (geri) olmalı.")
+    if not 0.0 <= spec.tail_root_fillet_mm <= 0.3 * spec.tab_radius_mm:
+        errs.append("tail_root_fillet_mm: 0 ile sekme yarıçapının 0,3 katı arasında olmalı.")
     if spec.skin not in ("plates", "blended"):
         errs.append("skin: 'plates' veya 'blended' olmalı.")
     for k in ("zone_in_mm", "zone_out_mm", "rim_cheek_mm", "cheek_min_mm"):
@@ -489,6 +494,22 @@ def _inside(a, b, what: str, at_least: float = 0.5):
     return best
 
 
+UNION_TOL_MM3 = 0.5                        # two lofts through the same sections differ by a few 0.01 mm³ over a tab
+
+
+def _fused(a, b, what: str, low_mm3: float, high_mm3: float):
+    """``a`` and ``b`` as one body, whose volume the caller knows to lie between ``low`` and ``high``.
+
+    For the union of a tongue tab with the blade body it joins the kernel has returned an empty shape, one of the
+    two parts alone and a body some mm³ short, each time with no error. A union outside its bounds is a failure,
+    never a part."""
+    out = _bool("+", a, b)
+    v = volume(out)
+    if not low_mm3 - UNION_TOL_MM3 <= v <= high_mm3 + UNION_TOL_MM3:
+        raise KernelFailure(f"{what}: the union came back as {v:.2f} mm³, outside {low_mm3:.2f} to {high_mm3:.2f} mm³")
+    return out
+
+
 def _solid(shape, what):
     """The single valid solid of a boolean result (healed if the kernel left tolerance defects)."""
     b3d = cad._b3d()
@@ -541,6 +562,31 @@ def _local(b3d):
     return disc, box, sector
 
 
+def tail_root_fillet(tab_radius_mm: float, flank_deg: float, side: int, radius_mm: float) -> dict:
+    """The circle that rounds the corner between the tab circle (about the pin) and a flank of the stop tail (a ray from
+    the pin at ``flank_deg``), on the side away from the tail (``side`` = +1 toward larger angles): its centre, and the
+    points where it meets the flank and the tab circle. Hinge plane, mm."""
+    a = math.radians(flank_deg)
+    e_r, e_o = np.array([math.cos(a), math.sin(a)]), side * np.array([-math.sin(a), math.cos(a)])
+    along = math.sqrt((tab_radius_mm + radius_mm) ** 2 - radius_mm ** 2)
+    centre = along * e_r + radius_mm * e_o
+    return {"centre": centre, "on_flank": along * e_r, "on_tab": tab_radius_mm * centre / np.linalg.norm(centre), "flank_dir": e_r}
+
+
+def _tail_root_fill(b3d, tab_radius_mm, flank_deg, side, radius_mm, w0, w1):
+    """Material between a tail flank, the tab circle and their fillet circle (overlapping the tab and the tail)."""
+    f = tail_root_fillet(tab_radius_mm, flank_deg, side, radius_mm)
+    c = f["centre"]
+    p1, p2 = math.atan2(*(f["on_flank"] - c)[::-1]), math.atan2(*(f["on_tab"] - c)[::-1])
+    sweep = (p2 - p1 + math.pi) % (2.0 * math.pi) - math.pi          # the short way round: the concave arc that faces the corner
+    arc = [c + radius_mm * np.array([math.cos(p1 + sweep * k / 16.0), math.sin(p1 + sweep * k / 16.0)]) for k in range(17)]
+    pts = [0.6 * tab_radius_mm * f["flank_dir"]] + arc + [0.6 * f["on_tab"]]
+    area = 0.5 * sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
+    if area < 0:
+        pts = pts[::-1]
+    return b3d.Pos(0.0, 0.0, w0) * b3d.extrude(b3d.Polygon(*[tuple(float(v) for v in q) for q in pts], align=None), w1 - w0)
+
+
 def _root_chord(d):
     r_first, c_first, hub_r = d.planform.stations[0][0], d.planform.stations[0][1], d.hub_radius_mm
 
@@ -586,7 +632,8 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     # the blends are 10-16 mm long; at 2 mm spacing the kernel returned empty intersections with this loft
     step = 3.0 if blended else 4.0
     blade_in = loft(cad._radii(d, max(r_in - 2.0, hub_r - 1.5), rj + Rw + 6.0, step), _root_chord(d))
-    blade_out = loft(cad._radii(d, rj - Rw - 6.0, min(r_out + 2.0, tip), step))
+    out_from = rj - Rw - 6.0                                 # where the outer loft begins, inboard of the pin
+    blade_out = loft(cad._radii(d, out_from, min(r_out + 2.0, tip), step))
     f = s.fold
     # the fold-side edge line: cheeks, tongue and root block stop just inside it (a flat for printing, and no
     # paddle beyond the blade edge)
@@ -603,10 +650,36 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     # the pin and turn the centrifugal moment forward)
     tail = sector(0.5 * s.tab_radius_mm, Rt + s.tail_reach_mm, psi_t - dl, psi_t + dl, -0.5 * tt, 0.5 * tt)
     tongue = _bool("+", disc(s.tab_radius_mm, -0.5 * tt, 0.5 * tt), tail)
+    if s.tail_root_fillet_mm > 0.0:                          # the two corners where the tail leaves the tab, rounded
+        tongue = _bool("+", tongue, *[_tail_root_fill(b3d, s.tab_radius_mm, psi_t + sg * dl, sg, s.tail_root_fillet_mm, -0.5 * tt, 0.5 * tt)
+                                      for sg in (-1, 1)])
     outer = _bool("&", blade_out, g(box(-BIG, BIG, 0.5 * s.face_gap_mm, BIG, -BIG, BIG)))
     outer = _bool("-", outer, g(_bool("-", lap_all, tongue_layer)))
     # blended: the tab and the tail stay inside the section, like the rest of the tongue layer
-    outer = _bool("-", _bool("+", outer, _inside(g(tongue), blade_in, "tongue tab and stop tail") if blended else g(tongue)), g(hole))
+    tab, tab_skin = (_inside(g(tongue), blade_in, "tongue tab and stop tail"), "inner loft") if blended else (g(tongue), None)
+    v_body, inboard = volume(outer), g(box(-BIG, BIG, -BIG, 0.5 * s.face_gap_mm, -BIG, BIG))
+
+    def with_tab(piece):
+        # inboard of the split the body has no material, so that part of the tab is all new; outboard of it a blended tab
+        # lies in the tongue layer the body already has and adds nothing (a plates tab may stand proud of the blade)
+        new = volume(_bool("&", piece, inboard))
+        if not new > 0.0:                                        # an empty cut here would make a union without the tab pass
+            raise KernelFailure("tongue (outer): the tab's part inboard of the split came back empty")
+        return _fused(outer, piece, "tongue (outer)", v_body + new, v_body + (new if blended else volume(piece)))
+    try:
+        joined = with_tab(tab)
+    except KernelFailure:
+        # The tab is cut to the inner loft and joined to a body cut from the outer loft. The two lofts pass through
+        # the same sections at different stations, so over the knuckle their skins lie a fraction of a micron apart.
+        # Where the tab reaches the skin the kernel then has two surfaces that nearly coincide, and for some station
+        # sets (the 12/15 mm stub of a forward-fold joint with its pin at 55 % chord) it returns an empty or a short
+        # union, with no error. The same tab and tail are then cut to the outer loft, the skin the body already has:
+        # one surface instead of two. Only where that loft holds the whole tail.
+        if not blended or rj - (Rt + s.tail_reach_mm) < out_from + 0.5:
+            raise
+        tab, tab_skin = _inside(g(tongue), blade_out, "tongue tab and stop tail (outer loft)"), "outer loft"
+        joined = with_tab(tab)
+    outer = _bool("-", joined, g(hole))
 
     # inner: blade inboard of the split without the lap disc; thick root block; two cheeks; slot; tail pocket
     root = box(u0, u1, -(Rw + s.root_length_mm), -0.5 * s.face_gap_mm, -0.5 * T, 0.5 * T)
@@ -670,9 +743,10 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
             # the wall exists only beyond the slot disc, so the tail bears on (reach − radial gap); the lever is
             # taken at mid-reach (0.15 mm inside the face centre)
             "stop_lever_mm": Rt + 0.5 * s.tail_reach_mm, "stop_face_mm2": (s.tail_reach_mm - s.radial_gap_mm) * tt,
-            "tail_root_width_mm": 2.0 * s.tab_radius_mm * math.sin(math.radians(dl)), "tongue_neck_mm2": float(neck),
+            "tail_root_width_mm": 2.0 * s.tab_radius_mm * math.sin(math.radians(dl)), "tail_root_fillet_mm": s.tail_root_fillet_mm,
+            "tongue_neck_mm2": float(neck),
             "cheek_net_mm2": float(cheek_net), "cheek_root_wt_mm": root_wt, "skin": s.skin, "zone_points": zone,
-            "cheek_band_uv_mm": band,
+            "cheek_band_uv_mm": band, "tab_cut_to": tab_skin,
             "stub_mm": stub_mm, "axis": b3d.Axis(tuple(P), tuple(n)), "location": loc}
     return {"design": d, "spec": s, "inner": inner, "outer": outer, "hub": hub, "pin": pin, "meta": meta}
 

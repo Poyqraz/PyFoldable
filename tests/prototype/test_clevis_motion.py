@@ -219,3 +219,235 @@ def test_a_tongue_without_its_stop_tail_is_refused(spec, monkeypatch):
     monkeypatch.setattr(clevis, "_inside", no_tail)
     with pytest.raises(RuntimeError, match="the stop tail is missing"):
         clevis.build(d, spec, stub_mm=clevis.SPECIMEN_STUB_MM)
+
+
+# ------------------------------------------------------------------- the shortened joint of the played checks
+TOOLS = ROOT / "reports/prototype_13in_20261118/real_profile_20261202/tools"
+PLAY_STUB_MM = (12.0, 15.0)                     # ``tools/candidate.py`` STUB_MM: the short joint of the play stage
+PRIVATE = ROOT / "outputs/private/source"
+FORWARD = PRIVATE / "candidates/SB-h231-p8-t20-c18-fwd55-r73/candidate_full.json"
+
+
+def _crop_is_the_stub(joint, spec, stub):
+    """Flat cut ends where ``stub_mm`` puts them, the stop tail still beyond the lap radius, two valid bodies."""
+    Rw = spec.wall_radius_mm
+    r_in, r_out = spec.hinge_radius_mm - Rw - spec.root_length_mm - stub[0], spec.hinge_radius_mm + Rw + stub[1]
+    assert joint["inner"].bounding_box().min.Y == pytest.approx(r_in, abs=0.01)          # the cuts are planes of constant radius
+    assert joint["outer"].bounding_box().max.Y == pytest.approx(r_out, abs=0.01)
+    tongue = joint["meta"]["location"].inverse() * joint["outer"]                         # in the hinge frame
+    assert tongue.bounding_box().min.Y < -spec.lap_radius_mm - 0.5 * spec.tail_reach_mm
+    assert joint["meta"]["stub_mm"] == stub and joint["inner"].is_valid() and joint["outer"].is_valid()
+
+
+def test_play_stage_stub_is_the_one_these_tests_build():
+    assert f"STUB_MM = {PLAY_STUB_MM!r}" in (TOOLS / "candidate.py").read_text(encoding="utf-8")
+
+
+def test_a_tab_union_the_kernel_loses_is_rebuilt_on_the_outer_loft_or_is_a_failure(spec, monkeypatch):
+    """The kernel's silent failures of the tab union, injected (an empty shape; a body 13 mm³ short): the stub is then
+    built with the same tab and tail cut to the outer loft, and when that union is lost too there is no body."""
+    b3d = pytest.importorskip("build123d")
+    ref = clevis.reference_design(ROOT)
+    plain = clevis.build(ref, spec, stub_mm=PLAY_STUB_MM)
+    assert plain["meta"]["tab_cut_to"] == "inner loft"             # the issued construction, where the kernel completes it
+    _crop_is_the_stub(plain, spec, PLAY_STUB_MM)
+    real, far = clevis._bool, b3d.Pos(500.0, 0.0, 0.0) * b3d.Solid.make_box(1.0, 1.0, 1.0)
+    P = plain["meta"]["frame"]["P"]
+    shave = b3d.Pos(P[0] - 1.5, P[1] - 4.5, P[2] - 1.5) * b3d.Solid.make_box(3.0, 3.0, 3.0)     # a bite out of the tab
+
+    def lossy(lost):
+        """``_bool`` whose unions number ``lost`` (the tab's first union is the second "+" of a build) come back wrong."""
+        seen = []
+
+        def run(op, a, *more):
+            seen.append(op)
+            n = seen.count("+")
+            if op == "+" and n in lost:
+                return real("&", a, far) if lost[n] == "empty" else real("-", real(op, a, *more), shave)
+            return real(op, a, *more)
+        return run
+    for how in ("empty", "short"):
+        monkeypatch.setattr(clevis, "_bool", lossy({2: how}))
+        again = clevis.build(ref, spec, stub_mm=PLAY_STUB_MM)
+        assert again["meta"]["tab_cut_to"] == "outer loft"
+        _crop_is_the_stub(again, spec, PLAY_STUB_MM)
+        # the same body, tab and tail included: nothing was dropped to make it build
+        assert clevis.volume(again["outer"]) == pytest.approx(clevis.volume(plain["outer"]), abs=0.05)
+        assert again["meta"]["tongue_neck_mm2"] == pytest.approx(plain["meta"]["tongue_neck_mm2"], abs=0.01)
+    monkeypatch.setattr(clevis, "_bool", lossy({2: "empty", 3: "short"}))
+    with pytest.raises(clevis.KernelFailure, match="tongue \\(outer\\): the union came back as"):
+        clevis.build(ref, spec, stub_mm=PLAY_STUB_MM)
+
+
+def test_stub_of_a_joint_whose_tab_reaches_the_blade_skin_keeps_its_whole_tongue(spec):
+    """Public reproduction of the forward candidate's failure class: the NACA2412 template parent of family B with the
+    issued interface and the pin at 55 % chord. The tab then reaches the section's skin, and on the kernel this was
+    found with, the union of the tab with the outer body came back empty for the 12 / 15.25 mm stub (the build failed:
+    "expected one solid, got 0") and 13.5 mm³ short for the 12 / 14.5 mm stub (the build passed). Whatever the kernel
+    does, the two stubs must be the same body up to the shorter one's cut."""
+    b3d = pytest.importorskip("build123d")
+    from pyfoldable.prototype import rotor_family as rf
+    dims = next(g for g in rf.search_grid("B", None) if abs(g.hinge_radius_mm / g.tip_radius_mm - 0.70) < 1e-9)
+    d, s = rf.parent_design(ROOT, dims), clevis.with_spec(rf.joint_spec(spec, dims, "interface"), pin_x_mm=21.3)
+    short, long_ = (12.0, 14.5), (12.0, 15.25)
+    a, b = clevis.build(d, s, stub_mm=short), clevis.build(d, s, stub_mm=long_)
+    for joint, stub in ((a, short), (b, long_)):
+        _crop_is_the_stub(joint, s, stub)
+        assert joint["meta"]["tab_cut_to"] in ("inner loft", "outer loft")
+    cut = b3d.Pos(-200.0, 0.0, -200.0) * b3d.Solid.make_box(400.0, a["outer"].bounding_box().max.Y, 400.0)
+    assert clevis.volume(clevis._bool("&", b["outer"], cut)) == pytest.approx(clevis.volume(a["outer"]), abs=1.0)
+
+
+@pytest.mark.skipif(not (FORWARD.is_file() and (PRIVATE / "designs/src-R330.2-print.json").is_file()),
+                    reason="the private source-derived blade (outputs/private, git-ignored) is absent: the forward candidate's own "
+                           "12 / 15 mm stub, the geometry on which the tab union was first lost, cannot be built here")
+def test_forward_candidate_stub_of_the_play_stage_builds_with_its_tab_and_tail():
+    pytest.importorskip("build123d")
+    from dataclasses import fields
+    from pyfoldable.prototype.design import from_json
+    rec = json.loads(FORWARD.read_text(encoding="utf-8"))
+    d = from_json((PRIVATE / "designs/src-R330.2-print.json").read_text(encoding="utf-8"))
+    names = {f.name for f in fields(clevis.ClevisSpec)}     # the record also holds derived values; a later field keeps its default
+    s = clevis.ClevisSpec(**{k: v for k, v in rec["spec"].items() if k in names})
+    assert clevis.identity(d, s) == rec["identity"]["joint_sha256"] and s.fold == 1      # the recorded candidate, forward fold
+    stub = clevis.build(d, s, stub_mm=PLAY_STUB_MM)          # was: RuntimeError "tongue (outer): expected one solid, got 0"
+    _crop_is_the_stub(stub, s, PLAY_STUB_MM)
+    assert stub["meta"]["tab_cut_to"] in ("inner loft", "outer loft")
+    # the candidate's stored specimen stands on other stub lengths, which the kernel completed: its joint is built as it was
+    kept = tuple(rec["specimen"]["stub_mm"])
+    assert kept != PLAY_STUB_MM and clevis.build(d, s, stub_mm=kept)["meta"]["tab_cut_to"] == "inner loft"
+
+
+# ------------------------------------------------------------------- combined play through the fold
+def test_combined_poses_join_each_face_state_with_the_named_pins_float(stub):
+    combos, base = cm.combined_poses(stub, 4.7), cm.played_poses(stub, 4.7)
+    assert len(combos) == 9 * 9 and set(cm.FACE_STATES) <= set(combos)
+    assert combos["in-plane 045"] == base["in-plane 045"] and combos["in-plane 045, rx+1"] == base["in-plane 045, rx+1"]   # the names that existed
+    both = combos["in-plane 090, w+1 rx+1 ry+1"]             # a combination the earlier pose set did not hold
+    assert (both["tilt"], both["shift_w_mm"]) == (base["w+1 rx+1 ry+1"]["tilt"], base["w+1 rx+1 ry+1"]["shift_w_mm"])
+    assert both["shift_uv_mm"] == base["in-plane 090"]["shift_uv_mm"] and both["pin_shift_uv_mm"] == pytest.approx((0.0, 0.5 * cm.FRACTION * 0.5), abs=1e-12)
+    kept = cm.in_plane_scaled(both, 0.5)                     # the float is scaled, the pin with it; the faces' part is kept
+    assert kept["tilt"] == both["tilt"] and kept["shift_uv_mm"][1] == pytest.approx(0.5 * both["shift_uv_mm"][1])
+    assert kept["pin_shift_uv_mm"][1] == pytest.approx(0.5 * kept["shift_uv_mm"][1])
+
+
+def test_contact_reading_separates_the_stop_from_binding_from_penetration_elsewhere(stub, spec):
+    read = lambda kind, deg, play=0.4: cm.contact_class(stub, kind, deg, play)      # noqa: E731
+    assert read(cm.STOP_CONTACT, 0.0) == read(cm.STOP_CONTACT, cm.OPEN_OFFSET_DEG) == "stop contact"
+    seat = math.degrees(math.asin(0.4 / spec.lap_radius_mm))                  # a floated blade seats turned by up to this
+    assert read(cm.STOP_CONTACT, seat) == "stop contact" and read(cm.STOP_CONTACT, 0.3, 0.0) == "binding inside the joint"
+    assert read(cm.STOP_CONTACT, 30.0) == "binding inside the joint"          # the same place in mid-fold is not the stop
+    for kind in cm.JOINT_CONTACTS:
+        assert read(kind, 0.0) == "binding inside the joint"
+    assert read("blade bodies outside the joint", 80.0) == read("hub", 80.0) == "penetration elsewhere"
+    assert read(None, 10.0) == read("inner body (place unresolved)", 10.0) == "unresolved"
+    names = {cm.classify(stub, "inner", (r, psi, w)) for r in (1.0, 10.0, 18.0, 19.0, 30.0) for psi in (0.0, 258.0) for w in (0.0, 1.3, 2.0)}
+    assert names <= {cm.STOP_CONTACT, "blade bodies outside the joint", *cm.JOINT_CONTACTS} and len(names) >= 5   # every name is read
+
+
+def _states(monkeypatch, rule):
+    """``follow`` on scripted states: rule(float magnitude, fold angle) -> None (clear) or (contact, reading)."""
+    solved = []
+
+    def fake(joint, pose, fold_deg, hardware=(), volumes=None):
+        mag = math.hypot(*pose["shift_uv_mm"])
+        solved.append((round(mag, 6), fold_deg))
+        hit = rule(mag, fold_deg)
+        if hit is None:
+            return {"fold_deg": fold_deg, "overlap_mm3": [0.0, 0.0], "clear": True}
+        return {"fold_deg": fold_deg, "overlap_mm3": [None if hit[1] == "unresolved" else 0.5, 0.0], "clear": False, "body": "inner",
+                "contact": hit[0], "reading": hit[1], "at_radius_psi_w": None}
+    monkeypatch.setattr(cm, "state", fake)
+    return solved
+
+
+def test_follow_takes_the_clear_part_of_the_float_through_the_fold_and_stops_at_the_first_blocked_state(stub, monkeypatch):
+    pose = {"tilt": (0.1, 0.0), "shift_w_mm": 0.05, "shift_uv_mm": (0.0, 0.4), "pin_shift_uv_mm": (0.0, 0.2)}
+    angles = [0.25, 15.0, 30.0, 84.0, 85.0, 86.0]
+    stop, rim = (cm.STOP_CONTACT, "stop contact"), ("tongue rim or tail on the slot wall", "binding inside the joint")
+    # seated and just off the stop the tail takes half of the float; at 85 deg the tongue's rim meets the slot wall
+    solved = _states(monkeypatch, lambda m, a: stop if (a <= 0.25 and m > 0.21) else rim if a >= 85.0 else None)
+    out = cm.follow(stub, pose, angles, contact_deg=86.25)
+    assert out["seated_open"]["reading"] == "stop contact" and out["start_limit"]["contact"] == cm.STOP_CONTACT
+    assert out["in_plane_fraction"] == pytest.approx(0.5) and out["pose_followed"]["shift_uv_mm"] == pytest.approx((0.0, 0.2))
+    assert out["pose_followed"]["tilt"] == pose["tilt"] and out["pose_followed"]["pin_shift_uv_mm"] == pytest.approx((0.0, 0.1))
+    assert out["followed_from_deg"] == 0.25 and out["clear_to_deg"] == 84.0 and [r[0] for r in out["rows"]] == [0.25, 15.0, 30.0, 84.0, 85.0]
+    assert out["first_blocked"]["fold_deg"] == 85.0 and out["first_blocked"]["reading"] == "binding inside the joint"
+    assert out["first_blocked"]["blocked_without_float"] and out["float_left"] == []      # blocked whatever the float: no reduction helps
+    assert not any(a > 85.0 for _, a in solved)                    # states past the first blocked one are not solved
+    # a wall that leaves less float from 30 deg on takes the float down to what is clear there; the fold goes on with it
+    # to the nominal fold's own contact pose, which is read as the end of the fold and not as binding
+    end = ("outer blade's shoulder on a cheek rim", "binding inside the joint")
+    _states(monkeypatch, lambda m, a: end if a > 86.0 else rim if (a >= 30.0 and m > 0.26) else None)
+    less = cm.follow(stub, pose, angles, contact_deg=86.25)
+    assert less["in_plane_fraction"] == 1.0 and less["in_plane_fraction_end"] == pytest.approx(0.625)
+    assert less["float_left"] == [[30.0, pytest.approx(0.625), rim[0], rim[1]]] and less["pose_followed"]["shift_uv_mm"][1] == pytest.approx(0.25)
+    assert less["clear_to_deg"] == 86.0 and less["first_blocked"]["fold_deg"] == 86.25 and less["first_blocked"]["reading"] == cm.NOMINAL_END
+    assert less["first_blocked"]["contact"] == end[0] and [r[0] for r in less["rows"]] == angles + [86.25]
+    # a wall that closes further at every angle: the float is reduced as often as allowed, then the pose counts as blocked
+    _states(monkeypatch, lambda m, a: rim if m > (0.39 if a < 15.0 else 0.35 if a < 30.0 else 0.30 if a < 84.0 else 0.20) else None)
+    used = cm.follow(stub, pose, angles, contact_deg=None, max_reductions=2)
+    assert [r[0] for r in used["float_left"]] == [15.0, 30.0] and used["clear_to_deg"] == 30.0 and used["first_blocked"]["fold_deg"] == 84.0
+    assert "not followed further" in used["first_blocked"]["note"] and used["in_plane_fraction"] > used["in_plane_fraction_end"] > 0.5
+    # a float the seated stop does not allow at all is followed from the next angle, where the blade is off its stop
+    _states(monkeypatch, lambda m, a: stop if (a <= 0.25 and m > 0.0) else None)
+    late = cm.follow(stub, pose, angles, contact_deg=86.25)
+    assert late["followed_from_deg"] == 15.0 and late["in_plane_fraction"] == 1.0 and late["start_limit"]["reading"] == "stop contact"
+    assert late["rows"][-1][0] == 86.25 and late["clear_to_deg"] == 86.25 and late["first_blocked"] is None    # the contact pose is solved too
+    # a pose without float has nothing to scale: blocked where it starts, it has no clear state
+    _states(monkeypatch, lambda m, a: rim)
+    faces = cm.follow(stub, {**pose, "shift_uv_mm": (0.0, 0.0), "pin_shift_uv_mm": (0.0, 0.0)}, angles)
+    assert faces["clear_to_deg"] is None and faces["followed_from_deg"] is None and faces["first_blocked"]["fold_deg"] == 0.25
+    assert faces["in_plane_fraction"] is None and faces["rows"] == []
+
+
+def test_an_unresolved_state_ends_a_followed_pose_and_is_listed_never_counted_clear(stub, monkeypatch):
+    pose = {"tilt": (0.0, 0.0), "shift_w_mm": 0.0, "shift_uv_mm": (0.3, 0.0), "pin_shift_uv_mm": (0.15, 0.0)}
+    angles = [0.25, 15.0, 30.0]
+    _states(monkeypatch, lambda m, a: ("inner (overlap unresolved)", "unresolved") if a == 15.0 else None)
+    out = cm.follow(stub, pose, angles, contact_deg=30.25)
+    assert out["clear_to_deg"] == 0.25 and out["unresolved_at_deg"] == [15.0] and out["first_blocked"]["reading"] == "unresolved"
+    ok = {**out, "clear_to_deg": 30.0, "first_blocked": None, "unresolved_at_deg": [], "rows": [[a, 0.0, 0.0] for a in angles]}
+    summary = cm.combined_travel({"in-plane 000": out, "nominal": ok}, angles, 30.25)
+    assert summary["min_deg"] == 0.25 and summary["limiting_pose"] == "in-plane 000" and summary["limiting_contact"]["reading"] == "unresolved"
+    assert summary["unresolved"] == {"in-plane 000": [15.0]} and summary["blocked_before_nominal_contact"] == ["in-plane 000"]
+    assert summary["poses"] == 2 and summary["angles_deg"] == angles and summary["states_solved"] == (2 + 1) + (3 + 1)
+    assert summary["first_blocked_states"] == {"unresolved: inner (overlap unresolved)": 1, "clear": 1} and "sampled" in summary["resolution"]
+    # unresolved with the whole float and clear with less: the pose goes on with less, and the angle stays listed as unresolved
+    _states(monkeypatch, lambda m, a: ("inner (overlap unresolved)", "unresolved") if (a == 15.0 and m > 0.2) else None)
+    on = cm.follow(stub, pose, angles, contact_deg=None)
+    assert on["clear_to_deg"] == 30.0 and on["unresolved_at_deg"] == [15.0] and on["float_left"][0][0::3] == [15.0, "unresolved"]
+    assert cm.combined_travel({"p": on}, angles)["unresolved"] == {"p": [15.0]} and on["in_plane_fraction_end"] < 0.7
+    # the real state: a kernel that resolves nothing gives an unresolved, blocked state
+    monkeypatch.undo()
+    monkeypatch.setattr(clevis, "contact", lambda *a, **k: None)
+    st = cm.state(stub, pose, 10.0, (("pin", cm.pin_shank(stub, 4.7)),))
+    assert not st["clear"] and st["overlap_mm3"] == [None, None] and st["reading"] == "unresolved" and "unresolved" in st["contact"]
+    monkeypatch.setattr(clevis, "contact", lambda *a, **k: (_ for _ in ()).throw(ValueError("the kernel threw")))
+    thrown = cm.state(stub, pose, 10.0)                            # an exception from the kernel is unresolved too, not a crash and not clear
+    assert not thrown["clear"] and thrown["overlap_mm3"] == [None] and thrown["reading"] == "unresolved"
+
+
+def test_seated_outboard_float_is_the_stop_and_the_rest_of_it_folds_with_the_pin_moved(stub):
+    """On the solids (CT4 stub, loosest printed pin): rocked and floated outboard, the seated blade meets its stop; the
+    part of the float the stop leaves is clear just off it and at 20 deg, with the pin's shank moved by half of it."""
+    pose = cm.combined_poses(stub, 4.7)["in-plane 090, rx+1"]
+    out = cm.follow(stub, pose, [cm.OPEN_OFFSET_DEG, 20.0], (("pin", cm.pin_shank(stub, 4.7)),), steps=2)
+    assert not out["seated_open"]["clear"] and out["seated_open"]["contact"] == cm.STOP_CONTACT and out["seated_open"]["reading"] == "stop contact"
+    assert 0.0 < out["in_plane_fraction"] <= 1.0 and out["clear_to_deg"] == 20.0 and out["first_blocked"] is None
+    assert len(out["rows"][0]) == 3 and all(v is not None and v <= clevis.OVERLAP_MM3 for r in out["rows"] for v in r[1:])   # inner, pin
+
+
+def test_the_pin_turns_with_the_folded_pose(stub):
+    """A pose's float is applied before the fold, so at 60 deg the tongue hole's offset has turned by 60 deg and the
+    pin sits at half of that. Left at half of the open pose's offset it would lie 0.33 mm off the hole's centre and
+    overlap the tongue (radial clearance 0.2 mm): a binding that is not there."""
+    pose = cm.played_poses(stub, 4.8)["in-plane 090"]
+    pin, f = cm.pin_shank(stub, 4.8), stub["spec"].fold
+    turned = cm.state(stub, pose, 60.0, (("pin", pin),))
+    assert turned["overlap_mm3"][1] is not None and turned["overlap_mm3"][1] <= clevis.OVERLAP_MM3
+    o = clevis.outer_at(stub, f * 60.0, clevis.outer_played(stub, pose["tilt"], pose["shift_w_mm"], shift_uv_mm=pose["shift_uv_mm"]))
+    left = cm._moved(stub, pin, pose["pin_shift_uv_mm"])
+    assert clevis.contact(left, o, clevis.volume(pin)) > clevis.OVERLAP_MM3
+    row = cm.path(stub, {"p": pose}, [60.0], (("pin", pin),))["poses"]["p"]["rows"][0]      # ``path`` moves it the same way
+    assert row[2] is not None and row[2] <= clevis.OVERLAP_MM3

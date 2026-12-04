@@ -9,8 +9,9 @@ a free body between two holes. Here
 - the outer blade's in-plane float is the **two** interfaces together (pin in the cheek holes, tongue hole on the
   pin): one diametral clearance in every direction, with the pin moved by half of it;
 - that float, the axial float and the rocking are not added as independent extremes: the faces bound
-  (w, rx, ry) together (``clevis.admissible_play``'s boundary), and the in-plane float is combined with the rocking
-  extremes only;
+  (w, rx, ry) together (``clevis.admissible_play``'s boundary); ``played_poses`` combines the in-plane float with the
+  rocking extremes only, ``combined_poses`` with each sampled face-bounded state, and ``follow`` takes such a
+  combination through the fold with the part of the float the solids leave clear;
 - a pose is reachable only if the solids agree: an overlap names its body and where it is, and the largest clear
   fraction of the pose is found. An unresolved boolean is blocked, never clear.
 
@@ -83,11 +84,15 @@ def fold_angles(clear_to_deg: float, coarse_deg: float = 5.0, fine_deg: float = 
     return sorted({float(first_deg), *coarse, *fine, float(clear_to_deg)})
 
 
-def _moved(joint: dict, shape, uv):
+def _moved(joint: dict, shape, uv, turn_deg: float = 0.0):
+    """``shape`` (a body on the pin) moved in the hinge plane by ``uv`` turned through the signed fold angle. A pose's
+    float is applied to the outer body before it is folded, so the tongue hole's offset turns with the blade, and the
+    pin, which shares that offset between its two interfaces, has to turn with it."""
     if not (uv[0] or uv[1]):
         return shape
-    b3d, fr = cad._b3d(), joint["meta"]["frame"]
-    return shape.translate(b3d.Vector(*(uv[0] * fr["e1"] + uv[1] * fr["e2"])))
+    b3d, fr, t = cad._b3d(), joint["meta"]["frame"], math.radians(turn_deg)
+    u, v = uv[0] * math.cos(t) - uv[1] * math.sin(t), uv[0] * math.sin(t) + uv[1] * math.cos(t)
+    return shape.translate(b3d.Vector(*(u * fr["e1"] + v * fr["e2"])))
 
 
 def locate(joint: dict, a, b):
@@ -148,10 +153,10 @@ def path(joint: dict, poses: dict, angles, hardware: tuple = (), fixed: tuple = 
     out = {}
     for name, pose in poses.items():
         played = clevis.outer_played(joint, pose["tilt"], pose["shift_w_mm"], shift_uv_mm=pose["shift_uv_mm"])
-        bodies = [joint["inner"]] + [_moved(joint, b, pose["pin_shift_uv_mm"]) for _, b in hardware] + [b for _, b in fixed]
         rows = []
         for a in angles:
             o = clevis.outer_at(joint, f * a, played)
+            bodies = [joint["inner"]] + [_moved(joint, b, pose["pin_shift_uv_mm"], f * a) for _, b in hardware] + [b for _, b in fixed]
             rows.append([float(a)] + [clevis.contact(o, b, v_outer) for b in bodies])
         blocked = [r[0] for r in rows if clevis.blocked(r[1:])]
         out[name] = {"pose": pose, "rows": rows, "blocked_at_deg": blocked,
@@ -162,13 +167,13 @@ def path(joint: dict, poses: dict, angles, hardware: tuple = (), fixed: tuple = 
 def reachable_fraction(joint: dict, pose: dict, fold_deg: float, hardware: tuple = (), steps: int = 6) -> dict:
     """How much of a pose the solids allow at one fold angle: the largest fraction (bisected) of the pose that is
     clear of the inner body and the hardware, and the body and place that limit it. 1.0: the whole pose is clear."""
-    f, v_outer = joint["spec"].fold, clevis.volume(joint["outer"])
+    f, vols = joint["spec"].fold, fixed_volumes(joint, hardware)
 
     def hits(k):
         p = scaled_pose(pose, k)
         o = clevis.outer_at(joint, f * fold_deg, clevis.outer_played(joint, p["tilt"], p["shift_w_mm"], shift_uv_mm=p["shift_uv_mm"]))
-        bodies = [("inner", joint["inner"])] + [(n, _moved(joint, b, p["pin_shift_uv_mm"])) for n, b in hardware]
-        found = [(n, b, clevis.contact(o, b, v_outer)) for n, b in bodies]
+        bodies = [("inner", joint["inner"])] + [(n, _moved(joint, b, p["pin_shift_uv_mm"], f * fold_deg)) for n, b in hardware]
+        found = [(n, b, clevis.contact(b, o, vb)) for (n, b), vb in zip(bodies, vols)]     # the fixed body first: see ``state``
         return o, [(n, b, v) for n, b, v in found if v is None or v > clevis.OVERLAP_MM3]
     o, bad = hits(1.0)
     if not bad:
@@ -184,6 +189,213 @@ def reachable_fraction(joint: dict, pose: dict, fold_deg: float, hardware: tuple
         mid = 0.5 * (lo + hi)
         lo, hi = (lo, mid) if hits(mid)[1] else (mid, hi)
     return {"fraction": lo, **out}
+
+
+# ------------------------------------------------------------------------------- combined play along the fold
+FACE_STATES = ("nominal", "w+1 rx+0 ry+0", "w-1 rx+0 ry+0", "w+0 rx+1 ry+0", "w+0 rx-1 ry+0", "w+0 rx+0 ry+1", "w+0 rx+0 ry-1",
+               "w+1 rx+1 ry+1", "w-1 rx-1 ry-1")
+STOP_CONTACT = "stop tail on its wall"
+# ``classify``'s names for a contact between the tongue and the clevis or the pin, inside the joint
+JOINT_CONTACTS = ("pin shank in the tongue hole", "outer blade's shoulder on a cheek rim", "tongue face on a cheek or the pocket roof",
+                  "at the pin hole", "tongue rim or tail on the slot wall", "inside the joint")
+
+
+def combined_poses(joint: dict, pin_diameter_mm: float, fraction: float = FRACTION, faces: tuple = FACE_STATES) -> dict:
+    """Sampled combinations of the clearances that act together: each face-bounded state of axial float and rocking
+    (``faces``, from ``played_poses``) alone and with this pin's in-plane float in eight directions, the pin moved by
+    half of the float. Names as ``played_poses`` gives them: "in-plane 045", "in-plane 045, rx+1", and likewise
+    "in-plane 045, w+1 rx+1 ry+1" for the states it does not combine."""
+    base, out = played_poses(joint, pin_diameter_mm, fraction), {}
+    for face in faces:
+        out[face] = base[face]
+        tag = "" if face == "nominal" else ", " + " ".join(t for t in face.split() if t[-1] != "0")
+        for deg in range(0, 360, 45):
+            p = base[f"in-plane {deg:03d}"]
+            out[f"in-plane {deg:03d}{tag}"] = {**base[face], "shift_uv_mm": p["shift_uv_mm"], "pin_shift_uv_mm": p["pin_shift_uv_mm"]}
+    return out
+
+
+def pin_shank(joint: dict, pin_diameter_mm: float):
+    """The named pin's shank at the hole centre, through the knuckle. No head and no clip: they lie outside the cheeks,
+    where the tongue does not come."""
+    b3d, h = cad._b3d(), 0.5 * joint["spec"].thickness_mm + 1.5
+    return joint["meta"]["location"] * (b3d.Pos(0.0, 0.0, -h) * b3d.Solid.make_cylinder(0.5 * pin_diameter_mm, 2.0 * h))
+
+
+def contact_class(joint: dict, kind: str | None, fold_deg: float, float_mm: float) -> str:
+    """How a named contact (``classify``) is read:
+
+    - "stop contact": the tail on its stop wall at the seated pose, the one contact the joint is meant to have. One-sided:
+      it holds the blade against turning back and leaves the fold free. With the pin's float taken up the blade seats
+      turned by up to asin(float / lap radius), so the name counts as the stop only within that angle of the open pose;
+    - "binding inside the joint": the tongue on a cheek, the slot wall, a cheek rim or the pin, anywhere else;
+    - "penetration elsewhere": the blade bodies outside the joint, or another body;
+    - "unresolved": the kernel gave no overlap or no place for it. Never clear."""
+    if kind is None or "unresolved" in kind:
+        return "unresolved"
+    seat = math.degrees(math.asin(min(1.0, float_mm / joint["spec"].lap_radius_mm))) + OPEN_OFFSET_DEG
+    if kind == STOP_CONTACT:
+        return "stop contact" if fold_deg <= seat else "binding inside the joint"
+    return "binding inside the joint" if kind in JOINT_CONTACTS else "penetration elsewhere"
+
+
+def in_plane_scaled(pose: dict, k: float) -> dict:
+    """The pose with its in-plane float (and the pin's shift) scaled; the axial float and the rocking are kept."""
+    return {**pose, "shift_uv_mm": (k * pose["shift_uv_mm"][0], k * pose["shift_uv_mm"][1]),
+            "pin_shift_uv_mm": (k * pose["pin_shift_uv_mm"][0], k * pose["pin_shift_uv_mm"][1])}
+
+
+def fixed_volumes(joint: dict, hardware: tuple = ()) -> list:
+    """Volumes of the bodies a state is checked against (the inner body, then the hardware), for ``state``."""
+    return [clevis.volume(joint["inner"])] + [clevis.volume(b) for _, b in hardware]
+
+
+def state(joint: dict, pose: dict, fold_deg: float, hardware: tuple = (), volumes: list | None = None) -> dict:
+    """One sampled state: the outer body with the pose's play at one fold angle [deg, magnitude] against the inner body
+    and the ``hardware`` on the pin (moved with the pose's pin position). ``overlap_mm3`` per body (None: unresolved).
+    A blocked state names its first blocking body, the contact (``classify``) and its reading (``contact_class``).
+
+    ``clevis.contact`` is given the fixed body first: its second operation then cuts the outer body out of the fixed
+    one, whose volume does not change from state to state (``volumes``, ``fixed_volumes``). The overlap is the same
+    and an empty one still needs both operations to agree; the cut body's volume integrates in under a second, where
+    a short outer blade's skin took half a minute per state. The agreement is judged on the fixed body's volume."""
+    s = joint["spec"]
+    o = clevis.outer_at(joint, s.fold * fold_deg, clevis.outer_played(joint, pose["tilt"], pose["shift_w_mm"], shift_uv_mm=pose["shift_uv_mm"]))
+    bodies = [("inner", joint["inner"])] + [(n, _moved(joint, b, pose["pin_shift_uv_mm"], s.fold * fold_deg)) for n, b in hardware]
+    def kernel(f, *args):
+        try:
+            return f(*args)
+        except Exception:                                        # the kernel threw instead of answering: unresolved, never clear
+            return None
+    vols = [kernel(clevis.contact, b, o, vb) for (_, b), vb in zip(bodies, fixed_volumes(joint, hardware) if volumes is None else volumes)]
+    out = {"fold_deg": float(fold_deg), "overlap_mm3": vols, "clear": not clevis.blocked(vols)}
+    if not out["clear"]:
+        i = next(i for i, v in enumerate(vols) if v is None or v > clevis.OVERLAP_MM3)
+        where = None if vols[i] is None else kernel(locate, joint, o, bodies[i][1])
+        kind = None if vols[i] is None else classify(joint, bodies[i][0], where)
+        out.update(body=bodies[i][0], contact=kind or f"{bodies[i][0]} (overlap unresolved)",
+                   reading=contact_class(joint, kind, fold_deg, math.hypot(*pose["shift_uv_mm"])),
+                   at_radius_psi_w=None if where is None else [float(x) for x in where])
+    return out
+
+
+NOMINAL_END = "nominal fold end"
+
+
+def follow(joint: dict, pose: dict, angles, hardware: tuple = (), steps: int = 4, contact_deg: float | None = None,
+           max_reductions: int = 3) -> dict:
+    """One combined pose through the fold, at sampled angles [deg, magnitudes, ascending; the first is the pose just
+    off the stop].
+
+    The axial float and the rocking of the pose are kept as they are. Its in-plane float is a clearance the joint's
+    own walls also bound (a radial gap smaller than a loose pin's float), differently at each angle, so it is carried
+    at the largest fraction the solids leave clear, found by bisection in ``steps`` and never raised again:
+
+    - ``seated_open``: the state at 0 deg with the whole pose. A contact there is named and read; it is where the
+      seated joint limits its own play (the stop, or a face), not an obstruction of the fold.
+    - the start: the fraction clear at the first angle. When less than 5 % is clear there (the seated stop), it is
+      found at the next angle instead and the pose is followed from there (``followed_from_deg``): the unseated blade
+      can take that float. ``start_limit`` is the state that limited the fraction at the first angle.
+    - the path: the pose at each later angle. Where it is blocked and the pose without float is clear, the fraction
+      is bisected again at that angle and the path goes on with it (``float_left``: [angle, fraction, the contact
+      that took the rest, its reading]); at most ``max_reductions`` times. The path ends at the first state that
+      stays blocked: less than 5 % of the float left, the pose blocked without float (``blocked_without_float``),
+      or the reductions used up. Clear to its end, the pose is solved once more at ``contact_deg``, the nominal
+      fold's first blocked pose, and a block there reads "nominal fold end".
+
+    ``clear_to_deg`` is the last clear sampled angle, ``first_blocked`` the state that ended the path. An unresolved
+    overlap is blocked, also inside a bisection; where the pose goes on with less float, the angle stays listed in
+    ``unresolved_at_deg`` (the float that was not resolved there is not claimed). The bisection takes the clear
+    fractions for an interval from zero.
+    Every state is a sampled one: a clear row says nothing about the angles and the play between the samples."""
+    angles = [float(a) for a in angles]
+    volumes = fixed_volumes(joint, hardware)
+    at = lambda k, a: state(joint, in_plane_scaled(pose, k), a, hardware, volumes)        # noqa: E731
+    floats = bool(pose["shift_uv_mm"][0] or pose["shift_uv_mm"][1])
+    out = {"pose": pose, "seated_open": at(1.0, 0.0), "in_plane_fraction": None, "start_limit": None, "followed_from_deg": None,
+           "float_left": [], "rows": [], "clear_to_deg": None, "first_blocked": None, "unresolved_at_deg": []}
+
+    def largest(a, top, blocked):
+        """(fraction, its clear state) below ``top`` at angle a, where ``top`` is blocked; (0, None): under 5 % is clear."""
+        note(blocked)                                            # an unresolved state stays listed, also when less float is clear
+        if not floats:
+            return 0.0, None
+        zero = at(0.0, a)
+        if not zero["clear"]:
+            note(zero)
+            blocked["blocked_without_float"] = zero["reading"] != "unresolved"
+            return 0.0, None
+        lo, hi, st = 0.0, top, None
+        for _ in range(steps):
+            mid = 0.5 * (lo + hi)
+            got = at(mid, a)
+            lo, hi, st = (mid, hi, got) if got["clear"] else (lo, mid, st)
+        return (lo, st) if lo >= 0.05 else (0.0, None)
+
+    def note(st):
+        if st is not None and not st["clear"] and st["reading"] == "unresolved" and st["fold_deg"] not in out["unresolved_at_deg"]:
+            out["unresolved_at_deg"].append(st["fold_deg"])
+    note(out["seated_open"])
+    start, k, st = None, 1.0, None                               # st: the clear state the path starts with
+    for i in ((0, 1) if floats and len(angles) > 1 else (0,)):
+        k, st = 1.0, at(1.0, angles[i])
+        if not st["clear"]:
+            out["start_limit"] = out["start_limit"] or st
+            k, st = largest(angles[i], 1.0, st)
+        if st is not None:
+            start = i
+            break
+    note(out["start_limit"])
+    if start is None:                                            # nothing of this pose is clear where it could start
+        out.update(in_plane_fraction=0.0 if floats else None, first_blocked=out["start_limit"])
+        return out
+    out.update(in_plane_fraction=k if floats else None, followed_from_deg=angles[start])
+    end = [float(contact_deg)] if contact_deg is not None and contact_deg > angles[-1] else []
+    for a in angles[start:] + end:
+        st = st if a == angles[start] else at(k, a)              # the start state was solved in the search above
+        if not st["clear"] and floats and a not in end:
+            if len(out["float_left"]) >= max_reductions:
+                st["note"] = "float reduced as often as allowed: not followed further"
+            else:
+                less, got = largest(a, k, st)
+                if got is not None:
+                    out["float_left"].append([a, less, st["contact"], st["reading"]])
+                    k, st = less, got
+        out["rows"].append([a] + st["overlap_mm3"])
+        if not st["clear"]:
+            out["first_blocked"] = {**st, "reading": NOMINAL_END} if a in end and st["reading"] != "unresolved" else st
+            note(st)
+            break
+        out["clear_to_deg"] = a
+    out.update(in_plane_fraction_end=k if floats else None, pose_followed=in_plane_scaled(pose, k) if floats else pose)
+    return out
+
+
+def combined_travel(followed: dict, angles, contact_deg: float | None = None) -> dict:
+    """Summary of ``follow`` over a pose set: the played travel (the smallest ``clear_to_deg``; None when a pose has
+    no clear state), the pose and the contact that limit it, and counts of the readings at the seated pose and at
+    each pose's first blocked state. ``states_solved`` counts the path rows and the seated states (not the bisections)."""
+    per = {k: p["clear_to_deg"] for k, p in followed.items()}
+    worst = min(per, key=lambda k: -1.0 if per[k] is None else per[k])
+
+    def tally(states):
+        out = {}
+        for st in states:
+            key = "clear" if st is None or st.get("clear") else f"{st['reading']}: {st['contact']}"
+            out[key] = out.get(key, 0) + 1
+        return out
+    ends = {k: p["first_blocked"] for k, p in followed.items()}
+    return {"per_pose_deg": per, "min_deg": per[worst], "limiting_pose": worst,
+            "limiting_contact": None if ends[worst] is None else {k: ends[worst].get(k) for k in ("fold_deg", "body", "contact", "reading", "overlap_mm3", "at_radius_psi_w")},
+            "seated_open_states": tally(p["seated_open"] for p in followed.values()),
+            "first_blocked_states": tally(ends.values()),
+            "blocked_before_nominal_contact": sorted(k for k, st in ends.items() if st is not None and (contact_deg is None or st["fold_deg"] < contact_deg - 1e-9)),
+            "unresolved": {k: p["unresolved_at_deg"] for k, p in followed.items() if p["unresolved_at_deg"]},
+            "float_reduced_in_the_fold": sorted(k for k, p in followed.items() if p.get("float_left")),
+            "poses": len(followed), "angles_deg": [float(a) for a in angles], "nominal_contact_deg": contact_deg,
+            "states_solved": sum(len(p["rows"]) + 1 for p in followed.values()),
+            "resolution": "sampled poses at the listed angles (15 deg apart, 1 deg over the last span, the end of the nominal range and "
+                          "its first blocked pose included); nothing is claimed between the samples"}
 
 
 def played_travel(path_result: dict) -> dict:

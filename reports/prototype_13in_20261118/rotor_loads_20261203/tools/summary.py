@@ -1,0 +1,215 @@
+"""What the contact-model-3 runs of one specimen say: loads checked, reactions shared, pin sections, mesh studies.
+
+    ./venv/bin/python reports/prototype_13in_20261118/rotor_loads_20261203/tools/summary.py <name> [fe folder name]
+
+Reads ``fe_rotor.json`` and ``rotor_case.json`` of the specimen (private for a source-derived blade, public for the
+template control) and writes ``candidates/<name>[__<variant>]/fe_summary.json`` in this record: rounded values, no
+station data. A run is counted only if ``rotor_fe.usable`` accepts it (model 3, this case, converged, loads checked);
+every other run stays listed with the reason. Utilisation is given for the criteria that have a declared exploratory
+allowable, with and without the safety factor; nothing else is called assessed. Physical qualification is false.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+REPO = HERE.parents[2]
+import importlib.util  # noqa: E402
+
+from pyfoldable.prototype import clevis_kit, rotor_fe as rfe  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("fe_rotor_tool", Path(__file__).resolve().parent / "fe_rotor.py")
+fe_tool = importlib.util.module_from_spec(_spec)      # for case_of: the CURRENT load case of a run's spec (no mesher or solver is imported)
+_spec.loader.exec_module(fe_tool)
+
+SAFETY_FACTOR = 2.0
+PROBE_QUANTITIES = ("s_in_plane_max", "s_across_layers_max", "s1_max", "tau_interlayer_max")     # peaks: the stored percentiles of the first runs
+#                                                                                                     counted mid-side nodes, which read zero
+
+
+def folder(name: str, sub: str | None) -> Path:
+    for base in (REPO / "outputs/private/source/candidates", REPO / "reports/prototype_13in_20261118/real_profile_20261202/candidates"):
+        fe = base / name / (sub or f"fe_{name.lower()}")
+        if (fe / "fe_rotor.json").exists():
+            return fe
+    raise SystemExit(f"no fe_rotor.json for {name} {sub or ''}")
+
+
+def scrub(text):
+    """A solver message without the machine's paths (they name a local user)."""
+    import re
+    return re.sub(r"(?<![A-Za-z])[A-Za-z]:[\\/][^\s'\"]+", "<path>", text or "")
+
+
+def clean(x):
+    return scrub(x) if isinstance(x, str) else [clean(v) for v in x] if isinstance(x, list) else {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else x
+
+
+def first(v):
+    return None if v is None else v[0]
+
+
+def row(r: dict, case: dict | None, allow: dict) -> dict:
+    """``case``: the load case the run's spec means NOW (from the current rotor_case.json); a run made for another one is not counted."""
+    out = {"label": r["label"], "note": r.get("note"), "purpose": r.get("purpose"), "case_sha256": r.get("case_sha256"),
+           "wrench": (r.get("case") or {}).get("wrench"), "load_point": (r.get("case") or {}).get("load_point"),
+           "converged": bool(r.get("converged")), "error": (r.get("error") or None) and scrub(r["error"])[:300]}
+    use = rfe.usable(r, case) if case else {"usable": False, "reasons": ["the run's case cannot be rebuilt from the current case file"]}
+    use["reasons"] = [scrub(x) for x in use["reasons"]]
+    out.update(usable=use["usable"], reasons=use["reasons"], retention=rfe.retention_class(r))
+    if not r.get("stress"):
+        return out
+    s, e = r["spec"], r["equilibrium"]
+    pair = (allow["in_plane_mpa"], allow["interlayer_mpa"])
+    dem = clevis_kit.fe_demands({**r, "pin": {"material": "steel"}}, pair) or {}          # printed bodies only: the pin is judged from its sections
+    if use["usable"] and "in_plane_tension" not in dem:
+        use = {"usable": False, "reasons": ["no material-axis stresses in the record"]}
+        out.update(usable=False, reasons=use["reasons"])
+    util = rfe.utilisation({k: dem[k] for k in ("in_plane_tension", "across_layer_tension") if k in dem}, allow, SAFETY_FACTOR) if dem else None
+    c = r["contacts"]
+    sec = r["pin"]["sections"]
+    worst = max(sec["sections"], key=lambda x: x["stress_mpa"]["tension_max"])
+    pin = {"material": s["pin_mat"], "diameter_mm": s["pin_d"], "sections": sec["sections"], "free_body_residual_n": sec["free_body_residual_n"],
+           "regions": {k: {q: first(v.get(q)) for q in ("s_across_layers_max", "s1", "seqv", "tau_interlayer_max")} for k, v in r["pin"]["regions"].items()
+                       if isinstance(v, dict)},
+           "nominal_section_tension_mpa": worst["stress_mpa"]["tension_max"], "nominal_section_shear_mpa": max(x["stress_mpa"]["shear_max"] for x in sec["sections"])}
+    if s["pin_mat"] == "pla":
+        # an upright printed pin: tension along its axis pulls across its layers. Section values only; junction peaks stay unresolved
+        pin["printed_pin_section"] = {"across_layer_tension_mpa": worst["stress_mpa"]["tension_max"], "allowable_mpa": allow["interlayer_mpa"],
+                                      "ratio_to_allowable": worst["stress_mpa"]["tension_max"] / allow["interlayer_mpa"],
+                                      "utilisation_with_safety_factor": SAFETY_FACTOR * worst["stress_mpa"]["tension_max"] / allow["interlayer_mpa"],
+                                      "status": "nominal section value from the contact forces; the head and retainer junctions and the contact edges are "
+                                                "not resolved, and shear on the layers has no declared allowable: not a verdict on the pin"}
+    out.update(
+        mesh={"h_contact_mm": r["mesh"]["h_contact_mm"], "refine": r["mesh"]["refine"], "nodes": sum(r["mesh"]["nodes"].values())},
+        pin=pin, friction=r["friction"], material_model=r["material_model"],
+        checks={k: {"ok": v["ok"], "failed": v["failed"], "error": v["error"], "limit": v["limit"], "when": v["when"],
+                    "second_point_error": v["second_point"]["error"]} for k, v in r["checks"].items()},
+        load_travel=r.get("load_travel"),
+        supports={"spring_force_ratio": e["spring_force_ratio"], "spring_moment_ratio": e["spring_moment_ratio"],
+                  "step1_hold_share_of_load": r["springs"]["step1_hold_share_of_load"]},
+        sharing={k: {"force_n": v["force_on_contact_side_n"], "pressure_max_mpa": v["pressure_max_mpa"], "closed_area_mm2": v["closed_area_mm2"],
+                     "penetration_max_mm": v["penetration_max_mm"], "closed_elements": v["status_elements"]["sticking"] + v["status_elements"]["sliding"]}
+                 for k, v in c.items()},
+        axial_path=r["axial_path"], strain_energy_nmm=r.get("strain_energy_nmm"),
+        tongue_rotation_deg=r["tongue_rigid_fit"]["rotation_deg"], load_region_displacement_mm=r["load_region"]["mean_displacement_mm"],
+        demand={k: {"mpa": v["mpa"], "zone": v["zone"], "at_mm": v["at_mm"]} for k, v in dem.items() if k != "governing"},
+        utilisation=util,
+        coupling_region_peak_in_plane_mpa=first((r["stress"].get("tongue_coupling_region") or {}).get("s_in_plane_max")),
+        probes={k: {q: (first(v[q]) if isinstance(v.get(q), list) else v.get(q)) for q in PROBE_QUANTITIES + ("nodes", "elements", "elements_across_thickness",
+                                                                                                            "elements_per_radius", "quality_min")}
+                | {"edge_mean_mm": (v.get("edge_mm") or {}).get("mean"), "at_of_in_plane_max_mm": (v.get("s_in_plane_max") or [None])[1:],
+                   "path": v.get("path")} for k, v in (r.get("probes") or {}).items() if v.get("nodes")})
+    return out
+
+
+def study(rows: dict, labels: list, quantity) -> dict:
+    """One fixed-region quantity over mesh levels (in order); a level that is not usable ends the series there."""
+    vals, sizes = [], []
+    shas = {rows[lab]["case_sha256"] for lab in labels if lab in rows}
+    for lab in labels:
+        r = rows.get(lab)
+        v = quantity(r) if r and r.get("usable") and len(shas) == 1 else None      # one load case over all levels, or no study
+        vals.append(None if v is None else v[0])
+        sizes.append(None if v is None else v[1])
+    return {"levels": labels, **rfe.mesh_verdict(vals, sizes)}
+
+
+def main(argv):
+    name, sub = argv[0], (argv[1] if len(argv) > 1 else None)
+    fe = folder(name, sub)
+    doc = json.loads((fe / "fe_rotor.json").read_text(encoding="utf-8"))
+    if REPO / "reports" in fe.parents:                 # the control's run file is public: solver messages lose the machine's paths (idempotent)
+        doc = clean(doc)
+        (fe / "fe_rotor.json").write_text(json.dumps(doc, ensure_ascii=False) + "\n", encoding="utf-8")
+    rc = json.loads((fe / "rotor_case.json").read_text(encoding="utf-8"))
+    allow = doc["materials"]["exploratory_allowables"]
+    def current(r):
+        try:
+            return fe_tool.case_of(doc["geometry"], rc, r["spec"])
+        except (KeyError, ValueError):
+            return None
+    rows = {k: row(r, current(r), allow) for k, r in doc["runs"].items()}
+    studies = {}
+    for group, names, sfx in [(g, nm, x) for g, nm in (rc.get("refine_groups") or {}).items() for x in ("", "_x")]:
+        # the base mesh, then the local sizes on this group's probes (largest first); "_x": the same series with the beam-spider coupling
+        def local(k, sfx=sfx):
+            return int((k[:-len(sfx)] if sfx else k).rsplit("_", 1)[1])
+        levels = ["rotor" + sfx] + sorted((k for k in rows if k.startswith(f"rotor_{group}_") and k.endswith("_x") == bool(sfx)), key=lambda k: -local(k))
+        group = group + (" (beam-spider coupling)" if sfx else "")
+        # a series starts at its coarsest solved level: a base run that did not solve is left out and named, a level BETWEEN solved
+        # ones is never passed over (study() ends the series there)
+        dropped = []
+        while levels and not (rows.get(levels[0]) or {}).get("usable"):
+            dropped.append(levels.pop(0))
+        if len(levels) < 2:
+            continue
+        if dropped:
+            group = group + f" (starting at {levels[0]}: {', '.join(dropped)} not counted)"
+
+        def size(r, names=names):               # the mean element edge found in the probe region (the local size asked for is in the label)
+            return r["probes"][names[0]]["edge_mean_mm"]
+        for p_ in names:
+            for q in ("s_in_plane_max", "s_across_layers_max", "tau_interlayer_max"):
+                studies[f"{group}: {p_}.{q}"] = study(rows, levels, lambda r, p_=p_, q=q: None if p_ not in r.get("probes", {}) or r["probes"][p_].get(q) is None
+                                                      else (r["probes"][p_][q], size(r)))
+        studies[f"{group}: bodies.governing_ratio"] = study(rows, levels, lambda r: None if not r.get("utilisation") else
+                                                            (r["utilisation"]["governing"]["ratio_to_allowable"], size(r)))
+        studies[f"{group}: stop.force_n"] = study(rows, levels, lambda r: None if "stop" not in r.get("sharing", {}) else
+                                                  (sum(x * x for x in r["sharing"]["stop"]["force_n"]) ** 0.5, size(r)))
+        studies[f"{group}: strain_energy_nmm"] = study(rows, levels, lambda r: None if r.get("strain_energy_nmm") is None else (r["strain_energy_nmm"], size(r)))
+    base = rows.get("rotor")
+
+    def versus(label):
+        r = rows.get(label)
+        if not (base and base.get("usable") and r and r.get("usable")):
+            return None
+        g0, g1 = base["utilisation"]["governing"], r["utilisation"]["governing"]
+        return {"governing": [g0["utilisation_with_safety_factor"], g1["utilisation_with_safety_factor"]], "zones": [g0["zone"], g1["zone"]],
+                "stop_force_n": [sum(x * x for x in t["sharing"]["stop"]["force_n"]) ** 0.5 if "stop" in t["sharing"] else 0.0 for t in (base, r)],
+                "pin_axial_n": [max(abs(x["axial_n"]) for x in t["pin"]["sections"]) for t in (base, r)],
+                "probe_in_plane_max_mpa": {p: [t["probes"].get(p, {}).get("s_in_plane_max") for t in (base, r)] for p in base["probes"]}}
+    out = {"kind": "pyfoldable.prototype.contact_summary/3", "model": rfe.MODEL_KIND, "physical_qualification": False, "candidate": name, "variant": sub,
+           "joint_sha256": doc["geometry"]["kit_sha256"], "specimen_sha256": doc["geometry"]["specimen_sha256"], "fold": rc["fold"],
+           "frame": rc["frame"], "origin": rc["origin"], "safety_factor": SAFETY_FACTOR, "exploratory_allowables": allow,
+           "tolerance": rfe.TOLERANCE, "mesh_criterion": rfe.MESH_CRITERION,
+           "load_points": {k: {"rpm": v["rpm"], "wrench": v["wrench"]["components"], "parts": v["wrench"]["parts"], "seating_moment_nmm": v["seating_moment_nmm"],
+                               "hand_free_body": v["hand_free_body"], "earlier_single_tab": {"wrench": v["earlier_single_tab"]["wrench"],
+                                                                                           "fails_on": v["earlier_single_tab"]["against_external"]["failed"]}}
+                           for k, v in rc["load_points"].items()},
+           "reference_point": rc["reference_point"], "retention": rc["retention"], "retained_material": rc["retained_material"],
+           "probes": [{k: p[k] for k in ("name", "body", "at_mm", "radius_mm", "what") if k in p} for p in rc.get("probes", [])],
+           "runs": list(rows.values()), "counted": [k for k, r in rows.items() if r["usable"]], "not_counted": {k: r["reasons"] for k, r in rows.items() if not r["usable"]},
+           "mesh_studies": {"levels_are": "the base mesh and local sizes on the probe regions, contact-zone size unchanged", **studies},
+           "against_base": {k: versus(k) for k in rows if k != "rotor" and not k.startswith("rotor_root")},
+           "not_assessed": ["compression across the layers and shear on the layer plane (no declared allowable)", "creep, fatigue, temperature",
+                            "measured material values", "the clip's seat in its groove", "the couple of the retained stub's own body load along the stub"]}
+    target = HERE / "candidates" / (name + (f"__{sub}" if sub else ""))
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "fe_summary.json").write_text(json.dumps(rfe_round(out), indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
+    for k, r in rows.items():
+        if r["usable"]:
+            g = r["utilisation"]["governing"]
+            print(f"{k:28s} util(SF) {g['utilisation_with_safety_factor']:.3f} {g['criterion']} at {g['zone']} | stop "
+                  f"{(sum(x * x for x in r['sharing']['stop']['force_n']) ** 0.5 if 'stop' in r['sharing'] else 0):.2f} N | pin tension "
+                  f"{r['pin']['nominal_section_tension_mpa']:.2f} MPa | probes " + ", ".join(f"{p} {v['s_in_plane_max']:.1f} (edge {v['edge_mean_mm']:.2f})"
+                                                                                           for p, v in r["probes"].items()))
+        else:
+            print(f"{k:28s} NOT COUNTED: {'; '.join(r['reasons'])[:200]}")
+    for k, v in studies.items():
+        if v["verdict"] != "insufficient levels":
+            print("mesh", k, [None if x is None else round(x, 3) for x in v["values"]], v["verdict"], v["why"])
+
+
+def rfe_round(v, n=5):
+    if isinstance(v, float):
+        return float(f"{v:.{n}g}")
+    if isinstance(v, dict):
+        return {k: rfe_round(x, n) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [rfe_round(x, n) for x in v]
+    return v
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

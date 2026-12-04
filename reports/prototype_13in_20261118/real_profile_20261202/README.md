@@ -275,17 +275,21 @@ than reach plus play is out of reach at every angle, and the two outer blades ca
 than twice that apart. The play allowance takes the in-plane float of the loosest printed pin, the axial gap and a tilt bounded from the
 faces (twice the axial gap over the smallest width of the tongue's footprint). Rigid bodies, nominal geometry. Bodies within reach are swept: none is within reach for any candidate here.
 
-| Candidate | Nominal free fold | Stop engages | Unresolved poses | Hub, opposite blade, opposite pin and clip | Rocked or shifted between the cheeks: clear to | Loosest printed pin's full in-plane float: no contact up to | Folded envelope (solids) |
+| Candidate | Nominal free fold | Stop engages | Unresolved poses | Hub, opposite blade, opposite pin and clip | Rocked or shifted between the cheeks: clear to | With the loosest printed pin's in-plane float (alone and, where followed, combined with a face state): no contact up to | Folded envelope (solids) |
 |---|---|---|---|---|---|---|---|
 | `B-h231-interface` | 96.00° (law 94.8°) | yes | none | all out of reach | 95.00° (w+1 rx+0 ry+0) | 15.00° (in-plane 225) | 536 × 170 × 46 mm; length 81 % of D |
-| `SB-h231-p6-t20-c18-back40-r73` | 78.25° (law 69.0°) | yes | none | all out of reach | 76.25° (w-1 rx+0 ry+0) | 77.25° (in-plane 315) | 532 × 200 × 34 mm; length 81 % of D |
-| `SB-h231-p8-t20-c18-fwd55-r73` | 87.00° (law 84.3°) | yes | none | all out of reach | **failed**: the shortened joint of the played checks did not build as valid solids | **failed**: the shortened joint of the played checks did not build as valid solids | 532 × 179 × 36 mm; length 81 % of D |
+| `SB-h231-p6-t20-c18-back40-r73` | 78.25° (law 69.0°) | yes | none | all out of reach | 76.25° (w-1 rx+0 ry+0) | 75.25° (in-plane 315, w-1) | 532 × 200 × 34 mm; length 81 % of D |
+| `SB-h231-p8-t20-c18-fwd55-r73` | 87.00° (law 84.3°) | yes | none | all out of reach | 87.00° (w+1 rx+0 ry+0) | 87.00° (in-plane 180) | 532 × 179 × 36 mm; length 81 % of D |
 | `SC-h165-L71-p6-t20-c18-back40-r73` | 76.75° (law 69.6°) | yes | none | all out of reach | 73.75° (w-1 rx+0 ry+0) | 75.75° (in-plane 315) | 380 × 143 × 24 mm; length 81 % of D |
 
-The two play columns are **sampled poses, not a proof**: nine face-bounded extremes (axial float, rocking about each axis, the two all-sign
-corners) and the in-plane float in eight directions, at angles 15° apart with the last degrees at 1°; combined in-plane and rocked poses are
-not followed. A contact of an in-plane pose before the end of the fold is inside the joint: the joint's own clearances allow less float
-there than that pin has (the reachable-float tables below give the amount), which the solids cannot tell from rubbing or binding.
+The two play columns are **sampled poses, not a proof**: nine face-bounded states (axial float, rocking about each axis, the two all-sign
+corners) and the in-plane float in eight directions, at angles 15° apart with the last degrees at 1°. For the two source-derived 660 mm
+candidates (play stage of 2026-12-03) every face state is also combined with every in-plane direction, 81 poses in all, the named pin moved
+with the pose and the float carried at the share the solids leave clear, from the seated pose through the fold; a state that could not be
+resolved stays listed in the candidate's record. For the control and the 471.7 mm candidate the earlier play record stands: the in-plane
+and the face states sampled separately, never combined. A contact of an in-plane pose before the end of the fold is inside the joint: the
+joint's own clearances allow less float there than that pin has (the reachable-float tables below give the amount), which the solids cannot
+tell from rubbing or binding.
 
 **`B-h231-interface`: fit of each pin and what the solids allow.** In-plane float is the two interfaces together (pin in the cheek holes, tongue hole on
 the pin), with the pin moved by half of it. The seated blade cannot take a float that turns its tail into the stop wall; it seats turned instead.
@@ -310,7 +314,19 @@ the pin), with the pin moved by half of it. The seated blade cannot take a float
 | printed Ø5.9 | 0.15 | 0.30 | 0.18 | 0.00 to 0.28 | 0.17 to 0.28 | 0.28 to 0.28 | 0.28 to 0.28 |
 | metal Ø6 | 0.10 | 0.20 | 0.12 | 0.00 to 0.19 | 0.17 to 0.19 | 0.19 to 0.19 | 0.19 to 0.19 |
 
-Limits met (direction-angle pairs): stop tail on its wall: 6; inside the joint: 6; tongue rim or tail on the slot wall: 2. Blocked played poses: w-1 rx+0 ry+0 at [77.25, 78.25]°; w+0 rx-1 ry+0 at [77.25, 78.25]°; w+0 rx+0 ry+1 at [77.25, 78.25]°; w-1 rx-1 ry-1 at [77.25, 78.25]°; in-plane 315 at [78.25]°.
+Limits met (direction-angle pairs): stop tail on its wall: 6; inside the joint: 6; tongue rim or tail on the slot wall: 2. Blocked played poses: in-plane 000, rx-1 at [77.25]°; in-plane 000, ry+1 at [77.25]°; in-plane 000, w-1 at [77.25]°; in-plane 000, w-1 rx-1 ry-1 at [78.25]°; in-plane 045, rx-1 at [78.25]°; in-plane 045, ry+1 at [77.25]°; in-plane 045, w-1 at [77.25]°; in-plane 090, rx-1 at [78.25]°; in-plane 090, ry+1 at [78.25]°; in-plane 090, w-1 at [78.25]°; in-plane 135, rx-1 at [78.25]°; in-plane 135, ry+1 at [78.25]°; in-plane 135, w-1 at [77.25]°; in-plane 180, ry+1 at [78.25]°; in-plane 180, w-1 at [78.25]°; in-plane 225, rx-1 at [78.25]°; in-plane 225, ry+1 at [78.25]°; in-plane 225, w-1 at [77.25]°; in-plane 270, rx-1 at [77.25]°; in-plane 270, ry+1 at [77.25]°; in-plane 270, w-1 at [77.25]°; in-plane 270, w-1 rx-1 ry-1 at [78.25]°; in-plane 315, rx-1 at [77.25]°; in-plane 315, ry+1 at [77.25]°; in-plane 315, w-1 at [76.25]°; in-plane 315, w-1 rx-1 ry-1 at [78.25]°; w+0 rx+0 ry+1 at [77.25]°; w+0 rx-1 ry+0 at [77.25]°; w-1 rx+0 ry+0 at [77.25]°; w-1 rx-1 ry-1 at [78.25]°.
+
+**`SB-h231-p8-t20-c18-fwd55-r73`: fit of each pin and what the solids allow.** In-plane float is the two interfaces together (pin in the cheek holes, tongue hole on
+the pin), with the pin moved by half of it. The seated blade cannot take a float that turns its tail into the stop wall; it seats turned instead.
+
+| Pin | Radial clearance per interface [mm] | In-plane float [mm] | Seated open angle shift [°] | Reachable float at 0° fold: min to max over 8 directions [mm] | Reachable float at 0.25° fold: min to max over 8 directions [mm] | Reachable float at 44° fold: min to max over 8 directions [mm] | Reachable float at 85° fold: min to max over 8 directions [mm] |
+|---|---|---|---|---|---|---|---|
+| printed Ø7.7 | 0.25 | 0.50 | 0.31 | 0.00 to 0.47 | 0.17 to 0.47 | 0.32 to 0.47 | 0.47 to 0.47 |
+| printed Ø7.8 | 0.20 | 0.40 | 0.24 | 0.00 to 0.38 | 0.17 to 0.38 | 0.32 to 0.38 | 0.38 to 0.38 |
+| printed Ø7.9 | 0.15 | 0.30 | 0.18 | 0.00 to 0.28 | 0.17 to 0.28 | 0.28 to 0.28 | 0.28 to 0.28 |
+| metal Ø8 | 0.10 | 0.20 | 0.12 | 0.00 to 0.19 | 0.17 to 0.19 | 0.19 to 0.19 | 0.19 to 0.19 |
+
+Limits met (direction-angle pairs): stop tail on its wall: 6; inside the joint: 6; tongue face on a cheek or the pocket roof: 2. Blocked played poses: none.
 
 **`SC-h165-L71-p6-t20-c18-back40-r73`: fit of each pin and what the solids allow.** In-plane float is the two interfaces together (pin in the cheek holes, tongue hole on
 the pin), with the pin moved by half of it. The seated blade cannot take a float that turns its tail into the stop wall; it seats turned instead.
@@ -566,8 +582,11 @@ contact screening at exploratory material values. Every number is in the table a
   angle pair. Play is taken with a named pin. The three joints whose played checks ran (the control, the backward candidate and
   the 471.7 mm candidate) allow about 0.30 mm of in-plane float mid-fold, which is less than the float of the two loosest printed pins
   of each set (0.4 and 0.5 mm), so those pins can touch inside the joint while folding; the solids cannot say whether that rubs or
-  binds. **For the leading forward candidate the played checks failed**: the shortened joint they use did not build as valid solids
-  (the full blades and the specimen did), so its fold is shown nominally and against the rest of the rotor only (section 6).
+  binds. *Updated 2026-12-04:* the forward candidate's played checks, which had failed because its shortened joint did not build
+  (the kernel returned an empty union without an error; `clevis.build` now refuses such a union and cuts the tab to the other loft),
+  were run with every face state combined with every in-plane direction: 81 sampled poses, none ends before the nominal 87.00°, and
+  two states at 87.00° stay unresolved with their full float. The backward candidate, sampled the same way, ends at 75.25° in its
+  worst pose against 78.25° nominal (section 6; `rotor_loads_20261203/` for the loads and contact results that supersede section 7).
 - *Aerodynamics are the candidate's own.* At the provisional point the 660 mm rotor needs about a fifth less power than the 13-inch
   printable blade and about two and a half times its torque at a third of its speed. Hover is not covered for any size.
 - *A joint the kernel builds without its tab or stop tail is now a failed build*, not a part.

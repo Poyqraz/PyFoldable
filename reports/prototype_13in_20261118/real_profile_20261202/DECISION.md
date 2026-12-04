@@ -52,8 +52,11 @@ contact screening at exploratory material values. Every number is in the table a
   angle pair. Play is taken with a named pin. The three joints whose played checks ran (the control, the backward candidate and
   the 471.7 mm candidate) allow about 0.30 mm of in-plane float mid-fold, which is less than the float of the two loosest printed pins
   of each set (0.4 and 0.5 mm), so those pins can touch inside the joint while folding; the solids cannot say whether that rubs or
-  binds. **For the leading forward candidate the played checks failed**: the shortened joint they use did not build as valid solids
-  (the full blades and the specimen did), so its fold is shown nominally and against the rest of the rotor only (section 6).
+  binds. *Updated 2026-12-04:* the forward candidate's played checks, which had failed because its shortened joint did not build
+  (the kernel returned an empty union without an error; `clevis.build` now refuses such a union and cuts the tab to the other loft),
+  were run with every face state combined with every in-plane direction: 81 sampled poses, none ends before the nominal 87.00°, and
+  two states at 87.00° stay unresolved with their full float. The backward candidate, sampled the same way, ends at 75.25° in its
+  worst pose against 78.25° nominal (section 6; `rotor_loads_20261203/` for the loads and contact results that supersede section 7).
 - *Aerodynamics are the candidate's own.* At the provisional point the 660 mm rotor needs about a fifth less power than the 13-inch
   printable blade and about two and a half times its torque at a third of its speed. Hover is not covered for any size.
 - *A joint the kernel builds without its tab or stop tail is now a failed build*, not a part.

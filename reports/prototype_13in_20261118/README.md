@@ -284,6 +284,16 @@ a handoff for an external contact model (`ANSYS_HANDOFF.md`). Start with its `RE
 (the record itself is unchanged). Station tables, section coordinates, polars and source-derived solids are private
 and not committed. Nothing was sent, printed or spun; the issued kits are unchanged.
 
+## Rotor loads, pin retention, stop-tail root and played motion (2026-12-04)
+
+`rotor_loads_20261203/` continues the real-profile record and supersedes its contact section: the outer blade's external loads
+as six components about the pin point, contact model 3 (load checked before and after the solve, pin retained by contact),
+the local mesh study that shows the forward candidate's stop-tail-root peak to be a sharp corner, two tail-root radii, the
+backward comparator, and the folding check with combined play. Start with its `README.md`; rounded run summaries are in
+`candidates/*/fe_summary.json`. The source-derived candidates' solids, specimens, load cases and run files are private
+(`tools/bundle.py` writes an owner-private bundle); the template control's are public beside its geometry. Nothing was sent,
+printed or spun; the issued kits are unchanged.
+
 ## F1S printed-pin demonstrator
 
 `F1S_printed_pin_demo/` is a temporary, fully printable hinge demonstrator for hand assembly and folding before the

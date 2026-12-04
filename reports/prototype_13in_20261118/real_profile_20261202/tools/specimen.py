@@ -32,7 +32,10 @@ def main(argv):
         raise SystemExit("run candidate.py (solids stage) first: the specimen takes the candidate's own loads")
     b3d = cad._b3d()
     sp = stub = None
-    for stub in STUBS:
+    # a candidate that has a specimen keeps its stub lengths: they are part of the identity its contact solutions answer to,
+    # and a length the kernel refused when the specimen was made can build later (the forward 12/15 stub, since 2026-12-03)
+    kept = tuple((res.get("specimen") or {}).get("stub_mm") or ())
+    for stub in ((kept,) if kept else ()) + tuple(s for s in STUBS if s != kept):
         try:
             sp = clevis.specimen(d, spec, stub_mm=stub)
             break

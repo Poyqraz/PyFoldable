@@ -69,6 +69,8 @@ PRINT_OBSERVATION = "pyfoldable.prototype.print_observation/1"
 FULL_ROTOR = _P13 / "full_rotor_20261202"
 # the real-profile study: source-derived blade, its families, built candidates, contact summaries, slicer reference
 REAL_PROFILE = _P13 / "real_profile_20261202"
+# the same candidates under the complete external load, with the pin retained by contact, and the stop-tail root study
+ROTOR_LOADS = _P13 / "rotor_loads_20261203"
 _FR = "_proto_fr_study"
 FR_FAMILIES = {"A": "A · 13 inç çaptır (D = 330,2 mm)", "B": "B · 13 inç yarıçaptır (R = 330,2 mm)",
                "C": "C · 13 inç sabit iç rotordur (h = 165,1 mm), dış kanat eklenir",
@@ -1684,16 +1686,19 @@ def _rp_candidate(rec: dict, fe: dict | None):
             per = (play.get("played_travel") or {}).get("per_pose_deg") or {}
             for label, group in (("Yanaklar arasında eğilmiş/kaymış uç pozlar: temassız katlanma",
                                   {k: v for k, v in per.items() if not k.startswith("in-plane") and k != "nominal"}),
-                                 ("En gevşek basılı pimin tam düzlem içi kayması: temassız katlanma",
+                                 ("En gevşek basılı pimin düzlem içi kayması (tek başına ve, kayıtta varsa, yanak durumlarıyla birleşik): temassız katlanma",
                                   {k: v for k, v in per.items() if k.startswith("in-plane")})):
                 worst = None if not group or any(v is None for v in group.values()) else min(group, key=group.get)
-                facts.append({"Büyüklük": label + " (kısa mafsal; örneklenmiş pozlar, kanıt değil)",
+                facts.append({"Büyüklük": label + f" (kısa mafsal; {len(group)} örneklenmiş poz, kanıt değil)",
                               "Değer": "çözülemedi" if worst is None else f"{_f(group[worst], 2)}°'ye kadar (sınırlayan poz: {worst})"})
             facts.append({"Büyüklük": "Pim uyumu: arayüz başına radyal boşluk / dış kanadın düzlem içi kayması",
                           "Değer": "; ".join(f"{n}: {_f(v['radial_clearance_per_interface_mm'], 2)} / {_f(v['tongue_in_plane_float_mm'], 2)} mm"
                                              for n, v in (play.get("fits") or {}).items())})
             facts.append({"Büyüklük": "Oturmuş açık açının pime göre kayması",
                           "Değer": "; ".join(f"{n}: {_f(v, 2)}°" for n, v in (play.get("seated_angle_shift_deg") or {}).items())})
+        if isinstance(rec.get("play_failure"), dict):          # a play stage that could not be run is said, not left blank
+            facts.append({"Büyüklük": "Oynamalı (boşluklu) katlanma denetimi", "Değer": "BAŞARISIZ: kısaltılmış mafsal geçerli katı olarak kurulamadı; "
+                                                                               "hiçbir oynamalı poz denetlenmedi"})
         env = rec.get("folded_envelope_solids")
         if isinstance(env, dict):
             facts.append({"Büyüklük": "Katlı zarf (katılardan)", "Değer": f"{_f(env['length_mm'], 0)} × {_f(env['width_mm'], 0)} × {_f(env['height_mm'], 0)} mm; "
@@ -1739,6 +1744,48 @@ def _rp_candidate(rec: dict, fe: dict | None):
                    +"Span ekseni etrafındaki çift (burulma) yük kulağıyla uygulanamaz: hiçbir koşuda yoktur.")
     elif rec.get("identity"):
         st.info("Bu aday için temas çözümü kaydı yok: elle tarama satırları temas çözümü değildir.")
+
+
+def _rotor_loads(root: Path):
+    """Contact model 3 of the candidates' specimens: what was loaded, which runs count, what the mesh studies say."""
+    base = Path(root) / ROTOR_LOADS
+    files = sorted((base / "candidates").glob("*/fe_summary.json")) if (base / "candidates").is_dir() else []
+    if not files:
+        return
+    st.subheader("Yük aktarımı, pim tutma ve kuyruk kökü (temas modeli 3)")
+    st.caption("Dış kanadın merkezkaç ve aerodinamik dış yükü, pim noktası etrafında altı bileşenle uygulanır (elle dengelenmiş bir pim veya stop "
+               "tepkisi değil); pim baş ve tutucu temasıyla tutulur; yük ve denge, çözümden önce ve sonra iki nokta etrafında denetlenir. Denetimi "
+               "geçmeyen koşu sayılmaz. Karşılaştırma koşuları (tek düğümden tutulan pim, fikstürün tek kuvveti, başka bağlantı) etiketinde "
+               "ve Amaç sütununda ayrıdır. Fiziksel nitelik yok: keşif malzeme değerleri, ölçüm yok, izinli devir değil.")
+    for f in files:
+        s, name = _json(f), f.parent.name
+        if (not isinstance(s, dict) or s.get("kind") != "pyfoldable.prototype.contact_summary/3" or s.get("physical_qualification") is not False
+                or not name.startswith(str(s.get("candidate")))):
+            st.warning(f"{name}: özet bu modelin kaydı değil veya nitelik beyanı eksik: gösterilmedi.")
+            continue
+        st.markdown(f"**`{name}`**")
+        ref = (s.get("load_points") or {}).get(s.get("reference_point")) or {}
+        w = ref.get("wrench") or []
+        if len(w) == 6:
+            st.caption(f"Referans yük noktası ({s.get('reference_point')}, {_f(ref.get('rpm'), 0)} dev/dk), mafsal ekseninde (x kord, y açıklık, z pim): "
+                       f"F = ({'; '.join(_f(x, 2) for x in w[:3])}) N, M = ({'; '.join(_f(x, 1) for x in w[3:])}) N·mm.")
+        rows = []
+        for r in s.get("runs", []):
+            ok = bool(r.get("usable"))
+            g = ((r.get("utilisation") or {}).get("governing") or {}) if ok else {}
+            stop = ((r.get("sharing") or {}).get("stop") or {}).get("force_n") if ok else None
+            rows.append({"Koşu": r.get("label"), "Amaç": {"rotor_equivalent": "rotor eşdeğeri", "fixture": "fikstür"}.get(r.get("purpose"), r.get("purpose") or "—"),
+                         "Sayılıyor mu": "evet" if ok else "HAYIR: " + "; ".join(r.get("reasons") or ["neden kaydedilmemiş"]),
+                         "Belirleyici ölçüt (basılı gövdeler)": f"{clevis_kit.FE_CRITERIA.get(g.get('criterion'), g.get('criterion'))} · {g.get('zone')}" if g else "—",
+                         "Gerilme / keşif sınırı [MPa]": f"{_f(g['mpa'], 1)} / {_f(g['allowable_mpa'], 0)}" if g else "—",
+                         "Kullanım (güvenlik katsayılı)": _f(g["utilisation_with_safety_factor"], 2) if g else "—",
+                         "Stop kuvveti [N]": _f(math.sqrt(sum(x * x for x in stop)), 2) if stop else "—"})
+        st.dataframe(rows, hide_index=True, **figure_style.dataframe_width_kwargs())
+        for k, v in (s.get("mesh_studies") or {}).items():
+            # only the quantities the record judges: peaks of a fixed region and the governing ratio
+            if isinstance(v, dict) and v.get("verdict") in ("converged", "not converged") and k.endswith(("_max", "governing_ratio")):
+                st.caption(f"Ağ çalışması · {k}: {', '.join(_f(x, 2) for x in v.get('values', []) if x is not None)} → "
+                           + ("yakınsadı" if v["verdict"] == "converged" else "yakınsamadı") + f" ({v.get('why')}). Sınırın altındaki bir değer yakınsama değildir.")
 
 
 def _real_profile(root: Path):
@@ -1865,4 +1912,5 @@ def render_prototype(root: Path):
     _clevis(root)
     _full_rotor(root)
     _real_profile(root)
+    _rotor_loads(root)
     _printed_pin(root)

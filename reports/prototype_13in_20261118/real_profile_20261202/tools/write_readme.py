@@ -310,11 +310,16 @@ for n, c in cands.items():
                  none if tr is None else low(face), none if tr is None else low(inpl),
                  f"{f(env['length_mm'], 0)} × {f(env['width_mm'], 0)} × {f(env['height_mm'], 0)} mm; length {100 * env['length_over_deployed']:.0f} % of D" if env else "n/a"])
 table(["Candidate", "Nominal free fold", "Stop engages", "Unresolved poses", "Hub, opposite blade, opposite pin and clip", "Rocked or shifted between the cheeks: clear to",
-       "Loosest printed pin's full in-plane float: no contact up to", "Folded envelope (solids)"], rows)
-w("The two play columns are **sampled poses, not a proof**: nine face-bounded extremes (axial float, rocking about each axis, the two all-sign")
-w("corners) and the in-plane float in eight directions, at angles 15° apart with the last degrees at 1°; combined in-plane and rocked poses are")
-w("not followed. A contact of an in-plane pose before the end of the fold is inside the joint: the joint's own clearances allow less float")
-w("there than that pin has (the reachable-float tables below give the amount), which the solids cannot tell from rubbing or binding.")
+       "With the loosest printed pin's in-plane float (alone and, where followed, combined with a face state): no contact up to",
+       "Folded envelope (solids)"], rows)
+w("The two play columns are **sampled poses, not a proof**: nine face-bounded states (axial float, rocking about each axis, the two all-sign")
+w("corners) and the in-plane float in eight directions, at angles 15° apart with the last degrees at 1°. For the two source-derived 660 mm")
+w("candidates (play stage of 2026-12-03) every face state is also combined with every in-plane direction, 81 poses in all, the named pin moved")
+w("with the pose and the float carried at the share the solids leave clear, from the seated pose through the fold; a state that could not be")
+w("resolved stays listed in the candidate's record. For the control and the 471.7 mm candidate the earlier play record stands: the in-plane")
+w("and the face states sampled separately, never combined. A contact of an in-plane pose before the end of the fold is inside the joint: the")
+w("joint's own clearances allow less float there than that pin has (the reachable-float tables below give the amount), which the solids cannot")
+w("tell from rubbing or binding.")
 w("")
 for n, c in cands.items():
     pl = c.get("play")

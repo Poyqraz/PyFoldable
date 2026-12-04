@@ -793,6 +793,45 @@ Physical qualification is false; nothing was printed, measured, spun, sent or bo
   only when it matches the candidate's joint identity and load record, and the downloads are hash-checked.
 
 
+## Rotor loads, pin retention, stop-tail root and played motion (2026-12-04)
+
+Record: `reports/prototype_13in_20261118/rotor_loads_20261203/` (`README.md`; summaries in `candidates/*/fe_summary.json`). It
+continues the real-profile record above and **supersedes its contact section**: those runs used one tab force and a pin held
+at one node. Physical qualification is false; nothing was printed, measured, spun, sent or bought.
+
+- **Loads as six components** (`pyfoldable/prototype/rotor_fe.py`, `tools/load_case.py`). The outer blade's external
+  centrifugal and aerodynamic loads about the pin point, in the hinge frame, not a pin or stop reaction balanced by hand.
+  Forward candidate at its own speed: F = (1.85, 85.39, 6.33) N, M = (247.7, 5.7, −257.5) N·mm. The earlier single-tab loading
+  differs from it in the chordwise shear, in the force along the pin and in the couple about the span axis; it is kept as a
+  `fixture` case.
+- **Contact model 3** (`tools/fe_rotor.py`). The load acts at the outer blade's centre of mass and is spread over the outer
+  end of the blade stub; intended, applied and reacted loads are compared about two points before and after the solve, with
+  tolerances declared beforehand; the pin is retained by head and retainer contact with its axial play and its section
+  resultants are recovered; a run that fails a check is not counted. A linear coupling (RBE3) keeps the undeformed lever arms
+  and carried the moments about 4 to 7 N·mm off in the counted runs under the tongue's 2° tilt; a beam-spider coupling carries them exactly and agrees
+  with it where both solved (forward 0.707 and 0.720, control 1.204 and 1.200).
+- **The rising stop-tail-root peak is a sharp corner.** Where a flank of the stop tail leaves the tab circle the tongue has a
+  re-entrant corner without a radius. Refined locally, with everything else fixed, the peak goes 10.9, 22.5, 31.6, 42.7 MPa
+  (element edge 1.17 to 0.10 mm). With a radius (`ClevisSpec.tail_root_fillet_mm`, left out of the joint identity when zero)
+  the same region carries 9.4 to 9.7 MPa at 2 mm and 7.0 to 7.3 MPa at 4 mm, and the governing place moves to the pin holes at
+  0.71 to 0.72 with the safety factor. A 28 mm blade stub instead of 14 mm moves the governing value by about 5 %. The fillet variants were not sliced.
+- **Backward comparator.** With the complete load its stop wall is at 1.53 on the base mesh and rises with the mesh (15.3,
+  21.2, 23.2 MPa across the layers): another sharp corner, not studied further. The forward joint with a 2 mm tail-root radius
+  is the preferred option; the control is at 1.20.
+- **Folding with play** (`pyfoldable/prototype/clevis_motion.py`). The forward candidate's play record had failed because the
+  kernel returned an empty union without an error; `clevis.build` now checks that union's volume and cuts the tab to the other
+  loft when it fails. Both 660 mm candidates were followed through 81 combined poses (in-plane float with axial shift and
+  rocking): forward 87.00° nominal and played (two states unresolved with their full float), backward 75.25° played against
+  78.25° nominal.
+- **Open.** Allowance-speed case not counted; beam-spider coupling did not converge for the backward candidate, the 2 mm
+  variant's base run and the printed pin; the head seat (Ø10 spot face, Ø12 head of the Ø8 pin); the backward stop pocket;
+  printed pins as parts; compression, shear, creep and fatigue criteria. The next physical object is still the unchanged CT4
+  reprint as a process control.
+- **Private bundle.** `tools/bundle.py` writes `outputs/private/bundle_rotor_loads.zip` (not in the repository): the
+  source-derived candidates' STEP files, specimens, load cases, run files with their APDL text, hashes, and every STEP file
+  reopened by the kernel.
+- **Prototip page:** *Yük aktarımı, pim tutma ve kuyruk kökü* lists every run with whether it is counted and why not.
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be

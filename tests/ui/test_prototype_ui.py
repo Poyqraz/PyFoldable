@@ -959,3 +959,49 @@ def test_real_profile_contact_summary_is_bound_to_its_candidate_and_a_row_withou
     at = go(app(), PAGE)
     cells = [r["Belirleyici ölçüt"] for r in _rp_tables(at, column)[0]]
     assert no_pin in text(at) and sum(no_pin in c for c in cells) == sum(1 for r in flagged if r.get("printed_pin"))
+
+
+RL = ROOT / "reports/prototype_13in_20261118/rotor_loads_20261203"
+
+
+def _rl_summary(**change):
+    runs = [{"label": "rotor", "purpose": "rotor_equivalent", "usable": True, "reasons": [], "mesh": {"nodes": 88259},
+             "utilisation": {"safety_factor": 2.0, "governing": {"criterion": "across_layer_tension", "zone": "cheek_hole", "mpa": 7.07, "allowable_mpa": 20.0,
+                                                               "ratio_to_allowable": 0.354, "utilisation_with_safety_factor": 0.707}},
+             "sharing": {"stop": {"force_n": [6.28, -3.77, 0.71]}}, "pin": {"material": "steel", "diameter_mm": 8.0}},
+            # solved, but a load check failed: it carries a utilisation, and the page must not show it
+            {"label": "rotor_slab", "purpose": "rotor_equivalent", "usable": False, "reasons": ["applied vs reacted: Mx"],
+             "utilisation": {"governing": {"criterion": "in_plane_tension", "zone": "tail_root", "mpa": 13.4, "allowable_mpa": 40.0,
+                                           "ratio_to_allowable": 0.335, "utilisation_with_safety_factor": 0.67}}, "sharing": {"stop": {"force_n": [6.9, -4.3, 0.5]}}}]
+    doc = {"kind": "pyfoldable.prototype.contact_summary/3", "physical_qualification": False, "candidate": "SB-test", "variant": None, "safety_factor": 2.0,
+           "reference_point": "candidate's own speed", "load_points": {"candidate's own speed": {"rpm": 1751.0, "wrench": [1.852, 85.39, 6.326, 247.658, 5.696, -257.548]}},
+           "runs": runs, "mesh_studies": {"levels_are": "…", "rootlow: tail_root_low.s_in_plane_max": {"levels": ["rotor", "rotor_rootlow_300", "rotor_rootlow_150"],
+                                          "values": [10.9, 22.5, 31.0], "verdict": "not converged", "why": "the last step is +37.8 %"},
+                                          "rootlow: stop.force_n": {"levels": ["rotor", "rotor_rootlow_300", "rotor_rootlow_150"], "values": [7.4, 7.8, 7.3],
+                                                                    "verdict": "converged", "why": "not a quantity the page judges"}}}
+    return {**doc, **change}
+
+
+def test_rotor_load_summaries_show_counted_and_refused_runs_and_never_a_foreign_record(fake, tmp_path, monkeypatch):
+    folder = tmp_path / "rotor_loads" / "candidates" / "SB-test"
+    folder.mkdir(parents=True)
+    monkeypatch.setattr(prototype_ui, "ROTOR_LOADS", tmp_path / "rotor_loads")
+    heading = "Yük aktarımı, pim tutma ve kuyruk kökü"
+    def shown(at):
+        return any(heading in h.value for h in at.subheader)
+    assert not shown(go(app(), PAGE))                                             # no record, no block
+    (folder / "fe_summary.json").write_text(json.dumps(_rl_summary()), encoding="utf-8")
+    at = go(app(), PAGE)
+    t = text(at)
+    assert shown(at) and "Fiziksel nitelik yok" in t
+    rows = _rp_tables(at, "Sayılıyor mu")[0]
+    assert [r["Koşu"] for r in rows] == ["rotor", "rotor_slab"]
+    assert rows[0]["Sayılıyor mu"] == "evet" and rows[0]["Kullanım (güvenlik katsayılı)"] == "0,71"
+    assert rows[1]["Sayılıyor mu"].startswith("HAYIR") and "Mx" in rows[1]["Sayılıyor mu"] and rows[1]["Kullanım (güvenlik katsayılı)"] == "—"
+    assert "yakınsamadı" in t and "+37.8" in t                                    # the mesh verdict is said, with its reason
+    assert "not a quantity the page judges" not in t and rows[1]["Stop kuvveti [N]"] == "—"   # no verdict on other series, no value for a refused run
+    assert "1,85" in t and "-257,5" in t                                          # the six components of the reference load point
+    for bad in (_rl_summary(kind="pyfoldable.prototype.contact_summary/2"), _rl_summary(physical_qualification=True)):
+        (folder / "fe_summary.json").write_text(json.dumps(bad), encoding="utf-8")
+        t = text(go(app(), PAGE))
+        assert "gösterilmedi" in t and not _rp_tables(go(app(), PAGE), "Sayılıyor mu")

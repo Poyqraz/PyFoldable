@@ -1,0 +1,269 @@
+{
+ "kind": "pyfoldable.prototype.rotor_case/1",
+ "candidate": "B-h231-interface",
+ "control": true,
+ "joint_sha256": "518caa66b6f5a446cde36b85686d3136255249bf20ed6c165f4556cb7623fa6c",
+ "specimen_sha256": "f1d2fc8d501feb451a7627a5577ae7c937a13c515fb770c9fa5ba7850b44f372",
+ "fold": 1,
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "origin": "pin point P on the pin axis at the tongue mid-plane (the specimen's hinge origin)",
+ "reference_point": "parent reference speed (template study)",
+ "load_points": {
+  "parent reference speed (template study)": {
+   "rpm": 2003.6733971204324,
+   "aero_included": false,
+   "wrench": {
+    "components": [
+     6.656379557512675,
+     188.75488101942761,
+     1.3675692475799806,
+     29.342720868749215,
+     -11.641184873517984,
+     -702.8417222696205
+    ],
+    "names": [
+     "Fx",
+     "Fy",
+     "Fz",
+     "Mx",
+     "My",
+     "Mz"
+    ],
+    "units": [
+     "N",
+     "N",
+     "N",
+     "N.mm",
+     "N.mm",
+     "N.mm"
+    ],
+    "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+    "about": "pin point P",
+    "pin_point_blade_frame_mm": [
+     12.0,
+     231.14,
+     -1.3703718101256261
+    ],
+    "rpm": 2003.6733971204324,
+    "parts": {
+     "centrifugal": [
+      6.656379557512675,
+      188.75488101942761,
+      1.3675692475799806,
+      29.342720868749215,
+      -11.641184873517984,
+      -702.8417222696205
+     ],
+     "aerodynamic": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "source": "external loads of the outer blade (centrifugal field of the solid's own mass, complete aerodynamic resultant); no stop or pin reaction"
+   },
+   "seating_moment_nmm": 702.8417222696205,
+   "seated": true,
+   "hand_free_body": {
+    "note": "rigid, frictionless pin, the stop reaction at its lever: a hand balance, not applied to the model",
+    "stop_reaction_on_blade": [
+     18.021582622297966,
+     0.0,
+     -3.114138074060141e-16
+    ],
+    "pin_reaction_on_blade": [
+     -24.67796217981064,
+     -188.75488101942761,
+     -1.3675692475799803
+    ],
+    "pin_moment_on_blade_nmm": [
+     -29.34272086874922,
+     11.641184873517984,
+     -3.4322710218388686e-18
+    ],
+    "closure_force_n": 0.0,
+    "closure_moment_nmm": 5.636120202004186e-13
+   },
+   "earlier_single_tab": {
+    "wrench": [
+     11.75320605802041,
+     190.361253741423,
+     0.4906809509824284,
+     29.34272086874922,
+     0.0,
+     -702.8417222696205
+    ],
+    "against_external": {
+     "ok": false,
+     "failed": [
+      "Fx",
+      "My"
+     ],
+     "intended": [
+      6.656379557512675,
+      188.75488101942761,
+      1.3675692475799806,
+      29.342720868749215,
+      -11.641184873517984,
+      -702.8417222696205
+     ],
+     "actual": [
+      11.75320605802041,
+      190.361253741423,
+      0.4906809509824284,
+      29.34272086874922,
+      0.0,
+      -702.8417222696205
+     ],
+     "error": [
+      5.096826500507735,
+      1.606372721995399,
+      -0.8768882965975522,
+      3.552713678800501e-15,
+      11.641184873517984,
+      0.0
+     ],
+     "limit": [
+      1.888771631063927,
+      1.888771631063927,
+      1.888771631063927,
+      7.035502817966654,
+      7.035502817966654,
+      7.035502817966654
+     ],
+     "tolerance": {
+      "relative": 0.01,
+      "abs_force_n": 0.02,
+      "abs_moment_nmm": 0.5
+     },
+     "force_scale_n": 188.87716310639271,
+     "moment_scale_nmm": 703.5502817966653
+    },
+    "note": "the second model's loading: pin-reaction magnitude as a span pull, the seating moment and the chord couple as tab forces; it adds shear at the pin, carries no span couple and puts the couple's tab force where the blade's own force along the pin should be"
+   }
+  }
+ },
+ "load_application": {
+  "point": "centre of mass of the outer blade",
+  "at_mm": [
+   -2.6670652926798586,
+   29.606360632711812,
+   -0.0015208386115357372
+  ],
+  "note": "the wrench is put on the model as a force at this point and the remaining couple. Applied as a dead load it then travels with the blade as the centrifugal load does to first order: a blade that flaps in its clearances is pulled back by its own centrifugal force. Aerodynamic loads follow the blade differently; they are the smaller part"
+ },
+ "retained_material": {
+  "tongue_part_volume_mm3": 10926.482689442957,
+  "outer_blade_mass_g": 16.442537284238508,
+  "note": "the specimen keeps the tongue and a short blade stub; the whole outer blade's resultant is applied at the stub's outer end and the model carries no body load, so the stub's own centrifugal load is neither counted twice nor left out. It then crosses the stub section instead of arising along it"
+ },
+ "retention": {
+  "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+  "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+  "head": {
+   "diameter_mm": 9.0,
+   "height_mm": 1.6
+  },
+  "clip": {
+   "outer_diameter_mm": 6.699999999999999,
+   "thickness_mm": 1.6,
+   "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+  },
+  "axial_gap_mm": 0.15,
+  "axial_gap_max_mm": 0.35,
+  "pin_end_mm": 1.2,
+  "cheek_outer_faces_mm": [
+   -3.25,
+   3.25
+  ],
+  "seat_radius_mm": 5.0
+ },
+ "probes": [
+  {
+   "name": "tail_root_low",
+   "body": "tongue",
+   "at_mm": [
+    -8.24134505515007,
+    -20.39804480046932
+   ],
+   "radius_mm": 1.0,
+   "thickness_mm": 2.4,
+   "path_dir": [
+    16.482690110300133,
+    0.0
+   ],
+   "path_mm": 16.482690110300133,
+   "path_band_mm": 0.15,
+   "what": "corner where the stop tail's flank at 248 deg leaves the tab circle (radius 22.00 mm); the path crosses the tail root to the other corner",
+   "refine_half_mm": 1.0
+  },
+  {
+   "name": "tail_root_high",
+   "body": "tongue",
+   "at_mm": [
+    8.241345055150063,
+    -20.39804480046932
+   ],
+   "radius_mm": 1.0,
+   "thickness_mm": 2.4,
+   "path_dir": [
+    -16.482690110300133,
+    -0.0
+   ],
+   "path_mm": 16.482690110300133,
+   "path_band_mm": 0.15,
+   "what": "corner where the stop tail's flank at 292 deg leaves the tab circle (radius 22.00 mm); the path crosses the tail root to the other corner",
+   "refine_half_mm": 1.0
+  }
+ ],
+ "refine_groups": {
+  "rootlow": [
+   "tail_root_low"
+  ],
+  "roothigh": [
+   "tail_root_high"
+  ]
+ },
+ "refine_sizes_mm": [
+  0.3,
+  0.15,
+  0.075
+ ],
+ "fixture": {
+  "wrench": [
+   11.75320605802041,
+   190.361253741423,
+   0.4906809509824284,
+   29.34272086874922,
+   0.0,
+   -702.8417222696205
+  ],
+  "note": "one force at the tab hole, lever 59.8 mm: the second model's combined loading of parent reference speed (template study)"
+ },
+ "frame_private": {
+  "P": [
+   12.0,
+   231.14,
+   -1.3703718101256261
+  ],
+  "e1": [
+   0.9795401399619674,
+   0.0,
+   -0.20124888621627038
+  ],
+  "e2": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "n": [
+   0.20124888621627038,
+   0.0,
+   0.9795401399619674
+  ]
+ },
+ "physical_qualification": false
+}

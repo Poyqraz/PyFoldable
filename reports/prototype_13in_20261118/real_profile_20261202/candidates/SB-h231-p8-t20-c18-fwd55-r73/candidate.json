@@ -1989,10 +1989,9168 @@
    "law_travel_deg": 84.258
   }
  },
- "play_failure": {
-  "status": "failed",
-  "reason": "tongue (outer): expected one solid, got 0 ([])",
-  "reading": "the shortened joint of the played checks could not be built as valid solids: no played pose was checked"
+ "play": {
+  "fits": {
+   "printed Ø7.7": {
+    "pin_diameter_mm": 7.7,
+    "hole_diameter_mm": 8.2,
+    "diametral_clearance_mm": 0.5,
+    "radial_clearance_per_interface_mm": 0.25,
+    "tongue_in_plane_float_mm": 0.5,
+    "pin_tilt_in_cheeks_deg": 4.686,
+    "tongue_tilt_on_pin_deg": 14.036,
+    "rocking_bound_by_faces_deg": 0.411,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   },
+   "printed Ø7.8": {
+    "pin_diameter_mm": 7.8,
+    "hole_diameter_mm": 8.2,
+    "diametral_clearance_mm": 0.4,
+    "radial_clearance_per_interface_mm": 0.2,
+    "tongue_in_plane_float_mm": 0.4,
+    "pin_tilt_in_cheeks_deg": 3.752,
+    "tongue_tilt_on_pin_deg": 11.31,
+    "rocking_bound_by_faces_deg": 0.411,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   },
+   "printed Ø7.9": {
+    "pin_diameter_mm": 7.9,
+    "hole_diameter_mm": 8.2,
+    "diametral_clearance_mm": 0.3,
+    "radial_clearance_per_interface_mm": 0.15,
+    "tongue_in_plane_float_mm": 0.3,
+    "pin_tilt_in_cheeks_deg": 2.816,
+    "tongue_tilt_on_pin_deg": 8.531,
+    "rocking_bound_by_faces_deg": 0.411,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   },
+   "metal Ø8": {
+    "pin_diameter_mm": 8.0,
+    "hole_diameter_mm": 8.2,
+    "diametral_clearance_mm": 0.2,
+    "radial_clearance_per_interface_mm": 0.1,
+    "tongue_in_plane_float_mm": 0.2,
+    "pin_tilt_in_cheeks_deg": 1.878,
+    "tongue_tilt_on_pin_deg": 5.711,
+    "rocking_bound_by_faces_deg": 0.411,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   }
+  },
+  "stub_mm": [
+   12.0,
+   15.0
+  ],
+  "stub_tab_cut_to": "outer loft",
+  "note": "solid checks on the short joint (the specimen's stubs): the joint's interior and the blade edges that close the fold; the full blades are covered nominally by the fold stage. stub_tab_cut_to: the loft the tongue's tab and stop tail were cut to (the outer loft when the kernel lost their union with the body on the inner loft's skin)",
+  "stub_sweep": {
+   "names": [
+    "inner"
+   ],
+   "failed_poses_deg": [],
+   "step_deg": 1.0,
+   "open_overlap_mm3": 0.0,
+   "clear_to_deg": 87.0,
+   "first_contact_deg": 88.0,
+   "first_blocked_unresolved": false,
+   "limit_checked_deg": 96.258,
+   "stop_engages": true,
+   "stop_contact_radius_mm": 36.559,
+   "stop_contact_psi_deg": 247.5,
+   "stop_overlap_at_1deg_mm3": 3.618,
+   "law_travel_deg": 84.258
+  },
+  "stub_matches_full_blades": true,
+  "in_plane_reach": {
+   "pin": "Ø7.7 (the loosest: the inner body's limit does not depend on the pin)",
+   "by_fold_deg": {
+    "0": {
+     "in-plane 000": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 045": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 090": {
+      "fraction": 0.0,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 0.854,
+      "at_radius_psi_w": [
+       36.323,
+       247.86,
+       5.06e-14
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 135": {
+      "fraction": 0.0,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 2.319,
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       6.66e-14
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 180": {
+      "fraction": 0.0,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 2.656,
+      "at_radius_psi_w": [
+       36.631,
+       247.655,
+       -1.6e-14
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 225": {
+      "fraction": 0.0,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 4.469,
+      "at_radius_psi_w": [
+       30.153,
+       253.163,
+       -0.023
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 270": {
+      "fraction": 0.625,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 16.43,
+      "at_radius_psi_w": [
+       7.401,
+       248.163,
+       -0.278
+      ],
+      "reachable_mm": 0.297
+     },
+     "in-plane 315": {
+      "fraction": 0.672,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 6.612,
+      "at_radius_psi_w": [
+       5.223,
+       112.896,
+       -0.553
+      ],
+      "reachable_mm": 0.319
+     }
+    },
+    "0.25": {
+     "in-plane 000": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 045": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 090": {
+      "fraction": 0.891,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 0.093,
+      "at_radius_psi_w": [
+       36.216,
+       247.984,
+       1.41e-13
+      ],
+      "reachable_mm": 0.423
+     },
+     "in-plane 135": {
+      "fraction": 0.359,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 1.477,
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       3.46e-14
+      ],
+      "reachable_mm": 0.171
+     },
+     "in-plane 180": {
+      "fraction": 0.359,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 1.693,
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       7.11e-15
+      ],
+      "reachable_mm": 0.171
+     },
+     "in-plane 225": {
+      "fraction": 0.688,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 3.475,
+      "at_radius_psi_w": [
+       28.11,
+       255.362,
+       -0.032
+      ],
+      "reachable_mm": 0.327
+     },
+     "in-plane 270": {
+      "fraction": 0.625,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 16.385,
+      "at_radius_psi_w": [
+       7.413,
+       248.714,
+       -0.274
+      ],
+      "reachable_mm": 0.297
+     },
+     "in-plane 315": {
+      "fraction": 0.672,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 6.467,
+      "at_radius_psi_w": [
+       4.985,
+       113.448,
+       -0.52
+      ],
+      "reachable_mm": 0.319
+     }
+    },
+    "44": {
+     "in-plane 000": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 045": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 090": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 135": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 180": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 225": {
+      "fraction": 0.672,
+      "limited_by": "tongue face on a cheek or the pocket roof",
+      "overlap_mm3": 0.749,
+      "at_radius_psi_w": [
+       4.269,
+       318.263,
+       -0.967
+      ],
+      "reachable_mm": 0.319
+     },
+     "in-plane 270": {
+      "fraction": 0.672,
+      "limited_by": "tongue face on a cheek or the pocket roof",
+      "overlap_mm3": 0.697,
+      "at_radius_psi_w": [
+       5.481,
+       312.517,
+       -0.972
+      ],
+      "reachable_mm": 0.319
+     },
+     "in-plane 315": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     }
+    },
+    "85": {
+     "in-plane 000": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 045": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 090": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 135": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 180": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 225": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 270": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 315": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     }
+    }
+   },
+   "per_pin_mm": {
+    "printed Ø7.7": {
+     "0": {
+      "in-plane 000": 0.475,
+      "in-plane 045": 0.475,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.0,
+      "in-plane 180": 0.0,
+      "in-plane 225": 0.0,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.319
+     },
+     "0.25": {
+      "in-plane 000": 0.475,
+      "in-plane 045": 0.475,
+      "in-plane 090": 0.423,
+      "in-plane 135": 0.171,
+      "in-plane 180": 0.171,
+      "in-plane 225": 0.327,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.319
+     },
+     "44": {
+      "in-plane 000": 0.475,
+      "in-plane 045": 0.475,
+      "in-plane 090": 0.475,
+      "in-plane 135": 0.475,
+      "in-plane 180": 0.475,
+      "in-plane 225": 0.319,
+      "in-plane 270": 0.319,
+      "in-plane 315": 0.475
+     },
+     "85": {
+      "in-plane 000": 0.475,
+      "in-plane 045": 0.475,
+      "in-plane 090": 0.475,
+      "in-plane 135": 0.475,
+      "in-plane 180": 0.475,
+      "in-plane 225": 0.475,
+      "in-plane 270": 0.475,
+      "in-plane 315": 0.475
+     }
+    },
+    "printed Ø7.8": {
+     "0": {
+      "in-plane 000": 0.38,
+      "in-plane 045": 0.38,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.0,
+      "in-plane 180": 0.0,
+      "in-plane 225": 0.0,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.319
+     },
+     "0.25": {
+      "in-plane 000": 0.38,
+      "in-plane 045": 0.38,
+      "in-plane 090": 0.38,
+      "in-plane 135": 0.171,
+      "in-plane 180": 0.171,
+      "in-plane 225": 0.327,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.319
+     },
+     "44": {
+      "in-plane 000": 0.38,
+      "in-plane 045": 0.38,
+      "in-plane 090": 0.38,
+      "in-plane 135": 0.38,
+      "in-plane 180": 0.38,
+      "in-plane 225": 0.319,
+      "in-plane 270": 0.319,
+      "in-plane 315": 0.38
+     },
+     "85": {
+      "in-plane 000": 0.38,
+      "in-plane 045": 0.38,
+      "in-plane 090": 0.38,
+      "in-plane 135": 0.38,
+      "in-plane 180": 0.38,
+      "in-plane 225": 0.38,
+      "in-plane 270": 0.38,
+      "in-plane 315": 0.38
+     }
+    },
+    "printed Ø7.9": {
+     "0": {
+      "in-plane 000": 0.285,
+      "in-plane 045": 0.285,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.0,
+      "in-plane 180": 0.0,
+      "in-plane 225": 0.0,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     },
+     "0.25": {
+      "in-plane 000": 0.285,
+      "in-plane 045": 0.285,
+      "in-plane 090": 0.285,
+      "in-plane 135": 0.171,
+      "in-plane 180": 0.171,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     },
+     "44": {
+      "in-plane 000": 0.285,
+      "in-plane 045": 0.285,
+      "in-plane 090": 0.285,
+      "in-plane 135": 0.285,
+      "in-plane 180": 0.285,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     },
+     "85": {
+      "in-plane 000": 0.285,
+      "in-plane 045": 0.285,
+      "in-plane 090": 0.285,
+      "in-plane 135": 0.285,
+      "in-plane 180": 0.285,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     }
+    },
+    "metal Ø8": {
+     "0": {
+      "in-plane 000": 0.19,
+      "in-plane 045": 0.19,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.0,
+      "in-plane 180": 0.0,
+      "in-plane 225": 0.0,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     },
+     "0.25": {
+      "in-plane 000": 0.19,
+      "in-plane 045": 0.19,
+      "in-plane 090": 0.19,
+      "in-plane 135": 0.171,
+      "in-plane 180": 0.171,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     },
+     "44": {
+      "in-plane 000": 0.19,
+      "in-plane 045": 0.19,
+      "in-plane 090": 0.19,
+      "in-plane 135": 0.19,
+      "in-plane 180": 0.19,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     },
+     "85": {
+      "in-plane 000": 0.19,
+      "in-plane 045": 0.19,
+      "in-plane 090": 0.19,
+      "in-plane 135": 0.19,
+      "in-plane 180": 0.19,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     }
+    }
+   }
+  },
+  "seated_angle_shift_deg": {
+   "printed Ø7.7": 0.306,
+   "printed Ø7.8": 0.244,
+   "printed Ø7.9": 0.183,
+   "metal Ø8": 0.122
+  },
+  "seated_angle_note": "pulled outboard by its float, the tail's stop flank moves into its wall, so the blade seats turned forward by this angle (geometry of the nominal flank; it is a lead-lag offset of the deployed blade that depends on the pin fitted, not a clearance)",
+  "in_plane_directions_not_followed": [],
+  "path": {
+   "poses": {
+    "nominal": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00506,
+      0.02
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.02,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.17,
+       215.18,
+       -2.171
+      ]
+     }
+    },
+    "in-plane 000": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.854,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.323,
+       247.86,
+       5.06e-14
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.093,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.216,
+       247.984,
+       1.41e-13
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00137,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.319,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       6.66e-14
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.477,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       3.46e-14
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000198,
+      0.00576
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.656,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.655,
+       -1.6e-14
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.693,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       7.11e-15
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00616,
+      0.023
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.023,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.264,
+       215.355,
+       -2.17
+      ]
+     }
+    },
+    "in-plane 225": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.041,
+       -0.041
+      ],
+      "pin_shift_uv_mm": [
+       -0.02,
+       -0.02
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.469,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       30.153,
+       253.163,
+       -0.023
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.475,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.11,
+       255.362,
+       -0.032
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       30.0,
+       0.645,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ],
+      [
+       87.0,
+       0.121,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.121,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000483,
+      0.0026,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00868,
+      0.028
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.028,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.177,
+       215.218,
+       -2.168
+      ]
+     }
+    },
+    "in-plane 270": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       16.43,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       7.401,
+       248.163,
+       -0.278
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       16.385,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       7.413,
+       248.714,
+       -0.274
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000224,
+      0.00191,
+      3.88e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00165,
+      0.012
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.012,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.16,
+       215.124,
+       -2.173
+      ]
+     }
+    },
+    "in-plane 315": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.612,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       5.223,
+       112.896,
+       -0.553
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.467,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.985,
+       113.448,
+       -0.52
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w+1 rx+0 ry+0": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00434,
+      0.018
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.018,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.169,
+       215.187,
+       -1.998
+      ]
+     }
+    },
+    "in-plane 000, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.854,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.323,
+       247.86,
+       0.237
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.093,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.216,
+       247.984,
+       0.238
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00137,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.319,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       0.238
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.477,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       0.237
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000141,
+      0.00495
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.656,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.655,
+       0.237
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.693,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       0.237
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0053,
+      0.021
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.021,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.263,
+       215.363,
+       -1.997
+      ]
+     }
+    },
+    "in-plane 225, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       -0.058,
+       -0.058
+      ],
+      "pin_shift_uv_mm": [
+       -0.029,
+       -0.029
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.403,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       31.12,
+       253.398,
+       0.232
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.411,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       29.282,
+       255.629,
+       0.232
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       87.0,
+       0.172,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.172,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000483,
+      0.0026,
+      0.00817,
+      0.00852,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00931,
+      0.029
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.029,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.178,
+       215.242,
+       -1.994
+      ]
+     }
+    },
+    "in-plane 270, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.596,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.941,
+       251.836,
+       -0.028
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.546,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.946,
+       252.332,
+       -0.023
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000224,
+      0.00184,
+      3.43e-08,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00134,
+      0.01
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.01,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.159,
+       215.131,
+       -2.0
+      ]
+     }
+    },
+    "in-plane 315, w+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.218,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.768,
+       115.603,
+       -0.326
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.131,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.607,
+       115.708,
+       -0.322
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w-1 rx+0 ry+0": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0046,
+      0.019
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.019,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.169,
+       215.182,
+       -2.342
+      ]
+     }
+    },
+    "in-plane 000, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.854,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.323,
+       247.86,
+       -0.238
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.093,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.216,
+       247.984,
+       -0.237
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00137,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.319,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       -0.237
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.477,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       -0.238
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000134,
+      0.0053
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.656,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.655,
+       -0.237
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.693,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       -0.237
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00568,
+      0.022
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.022,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.263,
+       215.357,
+       -2.341
+      ]
+     }
+    },
+    "in-plane 225, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       -0.054,
+       -0.054
+      ],
+      "pin_shift_uv_mm": [
+       -0.027,
+       -0.027
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.4,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       31.153,
+       253.404,
+       -0.276
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.407,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       29.345,
+       255.637,
+       -0.292
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       30.0,
+       0.645,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ],
+      [
+       87.0,
+       0.161,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.161,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000483,
+      0.0026,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00951,
+      0.03
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.03,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.178,
+       215.233,
+       -2.338
+      ]
+     }
+    },
+    "in-plane 270, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.704,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       9.162,
+       253.145,
+       -0.533
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.717,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       9.109,
+       253.546,
+       -0.534
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000224,
+      0.00194,
+      1.09e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00142,
+      0.011
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.011,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.159,
+       215.127,
+       -2.347
+      ]
+     }
+    },
+    "in-plane 315, w-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.283,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       3.301,
+       118.423,
+       -0.795
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.252,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       3.139,
+       118.472,
+       -0.789
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w+0 rx+1 ry+0": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.00407,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00356,
+      0.017
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.017,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.177,
+       215.188,
+       -2.04
+      ]
+     }
+    },
+    "in-plane 000, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.855,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.322,
+       247.859,
+       -0.217
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.095,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.217,
+       247.984,
+       -0.252
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00207,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.32,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       -0.214
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.478,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       -0.215
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.67e-05,
+      0.00414
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.657,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.63,
+       247.655,
+       -0.213
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.694,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       -0.214
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00447,
+      0.019
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.019,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.271,
+       215.363,
+       -2.039
+      ]
+     }
+    },
+    "in-plane 225, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.058,
+       -0.058
+      ],
+      "pin_shift_uv_mm": [
+       -0.029,
+       -0.029
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.397,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       30.803,
+       253.243,
+       -0.129
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.407,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.844,
+       255.445,
+       -0.101
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       87.0,
+       0.172,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.172,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00194,
+      0.00358,
+      0.00631,
+      0.00488,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00999,
+      0.03
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.03,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.18,
+       215.242,
+       -2.038
+      ]
+     }
+    },
+    "in-plane 270, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -4.91e-17,
+       -0.267
+      ],
+      "pin_shift_uv_mm": [
+       -2.45e-17,
+       -0.134
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.618,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       9.174,
+       253.414,
+       -0.249
+      ]
+     },
+     "in_plane_fraction": 0.562,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.595,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       9.206,
+       254.094,
+       -0.244
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.562,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0018,
+      0.012
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.012,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.161,
+       215.136,
+       -2.045
+      ]
+     }
+    },
+    "in-plane 315, rx+1": {
+     "pose": {
+      "tilt": [
+       0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.246,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       3.447,
+       117.232,
+       -0.371
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.185,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       3.131,
+       117.714,
+       -0.364
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w+0 rx-1 ry+0": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.00407,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00464,
+      0.02
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.02,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.169,
+       215.178,
+       -2.296
+      ]
+     }
+    },
+    "in-plane 000, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.855,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.322,
+       247.859,
+       0.217
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.095,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.217,
+       247.984,
+       0.252
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00207,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.079,
+       0.079
+      ],
+      "pin_shift_uv_mm": [
+       -0.039,
+       0.039
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.32,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       0.214
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.478,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       0.215
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       87.0,
+       0.234,
+       "inner (overlap unresolved)",
+       "unresolved"
+      ]
+     ],
+     "in_plane_fraction_end": 0.234,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00112,
+      0.01
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [
+      87.0
+     ],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.01,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.257,
+       215.291,
+       -2.309
+      ]
+     }
+    },
+    "in-plane 180, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.657,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.63,
+       247.655,
+       0.213
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.694,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       0.214
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00747,
+      0.026
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.026,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.255,
+       215.353,
+       -2.3
+      ]
+     }
+    },
+    "in-plane 225, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.054,
+       -0.054
+      ],
+      "pin_shift_uv_mm": [
+       -0.027,
+       -0.027
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.428,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       30.362,
+       253.109,
+       0.081
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.438,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.292,
+       255.279,
+       0.036
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       15.0,
+       0.645,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ],
+      [
+       87.0,
+       0.161,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.161,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00194,
+      0.0,
+      0.00491,
+      0.00491,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00956,
+      0.03
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.03,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.178,
+       215.229,
+       -2.292
+      ]
+     }
+    },
+    "in-plane 270, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -4.91e-17,
+       -0.267
+      ],
+      "pin_shift_uv_mm": [
+       -2.45e-17,
+       -0.134
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.829,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.283,
+       249.755,
+       -0.315
+      ]
+     },
+     "in_plane_fraction": 0.562,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.819,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.196,
+       249.926,
+       -0.318
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.562,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00165,
+      0.012
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.012,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.16,
+       215.128,
+       -2.301
+      ]
+     }
+    },
+    "in-plane 315, rx-1": {
+     "pose": {
+      "tilt": [
+       -0.358,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.366,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       5.533,
+       113.489,
+       -0.746
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.313,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       5.528,
+       113.322,
+       -0.746
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w+0 rx+0 ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.011,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.542,
+       247.996,
+       -0.563
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00466,
+      0.019
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.019,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.181,
+       215.208,
+       -2.027
+      ]
+     }
+    },
+    "in-plane 000, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.851,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.322,
+       247.86,
+       0.108
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.091,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.213,
+       247.984,
+       -0.024
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00504,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.316,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       0.116
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.474,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.782,
+       0.113
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000175,
+      0.00531
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.653,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.656,
+       0.116
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.69,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.781,
+       0.113
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00568,
+      0.022
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.022,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.275,
+       215.383,
+       -2.026
+      ]
+     }
+    },
+    "in-plane 225, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.054,
+       -0.054
+      ],
+      "pin_shift_uv_mm": [
+       -0.027,
+       -0.027
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.464,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       30.142,
+       253.167,
+       0.043
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.47,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.08,
+       255.37,
+       0.017
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       30.0,
+       0.645,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ],
+      [
+       87.0,
+       0.161,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.161,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00107,
+      0.00509,
+      0.00308,
+      0.00308,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.033
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.033,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.184,
+       215.258,
+       -2.024
+      ]
+     }
+    },
+    "in-plane 270, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       16.229,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       7.816,
+       250.057,
+       -0.227
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       16.198,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       7.859,
+       250.857,
+       -0.226
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000263,
+      0.00196,
+      1.51e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00241,
+      0.013
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.013,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.163,
+       215.15,
+       -2.034
+      ]
+     }
+    },
+    "in-plane 315, ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.532,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.505,
+       113.553,
+       -0.465
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.462,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.254,
+       113.626,
+       -0.46
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w+0 rx+0 ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.011,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.542,
+       247.996,
+       0.563
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00316,
+      0.016
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.016,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.165,
+       215.158,
+       -2.308
+      ]
+     }
+    },
+    "in-plane 000, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.851,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.322,
+       247.86,
+       -0.108
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.091,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.213,
+       247.984,
+       0.024
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00504,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.316,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       -0.116
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.474,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.782,
+       -0.113
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000134,
+      0.00529
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.139,
+       1.7e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.07,
+       8.52e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.653,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.656,
+       -0.116
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.69,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.781,
+       -0.113
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       87.0,
+       0.293,
+       "inner (overlap unresolved)",
+       "unresolved"
+      ]
+     ],
+     "in_plane_fraction_end": 0.293,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00566,
+      0.022
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [
+      87.0
+     ],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.022,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.244,
+       215.322,
+       -2.312
+      ]
+     }
+    },
+    "in-plane 225, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.072,
+       -0.072
+      ],
+      "pin_shift_uv_mm": [
+       -0.036,
+       -0.036
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.216,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       32.985,
+       253.822,
+       -0.00164
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.47,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.092,
+       255.368,
+       -0.08
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       87.0,
+       0.215,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.215,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00107,
+      0.00294,
+      0.00742,
+      0.00698,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00907,
+      0.029
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.029,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.177,
+       215.226,
+       -2.302
+      ]
+     }
+    },
+    "in-plane 270, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       16.317,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       7.462,
+       248.032,
+       -0.325
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       16.305,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       7.391,
+       248.252,
+       -0.324
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000263,
+      0.00203,
+      1.68e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000743,
+      0.0085
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 315, ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.522
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.527,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       5.392,
+       113.056,
+       -0.627
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.473,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       5.365,
+       112.908,
+       -0.625
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.00677,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00396,
+      0.017
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.017,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.177,
+       215.198,
+       -2.0
+      ]
+     }
+    },
+    "in-plane 000, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.855,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.323,
+       247.859,
+       0.043
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.095,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.217,
+       247.984,
+       -0.021
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.32,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       0.048
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.478,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       0.046
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      9.46e-05,
+      0.00458
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.658,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.655,
+       0.048
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.695,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       0.046
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00489,
+      0.02
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.02,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.271,
+       215.373,
+       -1.999
+      ]
+     }
+    },
+    "in-plane 225, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       -0.054,
+       -0.054
+      ],
+      "pin_shift_uv_mm": [
+       -0.027,
+       -0.027
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.426,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       30.761,
+       253.3,
+       0.057
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.435,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.805,
+       255.507,
+       0.06
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       30.0,
+       0.645,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ],
+      [
+       87.0,
+       0.161,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.161,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000544,
+      0.00264,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 270, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.782,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.902,
+       252.838,
+       -0.153
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.76,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.931,
+       253.531,
+       -0.148
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0044,
+      0.00598,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00173,
+      0.011
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.011,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.161,
+       215.14,
+       -2.005
+      ]
+     }
+    },
+    "in-plane 315, w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.142,
+       0.207
+      ],
+      "shift_w_mm": 0.086,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.311,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       3.728,
+       116.587,
+       -0.359
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.231,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       3.53,
+       116.79,
+       -0.355
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.00677,
+       0.0
+      ]
+     },
+     "in_plane_fraction": null,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": null,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00389,
+      0.018
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.018,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.167,
+       215.172,
+       -2.337
+      ]
+     }
+    },
+    "in-plane 000, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       0.475,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.237,
+       0.0
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 045, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       0.168,
+       0.168
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": true,
+      "overlap_mm3": [
+       0.0,
+       0.0
+      ]
+     },
+     "in_plane_fraction": 1.0,
+     "start_limit": null,
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 1.0,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 090, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       2.54e-17,
+       0.416
+      ],
+      "pin_shift_uv_mm": [
+       1.27e-17,
+       0.208
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.855,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.323,
+       247.859,
+       -0.043
+      ]
+     },
+     "in_plane_fraction": 0.875,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       0.095,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.217,
+       247.984,
+       0.021
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.875,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 135, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       -0.105,
+       0.105
+      ],
+      "pin_shift_uv_mm": [
+       -0.052,
+       0.052
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.32,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.449,
+       247.656,
+       -0.048
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.478,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.441,
+       247.781,
+       -0.046
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000196,
+      0.00578
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    },
+    "in-plane 180, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       -0.148,
+       1.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.074,
+       9.09e-18
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       2.658,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.631,
+       247.655,
+       -0.048
+      ]
+     },
+     "in_plane_fraction": 0.312,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "stop tail on its wall",
+      "reading": "stop contact",
+      "overlap_mm3": [
+       1.695,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       36.62,
+       247.78,
+       -0.046
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.312,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0062,
+      0.023
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.023,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.255,
+       215.347,
+       -2.339
+      ]
+     }
+    },
+    "in-plane 225, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       -0.068,
+       -0.068
+      ],
+      "pin_shift_uv_mm": [
+       -0.034,
+       -0.034
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       4.436,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       30.612,
+       253.252,
+       -0.102
+      ]
+     },
+     "in_plane_fraction": 0.688,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       3.445,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       28.632,
+       255.449,
+       -0.121
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       30.0,
+       0.645,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ],
+      [
+       87.0,
+       0.201,
+       "outer blade's shoulder on a cheek rim",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.201,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.000544,
+      0.00264,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00985,
+      0.03
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.03,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.178,
+       215.235,
+       -2.331
+      ]
+     }
+    },
+    "in-plane 270, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       -5.11e-17,
+       -0.278
+      ],
+      "pin_shift_uv_mm": [
+       -2.56e-17,
+       -0.139
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.939,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.473,
+       251.197,
+       -0.399
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "inside the joint",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       15.934,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       8.392,
+       251.419,
+       -0.401
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [
+      [
+       15.0,
+       0.586,
+       "tongue face on a cheek or the pocket roof",
+       "binding inside the joint"
+      ]
+     ],
+     "in_plane_fraction_end": 0.586,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.00658,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0012,
+      0.01
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.0,
+     "unresolved_at_deg": [],
+     "first_blocked": {
+      "fold_deg": 87.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "outer blade's shoulder on a cheek rim",
+      "reading": "nominal fold end",
+      "overlap_mm3": [
+       0.01,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       35.158,
+       215.12,
+       -2.341
+      ]
+     }
+    },
+    "in-plane 315, w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.142,
+       -0.207
+      ],
+      "shift_w_mm": -0.086,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "seated_open": {
+      "fold_deg": 0.0,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.388,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.473,
+       115.08,
+       -0.737
+      ]
+     },
+     "in_plane_fraction": 0.625,
+     "start_limit": {
+      "fold_deg": 0.25,
+      "clear": false,
+      "body": "inner",
+      "contact": "at the pin hole",
+      "reading": "binding inside the joint",
+      "overlap_mm3": [
+       6.338,
+       0.0
+      ],
+      "at_radius_psi_w": [
+       4.437,
+       114.897,
+       -0.735
+      ]
+     },
+     "followed_from_deg": 0.25,
+     "float_left": [],
+     "in_plane_fraction_end": 0.625,
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      87.25
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pin_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "clear_to_deg": 87.25,
+     "unresolved_at_deg": [],
+     "first_blocked": null
+    }
+   },
+   "blocked": {},
+   "angles_deg": [
+    0.25,
+    15.0,
+    30.0,
+    45.0,
+    60.0,
+    75.0,
+    81.0,
+    82.0,
+    83.0,
+    84.0,
+    85.0,
+    86.0,
+    87.0
+   ],
+   "first_pose_deg": 0.25,
+   "nominal_contact_deg": 87.25,
+   "bodies": [
+    "inner",
+    "pin shank Ø7.7 (moved by half of the pose's float, turned with the fold)"
+   ],
+   "note": "sampled states, not a proof. Each pose: the seated open pose with the whole pose (a contact there is the seated joint limiting its own play, named and read); then the pose with the part of its in-plane float that is clear 0.25 deg off the stop (bisected in 4 steps; found at the next angle when the seated stop leaves under 5 %), at each later angle. Where a wall of the joint leaves less float at an angle, the float is reduced to what is clear there and kept at that (float_left: angle, fraction, the contact that took the rest; at most 3 times); the path ends at the first state that stays blocked. The float is applied before the fold, so its direction turns with the blade. Face-bounded parts are 95 % of the axial gap over the tongue's footprint; the float is 95 % of the named pin's diametral clearance. A place is the centre of the whole overlap, which can lie between two contacts"
+  },
+  "played_travel": {
+   "per_pose_deg": {
+    "nominal": 87.0,
+    "in-plane 000": 87.25,
+    "in-plane 045": 87.25,
+    "in-plane 090": 87.25,
+    "in-plane 135": 87.25,
+    "in-plane 180": 87.0,
+    "in-plane 225": 87.0,
+    "in-plane 270": 87.0,
+    "in-plane 315": 87.25,
+    "w+1 rx+0 ry+0": 87.0,
+    "in-plane 000, w+1": 87.25,
+    "in-plane 045, w+1": 87.25,
+    "in-plane 090, w+1": 87.25,
+    "in-plane 135, w+1": 87.25,
+    "in-plane 180, w+1": 87.0,
+    "in-plane 225, w+1": 87.0,
+    "in-plane 270, w+1": 87.0,
+    "in-plane 315, w+1": 87.25,
+    "w-1 rx+0 ry+0": 87.0,
+    "in-plane 000, w-1": 87.25,
+    "in-plane 045, w-1": 87.25,
+    "in-plane 090, w-1": 87.25,
+    "in-plane 135, w-1": 87.25,
+    "in-plane 180, w-1": 87.0,
+    "in-plane 225, w-1": 87.0,
+    "in-plane 270, w-1": 87.0,
+    "in-plane 315, w-1": 87.25,
+    "w+0 rx+1 ry+0": 87.0,
+    "in-plane 000, rx+1": 87.25,
+    "in-plane 045, rx+1": 87.25,
+    "in-plane 090, rx+1": 87.25,
+    "in-plane 135, rx+1": 87.25,
+    "in-plane 180, rx+1": 87.0,
+    "in-plane 225, rx+1": 87.0,
+    "in-plane 270, rx+1": 87.0,
+    "in-plane 315, rx+1": 87.25,
+    "w+0 rx-1 ry+0": 87.0,
+    "in-plane 000, rx-1": 87.25,
+    "in-plane 045, rx-1": 87.25,
+    "in-plane 090, rx-1": 87.25,
+    "in-plane 135, rx-1": 87.0,
+    "in-plane 180, rx-1": 87.0,
+    "in-plane 225, rx-1": 87.0,
+    "in-plane 270, rx-1": 87.0,
+    "in-plane 315, rx-1": 87.25,
+    "w+0 rx+0 ry+1": 87.0,
+    "in-plane 000, ry+1": 87.25,
+    "in-plane 045, ry+1": 87.25,
+    "in-plane 090, ry+1": 87.25,
+    "in-plane 135, ry+1": 87.25,
+    "in-plane 180, ry+1": 87.0,
+    "in-plane 225, ry+1": 87.0,
+    "in-plane 270, ry+1": 87.0,
+    "in-plane 315, ry+1": 87.25,
+    "w+0 rx+0 ry-1": 87.0,
+    "in-plane 000, ry-1": 87.25,
+    "in-plane 045, ry-1": 87.25,
+    "in-plane 090, ry-1": 87.25,
+    "in-plane 135, ry-1": 87.25,
+    "in-plane 180, ry-1": 87.0,
+    "in-plane 225, ry-1": 87.0,
+    "in-plane 270, ry-1": 87.25,
+    "in-plane 315, ry-1": 87.25,
+    "w+1 rx+1 ry+1": 87.0,
+    "in-plane 000, w+1 rx+1 ry+1": 87.25,
+    "in-plane 045, w+1 rx+1 ry+1": 87.25,
+    "in-plane 090, w+1 rx+1 ry+1": 87.25,
+    "in-plane 135, w+1 rx+1 ry+1": 87.25,
+    "in-plane 180, w+1 rx+1 ry+1": 87.0,
+    "in-plane 225, w+1 rx+1 ry+1": 87.25,
+    "in-plane 270, w+1 rx+1 ry+1": 87.0,
+    "in-plane 315, w+1 rx+1 ry+1": 87.25,
+    "w-1 rx-1 ry-1": 87.0,
+    "in-plane 000, w-1 rx-1 ry-1": 87.25,
+    "in-plane 045, w-1 rx-1 ry-1": 87.25,
+    "in-plane 090, w-1 rx-1 ry-1": 87.25,
+    "in-plane 135, w-1 rx-1 ry-1": 87.25,
+    "in-plane 180, w-1 rx-1 ry-1": 87.0,
+    "in-plane 225, w-1 rx-1 ry-1": 87.0,
+    "in-plane 270, w-1 rx-1 ry-1": 87.0,
+    "in-plane 315, w-1 rx-1 ry-1": 87.25
+   },
+   "min_deg": 87.0,
+   "limiting_pose": "nominal",
+   "limiting_contact": {
+    "fold_deg": 87.25,
+    "body": "inner",
+    "contact": "outer blade's shoulder on a cheek rim",
+    "reading": "nominal fold end",
+    "overlap_mm3": [
+     0.02,
+     0.0
+    ],
+    "at_radius_psi_w": [
+     35.17,
+     215.18,
+     -2.171
+    ]
+   },
+   "seated_open_states": {
+    "clear": 25,
+    "stop contact: stop tail on its wall": 29,
+    "binding inside the joint: inside the joint": 22,
+    "binding inside the joint: at the pin hole": 5
+   },
+   "first_blocked_states": {
+    "nominal fold end: outer blade's shoulder on a cheek rim": 35,
+    "clear": 46
+   },
+   "blocked_before_nominal_contact": [],
+   "unresolved": {
+    "in-plane 135, rx-1": [
+     87.0
+    ],
+    "in-plane 180, ry-1": [
+     87.0
+    ]
+   },
+   "float_reduced_in_the_fold": [
+    "in-plane 135, rx-1",
+    "in-plane 180, ry-1",
+    "in-plane 225",
+    "in-plane 225, rx+1",
+    "in-plane 225, rx-1",
+    "in-plane 225, ry+1",
+    "in-plane 225, ry-1",
+    "in-plane 225, w+1",
+    "in-plane 225, w+1 rx+1 ry+1",
+    "in-plane 225, w-1",
+    "in-plane 225, w-1 rx-1 ry-1",
+    "in-plane 270, w-1 rx-1 ry-1"
+   ],
+   "poses": 81,
+   "angles_deg": [
+    0.25,
+    15.0,
+    30.0,
+    45.0,
+    60.0,
+    75.0,
+    81.0,
+    82.0,
+    83.0,
+    84.0,
+    85.0,
+    86.0,
+    87.0
+   ],
+   "nominal_contact_deg": 87.25,
+   "states_solved": 1215,
+   "resolution": "sampled poses at the listed angles (15 deg apart, 1 deg over the last span, the end of the nominal range and its first blocked pose included); nothing is claimed between the samples",
+   "nominal_clear_to_deg": 87.0,
+   "pin": "Ø7.7 (the loosest of the named pins)",
+   "sampling": "poses: nine face-bounded states (nominal, axial float, rocking about each axis, the two all-sign corners), each alone and with the loosest pin's in-plane float in eight directions (81), the float at the largest fraction the solids leave clear along the fold. Angles: 15 deg apart up to 6 deg before the end, then 1 deg, then the nominal fold's first blocked pose. Tighter pins are not solved separately: their poses are these with a shorter float. A fold with play at these sampled states, not a proof for every pose and angle; rigid bodies, nominal geometry"
+  }
  },
  "root": {
   "candidate's own speed": {
