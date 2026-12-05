@@ -1,0 +1,103 @@
+{
+ "kit_sha256": "518caa66b6f5a446cde36b85686d3136255249bf20ed6c165f4556cb7623fa6c",
+ "specimen_sha256": "f1d2fc8d501feb451a7627a5577ae7c937a13c515fb770c9fa5ba7850b44f372",
+ "candidate": "B-h231-interface",
+ "skin": "blended",
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "units": "mm",
+ "hole_diameter_mm": 5.2,
+ "pin_diameter_mm": 5.0,
+ "tongue_mm": 2.4,
+ "cheek_mm": 1.8,
+ "axial_gap_mm": 0.25,
+ "thickness_mm": 6.5,
+ "lap_radius_mm": 37.0,
+ "wall_radius_mm": 37.3,
+ "root_length_mm": 16.0,
+ "tab_radius_mm": 22.0,
+ "tail_reach_mm": 4.0,
+ "tail_half_angle_deg": 22.0,
+ "radial_gap_mm": 0.3,
+ "tab_lever_mm": 59.8,
+ "fold": 1,
+ "clamp_hole_to_pin_mm": 75.3,
+ "clamp_from_v_mm": -65.3,
+ "tab_hole_mm": 3.2,
+ "stop_lever_mm": 39.0,
+ "cheek_band_uv_mm": [
+  [
+   -25.50501446339234,
+   -38.3
+  ],
+  [
+   9.537970062489308,
+   -38.3
+  ],
+  [
+   13.558163128989005,
+   0.0
+  ],
+  [
+   2.763658078854821,
+   38.0
+  ],
+  [
+   -16.873914547515824,
+   38.0
+  ],
+  [
+   -21.26593580334184,
+   0.0
+  ]
+ ],
+ "printed_pin_diameters_mm": [
+  4.7,
+  4.8,
+  4.9
+ ],
+ "volumes_mm3": {
+  "catal": 24904.300157969923,
+  "dil": 10926.482689442957
+ },
+ "reference_case": {
+  "load_point": "parent reference speed (template study)",
+  "rpm": 2003.6733971204324,
+  "pin_force_n": 190.361253741423,
+  "seating_moment_nmm": 702.8417222696205,
+  "pin_couple_nmm": 31.567585483225585,
+  "pin_axial_force_n": -1.36756924757998,
+  "pin_couple_about_span_nmm_not_applied": null,
+  "outer_mass_g": 16.442537284238508,
+  "aero_included": false
+ },
+ "print": {
+  "clevis": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": -90.0
+  },
+  "tongue": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": -90.0
+  },
+  "pin": {
+   "axis": 2,
+   "bed_normal_hinge": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "turn_about_v_deg": 0.0
+  }
+ },
+ "print_note": "bed normal of each body in the hinge frame; the layers stack along it (clevis.print_layer_axes: the rotation clevis.print_oriented applies)"
+}

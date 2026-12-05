@@ -1,0 +1,1764 @@
+{
+ "protocol_revision": 2,
+ "fixture": {
+  "frame": "menteşe çerçevesi: u veter boyunca firar kenarına, v açıklık boyunca dışa, w pim ekseni (pim başından klipse)",
+  "tongue_part_mass_g": 4.429863278853537,
+  "tongue_part_weight_n": 0.043456958765553194,
+  "tongue_part_centroid_hinge_mm": [
+   -0.9217278356481309,
+   16.661329099667455,
+   0.08408863969097768
+  ],
+  "own_weight_moment_about_pin_nmm": 0.7240506916635601,
+  "own_weight_as_tab_force_n": 0.017966518403562285,
+  "basis": "dil parçasının CAD hacmi ve beyan edilen yoğunluk (dolu kesit varsayımı: gerçek parça daha hafiftir)",
+  "tests": {
+   "pim ekseni": {
+    "load_hinge": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gravity_hinge": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hold": "kıskaç bloğu mengenede; pim ekseni düşey, pim başı üstte, klips altta (montajdaki duruşun tersi); açıklık yatay"
+   },
+   "stop": {
+    "load_hinge": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gravity_hinge": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "hold": "kıskaç bloğu mengenede; pim ekseni yatay, açıklık yatay; tablaya basılan düz yüz (hücum kenarı tarafı) yukarı bakar, firar kenarı aşağıda"
+   },
+   "çekme": {
+    "load_hinge": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gravity_hinge": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "hold": "kıskaç bloğu mengenede; açıklık düşey, yük tırnağı aşağıda"
+   }
+  }
+ },
+ "measurement": {
+  "single_reading_uncertainty_mm": 0.05,
+  "basis": "seçilmiş değer (kumpas derinlik çubuğu, esnek plastik parça); ölçülmüş değildir"
+ },
+ "pin_retention": {
+  "groove_root_mm": 4.0,
+  "head_diameter_mm": 9.0,
+  "clip_thickness_mm": 1.6,
+  "clip_seat_mm": 4.1,
+  "allowable_across_layers_mpa": 20.0,
+  "model": "temas çözümünde pim bir ucundan eksen boyunca tutulur (baş ve klipsin yerine); klipsin kanaldan yana doğru çıkması ve başın yanağa oturması modellenmedi"
+ },
+ "schema": "pyfoldable.prototype.clevis_joint/1",
+ "record_schema": "pyfoldable.prototype.clevis_trial/2",
+ "kit_design_sha256": "61a0ec8c12e51747339de8f3de5747289ef8d9c2b2cd70513b8f9b9afcdfff16",
+ "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+ "kit_design_name": "13in-ref-CT4",
+ "design_sha256": "a63583a90205923f6040b5cf14e4a08aaa70a97e770add49ed7cc046717fa5a1",
+ "evidence": "clevis_kit_observation",
+ "physical_qualification": false,
+ "operating_envelope": null,
+ "rpm_limit": null,
+ "pin_diameters_mm": [
+  4.7,
+  4.8,
+  4.9
+ ],
+ "coupon_steps_mm": [],
+ "spec": {
+  "name": "CT4",
+  "hinge_radius_mm": 99.0,
+  "pin_x_mm": 6.0,
+  "axis": "chord_normal",
+  "fold": 1,
+  "lap_radius_mm": 18.5,
+  "radial_gap_mm": 0.3,
+  "tongue_mm": 2.4,
+  "cheek_mm": 1.8,
+  "axial_gap_mm": 0.25,
+  "pin_diameter_mm": 5.0,
+  "hole_clearance_mm": 0.2,
+  "root_length_mm": 8.0,
+  "face_gap_mm": 0.3,
+  "edge_clip_mm": 0.4,
+  "tab_radius_mm": 11.0,
+  "tail_reach_mm": 2.0,
+  "tail_half_angle_deg": 22.0,
+  "skin": "blended",
+  "zone_in_mm": 16.0,
+  "zone_out_mm": 10.0,
+  "rim_cheek_mm": 0.8,
+  "cheek_min_mm": 0.4
+ },
+ "geometry": {
+  "knuckle_thickness_mm": 6.5,
+  "tongue_mm": 2.4,
+  "cheek_mm": 1.8,
+  "slot_width_mm": 2.9,
+  "end_play_total_mm": 0.5,
+  "rocking_deg": 0.7742672907173287,
+  "rocking_at_tab_total_mm": 1.0892554948110544,
+  "hole_diameter_mm": 5.2,
+  "lap_radius_mm": 18.5,
+  "wall_radius_mm": 18.8,
+  "pin_length_mm": 11.249999999999998,
+  "pin_under_head_to_groove_mm": 6.65,
+  "pin_head_diameter_mm": 9.0,
+  "pin_diameter_mm": 5.0,
+  "tab_lever_mm": 40.3,
+  "clamp_hole_to_pin_mm": 48.8,
+  "axis_tilt_deg": 14.630938824954573,
+  "pin_to_leading_edge_mm": 13.634255196744007,
+  "pin_to_trailing_edge_mm": 16.751344803255993,
+  "blade_thickness_at_pin_mm": 3.5079468393265865,
+  "stop_lever_mm": 19.5,
+  "stop_face_mm2": 4.08,
+  "tab_radius_mm": 11.0,
+  "tongue_neck_mm2": 60.73553246063092
+ },
+ "fold": {
+  "direction": "ileri (uç hücum kenarına doğru)",
+  "law_travel_deg": 87.02464014140756,
+  "clear_to_deg": 99.75,
+  "first_contact_deg": 100.0,
+  "step_deg": 2.0,
+  "open_overlap_mm3": 0.0,
+  "stop_engages": true,
+  "failed_poses_deg": [],
+  "method": "katı modelde örtüşme hacmi ve yüzey mesafesi; çözülemeyen poz temas sayılır; ilk temas 0,25°'ye inceltildi"
+ },
+ "reference_case": {
+  "rpm": 6000.0,
+  "note": "referans durum; izin verilen devir değildir",
+  "outer_blade_mass_g": 4.462569321096762,
+  "cf_force_n": 205.7873177430041,
+  "seating_moment_nmm": 333.3351557606734,
+  "seated": true,
+  "stop_force_n": 17.094110551829406,
+  "pin_force_n": 207.21476200588606,
+  "screening": {
+   "pin_shear": {
+    "stress_mpa": 5.534786154031288,
+    "allowable_mpa": 120.0
+   },
+   "pin_bending": {
+    "stress_mpa": 15.74518257777308,
+    "allowable_mpa": 200.0
+   },
+   "bearing_tongue": {
+    "stress_mpa": 17.267896833823837,
+    "allowable_mpa": 40.0
+   },
+   "bearing_cheeks": {
+    "stress_mpa": 12.075030222705001,
+    "allowable_mpa": 40.0
+   },
+   "neck_tongue": {
+    "stress_mpa": 3.411755089826597,
+    "allowable_mpa": 40.0
+   },
+   "net_tongue": {
+    "stress_mpa": 5.139255010066618,
+    "allowable_mpa": 40.0
+   },
+   "shear_out_tongue": {
+    "stress_mpa": 5.139255010066618,
+    "allowable_mpa": 20.0
+   },
+   "net_cheeks": {
+    "stress_mpa": 4.648038812680577,
+    "allowable_mpa": 40.0
+   },
+   "cheek_root": {
+    "stress_mpa": 5.937794240652562,
+    "allowable_mpa": 40.0
+   },
+   "stop_face": {
+    "stress_mpa": 4.18973297838956,
+    "allowable_mpa": 55.0
+   },
+   "stop_tail_bending": {
+    "stress_mpa": 5.3482197925851676,
+    "allowable_mpa": 40.0
+   },
+   "stop_tail_root": {
+    "stress_mpa": 0.8642455831662249,
+    "allowable_mpa": 20.0
+   }
+  }
+ },
+ "test_plan": {
+  "tension_steps_n": [
+   20.0,
+   40.0
+  ],
+  "tension_steps_metal_pin_n": [
+   60.0,
+   80.0
+  ],
+  "stop_steps_n": [
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   6.0
+  ],
+  "flap_steps_n": [
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "stop_moment_at_max_nmm": 241.79999999999998,
+  "flap_moment_at_max_nmm": 40.3,
+  "largest_tension_over_reference": 0.38875087579452966,
+  "safety_factor": 2.0,
+  "checks": [
+   {
+    "step": "çekme 40 N, basılı pim Ø4.7",
+    "key": "printed_pin_bending",
+    "label": "Basılı pim eğilmesi (katmanlar arası)",
+    "stress_mpa": 3.433796678248996,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.3433796678248996
+   },
+   {
+    "step": "çekme 40 N, basılı pim Ø4.7",
+    "key": "printed_pin_shear",
+    "label": "Basılı pim çift kesme (katmanlar arası)",
+    "stress_mpa": 1.1527745991264486,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.11527745991264486
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "bearing_tongue",
+    "label": "Yatak basıncı (dil)",
+    "stress_mpa": 6.666666666666667,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.33333333333333337
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "bearing_cheeks",
+    "label": "Yatak basıncı (iki yanak + pim çifti)",
+    "stress_mpa": 4.444444444444445,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.22222222222222224
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "neck_tongue",
+    "label": "Dil boynu (pim ile omuz arası en küçük kesit)",
+    "stress_mpa": 1.3171861142710226,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.06585930571355113
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "net_tongue",
+    "label": "Net kesit (dil tablası, deliğin iki yanı)",
+    "stress_mpa": 1.9841269841269842,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.09920634920634921
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "shear_out_tongue",
+    "label": "Kenar yırtılması (dil tablası)",
+    "stress_mpa": 1.9841269841269842,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.19841269841269843
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "net_cheeks",
+    "label": "Net kesit (iki yanak)",
+    "stress_mpa": 1.7944817319717972,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.08972408659858985
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "cheek_root",
+    "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+    "stress_mpa": 1.2470551583411276,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.06235275791705638
+   },
+   {
+    "step": "stop 6 N",
+    "key": "stop_face",
+    "label": "Stop yüzü basıncı",
+    "stress_mpa": 3.039215686274509,
+    "allowable_mpa": 55.0,
+    "utilisation_with_safety_factor": 0.11051693404634579
+   },
+   {
+    "step": "stop 6 N",
+    "key": "stop_tail_bending",
+    "label": "Stop kuyruğu kök eğilmesi",
+    "stress_mpa": 3.8795774267973684,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.1939788713398684
+   },
+   {
+    "step": "stop 6 N",
+    "key": "stop_tail_root",
+    "label": "Stop kuyruğu kök kesmesi",
+    "stress_mpa": 0.6269203184785942,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.06269203184785942
+   },
+   {
+    "step": "pim eksenine paralel 1 N",
+    "key": "bearing_cheeks",
+    "label": "Yatak basıncı (iki yanak + pim çifti)",
+    "stress_mpa": 0.9527186761229314,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.04763593380614657
+   },
+   {
+    "step": "pim eksenine paralel 1 N",
+    "key": "cheek_root",
+    "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+    "stress_mpa": 4.581198047071395,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.22905990235356977
+   }
+  ],
+  "basis": "adımlar seçilmiş sabit değerlerdir; model her adımın en büyüğünü emniyet katsayısıyla denetler"
+ },
+ "contact_solution": {
+  "source": "ANSYS MAPDL, ct4_test_readiness_20261127/fe_ct4/fe_cases.json",
+  "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+  "checks": [
+   {
+    "step": "çekme 40 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     40.0,
+     0.0
+    ],
+    "run": "pla470_pull40",
+    "pins_solved_mm": [
+     4.7,
+     4.8,
+     4.9
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "cheek_hole",
+    "label": "yanak deliği kenarı",
+    "demand_mpa": 3.8285,
+    "at_mm": [
+     1.13,
+     2.34,
+     -2.28
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.38285,
+    "in_plane_tension_mpa": 5.7713,
+    "across_layer_tension_mpa": 3.8285,
+    "across_layer_compression_mpa": -13.885,
+    "interlayer_shear_mpa": 5.5211,
+    "pin_across_layer_tension_mpa": 3.6721,
+    "pin_interlayer_shear_mpa": 5.091,
+    "tab_along_load_mm": {
+     "4.7": 0.5544,
+     "4.8": 0.45502,
+     "4.9": 0.35485
+    },
+    "displacement_range_mm": [
+     0.35485,
+     0.5544
+    ],
+    "closed_contacts": {
+     "4.7": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.9": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.6957
+   },
+   {
+    "step": "stop 6 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     6.0,
+     0.0,
+     0.0
+    ],
+    "run": "pla470_stop242",
+    "pins_solved_mm": [
+     4.7,
+     4.8,
+     4.9
+    ],
+    "pins_missing_mm": [],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 9.5738,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.47869,
+    "in_plane_tension_mpa": 9.5738,
+    "across_layer_tension_mpa": 4.1097,
+    "across_layer_compression_mpa": -15.193,
+    "interlayer_shear_mpa": 4.9727,
+    "pin_across_layer_tension_mpa": 2.1143,
+    "pin_interlayer_shear_mpa": 2.0411,
+    "tab_along_load_mm": {
+     "4.7": 1.7053,
+     "4.8": 1.432,
+     "4.9": 1.138
+    },
+    "displacement_range_mm": [
+     1.138,
+     1.7053
+    ],
+    "closed_contacts": {
+     "4.7": [
+      "edge",
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.9": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.78754
+   },
+   {
+    "step": "pim eksenine paralel 1 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "run": "pla470_flap1",
+    "pins_solved_mm": [
+     4.7,
+     4.8,
+     4.9
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 5.6372,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.56372,
+    "in_plane_tension_mpa": 9.8015,
+    "across_layer_tension_mpa": 5.6372,
+    "across_layer_compression_mpa": -3.1348,
+    "interlayer_shear_mpa": 3.5701,
+    "pin_across_layer_tension_mpa": 0.0,
+    "pin_interlayer_shear_mpa": 0.0,
+    "tab_along_load_mm": {
+     "4.7": 2.5285,
+     "4.8": 2.5285,
+     "4.9": 2.5285
+    },
+    "displacement_range_mm": [
+     2.5285,
+     2.5285
+    ],
+    "closed_contacts": {
+     "4.7": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ],
+     "4.8": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ],
+     "4.9": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.0
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "pin_type": "metal",
+    "force_n": [
+     0.0,
+     80.0,
+     0.0
+    ],
+    "run": "pull80",
+    "pins_solved_mm": [
+     5.0
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 6.6265,
+    "at_mm": [
+     8.64,
+     -18.92,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.66265,
+    "in_plane_tension_mpa": 11.351,
+    "across_layer_tension_mpa": 6.6265,
+    "across_layer_compression_mpa": -15.388,
+    "interlayer_shear_mpa": 6.7836,
+    "pin_across_layer_tension_mpa": null,
+    "pin_interlayer_shear_mpa": null,
+    "tab_along_load_mm": {
+     "5": 0.28498
+    },
+    "displacement_range_mm": [
+     0.28498,
+     0.28498
+    ],
+    "closed_contacts": {
+     "5": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 1.3358
+   }
+  ],
+  "screening": {
+   "run": "pull207",
+   "runs_used": [
+    "pull207",
+    "combined_ref"
+   ],
+   "runs_missing": [],
+   "reference_pin_force_n": 207.21,
+   "safety_factor": 2.0,
+   "criterion": "across_layer_tension",
+   "criterion_label": "katmanlar arası çekme",
+   "zone": "stop_wall",
+   "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+   "demand_mpa": 16.146,
+   "allowable_mpa": 20.0,
+   "at_mm": [
+    8.64,
+    -18.92,
+    1.45
+   ],
+   "demands": {
+    "in_plane_tension": {
+     "mpa": 28.413,
+     "zone": "cheek_hole",
+     "label": "yanak deliği kenarı",
+     "at_mm": [
+      2.6,
+      -0.08,
+      2.91
+     ]
+    },
+    "across_layer_tension": {
+     "mpa": 16.146,
+     "zone": "stop_wall",
+     "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+     "at_mm": [
+      8.64,
+      -18.92,
+      1.45
+     ]
+    },
+    "across_layer_compression": {
+     "mpa": -20.299,
+     "zone": "cheek_hole",
+     "label": "yanak deliği kenarı",
+     "at_mm": [
+      0.29,
+      2.58,
+      1.94
+     ]
+    },
+    "interlayer_shear": {
+     "mpa": 13.515,
+     "zone": "cheek_hole",
+     "label": "yanak deliği kenarı",
+     "at_mm": [
+      -0.97,
+      2.93,
+      -1.45
+     ]
+    }
+   },
+   "rpm_screening": 4721.921646498857
+  },
+  "print_frames": {
+   "clevis": {
+    "axis": 0,
+    "bed_normal_hinge": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "turn_about_v_deg": -90.0
+   },
+   "tongue": {
+    "axis": 0,
+    "bed_normal_hinge": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "turn_about_v_deg": -90.0
+   },
+   "pin": {
+    "axis": 2,
+    "bed_normal_hinge": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "turn_about_v_deg": 0.0
+   }
+  },
+  "allowables_mpa": {
+   "in_plane": 40.0,
+   "across_layers": 20.0
+  },
+  "steps": [
+   {
+    "step": "çekme 20 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     20.0,
+     0.0
+    ],
+    "run": "pla480_pull20",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "cheek_hole",
+    "label": "yanak deliği kenarı",
+    "demand_mpa": 1.9669,
+    "at_mm": [
+     1.13,
+     2.34,
+     -2.28
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.19669,
+    "in_plane_tension_mpa": 2.9574,
+    "across_layer_tension_mpa": 1.9669,
+    "across_layer_compression_mpa": -8.2091,
+    "interlayer_shear_mpa": 2.5527,
+    "pin_across_layer_tension_mpa": 1.7615,
+    "pin_interlayer_shear_mpa": 2.2731,
+    "tab_along_load_mm": {
+     "4.8": 0.42991
+    },
+    "displacement_range_mm": [
+     0.42991,
+     0.42991
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.35457,
+    "test": "çekme",
+    "load_n": 20.0,
+    "arm_mm": null,
+    "moment_nmm": null
+   },
+   {
+    "step": "çekme 40 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     40.0,
+     0.0
+    ],
+    "run": "pla470_pull40",
+    "pins_solved_mm": [
+     4.7,
+     4.8,
+     4.9
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "cheek_hole",
+    "label": "yanak deliği kenarı",
+    "demand_mpa": 3.8285,
+    "at_mm": [
+     1.13,
+     2.34,
+     -2.28
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.38285,
+    "in_plane_tension_mpa": 5.7713,
+    "across_layer_tension_mpa": 3.8285,
+    "across_layer_compression_mpa": -13.885,
+    "interlayer_shear_mpa": 5.5211,
+    "pin_across_layer_tension_mpa": 3.6721,
+    "pin_interlayer_shear_mpa": 5.091,
+    "tab_along_load_mm": {
+     "4.7": 0.5544,
+     "4.8": 0.45502,
+     "4.9": 0.35485
+    },
+    "displacement_range_mm": [
+     0.35485,
+     0.5544
+    ],
+    "closed_contacts": {
+     "4.7": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.9": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.6957,
+    "test": "çekme",
+    "load_n": 40.0,
+    "arm_mm": null,
+    "moment_nmm": null
+   },
+   {
+    "step": "çekme 60 N, metal pim",
+    "pin_type": "metal",
+    "force_n": [
+     0.0,
+     60.0,
+     0.0
+    ],
+    "run": "pull60",
+    "pins_solved_mm": [
+     5.0
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 5.0712,
+    "at_mm": [
+     8.64,
+     -18.92,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.50712,
+    "in_plane_tension_mpa": 8.5636,
+    "across_layer_tension_mpa": 5.0712,
+    "across_layer_compression_mpa": -13.717,
+    "interlayer_shear_mpa": 5.4813,
+    "pin_across_layer_tension_mpa": null,
+    "pin_interlayer_shear_mpa": null,
+    "tab_along_load_mm": {
+     "5": 0.26571
+    },
+    "displacement_range_mm": [
+     0.26571,
+     0.26571
+    ],
+    "closed_contacts": {
+     "5": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 1.0378,
+    "test": "çekme",
+    "load_n": 60.0,
+    "arm_mm": null,
+    "moment_nmm": null
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "pin_type": "metal",
+    "force_n": [
+     0.0,
+     80.0,
+     0.0
+    ],
+    "run": "pull80",
+    "pins_solved_mm": [
+     5.0
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 6.6265,
+    "at_mm": [
+     8.64,
+     -18.92,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.66265,
+    "in_plane_tension_mpa": 11.351,
+    "across_layer_tension_mpa": 6.6265,
+    "across_layer_compression_mpa": -15.388,
+    "interlayer_shear_mpa": 6.7836,
+    "pin_across_layer_tension_mpa": null,
+    "pin_interlayer_shear_mpa": null,
+    "tab_along_load_mm": {
+     "5": 0.28498
+    },
+    "displacement_range_mm": [
+     0.28498,
+     0.28498
+    ],
+    "closed_contacts": {
+     "5": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 1.3358,
+    "test": "çekme",
+    "load_n": 80.0,
+    "arm_mm": null,
+    "moment_nmm": null
+   },
+   {
+    "step": "pim ekseni 0.1 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     0.0,
+     0.1
+    ],
+    "run": "pla480_flap0p1",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 0.5801,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.05800999999999999,
+    "in_plane_tension_mpa": 0.99774,
+    "across_layer_tension_mpa": 0.5801,
+    "across_layer_compression_mpa": -0.32961,
+    "interlayer_shear_mpa": 0.36603,
+    "pin_across_layer_tension_mpa": 0.0,
+    "pin_interlayer_shear_mpa": 0.0,
+    "tab_along_load_mm": {
+     "4.8": 0.74677
+    },
+    "displacement_range_mm": [
+     0.74677,
+     0.74677
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.0,
+    "test": "pim ekseni",
+    "load_n": 0.1,
+    "arm_mm": 40.3,
+    "moment_nmm": 4.03
+   },
+   {
+    "step": "pim ekseni 0.25 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     0.0,
+     0.25
+    ],
+    "run": "pla480_flap0p25",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 1.4385,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.14384999999999998,
+    "in_plane_tension_mpa": 2.4881,
+    "across_layer_tension_mpa": 1.4385,
+    "across_layer_compression_mpa": -0.812,
+    "interlayer_shear_mpa": 0.90851,
+    "pin_across_layer_tension_mpa": 0.0,
+    "pin_interlayer_shear_mpa": 0.0,
+    "tab_along_load_mm": {
+     "4.8": 1.0629
+    },
+    "displacement_range_mm": [
+     1.0629,
+     1.0629
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.0,
+    "test": "pim ekseni",
+    "load_n": 0.25,
+    "arm_mm": 40.3,
+    "moment_nmm": 10.075
+   },
+   {
+    "step": "pim ekseni 0.5 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "run": "pla480_flap0p5",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 2.8511,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.28511000000000003,
+    "in_plane_tension_mpa": 4.9595,
+    "across_layer_tension_mpa": 2.8511,
+    "across_layer_compression_mpa": -1.6033,
+    "interlayer_shear_mpa": 1.8028,
+    "pin_across_layer_tension_mpa": 0.0,
+    "pin_interlayer_shear_mpa": 0.0,
+    "tab_along_load_mm": {
+     "4.8": 1.5831
+    },
+    "displacement_range_mm": [
+     1.5831,
+     1.5831
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.0,
+    "test": "pim ekseni",
+    "load_n": 0.5,
+    "arm_mm": 40.3,
+    "moment_nmm": 20.15
+   },
+   {
+    "step": "pim ekseni 0.75 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     0.0,
+     0.75
+    ],
+    "run": "pla480_flap0p75",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 4.2481,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.42481,
+    "in_plane_tension_mpa": 7.409,
+    "across_layer_tension_mpa": 4.2481,
+    "across_layer_compression_mpa": -2.3806,
+    "interlayer_shear_mpa": 2.6886,
+    "pin_across_layer_tension_mpa": 0.0,
+    "pin_interlayer_shear_mpa": 0.0,
+    "tab_along_load_mm": {
+     "4.8": 2.0855
+    },
+    "displacement_range_mm": [
+     2.0855,
+     2.0855
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.0,
+    "test": "pim ekseni",
+    "load_n": 0.75,
+    "arm_mm": 40.3,
+    "moment_nmm": 30.224999999999998
+   },
+   {
+    "step": "pim ekseni 1 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "run": "pla470_flap1",
+    "pins_solved_mm": [
+     4.7,
+     4.8,
+     4.9
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 5.6372,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.56372,
+    "in_plane_tension_mpa": 9.8015,
+    "across_layer_tension_mpa": 5.6372,
+    "across_layer_compression_mpa": -3.1348,
+    "interlayer_shear_mpa": 3.5701,
+    "pin_across_layer_tension_mpa": 0.0,
+    "pin_interlayer_shear_mpa": 0.0,
+    "tab_along_load_mm": {
+     "4.7": 2.5285,
+     "4.8": 2.5285,
+     "4.9": 2.5285
+    },
+    "displacement_range_mm": [
+     2.5285,
+     2.5285
+    ],
+    "closed_contacts": {
+     "4.7": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ],
+     "4.8": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ],
+     "4.9": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.0,
+    "test": "pim ekseni",
+    "load_n": 1.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 40.3
+   },
+   {
+    "step": "stop 0.25 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.25,
+     0.0,
+     0.0
+    ],
+    "run": "pla480_stop10",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 0.40178,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.020089000000000003,
+    "in_plane_tension_mpa": 0.40178,
+    "across_layer_tension_mpa": 0.17539,
+    "across_layer_compression_mpa": -0.79239,
+    "interlayer_shear_mpa": 0.20302,
+    "pin_across_layer_tension_mpa": 0.067341,
+    "pin_interlayer_shear_mpa": 0.078315,
+    "tab_along_load_mm": {
+     "4.8": 1.1996
+    },
+    "displacement_range_mm": [
+     1.1996,
+     1.1996
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.02059,
+    "test": "stop",
+    "load_n": 0.25,
+    "arm_mm": 40.3,
+    "moment_nmm": 10.075
+   },
+   {
+    "step": "stop 0.5 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "run": "pla480_stop20",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 0.7774,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.03887,
+    "in_plane_tension_mpa": 0.7774,
+    "across_layer_tension_mpa": 0.34429,
+    "across_layer_compression_mpa": -1.3914,
+    "interlayer_shear_mpa": 0.41747,
+    "pin_across_layer_tension_mpa": 0.13495,
+    "pin_interlayer_shear_mpa": 0.14322,
+    "tab_along_load_mm": {
+     "4.8": 1.2147
+    },
+    "displacement_range_mm": [
+     1.2147,
+     1.2147
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.052016,
+    "test": "stop",
+    "load_n": 0.5,
+    "arm_mm": 40.3,
+    "moment_nmm": 20.15
+   },
+   {
+    "step": "stop 1 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "run": "pla480_stop40",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 1.5214,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.07607,
+    "in_plane_tension_mpa": 1.5214,
+    "across_layer_tension_mpa": 0.67377,
+    "across_layer_compression_mpa": -2.7979,
+    "interlayer_shear_mpa": 0.82905,
+    "pin_across_layer_tension_mpa": 0.26678,
+    "pin_interlayer_shear_mpa": 0.30977,
+    "tab_along_load_mm": {
+     "4.8": 1.2355
+    },
+    "displacement_range_mm": [
+     1.2355,
+     1.2355
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.11131,
+    "test": "stop",
+    "load_n": 1.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 40.3
+   },
+   {
+    "step": "stop 2 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     2.0,
+     0.0,
+     0.0
+    ],
+    "run": "pla480_stop81",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 3.0991,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.154955,
+    "in_plane_tension_mpa": 3.0991,
+    "across_layer_tension_mpa": 1.3647,
+    "across_layer_compression_mpa": -5.7089,
+    "interlayer_shear_mpa": 1.6601,
+    "pin_across_layer_tension_mpa": 0.53301,
+    "pin_interlayer_shear_mpa": 0.58556,
+    "tab_along_load_mm": {
+     "4.8": 1.2788
+    },
+    "displacement_range_mm": [
+     1.2788,
+     1.2788
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.24259,
+    "test": "stop",
+    "load_n": 2.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 80.6
+   },
+   {
+    "step": "stop 4 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "run": "pla480_stop161",
+    "pins_solved_mm": [
+     4.8
+    ],
+    "pins_missing_mm": [
+     4.7,
+     4.9
+    ],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 6.1758,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.30879,
+    "in_plane_tension_mpa": 6.1758,
+    "across_layer_tension_mpa": 2.7101,
+    "across_layer_compression_mpa": -11.333,
+    "interlayer_shear_mpa": 3.3149,
+    "pin_across_layer_tension_mpa": 1.0521,
+    "pin_interlayer_shear_mpa": 1.2204,
+    "tab_along_load_mm": {
+     "4.8": 1.3558
+    },
+    "displacement_range_mm": [
+     1.3558,
+     1.3558
+    ],
+    "closed_contacts": {
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.5046,
+    "test": "stop",
+    "load_n": 4.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 161.2
+   },
+   {
+    "step": "stop 6 N, basılı pim",
+    "pin_type": "basılı",
+    "force_n": [
+     6.0,
+     0.0,
+     0.0
+    ],
+    "run": "pla470_stop242",
+    "pins_solved_mm": [
+     4.7,
+     4.8,
+     4.9
+    ],
+    "pins_missing_mm": [],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 9.5738,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.47869,
+    "in_plane_tension_mpa": 9.5738,
+    "across_layer_tension_mpa": 4.1097,
+    "across_layer_compression_mpa": -15.193,
+    "interlayer_shear_mpa": 4.9727,
+    "pin_across_layer_tension_mpa": 2.1143,
+    "pin_interlayer_shear_mpa": 2.0411,
+    "tab_along_load_mm": {
+     "4.7": 1.7053,
+     "4.8": 1.432,
+     "4.9": 1.138
+    },
+    "displacement_range_mm": [
+     1.138,
+     1.7053
+    ],
+    "closed_contacts": {
+     "4.7": [
+      "edge",
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.8": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ],
+     "4.9": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.78754,
+    "test": "stop",
+    "load_n": 6.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 241.79999999999998
+   },
+   {
+    "step": "pim ekseni 1 N, metal pim",
+    "pin_type": "metal",
+    "force_n": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "run": "flap1",
+    "pins_solved_mm": [
+     5.0
+    ],
+    "pins_missing_mm": [],
+    "criterion": "across_layer_tension",
+    "criterion_label": "katmanlar arası çekme",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "demand_mpa": 5.639,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.5639000000000001,
+    "in_plane_tension_mpa": 9.8045,
+    "across_layer_tension_mpa": 5.639,
+    "across_layer_compression_mpa": -3.1356,
+    "interlayer_shear_mpa": 3.5712,
+    "pin_across_layer_tension_mpa": null,
+    "pin_interlayer_shear_mpa": null,
+    "tab_along_load_mm": {
+     "5": 2.5289
+    },
+    "displacement_range_mm": [
+     2.5289,
+     2.5289
+    ],
+    "closed_contacts": {
+     "5": [
+      "face_neg",
+      "face_pos",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 8.3203e-05,
+    "test": "pim ekseni",
+    "load_n": 1.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 40.3
+   },
+   {
+    "step": "stop 6 N, metal pim",
+    "pin_type": "metal",
+    "force_n": [
+     6.0,
+     0.0,
+     0.0
+    ],
+    "run": "stop242",
+    "pins_solved_mm": [
+     5.0
+    ],
+    "pins_missing_mm": [],
+    "criterion": "in_plane_tension",
+    "criterion_label": "katman düzleminde çekme",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "demand_mpa": 9.4257,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     -0.4
+    ],
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.47128500000000006,
+    "in_plane_tension_mpa": 9.4257,
+    "across_layer_tension_mpa": 4.1587,
+    "across_layer_compression_mpa": -10.622,
+    "interlayer_shear_mpa": 4.941,
+    "pin_across_layer_tension_mpa": null,
+    "pin_interlayer_shear_mpa": null,
+    "tab_along_load_mm": {
+     "5": 0.8301
+    },
+    "displacement_range_mm": [
+     0.8301,
+     0.8301
+    ],
+    "closed_contacts": {
+     "5": [
+      "pin_cheek_neg",
+      "pin_cheek_pos",
+      "pin_tongue",
+      "stop"
+     ]
+    },
+    "pin_axial_force_n": 0.78429,
+    "test": "stop",
+    "load_n": 6.0,
+    "arm_mm": 40.3,
+    "moment_nmm": 241.79999999999998
+   }
+  ],
+  "pin_material_effect": [
+   {
+    "force_n": [
+     0.0,
+     40.0,
+     0.0
+    ],
+    "pin_mm": 4.8,
+    "printed_run": "pla480_pull40",
+    "steel_run": "steel480_pull40",
+    "tab_printed_mm": 0.45502,
+    "tab_steel_mm": 0.44691
+   },
+   {
+    "force_n": [
+     6.005,
+     0.0,
+     0.0
+    ],
+    "pin_mm": 4.8,
+    "printed_run": "pla480_stop242",
+    "steel_run": "steel480_stop242",
+    "tab_printed_mm": 1.432,
+    "tab_steel_mm": 1.4187
+   }
+  ],
+  "force_n": 80.0,
+  "tab_displacement_mm": 0.28498,
+  "flap": {
+   "force_n": 1.0,
+   "deflection_mm": [
+    2.5285,
+    2.5285
+   ],
+   "by_pin_mm": {
+    "4.7": 2.5285,
+    "4.8": 2.5285,
+    "4.9": 2.5285
+   },
+   "pin_type": "basılı",
+   "pins_missing_mm": [],
+   "note": "pim deliklerin ortasından, dil yuvanın ortasından başlar: toplam yer değiştirme, serbest oynama dahil"
+  }
+ },
+ "surface": {
+  "skin": "blended",
+  "abrupt_step_mm": 0.0,
+  "smooth_deviation_mm": 1.8475831758112062,
+  "max_thickness_ratio": 0.2462697804600034,
+  "affected_span_mm": 65.6,
+  "affected_chord_mm": 22.7892,
+  "thickness_at_pin_mm": 6.5,
+  "reference_thickness_at_pin_mm": 3.394194352125329,
+  "zone_points": [
+   [
+    -36.8,
+    1.0
+   ],
+   [
+    -20.8,
+    1.9378372639828854
+   ],
+   [
+    0.0,
+    1.9270557926449705
+   ],
+   [
+    5.6,
+    2.056843417491647
+   ],
+   [
+    18.8,
+    1.7857280706730525
+   ],
+   [
+    28.8,
+    1.0
+   ]
+  ],
+  "recess_beside_cheeks_mm": 0.65,
+  "axial_gap_mm": 0.25,
+  "radial_gap_mm": 0.3,
+  "face_gap_mm": 0.3,
+  "note": "smooth thickening of the section about its camber line; not an unchanged airfoil. The slot stays open at both edges, and beside the cheeks the surface drops to the tongue's face by the recess"
+ },
+ "acceptance": {
+  "fold_min_deg": 94,
+  "end_play_max_mm": 0.9,
+  "play_growth_max_mm": 0.2,
+  "tension_residual_max_mm": 0.1,
+  "basis": "katlanma ve eksenel boşluk eşiği modelden (katı tarama, yuva boşluğu) ve seçilmiş bir paydan; boşluk artışı ve kalıcı uzama eşikleri seçilmiş değerlerdir (kumpas çözünürlüğünün birkaç katı)"
+ },
+ "declared_process": {
+  "print_printer": null,
+  "print_material_family": "PLA",
+  "print_filament_product": null
+ },
+ "issued_kit": {
+  "kit_design_sha256": "b18c479d89c61a494b0c51fa43018c463a0364dbf966c6d1f0a5e666c75daaed",
+  "folder": "CT4_clevis_specimen",
+  "geometry_files_identical": [
+   "3mf/01A_kucuk_parcalar.3mf",
+   "3mf/01B_catal_ve_dil.3mf",
+   "step/CT4_catal.step",
+   "step/CT4_dil.step",
+   "step/CT4_klips.step",
+   "step/CT4_pim_D4.80.step",
+   "stl/CT4_catal.stl",
+   "stl/CT4_dil.stl",
+   "stl/CT4_klips_1.stl",
+   "stl/CT4_klips_2.stl",
+   "stl/CT4_pim_D4.70_0centik.stl",
+   "stl/CT4_pim_D4.80_1centik.stl",
+   "stl/CT4_pim_D4.90_2centik.stl"
+  ]
+ }
+}

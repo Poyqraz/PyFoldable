@@ -1,0 +1,164 @@
+{
+ "kind": "pyfoldable.prototype.seat_alternatives/1",
+ "physical_qualification": false,
+ "what": "ring: the element's face between the hole and its own radius. supported: the part of the ring with cheek material up to the knuckle plane. proud: cheek material above that plane inside the ring (the element lands on it instead of on its seat). thinnest wedge: the smallest mean cheek thickness over 15 degree wedges of the ring. Nominal CAD overlap on the solids, not a contact area under load",
+ "designs": {
+  "as issued: spot faces of 5 mm radius": {
+   "solid": "SB-h231-p8-t20-c18-fwd55-r73-rf2",
+   "elements": {
+    "12 mm (S5 washer, H12 head and ring)": {
+     "plus_w": {
+      "ring_mm2": 60.287,
+      "supported_mm2": 31.742,
+      "supported_share": 0.527,
+      "proud_inside_ring_mm3": 6.662,
+      "mean_cheek_thinnest_wedge_mm": 1.109
+     },
+     "minus_w": {
+      "ring_mm2": 60.287,
+      "supported_mm2": 33.825,
+      "supported_share": 0.561,
+      "proud_inside_ring_mm3": 6.568,
+      "mean_cheek_thinnest_wedge_mm": 1.465
+     }
+    },
+    "10 mm (ISO 7089 M5 washer)": {
+     "plus_w": {
+      "ring_mm2": 25.73,
+      "supported_mm2": 13.592,
+      "supported_share": 0.528,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.19
+     },
+     "minus_w": {
+      "ring_mm2": 25.73,
+      "supported_mm2": 14.538,
+      "supported_share": 0.565,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.495
+     }
+    }
+   }
+  },
+  "spot faces widened to 6.5 mm radius, nothing filled": {
+   "solid": "SB-h231-p8-t20-c18-fwd55-r73-rf2 (cut here)",
+   "elements": {
+    "12 mm (S5 washer, H12 head and ring)": {
+     "plus_w": {
+      "ring_mm2": 60.287,
+      "supported_mm2": 31.743,
+      "supported_share": 0.527,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.109
+     },
+     "minus_w": {
+      "ring_mm2": 60.287,
+      "supported_mm2": 33.825,
+      "supported_share": 0.561,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.465
+     }
+    },
+    "10 mm (ISO 7089 M5 washer)": {
+     "plus_w": {
+      "ring_mm2": 25.73,
+      "supported_mm2": 13.592,
+      "supported_share": 0.528,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.19
+     },
+     "minus_w": {
+      "ring_mm2": 25.73,
+      "supported_mm2": 14.538,
+      "supported_share": 0.565,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.495
+     }
+    }
+   }
+  },
+  "seat revision: whole ring of 6.5 mm radius (filled land with a 45 degree skirt, pocket with a 1 mm cove)": {
+   "solid": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13",
+   "elements": {
+    "12 mm (S5 washer, H12 head and ring)": {
+     "plus_w": {
+      "ring_mm2": 60.287,
+      "supported_mm2": 60.287,
+      "supported_share": 1.0,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.8
+     },
+     "minus_w": {
+      "ring_mm2": 60.287,
+      "supported_mm2": 60.287,
+      "supported_share": 1.0,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.8
+     },
+     "off_centre_by_radial_clearance": {
+      "offsets_uv_mm": [
+       [
+        0.09999999999999964,
+        0.0
+       ],
+       [
+        -0.09999999999999964,
+        0.0
+       ],
+       [
+        0.0,
+        0.09999999999999964
+       ],
+       [
+        0.0,
+        -0.09999999999999964
+       ]
+      ],
+      "smallest_supported_share": 1.0,
+      "largest_proud_mm3": 0.0,
+      "smallest_thinnest_wedge_mm": 1.8
+     }
+    },
+    "10 mm (ISO 7089 M5 washer)": {
+     "plus_w": {
+      "ring_mm2": 25.73,
+      "supported_mm2": 25.73,
+      "supported_share": 1.0,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.8
+     },
+     "minus_w": {
+      "ring_mm2": 25.73,
+      "supported_mm2": 25.73,
+      "supported_share": 1.0,
+      "proud_inside_ring_mm3": 0.0,
+      "mean_cheek_thinnest_wedge_mm": 1.8
+     },
+     "off_centre_by_radial_clearance": {
+      "offsets_uv_mm": [
+       [
+        0.09999999999999964,
+        0.0
+       ],
+       [
+        -0.09999999999999964,
+        0.0
+       ],
+       [
+        0.0,
+        0.09999999999999964
+       ],
+       [
+        0.0,
+        -0.09999999999999964
+       ]
+      ],
+      "smallest_supported_share": 1.0,
+      "largest_proud_mm3": 0.0,
+      "smallest_thinnest_wedge_mm": 1.8
+     }
+    }
+   }
+  }
+ }
+}

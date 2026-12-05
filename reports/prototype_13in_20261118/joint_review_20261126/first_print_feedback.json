@@ -1,0 +1,23 @@
+{
+ "schema": "pyfoldable.prototype.owner_report/1",
+ "kit_design_sha256": "9b023c27de8a22c752e9b26b5d39bdb8a4e4f3c146ad08e10b02d05bb57a06ae",
+ "kit_design_name": "13in-F1S",
+ "design_sha256": "052b3fe9578cbd22a5dba6e70e1354dd087e43dd9c3b8560d4f4ac31cf5f114a",
+ "reported": "2026-11-26",
+ "basis": "owner-reported after the first print; nothing measured; no trial record returned",
+ "pins": {
+  "3.80": "works",
+  "3.90": "unconfirmed",
+  "4.00": "does_not_fit"
+ },
+ "confirmed_pin_mm": 3.8,
+ "not_reported": [
+  "printed pin and hole diameters",
+  "settings actually used",
+  "end play",
+  "fold angle reached",
+  "stop seating",
+  "clip installation and removal"
+ ],
+ "physical_qualification": false
+}

@@ -1,0 +1,425 @@
+{
+ "schema": "pyfoldable.prototype.clevis_joint/1",
+ "record_schema": "pyfoldable.prototype.clevis_trial/2",
+ "kit_design_sha256": "b18c479d89c61a494b0c51fa43018c463a0364dbf966c6d1f0a5e666c75daaed",
+ "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+ "kit_design_name": "13in-ref-CT4",
+ "design_sha256": "a63583a90205923f6040b5cf14e4a08aaa70a97e770add49ed7cc046717fa5a1",
+ "evidence": "clevis_kit_observation",
+ "physical_qualification": false,
+ "operating_envelope": null,
+ "rpm_limit": null,
+ "pin_diameters_mm": [
+  4.7,
+  4.8,
+  4.9
+ ],
+ "coupon_steps_mm": [],
+ "spec": {
+  "name": "CT4",
+  "hinge_radius_mm": 99.0,
+  "pin_x_mm": 6.0,
+  "axis": "chord_normal",
+  "fold": 1,
+  "lap_radius_mm": 18.5,
+  "radial_gap_mm": 0.3,
+  "tongue_mm": 2.4,
+  "cheek_mm": 1.8,
+  "axial_gap_mm": 0.25,
+  "pin_diameter_mm": 5.0,
+  "hole_clearance_mm": 0.2,
+  "root_length_mm": 8.0,
+  "face_gap_mm": 0.3,
+  "edge_clip_mm": 0.4,
+  "tab_radius_mm": 11.0,
+  "tail_reach_mm": 2.0,
+  "tail_half_angle_deg": 22.0,
+  "skin": "blended",
+  "zone_in_mm": 16.0,
+  "zone_out_mm": 10.0,
+  "rim_cheek_mm": 0.8,
+  "cheek_min_mm": 0.4
+ },
+ "geometry": {
+  "knuckle_thickness_mm": 6.5,
+  "tongue_mm": 2.4,
+  "cheek_mm": 1.8,
+  "slot_width_mm": 2.9,
+  "end_play_total_mm": 0.5,
+  "rocking_deg": 0.7742672907173287,
+  "rocking_at_tab_total_mm": 1.0892554948110544,
+  "hole_diameter_mm": 5.2,
+  "lap_radius_mm": 18.5,
+  "wall_radius_mm": 18.8,
+  "pin_length_mm": 11.249999999999998,
+  "pin_under_head_to_groove_mm": 6.65,
+  "pin_head_diameter_mm": 9.0,
+  "pin_diameter_mm": 5.0,
+  "tab_lever_mm": 40.3,
+  "clamp_hole_to_pin_mm": 48.8,
+  "axis_tilt_deg": 14.630938824954573,
+  "pin_to_leading_edge_mm": 13.634255196744007,
+  "pin_to_trailing_edge_mm": 16.751344803255993,
+  "blade_thickness_at_pin_mm": 3.5079468393265865,
+  "stop_lever_mm": 19.5,
+  "stop_face_mm2": 4.08,
+  "tab_radius_mm": 11.0,
+  "tongue_neck_mm2": 60.73553246063092
+ },
+ "fold": {
+  "direction": "ileri (uç hücum kenarına doğru)",
+  "law_travel_deg": 87.02464014140756,
+  "clear_to_deg": 99.75,
+  "first_contact_deg": 100.0,
+  "step_deg": 2.0,
+  "open_overlap_mm3": 0.0,
+  "stop_engages": true,
+  "failed_poses_deg": [],
+  "method": "katı modelde örtüşme hacmi ve yüzey mesafesi; çözülemeyen poz temas sayılır; ilk temas 0,25°'ye inceltildi"
+ },
+ "reference_case": {
+  "rpm": 6000.0,
+  "note": "referans durum; izin verilen devir değildir",
+  "outer_blade_mass_g": 4.462569321096762,
+  "cf_force_n": 205.7873177430041,
+  "seating_moment_nmm": 333.3351557606734,
+  "seated": true,
+  "stop_force_n": 17.094110551829406,
+  "pin_force_n": 207.21476200588606,
+  "screening": {
+   "pin_shear": {
+    "stress_mpa": 5.534786154031288,
+    "allowable_mpa": 120.0
+   },
+   "pin_bending": {
+    "stress_mpa": 15.74518257777308,
+    "allowable_mpa": 200.0
+   },
+   "bearing_tongue": {
+    "stress_mpa": 17.267896833823837,
+    "allowable_mpa": 40.0
+   },
+   "bearing_cheeks": {
+    "stress_mpa": 12.075030222705001,
+    "allowable_mpa": 40.0
+   },
+   "neck_tongue": {
+    "stress_mpa": 3.411755089826597,
+    "allowable_mpa": 40.0
+   },
+   "net_tongue": {
+    "stress_mpa": 5.139255010066618,
+    "allowable_mpa": 40.0
+   },
+   "shear_out_tongue": {
+    "stress_mpa": 5.139255010066618,
+    "allowable_mpa": 20.0
+   },
+   "net_cheeks": {
+    "stress_mpa": 4.648038812680577,
+    "allowable_mpa": 40.0
+   },
+   "cheek_root": {
+    "stress_mpa": 5.937794240652562,
+    "allowable_mpa": 40.0
+   },
+   "stop_face": {
+    "stress_mpa": 4.18973297838956,
+    "allowable_mpa": 55.0
+   },
+   "stop_tail_bending": {
+    "stress_mpa": 5.3482197925851676,
+    "allowable_mpa": 40.0
+   },
+   "stop_tail_root": {
+    "stress_mpa": 0.8642455831662249,
+    "allowable_mpa": 20.0
+   }
+  }
+ },
+ "test_plan": {
+  "tension_steps_n": [
+   20.0,
+   40.0
+  ],
+  "tension_steps_metal_pin_n": [
+   60.0,
+   80.0
+  ],
+  "stop_steps_n": [
+   1.0,
+   2.0,
+   4.0,
+   6.0
+  ],
+  "flap_steps_n": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "stop_moment_at_max_nmm": 241.79999999999998,
+  "flap_moment_at_max_nmm": 40.3,
+  "largest_tension_over_reference": 0.38875087579452966,
+  "safety_factor": 2.0,
+  "checks": [
+   {
+    "step": "çekme 40 N, basılı pim Ø4.7",
+    "key": "printed_pin_bending",
+    "label": "Basılı pim eğilmesi (katmanlar arası)",
+    "stress_mpa": 3.433796678248996,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.3433796678248996
+   },
+   {
+    "step": "çekme 40 N, basılı pim Ø4.7",
+    "key": "printed_pin_shear",
+    "label": "Basılı pim çift kesme (katmanlar arası)",
+    "stress_mpa": 1.1527745991264486,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.11527745991264486
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "bearing_tongue",
+    "label": "Yatak basıncı (dil)",
+    "stress_mpa": 6.666666666666667,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.33333333333333337
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "bearing_cheeks",
+    "label": "Yatak basıncı (iki yanak + pim çifti)",
+    "stress_mpa": 4.444444444444445,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.22222222222222224
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "neck_tongue",
+    "label": "Dil boynu (pim ile omuz arası en küçük kesit)",
+    "stress_mpa": 1.3171861142710226,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.06585930571355113
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "net_tongue",
+    "label": "Net kesit (dil tablası, deliğin iki yanı)",
+    "stress_mpa": 1.9841269841269842,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.09920634920634921
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "shear_out_tongue",
+    "label": "Kenar yırtılması (dil tablası)",
+    "stress_mpa": 1.9841269841269842,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.19841269841269843
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "net_cheeks",
+    "label": "Net kesit (iki yanak)",
+    "stress_mpa": 1.7944817319717972,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.08972408659858985
+   },
+   {
+    "step": "çekme 80 N, metal pim",
+    "key": "cheek_root",
+    "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+    "stress_mpa": 1.2470551583411276,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.06235275791705638
+   },
+   {
+    "step": "stop 6 N",
+    "key": "stop_face",
+    "label": "Stop yüzü basıncı",
+    "stress_mpa": 3.039215686274509,
+    "allowable_mpa": 55.0,
+    "utilisation_with_safety_factor": 0.11051693404634579
+   },
+   {
+    "step": "stop 6 N",
+    "key": "stop_tail_bending",
+    "label": "Stop kuyruğu kök eğilmesi",
+    "stress_mpa": 3.8795774267973684,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.1939788713398684
+   },
+   {
+    "step": "stop 6 N",
+    "key": "stop_tail_root",
+    "label": "Stop kuyruğu kök kesmesi",
+    "stress_mpa": 0.6269203184785942,
+    "allowable_mpa": 20.0,
+    "utilisation_with_safety_factor": 0.06269203184785942
+   },
+   {
+    "step": "pim eksenine paralel 1 N",
+    "key": "bearing_cheeks",
+    "label": "Yatak basıncı (iki yanak + pim çifti)",
+    "stress_mpa": 0.9527186761229314,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.04763593380614657
+   },
+   {
+    "step": "pim eksenine paralel 1 N",
+    "key": "cheek_root",
+    "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+    "stress_mpa": 4.581198047071395,
+    "allowable_mpa": 40.0,
+    "utilisation_with_safety_factor": 0.22905990235356977
+   }
+  ],
+  "basis": "adımlar seçilmiş sabit değerlerdir; model her adımın en büyüğünü emniyet katsayısıyla denetler"
+ },
+ "contact_solution": {
+  "source": "ANSYS MAPDL, clevis_surface_strength_20261127/fe_ct4/fe_cases.json",
+  "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+  "checks": [
+   {
+    "step": "çekme 80 N, metal pim",
+    "run": "pull80_fine",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "s1_mpa": 13.621,
+    "at_mm": [
+     8.64,
+     -18.92,
+     1.45
+    ],
+    "allowable_mpa": 40.0,
+    "tab_along_load_mm": 0.28517,
+    "utilisation_with_safety_factor": 0.68105
+   },
+   {
+    "step": "çekme 40 N, basılı pim",
+    "run": "pla_pull40",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "s1_mpa": 6.292,
+    "at_mm": [
+     8.64,
+     -18.92,
+     1.45
+    ],
+    "allowable_mpa": 40.0,
+    "tab_along_load_mm": 0.45502,
+    "utilisation_with_safety_factor": 0.3146
+   },
+   {
+    "step": "stop 6 N",
+    "run": "stop242_fine",
+    "zone": "tail_root",
+    "label": "stop kuyruğu kökü",
+    "s1_mpa": 12.251,
+    "at_mm": [
+     -4.12,
+     -10.2,
+     0.6
+    ],
+    "allowable_mpa": 40.0,
+    "tab_along_load_mm": 0.82996,
+    "utilisation_with_safety_factor": 0.6125499999999999
+   },
+   {
+    "step": "pim eksenine paralel 1 N",
+    "run": "flap1",
+    "zone": "stop_wall",
+    "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+    "s1_mpa": 11.23,
+    "at_mm": [
+     -7.04,
+     -17.43,
+     1.45
+    ],
+    "allowable_mpa": 40.0,
+    "tab_along_load_mm": 2.5289,
+    "utilisation_with_safety_factor": 0.5615
+   }
+  ],
+  "screening": {
+   "zone": "stop_wall",
+   "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+   "s1_mpa": 29.923,
+   "at_mm": [
+    8.64,
+    -18.92,
+    1.45
+   ],
+   "run": "pull207",
+   "runs_used": [
+    "pull207",
+    "combined_ref"
+   ],
+   "reference_pin_force_n": 207.21,
+   "allowable_mpa": 40.0,
+   "safety_factor": 2.0,
+   "rpm_screening": 4905.278637704288
+  },
+  "force_n": 80.0,
+  "tab_displacement_mm": 0.28517,
+  "flap": {
+   "force_n": 1.0,
+   "deflection_mm": 2.5289,
+   "note": "sıfırdan başlayan toplam sehim; pim ortalanmış, yuva boşluğu modelde"
+  }
+ },
+ "surface": {
+  "skin": "blended",
+  "abrupt_step_mm": 0.0,
+  "smooth_deviation_mm": 1.8475831758112062,
+  "max_thickness_ratio": 0.2462697804600034,
+  "affected_span_mm": 65.6,
+  "affected_chord_mm": 22.7892,
+  "thickness_at_pin_mm": 6.5,
+  "reference_thickness_at_pin_mm": 3.394194352125329,
+  "zone_points": [
+   [
+    -36.8,
+    1.0
+   ],
+   [
+    -20.8,
+    1.9378372639828854
+   ],
+   [
+    0.0,
+    1.9270557926449705
+   ],
+   [
+    5.6,
+    2.056843417491647
+   ],
+   [
+    18.8,
+    1.7857280706730525
+   ],
+   [
+    28.8,
+    1.0
+   ]
+  ],
+  "recess_beside_cheeks_mm": 0.65,
+  "axial_gap_mm": 0.25,
+  "radial_gap_mm": 0.3,
+  "face_gap_mm": 0.3,
+  "note": "smooth thickening of the section about its camber line; not an unchanged airfoil. The slot stays open at both edges, and beside the cheeks the surface drops to the tongue's face by the recess"
+ },
+ "acceptance": {
+  "fold_min_deg": 94,
+  "end_play_max_mm": 0.9,
+  "play_growth_max_mm": 0.2,
+  "tension_residual_max_mm": 0.1,
+  "basis": "katlanma ve eksenel boşluk eşiği modelden (katı tarama, yuva boşluğu) ve seçilmiş bir paydan; boşluk artışı ve kalıcı uzama eşikleri seçilmiş değerlerdir (kumpas çözünürlüğünün birkaç katı)"
+ },
+ "declared_process": {
+  "print_printer": null,
+  "print_material_family": "PLA",
+  "print_filament_product": null
+ }
+}

@@ -23,7 +23,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install package and test dependencies
-        run: pip install -e ".[dev,plot,ui]"
+        run: pip install -e ".[dev,plot,ui,cad]"
+
+      # The real-CAD tests skip when build123d cannot be imported; an installed but broken CAD stack must fail here instead.
+      - name: Check that the CAD stack imports
+        run: python -c "import build123d, ocpsvg; print('build123d', build123d.__version__)"
 
       - name: Run tests
-        run: pytest tests/ -q
+        run: pytest tests/ -q -ra   # -ra: every skipped test is listed with its reason at the end of the log

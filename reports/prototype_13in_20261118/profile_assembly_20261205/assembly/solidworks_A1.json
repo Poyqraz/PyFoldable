@@ -1,0 +1,905 @@
+{
+ "schema": "pyfoldable.prototype.solidworks_assembly/1",
+ "physical_qualification": false,
+ "key": "A1",
+ "application": "SOLIDWORKS",
+ "revision": "31.5.0",
+ "route": "COM automation from Windows Python (pywin32); tools/sw_assembly.py",
+ "native_documents": "private: <home>/Documents/PyFoldable_CAD/profile_assembly_20261205/<KEY>/ with a copy under outputs/private/profile_assembly_20261205/solidworks_<KEY>/",
+ "imported_geometry": "gobek, ic_kanat and dis_kanat are STEP imports saved as native part files: imported bodies with no feature history, labelled so in each part (custom property Kaynak). The pivot parts are native features. The parametric source is the repository generator",
+ "components": {
+  "gobek": {
+   "component": "gobek-1",
+   "part": "gobek",
+   "role": "göbek (sabit, rotor ekseni z)",
+   "placement": "exact transform, fixed"
+  },
+  "ic_kanat_1": {
+   "component": "ic_kanat-1",
+   "part": "ic_kanat",
+   "role": "kanat 1: iç kanat (çatal), sabit",
+   "placement": "exact transform, fixed"
+  },
+  "dis_kanat_1": {
+   "component": "dis_kanat-1",
+   "part": "dis_kanat",
+   "role": "kanat 1: dış kanat (dil), katlanır",
+   "placement": "mates"
+  },
+  "civata_M5_bombe_1": {
+   "component": "civata_M5_bombe-1",
+   "part": "civata_M5_bombe",
+   "role": "kanat 1: civata (pim ekseni üzerinde s = -4.050 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "pul_bas_1": {
+   "component": "pul_5p3x12x1-1",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 1: baş tarafı pulu (pim ekseni üzerinde s = -4.050 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "burc_S5_1": {
+   "component": "burc_S5-1",
+   "part": "burc_S5",
+   "role": "kanat 1: burç (pim ekseni üzerinde s = -3.050 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "pul_somun_1": {
+   "component": "pul_5p3x12x1-2",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 1: somun tarafı pulu (pim ekseni üzerinde s = +3.200 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "somun_M5_ince_1": {
+   "component": "somun_M5_ince-1",
+   "part": "somun_M5_ince",
+   "role": "kanat 1: somun (pim ekseni üzerinde s = +4.200 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "ic_kanat_2": {
+   "component": "ic_kanat-2",
+   "part": "ic_kanat",
+   "role": "kanat 2: iç kanat (çatal), sabit",
+   "placement": "exact transform, fixed"
+  },
+  "dis_kanat_2": {
+   "component": "dis_kanat-2",
+   "part": "dis_kanat",
+   "role": "kanat 2: dış kanat (dil), katlanır",
+   "placement": "mates"
+  },
+  "civata_M5_bombe_2": {
+   "component": "civata_M5_bombe-2",
+   "part": "civata_M5_bombe",
+   "role": "kanat 2: civata (pim ekseni üzerinde s = -4.050 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "pul_bas_2": {
+   "component": "pul_5p3x12x1-3",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 2: baş tarafı pulu (pim ekseni üzerinde s = -4.050 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "burc_S5_2": {
+   "component": "burc_S5-2",
+   "part": "burc_S5",
+   "role": "kanat 2: burç (pim ekseni üzerinde s = -3.050 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "pul_somun_2": {
+   "component": "pul_5p3x12x1-4",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 2: somun tarafı pulu (pim ekseni üzerinde s = +3.200 mm)",
+   "placement": "exact transform, fixed"
+  },
+  "somun_M5_ince_2": {
+   "component": "somun_M5_ince-2",
+   "part": "somun_M5_ince",
+   "role": "kanat 2: somun (pim ekseni üzerinde s = +4.200 mm)",
+   "placement": "exact transform, fixed"
+  }
+ },
+ "placement_method": "hub, inner blades and all hardware: exact transforms from the placement data, then fixed. Outer blades: three mates each (Pim_ekseni: pin axes coincident; Pim_noktasi: points P coincident; Katlama_acisi: angle between the chord axes).",
+ "configurations": [
+  "Acik",
+  "Katli",
+  "Tek_katli",
+  "Serbest",
+  "Patlatilmis"
+ ],
+ "parts": {
+  "burc_S5": {
+   "solid_bodies": 1,
+   "mass_g": 1.463891364910201,
+   "volume_mm3": 186.48297642168166,
+   "density_kg_m3": 7850.0
+  },
+  "pul_5p3x12x1": {
+   "solid_bodies": 1,
+   "mass_g": 0.7146286837872761,
+   "volume_mm3": 91.03550111939822,
+   "density_kg_m3": 7850.0
+  },
+  "somun_M5_ince": {
+   "solid_bodies": 1,
+   "mass_g": 0.7585832878952922,
+   "volume_mm3": 96.63481374462322,
+   "density_kg_m3": 7850.0
+  },
+  "civata_M5_bombe": {
+   "solid_bodies": 1,
+   "mass_g": 3.3797818272248934,
+   "volume_mm3": 430.5454556974386,
+   "density_kg_m3": 7850.0
+  },
+  "gobek": {
+   "solid_bodies": 1,
+   "mass_g": 83.5600814001813,
+   "volume_mm3": 67387.16241950105,
+   "density_kg_m3": 1240.0,
+   "against_generator": {
+    "volume_difference_mm3": 1.4551915228366852e-11,
+    "volume_difference_percent": 2.220446049250313e-14,
+    "bounds_difference_mm": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  "ic_kanat": {
+   "solid_bodies": 1,
+   "mass_g": 59.816717559325326,
+   "volume_mm3": 48239.28835429462,
+   "density_kg_m3": 1240.0,
+   "against_generator": {
+    "volume_difference_mm3": 9.735799858768587,
+    "volume_difference_percent": 0.02018637815015545,
+    "bounds_difference_mm": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  "dis_kanat": {
+   "solid_bodies": 1,
+   "mass_g": 10.137166433151245,
+   "volume_mm3": 8175.134220283263,
+   "density_kg_m3": 1240.0,
+   "against_generator": {
+    "volume_difference_mm3": 0.25679732290518587,
+    "volume_difference_percent": 0.003141298757380895,
+    "bounds_difference_mm": [
+     [
+      0.6191,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    ]
+   }
+  }
+ },
+ "fold_check": {
+  "what": "outer blade transform read from SolidWorks against the rotation by fold_sign*angle about n through P",
+  "configurations": {
+   "Acik": {
+    "angles_deg": [
+     0.0,
+     0.0
+    ],
+    "rotation_error_deg": [
+     0.0,
+     0.0
+    ],
+    "translation_error_mm": [
+     0.0,
+     0.0
+    ]
+   },
+   "Katli": {
+    "angles_deg": [
+     87.0,
+     87.0
+    ],
+    "rotation_error_deg": [
+     0.0,
+     0.0
+    ],
+    "translation_error_mm": [
+     1.0658141036401503e-13,
+     2.842170943040401e-14
+    ]
+   },
+   "Tek_katli": {
+    "angles_deg": [
+     87.0,
+     0.0
+    ],
+    "rotation_error_deg": [
+     0.0,
+     0.0
+    ],
+    "translation_error_mm": [
+     1.0658141036401503e-13,
+     0.0
+    ]
+   },
+   "Serbest": {
+    "angle_mates_suppressed": [
+     true,
+     true
+    ],
+    "free_state": {
+     "set_to_30_deg_and_rebuilt__rotation_error_deg": 0.0,
+     "translation_error_mm": 0.0,
+     "pushed_5mm_along_span_and_3mm_along_pin__P_ends_this_far_from_P_mm": 3.972054645195637e-15,
+     "pin_axis_tilt_after_push_deg": 0.0
+    }
+   },
+   "Patlatilmis": {
+    "angles_deg": [
+     0.0,
+     0.0
+    ],
+    "rotation_error_deg": [
+     0.0,
+     0.0
+    ],
+    "translation_error_mm": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "largest_rotation_error_deg": 0.0,
+  "largest_translation_error_mm": 1.0658141036401503e-13
+ },
+ "checks": {
+  "Acik": {
+   "interference": {
+    "detected": [
+     {
+      "components": [
+       "gobek-1",
+       "ic_kanat-2"
+      ],
+      "volume_mm3": 22.368361714950414
+     },
+     {
+      "components": [
+       "gobek-1",
+       "ic_kanat-1"
+      ],
+      "volume_mm3": 22.368361714950197
+     }
+    ],
+    "count": 2,
+    "total_volume_mm3": 44.73672342990061
+   },
+   "rotor_mass_g": 237.5308770803443,
+   "rotor_centre_of_mass_mm": [
+    0.0,
+    0.0,
+    4.8782
+   ],
+   "blade_half_mass_g": [
+    76.9853978400815,
+    76.9853978400815
+   ],
+   "blade_half_centre_of_mass_mm": [
+    [
+     0.7206,
+     162.98,
+     7.5256
+    ],
+    [
+     -0.7206,
+     -162.98,
+     7.5256
+    ]
+   ],
+   "envelope_mm": {
+    "size": [
+     71.5888,
+     660.4,
+     31.8051
+    ],
+    "method": "extreme points of every solid body (exact)"
+   }
+  },
+  "Katli": {
+   "interference": {
+    "detected": [
+     {
+      "components": [
+       "gobek-1",
+       "ic_kanat-2"
+      ],
+      "volume_mm3": 22.368361714950414
+     },
+     {
+      "components": [
+       "gobek-1",
+       "ic_kanat-1"
+      ],
+      "volume_mm3": 22.368361714950197
+     },
+     {
+      "components": [
+       "dis_kanat-2",
+       "ic_kanat-2"
+      ],
+      "volume_mm3": 0.004862716591784442
+     },
+     {
+      "components": [
+       "dis_kanat-1",
+       "ic_kanat-1"
+      ],
+      "volume_mm3": 0.0048627165917718256
+     }
+    ],
+    "count": 4,
+    "total_volume_mm3": 44.74644886308417
+   },
+   "rotor_mass_g": 237.5308770803443,
+   "rotor_centre_of_mass_mm": [
+    -0.0,
+    0.0,
+    5.4368
+   ],
+   "blade_half_mass_g": [
+    76.9853978400815,
+    76.9853978400815
+   ],
+   "blade_half_centre_of_mass_mm": [
+    [
+     -2.5612,
+     159.1513,
+     8.3873
+    ],
+    [
+     2.5612,
+     -159.1513,
+     8.3873
+    ]
+   ],
+   "envelope_mm": {
+    "size": [
+     178.9056,
+     532.0479,
+     36.135
+    ],
+    "method": "extreme points of every solid body (exact)"
+   }
+  },
+  "Tek_katli": {
+   "interference": {
+    "detected": [
+     {
+      "components": [
+       "gobek-1",
+       "ic_kanat-2"
+      ],
+      "volume_mm3": 22.368361714950414
+     },
+     {
+      "components": [
+       "gobek-1",
+       "ic_kanat-1"
+      ],
+      "volume_mm3": 22.368361714950197
+     },
+     {
+      "components": [
+       "dis_kanat-1",
+       "ic_kanat-1"
+      ],
+      "volume_mm3": 0.0048627165917718256
+     }
+    ],
+    "count": 3,
+    "total_volume_mm3": 44.74158614649238
+   },
+   "rotor_mass_g": 237.5308770803443,
+   "rotor_centre_of_mass_mm": [
+    -1.0637,
+    -1.2409,
+    5.1575
+   ],
+   "blade_half_mass_g": [
+    76.9853978400815,
+    76.9853978400815
+   ],
+   "blade_half_centre_of_mass_mm": [
+    [
+     -2.5612,
+     159.1513,
+     8.3873
+    ],
+    [
+     -0.7206,
+     -162.98,
+     7.5256
+    ]
+   ],
+   "envelope_mm": {
+    "size": [
+     135.2389,
+     596.224,
+     36.135
+    ],
+    "method": "extreme points of every solid body (exact)"
+   }
+  }
+ },
+ "interference_settings": {
+  "tool": "IInterferenceDetectionMgr on the whole assembly, all 15 components",
+  "treat_coincidence_as_interference": false,
+  "blade_half": "inner blade + outer blade + screw, two washers, sleeve, nut; the hub is not in a half"
+ },
+ "screw": {
+  "shank_needed_mm": 11.95,
+  "standard_length_used_mm": 12,
+  "designation": "ISO 7380 M5 x 12",
+  "end_beyond_nut_mm": 1.0500000000000007
+ },
+ "exploded_view": {
+  "configuration": "Patlatilmis",
+  "components_that_must_not_move": 9,
+  "largest_difference_over_all_components_mm": 2.4202861936828413e-14,
+  "saved_state": "collapsed: in SolidWorks activate configuration Patlatilmis and choose Explode on ExplView1"
+ },
+ "motion": {
+  "frames": 31,
+  "angles_deg": [
+   0.0,
+   87.0
+  ],
+  "both_blades": true,
+  "largest_pose_error_over_frames_deg_or_mm": 1.2074182697257333e-06,
+  "gif": "rotor_katlanma.gif",
+  "frame_folder": "kareler",
+  "mp4": "rotor_katlanma.mp4",
+  "what": "each frame is a rebuilt mate solution at that fold angle (kinematics only: no dynamics, no contact)"
+ },
+ "reopen_check": {
+  "open_errors": 0,
+  "open_warnings": 0,
+  "components": 15,
+  "components_when_saved": 15,
+  "rebuild_errors_whats_wrong_count": 0,
+  "configurations": [
+   "Acik",
+   "Katli",
+   "Tek_katli",
+   "Serbest",
+   "Patlatilmis"
+  ],
+  "active_configuration": "Acik",
+  "mass_g": 237.5308770803443,
+  "mass_when_saved_g": 237.5308770803443,
+  "mass_difference_g": 0.0,
+  "mass_difference_to_sum_of_parts_g": 0.0
+ },
+ "failed_or_skipped": [],
+ "documents_open_before_not_ours": 0,
+ "foreign_documents_untouched": true,
+ "captures": [
+  "goruntuler/01_acik_izometrik.png",
+  "goruntuler/02_acik_ust.png",
+  "goruntuler/03_acik_yan.png",
+  "goruntuler/04_acik_profil.png",
+  "goruntuler/05_mafsal_yakin_somun_tarafi.png",
+  "goruntuler/06_mafsal_yakin_bas_tarafi.png",
+  "goruntuler/07_katli_izometrik.png",
+  "goruntuler/08_katli_ust.png",
+  "goruntuler/09_katli_mafsal_ust.png",
+  "goruntuler/10_tek_katli_ust.png",
+  "goruntuler/11_kesit_pim_ekseni.png",
+  "goruntuler/11_kesit_pim_ekseni_karsi.png",
+  "goruntuler/12_kesit_dil_orta_duzlemi.png",
+  "goruntuler/12_kesit_dil_orta_duzlemi_karsi.png",
+  "goruntuler/13_kesit_dil_orta_duzlemi_katli.png",
+  "goruntuler/13_kesit_dil_orta_duzlemi_katli_karsi.png",
+  "goruntuler/14_patlatilmis_donanim.png",
+  "goruntuler/15_patlatilmis_donanim_yakin.png",
+  "goruntuler/15b_patlatilmis_genel.png",
+  "goruntuler/16_zebra_dis_kanat_alt.png",
+  "goruntuler/16_zebra_dis_kanat_ust.png",
+  "goruntuler/16_zebra_ic_kanat_alt.png",
+  "goruntuler/16_zebra_ic_kanat_ust.png",
+  "goruntuler/17_egrilik_dis_kanat_alt.png",
+  "goruntuler/17_egrilik_dis_kanat_ust.png",
+  "goruntuler/17_egrilik_ic_kanat_alt.png",
+  "goruntuler/17_egrilik_ic_kanat_ust.png"
+ ],
+ "files": [
+  {
+   "file": "burc_S5.SLDPRT",
+   "bytes": 66245,
+   "sha256": "c28b07266b7391476f8561f56f69a8cc73bfa8d201268c4935fd5a4e7023ee53"
+  },
+  {
+   "file": "civata_M5_bombe.SLDPRT",
+   "bytes": 58816,
+   "sha256": "2c978d3deca4ec8becb19cb8a447b5bb83559f006423e9ade9c635980bcfc711"
+  },
+  {
+   "file": "dis_kanat.SLDPRT",
+   "bytes": 1046572,
+   "sha256": "6a2456fb4867f4afd0d2215e2ece2d4b9235a77a1e822bd2c300a4e2ea5438b9"
+  },
+  {
+   "file": "girdi_step/dis_kanat.step",
+   "bytes": 5308756,
+   "sha256": "309bebf8cf29593375ceb95728573d82ed016aa6d9d29ccaeb2fa347fc0e11aa"
+  },
+  {
+   "file": "girdi_step/gobek.step",
+   "bytes": 9263,
+   "sha256": "79ba7866a98a5096b4812961cb6120c56b2fec71b738a486ff7564d0712f4956"
+  },
+  {
+   "file": "girdi_step/ic_kanat.step",
+   "bytes": 6463619,
+   "sha256": "53fe694f237d5af9fa29d257241a190cd719a8da8bfc27c40572311cdff0ab0e"
+  },
+  {
+   "file": "gobek.SLDPRT",
+   "bytes": 56148,
+   "sha256": "1d0910291cb24698356c8f78acfa5ad4d7d2ea0d3d6c3b532f6fc7331335786b"
+  },
+  {
+   "file": "goruntuler/01_acik_izometrik.png",
+   "bytes": 98128,
+   "sha256": "bd15cb9672150c508236e3bda36575f26aecc04183de4ecb990331cf5f8eb8b1"
+  },
+  {
+   "file": "goruntuler/02_acik_ust.png",
+   "bytes": 79702,
+   "sha256": "69e131cbb15db32b2236a89094d7173420ea16369bd618ffd064d65f63927856"
+  },
+  {
+   "file": "goruntuler/03_acik_yan.png",
+   "bytes": 47615,
+   "sha256": "98c95a64cdd8b23182f5faf046be60acffccf4aa12db7f806faf389f1899e509"
+  },
+  {
+   "file": "goruntuler/04_acik_profil.png",
+   "bytes": 158299,
+   "sha256": "b132e0928347a05e6bcc3b0afaf087aa02594b2cbbdbecf11a3b3260306c71bc"
+  },
+  {
+   "file": "goruntuler/05_mafsal_yakin_somun_tarafi.png",
+   "bytes": 164349,
+   "sha256": "243727aa970e809eb8963a98d3a9e08ec7206e77fd77c52cee549d41e45facbf"
+  },
+  {
+   "file": "goruntuler/06_mafsal_yakin_bas_tarafi.png",
+   "bytes": 159276,
+   "sha256": "4548193743a2cf782694056af50609f98101aa17e401bdfd41679ac30a438fa8"
+  },
+  {
+   "file": "goruntuler/07_katli_izometrik.png",
+   "bytes": 107750,
+   "sha256": "525c524da4de9840ab40edc5b21924fd4448fa5123fc939457442d3509ba10d9"
+  },
+  {
+   "file": "goruntuler/08_katli_ust.png",
+   "bytes": 102583,
+   "sha256": "fbc93656023304aa01dd9cfb5ea1b900603402a6a79cf08a7b7c7f1e8173ba83"
+  },
+  {
+   "file": "goruntuler/09_katli_mafsal_ust.png",
+   "bytes": 119538,
+   "sha256": "1cc9430f21ea5d72d7ca1f5ce713b3d3c8faab9ee13b2b96ae900d8051f576f0"
+  },
+  {
+   "file": "goruntuler/10_tek_katli_ust.png",
+   "bytes": 87435,
+   "sha256": "42bce7373e3d0b1c8c5dd54eac03ab3c4a971f05fef49b9b6e82c22a9464267c"
+  },
+  {
+   "file": "goruntuler/11_kesit_pim_ekseni.png",
+   "bytes": 33906,
+   "sha256": "27f48e659ad23762304cba2ee86f891a5b6528545dddf6b544bae0d1d76407cc"
+  },
+  {
+   "file": "goruntuler/11_kesit_pim_ekseni_karsi.png",
+   "bytes": 45653,
+   "sha256": "5f94c126d05b99e0071a75b991ba8bfc6635e7648f615b39b914d2c0eadc451f"
+  },
+  {
+   "file": "goruntuler/12_kesit_dil_orta_duzlemi.png",
+   "bytes": 75305,
+   "sha256": "0be9e5dac57ffef10e2ac61f64a0594e696c22ebca7074ad77e18a50fb3487c7"
+  },
+  {
+   "file": "goruntuler/12_kesit_dil_orta_duzlemi_karsi.png",
+   "bytes": 120581,
+   "sha256": "a5fa2fb2cfcb0e7aa311dfc3bd70690620f2b8bfdce6e0bd3e2190e56e245086"
+  },
+  {
+   "file": "goruntuler/13_kesit_dil_orta_duzlemi_katli.png",
+   "bytes": 81835,
+   "sha256": "d5a48829595140b7414b56af1aa8b550e74faeae2e16593f39ad7dfb86beb7b4"
+  },
+  {
+   "file": "goruntuler/13_kesit_dil_orta_duzlemi_katli_karsi.png",
+   "bytes": 125631,
+   "sha256": "66d5df2005b135adbf30ffead1556115a24c88031b87e99927748774bf9baa71"
+  },
+  {
+   "file": "goruntuler/14_patlatilmis_donanim.png",
+   "bytes": 79206,
+   "sha256": "4820c3707e86f55855e93d9511805ae12ab6ecc0273ab13ada0aa7ba5fb1df04"
+  },
+  {
+   "file": "goruntuler/15_patlatilmis_donanim_yakin.png",
+   "bytes": 74930,
+   "sha256": "e71999b4e4126fb80fb203ee55917200b0f7881b49d75bfb3bc93c7d1cb68b2b"
+  },
+  {
+   "file": "goruntuler/15b_patlatilmis_genel.png",
+   "bytes": 101043,
+   "sha256": "c2a255fb2773a58c074f21e81e4b2c276c23fce2a55bc3e7ac2ca632ceae5498"
+  },
+  {
+   "file": "goruntuler/16_zebra_dis_kanat_alt.png",
+   "bytes": 45425,
+   "sha256": "b3f8d3794f7ab0979fa59db6b82d07baba8058244e1e0739565418dd0c31c0fc"
+  },
+  {
+   "file": "goruntuler/16_zebra_dis_kanat_ust.png",
+   "bytes": 60177,
+   "sha256": "3a33e2c3651ce479563c6f56a054ff1fc0869df0bd17cddfc830b44cb6ec5312"
+  },
+  {
+   "file": "goruntuler/16_zebra_ic_kanat_alt.png",
+   "bytes": 93204,
+   "sha256": "37a135ac85ef0eaf16b86f76bab5d76f48d3410afe503829fb12e7075febcff0"
+  },
+  {
+   "file": "goruntuler/16_zebra_ic_kanat_ust.png",
+   "bytes": 88928,
+   "sha256": "a7391de322e4bfdc85e03d23ceac0fad34cd045f80a7bb5b30de7ae683174c2c"
+  },
+  {
+   "file": "goruntuler/17_egrilik_dis_kanat_alt.png",
+   "bytes": 65223,
+   "sha256": "6ce7d7bf93e8ff6e97b456ba638c7c94ff2f81e3b926261f818262f4d6e76d63"
+  },
+  {
+   "file": "goruntuler/17_egrilik_dis_kanat_ust.png",
+   "bytes": 67575,
+   "sha256": "4e904b907963b444eaeb3cf029f6b7cb40fd3199f7127140f1fe42b9dec0799e"
+  },
+  {
+   "file": "goruntuler/17_egrilik_ic_kanat_alt.png",
+   "bytes": 132788,
+   "sha256": "1138980f7b459ad211f957d1958110646ec303e8dc22c74550b019e6871602d8"
+  },
+  {
+   "file": "goruntuler/17_egrilik_ic_kanat_ust.png",
+   "bytes": 105299,
+   "sha256": "c0cefb19e10b4564e73b888d56289634419e6458a6b18a1a1b9fe2c037675cb4"
+  },
+  {
+   "file": "ic_kanat.SLDPRT",
+   "bytes": 1385962,
+   "sha256": "865d203be1c4aed6c0713b9384b44336afba6267fd45ed7a58ba55d2c93d9036"
+  },
+  {
+   "file": "kareler/kare_000.png",
+   "bytes": 72315,
+   "sha256": "93fcfbe0b5b97a5052a3994e96feed100811effd98e2c44e4a338b6a58bc3920"
+  },
+  {
+   "file": "kareler/kare_001.png",
+   "bytes": 71467,
+   "sha256": "1ece2c6a28209b1e95a98051e40e597fc7016eb9058729c9c245289e69ff4610"
+  },
+  {
+   "file": "kareler/kare_002.png",
+   "bytes": 70946,
+   "sha256": "8350c42625f6ef619102be24174b1ecfd40eebf99da67f6ac9f4179f30b5721c"
+  },
+  {
+   "file": "kareler/kare_003.png",
+   "bytes": 70591,
+   "sha256": "a281589676f17506778051b0b8213de5b696d6f5ef6494ed8e69e39dd2d955be"
+  },
+  {
+   "file": "kareler/kare_004.png",
+   "bytes": 71619,
+   "sha256": "8d2a0b16de19f74c08d510d6678d44ca04edf34aa049e5e828f4c9c3461f0da3"
+  },
+  {
+   "file": "kareler/kare_005.png",
+   "bytes": 72470,
+   "sha256": "28c471118a7b86642d25c5ebcf2342778aa7729c4fea7e7f33ba2ccf96f24dfb"
+  },
+  {
+   "file": "kareler/kare_006.png",
+   "bytes": 72945,
+   "sha256": "5123f2e9d0357c718623e02d3073681ce6afde7e7f0a9efa210bfa7abca4945c"
+  },
+  {
+   "file": "kareler/kare_007.png",
+   "bytes": 73392,
+   "sha256": "ee7d43b82aba42ecad27a1d0a3753a993c01ed51f7273ce4d8b4ca55c850fbba"
+  },
+  {
+   "file": "kareler/kare_008.png",
+   "bytes": 73427,
+   "sha256": "93fb0e9ad78b2078f1fbd68f22cec4c18546f68115bcc648e05ad6fe949aaa7e"
+  },
+  {
+   "file": "kareler/kare_009.png",
+   "bytes": 73778,
+   "sha256": "807997e232ec82e90925c79b6bb7a5b1da6fc7d6b4c1e73a214e33e8ad71ce84"
+  },
+  {
+   "file": "kareler/kare_010.png",
+   "bytes": 74462,
+   "sha256": "c6e227d1085b100f67e085c2d3ab4e4a711a5ea4e3d0d800c252489a92618b1a"
+  },
+  {
+   "file": "kareler/kare_011.png",
+   "bytes": 74481,
+   "sha256": "6271f8579b56e274729303c7dbf4b5bd8f1624ecbc314c545ab1639e52600aab"
+  },
+  {
+   "file": "kareler/kare_012.png",
+   "bytes": 75020,
+   "sha256": "0a9ebb4e38c05a56bbc2915f611931fce5e229f1c1e7e838dee847d57ff714cc"
+  },
+  {
+   "file": "kareler/kare_013.png",
+   "bytes": 74831,
+   "sha256": "397cb2fceb17d3d0906d818048e39ac2b62172f6868e2af75e73b0a1e5d895a1"
+  },
+  {
+   "file": "kareler/kare_014.png",
+   "bytes": 75904,
+   "sha256": "f38eba36963890c14bf220724e64a4d04c7b89fa1c9c42c27c877f635b5614ee"
+  },
+  {
+   "file": "kareler/kare_015.png",
+   "bytes": 76215,
+   "sha256": "df7886491a1e1b121f3b9693291f722bbaeeaa334159022da16994996f96b961"
+  },
+  {
+   "file": "kareler/kare_016.png",
+   "bytes": 76483,
+   "sha256": "0ec1a585cfd98c4b1394eba7847ef5f4a7d69259e6afdd02df530ef63016824e"
+  },
+  {
+   "file": "kareler/kare_017.png",
+   "bytes": 76802,
+   "sha256": "f3437aff162c7e2120e5eeef5e5ce728ce231863067b5bcaa1632ecb840a74c8"
+  },
+  {
+   "file": "kareler/kare_018.png",
+   "bytes": 77255,
+   "sha256": "251aaa90ac5f5f6c8a87a32b5034723980118e0a9aa055ffbec13962da1fc88a"
+  },
+  {
+   "file": "kareler/kare_019.png",
+   "bytes": 76859,
+   "sha256": "83c28327cbba41ca90527b43f596d1e4f1089852cd450f7bda19c45d261009df"
+  },
+  {
+   "file": "kareler/kare_020.png",
+   "bytes": 78304,
+   "sha256": "5a190599857b5a91f32c589eac143a06df2f92d66152ab2c2e9a65d7803ab39a"
+  },
+  {
+   "file": "kareler/kare_021.png",
+   "bytes": 77657,
+   "sha256": "c7ff7bc25776757639ac057f20fea829e68d59a91aa115764e6b041fcaf002a4"
+  },
+  {
+   "file": "kareler/kare_022.png",
+   "bytes": 77979,
+   "sha256": "d87a92e5862afec77ec86ffc95c95a8617e1b4041dcebc0576957ba76280bdca"
+  },
+  {
+   "file": "kareler/kare_023.png",
+   "bytes": 77045,
+   "sha256": "cae07d68d20e7e562b990681696506ca9df73bac6257a0690cda9d9c59b683fc"
+  },
+  {
+   "file": "kareler/kare_024.png",
+   "bytes": 77434,
+   "sha256": "bf415405863746ce9c3ceb0675c4bdf6b0fa3f70cc5db2270ab7c4e634a69e0e"
+  },
+  {
+   "file": "kareler/kare_025.png",
+   "bytes": 77610,
+   "sha256": "aeda83bb95cd63f27e6de1a5a4ecf0e894104615f4dc6f35a1fcfec0b7bd6059"
+  },
+  {
+   "file": "kareler/kare_026.png",
+   "bytes": 77335,
+   "sha256": "e310b6ba87cabf67c6a458292a105b8679454b48faa8b0cffd2d22a5aa387cb6"
+  },
+  {
+   "file": "kareler/kare_027.png",
+   "bytes": 77161,
+   "sha256": "190d4a87bd2fbcd73b4c48e86fa1da79e0eb6a28450e6e51ac9c86e8b8734c0c"
+  },
+  {
+   "file": "kareler/kare_028.png",
+   "bytes": 76125,
+   "sha256": "f241ce7b16cc70a589e8f5ebcdecd67879e62e6497ce4d2de7d38c477afcbf77"
+  },
+  {
+   "file": "kareler/kare_029.png",
+   "bytes": 75632,
+   "sha256": "57d03792f44b0b1272abf89314a2b13a6d615c8fcf019931d3152bddd944e037"
+  },
+  {
+   "file": "kareler/kare_030.png",
+   "bytes": 75551,
+   "sha256": "5c73f797cdf0eb4050bc450c65671c8f84bf16c9f56596e86b3772e331a73768"
+  },
+  {
+   "file": "pul_5p3x12x1.SLDPRT",
+   "bytes": 60349,
+   "sha256": "1ba49cf472be5a4c0a8be0bb27a10781d3651dd218f29d9d98aa40503e3ecd08"
+  },
+  {
+   "file": "rotor.SLDASM",
+   "bytes": 468234,
+   "sha256": "16c11f4ca185d4d6098485c83a025ed5408fe22dbe96b55ac305c4eadacadc49"
+  },
+  {
+   "file": "rotor_acik.step",
+   "bytes": 12435809,
+   "sha256": "9bd0281d706bf0ea4f607feafc1b500ad5b8e090cb2bbb5bfb94211a439313d3"
+  },
+  {
+   "file": "rotor_katlanma.gif",
+   "bytes": 1292532,
+   "sha256": "7397ecc89a58eb1522a432ecc3e9882c8fea9b9e9272332d825563a087fce0d7"
+  },
+  {
+   "file": "rotor_katlanma.mp4",
+   "bytes": 81113,
+   "sha256": "e50c8558b258ee44550b453b53ee4d9cdc9f39226f74dc535fe216daf521a4d1"
+  },
+  {
+   "file": "rotor_katli.step",
+   "bytes": 12435812,
+   "sha256": "77eb0b47c7eb2425eb4c0958f634996e74da72cede3058a934f428d8328b6143"
+  },
+  {
+   "file": "somun_M5_ince.SLDPRT",
+   "bytes": 62683,
+   "sha256": "38cf250583e2116f5b708c3df6378fb2e4a52ed70c9a26c826195d1c4a1fbc28"
+  }
+ ],
+ "seconds": 117.0
+}

@@ -1,0 +1,9084 @@
+{
+ "kind": "pyfoldable.prototype.contact_summary/3",
+ "model": "pyfoldable.prototype.contact_model/3",
+ "physical_qualification": false,
+ "candidate": "SB-h231-p6-t20-c18-back40-r73",
+ "variant": null,
+ "joint_sha256": "28080eedcd1960e6f3787411f984cb69eddfaac947e9d7a6a198d13bdf996847",
+ "specimen_sha256": "ac33e9e4d5d225caaa35c9f90b04e973a7e6b7755e06ab0d752e18fbe9225504",
+ "fold": -1,
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "origin": "pin point P on the pin axis at the tongue mid-plane (the specimen's hinge origin)",
+ "safety_factor": 2.0,
+ "exploratory_allowables": {
+  "in_plane_mpa": 40.0,
+  "interlayer_mpa": 20.0
+ },
+ "tolerance": {
+  "relative": 0.01,
+  "abs_force_n": 0.02,
+  "abs_moment_nmm": 0.5
+ },
+ "mesh_criterion": {
+  "levels": 3,
+  "last_step_percent": 5.0,
+  "noise_percent": 1.0,
+  "rule": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence."
+ },
+ "load_points": {
+  "candidate's own speed": {
+   "rpm": 1764.1,
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "parts": {
+    "centrifugal": [
+     1.3961,
+     83.91,
+     5.4841,
+     180.13,
+     -26.097,
+     268.66
+    ],
+    "aerodynamic": [
+     0.039194,
+     -0.062781,
+     1.0104,
+     62.58,
+     -9.5694,
+     -2.9787
+    ]
+   },
+   "seating_moment_nmm": 265.68,
+   "hand_free_body": {
+    "note": "rigid, frictionless pin, the stop reaction at its lever: a hand balance, not applied to the model",
+    "stop_reaction_on_blade": [
+     -7.3002,
+     -5.2645e-17,
+     2.3739e-17
+    ],
+    "pin_reaction_on_blade": [
+     5.8649,
+     -83.847,
+     -6.4944
+    ],
+    "pin_moment_on_blade_nmm": [
+     -242.71,
+     35.667,
+     2.704e-15
+    ],
+    "closure_force_n": 0.0,
+    "closure_moment_nmm": 1.7127e-13
+   },
+   "earlier_single_tab": {
+    "wrench": [
+     -4.6106,
+     84.052,
+     4.2121,
+     242.71,
+     0.0,
+     265.68
+    ],
+    "fails_on": [
+     "Fx",
+     "Fz",
+     "My"
+    ]
+   }
+  },
+  "parent reference speed": {
+   "rpm": 1802.4,
+   "wrench": [
+    1.4932,
+    87.518,
+    6.8107,
+    255.73,
+    -37.137,
+    277.61
+   ],
+   "parts": {
+    "centrifugal": [
+     1.4572,
+     87.586,
+     5.7244,
+     188.03,
+     -27.241,
+     280.43
+    ],
+    "aerodynamic": [
+     0.035998,
+     -0.067503,
+     1.0864,
+     67.706,
+     -9.8961,
+     -2.8141
+    ]
+   },
+   "seating_moment_nmm": 277.61,
+   "hand_free_body": {
+    "note": "rigid, frictionless pin, the stop reaction at its lever: a hand balance, not applied to the model",
+    "stop_reaction_on_blade": [
+     -7.6281,
+     -6.3646e-17,
+     1.9631e-16
+    ],
+    "pin_reaction_on_blade": [
+     6.1349,
+     -87.518,
+     -6.8107
+    ],
+    "pin_moment_on_blade_nmm": [
+     -255.73,
+     37.137,
+     -8.8025e-16
+    ],
+    "closure_force_n": 0.0,
+    "closure_moment_nmm": 5.5495e-14
+   },
+   "earlier_single_tab": {
+    "wrench": [
+     -4.8177,
+     87.733,
+     4.438,
+     255.73,
+     0.0,
+     277.61
+    ],
+    "fails_on": [
+     "Fx",
+     "Fz",
+     "My"
+    ]
+   }
+  },
+  "allowance speed (knuckle span without thrust, Cd 1)": {
+   "rpm": 2097.4,
+   "wrench": [
+    1.9819,
+    118.49,
+    9.6904,
+    375.31,
+    -51.075,
+    378.45
+   ],
+   "parts": {
+    "centrifugal": [
+     1.9734,
+     118.61,
+     7.7518,
+     254.62,
+     -36.889,
+     379.75
+    ],
+    "aerodynamic": [
+     0.0085513,
+     -0.12046,
+     1.9386,
+     120.69,
+     -14.186,
+     -1.298
+    ]
+   },
+   "seating_moment_nmm": 378.45,
+   "hand_free_body": {
+    "note": "rigid, frictionless pin, the stop reaction at its lever: a hand balance, not applied to the model",
+    "stop_reaction_on_blade": [
+     -10.399,
+     -6.9215e-17,
+     -1.3813e-16
+    ],
+    "pin_reaction_on_blade": [
+     8.417,
+     -118.49,
+     -9.6904
+    ],
+    "pin_moment_on_blade_nmm": [
+     -375.31,
+     51.075,
+     -4.624e-16
+    ],
+    "closure_force_n": 0.0,
+    "closure_moment_nmm": 1.5123e-13
+   },
+   "earlier_single_tab": {
+    "wrench": [
+     -6.5677,
+     118.79,
+     6.5131,
+     375.31,
+     0.0,
+     378.45
+    ],
+    "fails_on": [
+     "Fx",
+     "Fz",
+     "My"
+    ]
+   }
+  }
+ },
+ "reference_point": "candidate's own speed",
+ "retention": {
+  "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+  "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+  "head": {
+   "diameter_mm": 10.0,
+   "height_mm": 1.6
+  },
+  "clip": {
+   "outer_diameter_mm": 7.7,
+   "thickness_mm": 1.6,
+   "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+  },
+  "axial_gap_mm": 0.15,
+  "axial_gap_max_mm": 0.35,
+  "pin_end_mm": 1.2,
+  "cheek_outer_faces_mm": [
+   -3.05,
+   3.05
+  ],
+  "seat_radius_mm": 5.0
+ },
+ "retained_material": {
+  "tongue_part_volume_mm3": 7258.9,
+  "outer_blade_mass_g": 9.5487,
+  "note": "the specimen keeps the tongue and a short blade stub; the whole outer blade's resultant is applied at the stub's outer end and the model carries no body load, so the stub's own centrifugal load is neither counted twice nor left out. It then crosses the stub section instead of arising along it"
+ },
+ "probes": [
+  {
+   "name": "tail_root_low",
+   "body": "tongue",
+   "at_mm": [
+    -6.4707,
+    -16.015
+   ],
+   "radius_mm": 1.0,
+   "what": "corner where the stop tail's flank at 248 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other corner"
+  },
+  {
+   "name": "tail_root_high",
+   "body": "tongue",
+   "at_mm": [
+    6.4707,
+    -16.015
+   ],
+   "radius_mm": 1.0,
+   "what": "corner where the stop tail's flank at 292 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other corner"
+  },
+  {
+   "name": "stop_wall_corner",
+   "body": "clevis",
+   "at_mm": [
+    11.98,
+    -33.02
+   ],
+   "radius_mm": 1.0,
+   "what": "where the reference run's largest across-layer tension sits in the clevis: the corner of the stop pocket's wall at the wall radius, in the +z cheek just above the slot; fixed after the base run and before the refined ones"
+  }
+ ],
+ "contract": {
+  "strict": false,
+  "required_checks": [
+   "intended_vs_applied",
+   "applied_vs_reacted",
+   "contact_force_sign"
+  ],
+  "support_share": 0.02,
+  "free_body_limit": 0.02,
+  "level_ratio": 0.9,
+  "model_revision_now": "contact_model/3 r2",
+  "solids_sha256": {
+   "clevis": "e6dbfaa83f17628f7eb5d641103278a0129d82e103abe433de572cffa023f3a5",
+   "tongue": "a7cd8dc8f606e40df58db1b9702291096f5ced2c84361066856b542fa866daed"
+  },
+  "identity": "a run is tied to its physical case (hardware, axial travel, load point and coupling, friction, stiffness model, solids, clamp) by a stored hash, or, for a run made before these were stored, by the fields it recorded"
+ },
+ "runs": [
+  {
+   "label": "rotor_slab",
+   "note": "external resultant at candidate's own speed; metal pin Ø6, head and retainer by contact; the dead load travels with the coupled stub end (linear coupling), stored under this label afterwards",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "ec0d5089fc6ce10f43beadd7f69155c584b43eeca25dd36b81d9fc41d959c2c8",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": false,
+   "error": null,
+   "usable": false,
+   "reasons": [
+    "no solver convergence per load step in the record",
+    "applied vs reacted: Mx about the origin",
+    "applied vs reacted: Mx about the second point",
+    "free body: tongue_residual_ratio missing from the record",
+    "free body: pin_residual_ratio missing from the record",
+    "contact force sign: missing from the record",
+    "head gap: the run recorded None, the case has 0.049999999999999996",
+    "load point: the run recorded None, the case has [3.5959, 26.95, -0.081108]"
+   ],
+   "retention": {
+    "class": "head_and_clip_contact",
+    "pin_verdict": "by section resultants; local peaks unresolved",
+    "why": "the pin bears on the cheeks' outer faces through a head and a retainer with their axial clearance; its axial, shear and bending resultants are recovered on whole sections"
+   },
+   "identity": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+   "physical_sha256": "recorded-fields:a7b623cc0cd8e2a3a173997fe82192a67089fe11d8b012d5de247d5e30eaab08",
+   "mesh_sha256": "recorded-fields:5a247f18c0a7f5012ccec389ff8706de2163c13488e3d9bf05879795aa3a5ce9",
+   "model_revision": null,
+   "solver_options": "{}",
+   "mesh": {
+    "h_contact_mm": 0.6,
+    "refine": {},
+    "nodes": 162768
+   },
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "sections": [
+     {
+      "z_mm": 1.125,
+      "axial_n": 0.34745,
+      "shear_n": 20.65,
+      "bending_nmm": 52.634,
+      "torque_nmm": 9.0863,
+      "stress_mpa": {
+       "axial": 0.012289,
+       "bending": 2.4821,
+       "tension_max": 2.4944,
+       "shear_mean": 0.73035,
+       "shear_max": 0.9738,
+       "torsion": 0.21424
+      }
+     },
+     {
+      "z_mm": -1.125,
+      "axial_n": 5.6852,
+      "shear_n": 61.35,
+      "bending_nmm": 29.658,
+      "torque_nmm": 8.2272,
+      "stress_mpa": {
+       "axial": 0.20107,
+       "bending": 1.3986,
+       "tension_max": 1.5997,
+       "shear_mean": 2.1698,
+       "shear_max": 2.8931,
+       "torsion": 0.19399
+      }
+     }
+    ],
+    "free_body_residual_n": 0.054686,
+    "regions": {
+     "shank_between_seats": {
+      "s_across_layers_max": 3.9114,
+      "s1": 4.9201,
+      "seqv": 21.93,
+      "tau_interlayer_max": 7.986
+     },
+     "head_and_its_junction": {
+      "s_across_layers_max": 7.2431,
+      "s1": 10.589,
+      "seqv": 15.635,
+      "tau_interlayer_max": 4.4948
+     },
+     "retainer_and_its_junction": {
+      "s_across_layers_max": 1.9088,
+      "s1": 2.5007,
+      "seqv": 13.873,
+      "tau_interlayer_max": 5.8462
+     },
+     "shank_axis_core": {
+      "s_across_layers_max": 0.93127,
+      "s1": 1.3338,
+      "seqv": 7.5634,
+      "tau_interlayer_max": 1.7567
+     }
+    },
+    "nominal_section_tension_mpa": 2.4944,
+    "nominal_section_shear_mpa": 2.8931
+   },
+   "friction": 0.2,
+   "material_model": "isotropic",
+   "checks": {
+    "intended_vs_applied": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8085e-07,
+      -1.5064e-08,
+      1.5496e-07
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "before the solve, undeformed model",
+     "second_point_error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8095e-07,
+      -1.5007e-08,
+      1.5498e-07
+     ]
+    },
+    "applied_vs_reacted": {
+     "ok": false,
+     "failed": [
+      "Mx"
+     ],
+     "error": [
+      -1.0775e-06,
+      -5.5041e-05,
+      -1.4739e-06,
+      -59.371,
+      3.3026,
+      1.9429
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "after the solve, displaced positions",
+     "second_point_error": [
+      -1.0775e-06,
+      -5.5041e-05,
+      -1.4739e-06,
+      -59.371,
+      3.3026,
+      1.9434
+     ]
+    }
+   },
+   "load_travel": {
+    "load_point_travel_mm": [
+     -0.056522,
+     0.23201,
+     2.12
+    ],
+    "reacted_about_fixed_origin": [
+     1.4353,
+     83.847,
+     6.4944,
+     7.095,
+     -28.954,
+     262.55
+    ],
+    "difference_from_intended": [
+     -1.0775e-06,
+     -5.5041e-05,
+     -1.4739e-06,
+     -235.62,
+     6.7124,
+     -3.1294
+    ],
+    "force_times_travel_nmm": 179.44
+   },
+   "supports": {
+    "spring_force_ratio": 0.0014151,
+    "spring_moment_ratio": 0.003466,
+    "step1_hold_share_of_load": 0.20649
+   },
+   "sharing": {
+    "pin_tongue": {
+     "force_n": [
+      2.9035,
+      -81.509,
+      -5.329
+     ],
+     "pressure_max_mpa": 35.91,
+     "closed_area_mm2": 4.9457,
+     "penetration_max_mm": 0.0017955,
+     "closed_elements": 32,
+     "contact_elements": 276,
+     "status_elements": {
+      "sticking": 17,
+      "sliding": 15,
+      "open_near": 244,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.15111,
+      -2.9909,
+      -0.44212
+     ]
+    },
+    "pin_cheek_pos": {
+     "force_n": [
+      -4.322,
+      20.193,
+      -0.34745
+     ],
+     "pressure_max_mpa": 27.605,
+     "closed_area_mm2": 1.6756,
+     "penetration_max_mm": 0.0013802,
+     "closed_elements": 9,
+     "contact_elements": 264,
+     "status_elements": {
+      "sticking": 2,
+      "sliding": 7,
+      "open_near": 255,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.1736,
+      3.0345,
+      2.7962
+     ]
+    },
+    "pin_cheek_neg": {
+     "force_n": [
+      1.4777,
+      60.733,
+      -0.76177
+     ],
+     "pressure_max_mpa": 23.785,
+     "closed_area_mm2": 4.6707,
+     "penetration_max_mm": 0.0011893,
+     "closed_elements": 37,
+     "contact_elements": 252,
+     "status_elements": {
+      "sticking": 31,
+      "sliding": 6,
+      "open_near": 215,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.014122,
+      3.0276,
+      -1.9916
+     ]
+    },
+    "face_pos": {
+     "force_n": [
+      0.3587,
+      0.44305,
+      -2.376
+     ],
+     "pressure_max_mpa": 0.13851,
+     "closed_area_mm2": 101.85,
+     "penetration_max_mm": 6.9256e-06,
+     "closed_elements": 77,
+     "contact_elements": 4552,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 77,
+      "open_near": 4459,
+      "open_far": 16
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      3.5048,
+      26.737,
+      1.0
+     ]
+    },
+    "face_neg": {
+     "force_n": [
+      0.0035033,
+      -0.047946,
+      0.25574
+     ],
+     "pressure_max_mpa": 2.2854,
+     "closed_area_mm2": 0.23784,
+     "penetration_max_mm": 0.00011427,
+     "closed_elements": 3,
+     "contact_elements": 4540,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 4463,
+      "open_far": 74
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -13.805,
+      -35.23,
+      -1.0
+     ]
+    },
+    "stop": {
+     "force_n": [
+      -5.5577,
+      -3.4941,
+      -0.095205
+     ],
+     "pressure_max_mpa": 9.9872,
+     "closed_area_mm2": 1.3022,
+     "penetration_max_mm": 0.00049936,
+     "closed_elements": 10,
+     "contact_elements": 738,
+     "status_elements": {
+      "sticking": 1,
+      "sliding": 9,
+      "open_near": 720,
+      "open_far": 8
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      13.611,
+      -33.689,
+      -0.81434
+     ]
+    },
+    "edge": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 71,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 60,
+      "open_far": 11
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    },
+    "retain_head": {
+     "force_n": [
+      0.038688,
+      -0.59984,
+      -6.447
+     ],
+     "pressure_max_mpa": 11.215,
+     "closed_area_mm2": 1.0514,
+     "penetration_max_mm": 0.00056076,
+     "closed_elements": 10,
+     "contact_elements": 365,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 10,
+      "open_near": 237,
+      "open_far": 118
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.98507,
+      -4.6546,
+      -3.05
+     ]
+    },
+    "retain_clip": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 137,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 103,
+      "open_far": 34
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    }
+   },
+   "seats": {
+    "retain_head": {
+     "pin_faces": 365,
+     "seat_faces": 237,
+     "pin_face_area_mm2": 50.263,
+     "seat_area_within_reach_mm2": 33.746,
+     "seat_z_mm": -3.05,
+     "pin_face_z_mm": -3.05
+    },
+    "retain_clip": {
+     "pin_faces": 137,
+     "seat_faces": 320,
+     "pin_face_area_mm2": 18.291,
+     "seat_area_within_reach_mm2": 42.884,
+     "seat_z_mm": 3.05,
+     "pin_face_z_mm": 3.2
+    }
+   },
+   "hardware": {
+    "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+    "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+    "head": {
+     "diameter_mm": 10.0,
+     "height_mm": 1.6
+    },
+    "clip": {
+     "outer_diameter_mm": 7.7,
+     "thickness_mm": 1.6,
+     "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+    },
+    "axial_gap_mm": 0.15,
+    "axial_gap_max_mm": 0.35,
+    "pin_end_mm": 1.2,
+    "cheek_outer_faces_mm": [
+     -3.05,
+     3.05
+    ],
+    "seat_radius_mm": 5.0
+   },
+   "zones": {
+    "tongue_hole": {
+     "in_plane_mpa": 14.662,
+     "across_layers_mpa": 12.705,
+     "at_in_plane_mm": [
+      3.05,
+      -0.58,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.72,
+      -2.58,
+      -0.5
+     ]
+    },
+    "tongue_hole_side": {
+     "in_plane_mpa": 14.662,
+     "across_layers_mpa": 3.125,
+     "at_in_plane_mm": [
+      3.05,
+      -0.58,
+      -1.0
+     ],
+     "at_across_mm": [
+      -2.7,
+      -1.53,
+      -1.0
+     ]
+    },
+    "tongue_net_hole_to_shoulder": {
+     "in_plane_mpa": 6.3471,
+     "across_layers_mpa": 2.168,
+     "at_in_plane_mm": [
+      5.05,
+      0.64,
+      -1.0
+     ],
+     "at_across_mm": [
+      17.27,
+      0.15,
+      -1.0
+     ]
+    },
+    "tongue_shoulder": {
+     "in_plane_mpa": 3.5349,
+     "across_layers_mpa": 0.58963,
+     "at_in_plane_mm": [
+      2.22,
+      33.89,
+      1.0
+     ],
+     "at_across_mm": [
+      -4.11,
+      34.88,
+      1.0
+     ]
+    },
+    "tail_root": {
+     "in_plane_mpa": 10.178,
+     "across_layers_mpa": 5.7071,
+     "at_in_plane_mm": [
+      6.47,
+      -16.02,
+      -0.33
+     ],
+     "at_across_mm": [
+      6.47,
+      -16.02,
+      -0.33
+     ]
+    },
+    "tail_at_wall": {
+     "in_plane_mpa": 5.8918,
+     "across_layers_mpa": 1.4707,
+     "at_in_plane_mm": [
+      13.45,
+      -33.28,
+      -0.49
+     ],
+     "at_across_mm": [
+      13.67,
+      -33.82,
+      -0.5
+     ]
+    },
+    "tongue_part": {
+     "in_plane_mpa": 14.662,
+     "across_layers_mpa": 12.705,
+     "at_in_plane_mm": [
+      3.05,
+      -0.58,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.72,
+      -2.58,
+      -0.5
+     ]
+    },
+    "tongue_coupling_region": {
+     "in_plane_mpa": 5.9288,
+     "across_layers_mpa": 2.4938,
+     "at_in_plane_mm": [
+      -0.14,
+      49.12,
+      1.21
+     ],
+     "at_across_mm": [
+      11.69,
+      49.12,
+      1.05
+     ]
+    },
+    "stop_wall": {
+     "in_plane_mpa": 16.77,
+     "across_layers_mpa": 14.297,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ]
+    },
+    "clevis_part": {
+     "in_plane_mpa": 16.77,
+     "across_layers_mpa": 14.297,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ]
+    },
+    "pin": {
+     "in_plane_mpa": 7.2601,
+     "across_layers_mpa": 7.2431,
+     "at_in_plane_mm": [
+      -0.59,
+      -2.94,
+      -3.05
+     ],
+     "at_across_mm": [
+      -0.59,
+      -2.94,
+      -3.05
+     ]
+    },
+    "cheek_hole_pos": {
+     "in_plane_mpa": 5.699,
+     "across_layers_mpa": 6.9151,
+     "at_in_plane_mm": [
+      -0.77,
+      3.0,
+      2.56
+     ],
+     "at_across_mm": [
+      1.26,
+      2.83,
+      3.0
+     ]
+    },
+    "cheek_pos": {
+     "in_plane_mpa": 4.3851,
+     "across_layers_mpa": 0.93075,
+     "at_in_plane_mm": [
+      11.1,
+      -30.77,
+      1.25
+     ],
+     "at_across_mm": [
+      -0.49,
+      6.16,
+      1.25
+     ]
+    },
+    "cheek_root_pos": {
+     "in_plane_mpa": 5.3545,
+     "across_layers_mpa": 1.1859,
+     "at_in_plane_mm": [
+      11.3,
+      -31.79,
+      1.25
+     ],
+     "at_across_mm": [
+      8.92,
+      -32.54,
+      1.25
+     ]
+    },
+    "cheek_root_outer_fibre_pos": {
+     "in_plane_mpa": 0.012948,
+     "across_layers_mpa": 0.28546,
+     "at_in_plane_mm": [
+      3.26,
+      -37.94,
+      2.76
+     ],
+     "at_across_mm": [
+      4.93,
+      -32.8,
+      2.61
+     ]
+    },
+    "cheek_hole_neg": {
+     "in_plane_mpa": 9.8265,
+     "across_layers_mpa": 8.0352,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      -1.25
+     ],
+     "at_across_mm": [
+      -1.75,
+      2.56,
+      -1.75
+     ]
+    },
+    "cheek_neg": {
+     "in_plane_mpa": 5.8999,
+     "across_layers_mpa": 2.9994,
+     "at_in_plane_mm": [
+      11.24,
+      -30.71,
+      -2.66
+     ],
+     "at_across_mm": [
+      -0.11,
+      -5.1,
+      -1.25
+     ]
+    },
+    "cheek_root_neg": {
+     "in_plane_mpa": 9.1412,
+     "across_layers_mpa": 3.0809,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    },
+    "cheek_root_outer_fibre_neg": {
+     "in_plane_mpa": 9.1412,
+     "across_layers_mpa": 3.0809,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    }
+   },
+   "mesh_counts": {
+    "nodes": {
+     "clevis": 88316,
+     "tongue": 58353,
+     "pin": 16099
+    },
+    "elements": {
+     "clevis": 51267,
+     "tongue": 32785,
+     "pin": 9819
+    },
+    "contact_elements": 11195
+   },
+   "solver": {
+    "converged_by_load_step": [
+     true,
+     true
+    ],
+    "equilibrium_iterations": [
+     79,
+     97
+    ],
+    "seconds": 2861.5
+   },
+   "axial_path": {
+    "applied_fz_n": 6.4944,
+    "on_tongue_from_cheek_faces_z_n": -2.1203,
+    "on_tongue_from_pin_friction_z_n": -5.329,
+    "on_tongue_from_stop_and_edges_z_n": -0.095205,
+    "on_pin_from_head_z_n": -6.447,
+    "on_pin_from_retainer_z_n": 0.0,
+    "on_pin_from_single_node_hold_z_n": null,
+    "on_pin_from_cheek_holes_friction_z_n": 1.1092,
+    "clamp_reaction_z_n": -6.3776
+   },
+   "strain_energy_nmm": 6.6877,
+   "tongue_rotation_deg": [
+    1.6914,
+    -0.67482,
+    -0.043866
+   ],
+   "load_region_displacement_mm": [
+    -0.036949,
+    0.2203,
+    2.8818
+   ],
+   "demand": {
+    "in_plane_tension": {
+     "mpa": 16.77,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "contact_zone": false
+    },
+    "across_layer_tension": {
+     "mpa": 14.297,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ],
+     "contact_zone": false
+    }
+   },
+   "utilisation": {
+    "safety_factor": 2.0,
+    "criteria": {
+     "in_plane_tension": {
+      "mpa": 16.77,
+      "at_mm": [
+       11.99,
+       -32.85,
+       -2.69
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 40.0,
+      "ratio_to_allowable": 0.41925,
+      "utilisation_with_safety_factor": 0.8385
+     },
+     "across_layer_tension": {
+      "mpa": 14.297,
+      "at_mm": [
+       11.98,
+       -33.02,
+       1.68
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 0.71485,
+      "utilisation_with_safety_factor": 1.4297
+     }
+    },
+    "governing": {
+     "criterion": "across_layer_tension",
+     "mpa": 14.297,
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ],
+     "zone": "stop_wall",
+     "contact_zone": false,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.71485,
+     "utilisation_with_safety_factor": 1.4297
+    },
+    "not_assessed": {
+     "across_layer_compression": "no declared allowable",
+     "interlayer_shear": "no declared allowable",
+     "creep": "not modelled",
+     "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 1.4297,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 14.297,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 5.9288,
+       "across_layers_mpa": 2.4938
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 7.2601,
+       "across_layers_mpa": 7.2431
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+    }
+   },
+   "coupling_region_peak_in_plane_mpa": 5.9288,
+   "probes": {
+    "tail_root_low": {
+     "s_in_plane_max": 0.90927,
+     "s_across_layers_max": 1.3995,
+     "s1_max": 1.5731,
+     "tau_interlayer_max": 1.3737,
+     "nodes": 171,
+     "elements": 153,
+     "elements_across_thickness": 2.3336,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.39141,
+     "quality_mean": 0.74249,
+     "edge_mean_mm": 0.85703,
+     "at_of_in_plane_max_mm": [
+      -6.882,
+      -15.843,
+      0.667
+     ],
+     "path": {
+      "direction": [
+       1.0,
+       -2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.259,
+       0.307,
+       0.307,
+       0.567,
+       0.613,
+       0.721,
+       0.745,
+       0.77,
+       0.808,
+       0.819,
+       1.126,
+       1.169,
+       1.175,
+       1.224,
+       1.574,
+       1.58,
+       1.638,
+       1.871,
+       1.884,
+       1.935,
+       1.942,
+       2.232,
+       2.245,
+       2.339,
+       2.635,
+       2.643,
+       2.649,
+       3.037,
+       3.039,
+       3.047,
+       3.054,
+       3.437,
+       3.472,
+       3.506,
+       3.507,
+       3.863,
+       4.034,
+       4.104,
+       4.269,
+       4.385,
+       4.44,
+       4.811,
+       4.992,
+       5.092,
+       5.196,
+       5.364,
+       5.479,
+       5.544,
+       5.647,
+       5.784,
+       5.9,
+       6.087,
+       6.421,
+       6.555,
+       6.815,
+       7.271,
+       7.31,
+       7.383,
+       7.61,
+       7.649,
+       7.688,
+       7.72,
+       7.832,
+       7.931,
+       8.237,
+       8.345,
+       8.477,
+       8.519,
+       8.764,
+       8.864,
+       8.882,
+       8.928,
+       8.938,
+       9.193,
+       9.352,
+       9.361,
+       9.84,
+       9.857,
+       9.96,
+       9.969,
+       9.973,
+       10.283,
+       10.396,
+       10.635,
+       10.709,
+       10.929,
+       11.059,
+       11.11,
+       11.208,
+       11.208,
+       11.596,
+       11.726,
+       11.76,
+       11.778,
+       11.812,
+       12.09,
+       12.09,
+       12.123,
+       12.123,
+       12.261,
+       12.294,
+       12.306,
+       12.339,
+       12.475,
+       12.551,
+       12.708,
+       12.708,
+       12.753,
+       12.753
+      ],
+      "z_mm": [
+       0.33,
+       0.0,
+       -0.33,
+       -0.67,
+       -1.0,
+       0.67,
+       1.0,
+       -0.6,
+       0.42,
+       0.76,
+       -0.8,
+       0.51,
+       0.76,
+       -0.02,
+       -0.51,
+       1.0,
+       -1.0,
+       0.24,
+       -1.0,
+       1.0,
+       -0.52,
+       -0.52,
+       0.48,
+       -0.04,
+       -1.0,
+       1.0,
+       -0.52,
+       0.48,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.52,
+       1.0,
+       -1.0,
+       -0.48,
+       0.52,
+       1.0,
+       0.52,
+       1.0,
+       -1.0,
+       -0.48,
+       1.0,
+       0.53,
+       -0.47,
+       1.0,
+       -1.0,
+       0.53,
+       0.03,
+       1.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -1.0,
+       0.05,
+       1.0,
+       -1.0,
+       -1.0,
+       1.0,
+       -0.5,
+       0.0,
+       0.5,
+       1.0,
+       -1.0,
+       -0.5,
+       1.0,
+       0.01,
+       1.0,
+       -1.0,
+       0.51,
+       1.0,
+       0.03,
+       -0.49,
+       -1.0,
+       0.51,
+       1.0,
+       -0.49,
+       0.51,
+       -1.0,
+       1.0,
+       -0.55,
+       0.45,
+       -0.03,
+       1.0,
+       -0.55,
+       -1.0,
+       1.0,
+       -0.52,
+       -1.0,
+       1.0,
+       -0.52,
+       0.48,
+       -0.04,
+       -0.52,
+       -1.0,
+       0.48,
+       1.0,
+       -0.52,
+       0.48,
+       -1.0,
+       1.0,
+       -0.32,
+       -0.8,
+       0.27,
+       0.79,
+       -0.59,
+       0.56,
+       -0.46,
+       -0.8,
+       0.46,
+       0.79
+      ],
+      "s_in_plane_mpa": [
+       -0.527,
+       0.0,
+       -0.327,
+       0.0,
+       -0.052,
+       0.0,
+       -0.09,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.002,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.018,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.068,
+       -0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.113,
+       0.0,
+       0.0,
+       -0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.001,
+       0.0,
+       -0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.209,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.573,
+       0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.063,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.346,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "s1_mpa": [
+       -0.201,
+       0.0,
+       -0.117,
+       0.0,
+       -0.052,
+       0.0,
+       0.156,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.108,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.107,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.098,
+       0.547,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.231,
+       0.0,
+       0.0,
+       0.668,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.058,
+       0.0,
+       1.152,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.34,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.491,
+       1.424,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.644,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       5.508,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "tail_root_high": {
+     "s_in_plane_max": 10.178,
+     "s_across_layers_max": 5.7071,
+     "s1_max": 11.722,
+     "tau_interlayer_max": 3.1351,
+     "nodes": 186,
+     "elements": 180,
+     "elements_across_thickness": 2.2759,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.44939,
+     "quality_mean": 0.74843,
+     "edge_mean_mm": 0.87877,
+     "at_of_in_plane_max_mm": [
+      6.471,
+      -16.015,
+      -0.333
+     ],
+     "path": {
+      "direction": [
+       -1.0,
+       2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       0.188,
+       0.188,
+       0.233,
+       0.233,
+       0.39,
+       0.466,
+       0.602,
+       0.636,
+       0.647,
+       0.681,
+       0.818,
+       0.818,
+       0.852,
+       0.852,
+       1.13,
+       1.163,
+       1.182,
+       1.215,
+       1.345,
+       1.733,
+       1.733,
+       1.832,
+       1.883,
+       2.013,
+       2.232,
+       2.306,
+       2.545,
+       2.658,
+       2.968,
+       2.973,
+       2.981,
+       3.084,
+       3.101,
+       3.581,
+       3.589,
+       3.749,
+       4.003,
+       4.014,
+       4.059,
+       4.077,
+       4.178,
+       4.422,
+       4.464,
+       4.597,
+       4.704,
+       5.01,
+       5.109,
+       5.222,
+       5.253,
+       5.293,
+       5.332,
+       5.558,
+       5.631,
+       5.671,
+       6.126,
+       6.386,
+       6.52,
+       6.855,
+       7.042,
+       7.158,
+       7.294,
+       7.397,
+       7.462,
+       7.578,
+       7.746,
+       7.849,
+       7.949,
+       8.13,
+       8.502,
+       8.556,
+       8.673,
+       8.837,
+       8.907,
+       9.079,
+       9.434,
+       9.436,
+       9.469,
+       9.504,
+       9.888,
+       9.895,
+       9.903,
+       9.904,
+       10.292,
+       10.299,
+       10.307,
+       10.602,
+       10.696,
+       10.709,
+       11.0,
+       11.006,
+       11.057,
+       11.07,
+       11.303,
+       11.361,
+       11.367,
+       11.717,
+       11.766,
+       11.772,
+       11.816,
+       12.122,
+       12.133,
+       12.171,
+       12.197,
+       12.221,
+       12.328,
+       12.375,
+       12.635,
+       12.635,
+       12.682,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941
+      ],
+      "z_mm": [
+       1.0,
+       0.67,
+       -1.0,
+       -0.67,
+       -0.33,
+       0.0,
+       0.33,
+       0.79,
+       0.46,
+       -0.8,
+       -0.46,
+       0.56,
+       -0.59,
+       0.79,
+       0.27,
+       -0.8,
+       -0.32,
+       1.0,
+       -1.0,
+       0.48,
+       -0.52,
+       1.0,
+       0.48,
+       -1.0,
+       -0.52,
+       -0.04,
+       0.48,
+       -0.52,
+       1.0,
+       -1.0,
+       -0.52,
+       1.0,
+       -1.0,
+       -0.55,
+       1.0,
+       -0.03,
+       0.45,
+       -0.55,
+       1.0,
+       -1.0,
+       0.51,
+       -0.49,
+       1.0,
+       0.51,
+       -1.0,
+       -0.49,
+       0.03,
+       1.0,
+       0.51,
+       -1.0,
+       1.0,
+       0.01,
+       1.0,
+       -0.5,
+       -1.0,
+       1.0,
+       0.5,
+       0.0,
+       -0.5,
+       1.0,
+       -1.0,
+       -1.0,
+       1.0,
+       0.05,
+       -1.0,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       1.0,
+       0.03,
+       0.53,
+       -1.0,
+       1.0,
+       -0.47,
+       0.53,
+       1.0,
+       -0.48,
+       -1.0,
+       1.0,
+       0.52,
+       1.0,
+       0.52,
+       -0.48,
+       -1.0,
+       1.0,
+       0.52,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.48,
+       -0.52,
+       1.0,
+       -1.0,
+       -0.04,
+       0.48,
+       -0.52,
+       -0.52,
+       1.0,
+       -1.0,
+       0.24,
+       -1.0,
+       1.0,
+       -0.51,
+       -0.02,
+       0.76,
+       0.51,
+       -0.8,
+       0.76,
+       0.42,
+       -0.6,
+       1.0,
+       0.67,
+       -1.0,
+       -0.67,
+       -0.33,
+       0.0,
+       0.33
+      ],
+      "s_in_plane_mpa": [
+       4.887,
+       0.0,
+       9.376,
+       0.0,
+       10.178,
+       0.0,
+       8.161,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.346,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.063,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.001,
+       1.573,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.209,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.001,
+       0.0,
+       0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.0,
+       0.0,
+       0.0,
+       0.113,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.001,
+       0.068,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.018,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.002,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.09,
+       0.0,
+       -0.052,
+       0.0,
+       -0.327,
+       0.0,
+       -0.527
+      ],
+      "s1_mpa": [
+       5.661,
+       0.0,
+       10.9,
+       0.0,
+       11.722,
+       0.0,
+       9.443,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       5.508,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.644,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.424,
+       2.491,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.34,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.152,
+       0.0,
+       1.058,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.668,
+       0.0,
+       0.0,
+       0.231,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.547,
+       0.098,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.107,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.108,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.156,
+       0.0,
+       -0.052,
+       0.0,
+       -0.117,
+       0.0,
+       -0.201
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "rotor",
+   "note": "external resultant at candidate's own speed; metal pin Ø6, head and retainer by contact",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "ec0d5089fc6ce10f43beadd7f69155c584b43eeca25dd36b81d9fc41d959c2c8",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": true,
+   "error": null,
+   "usable": true,
+   "reasons": [],
+   "retention": {
+    "class": "head_and_clip_contact",
+    "pin_verdict": "by section resultants; local peaks unresolved",
+    "why": "the pin bears on the cheeks' outer faces through a head and a retainer with their axial clearance; its axial, shear and bending resultants are recovered on whole sections"
+   },
+   "identity": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+   "physical_sha256": "recorded-fields:089b71c44abbf8e6edac2e651f9e4595fe0ba92ad526eaa7058b66e3817b9b71",
+   "mesh_sha256": "recorded-fields:a013535418600fb4227deeca2ceab64cf2d35779df9fc3dbfefc1c35ea12243d",
+   "model_revision": null,
+   "solver_options": "{}",
+   "mesh": {
+    "h_contact_mm": 0.9,
+    "refine": {},
+    "nodes": 83738
+   },
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "sections": [
+     {
+      "z_mm": 1.125,
+      "axial_n": 1.4548,
+      "shear_n": 18.244,
+      "bending_nmm": 55.27,
+      "torque_nmm": 8.5922,
+      "stress_mpa": {
+       "axial": 0.051453,
+       "bending": 2.6064,
+       "tension_max": 2.6578,
+       "shear_mean": 0.64523,
+       "shear_max": 0.86031,
+       "torsion": 0.20259
+      }
+     },
+     {
+      "z_mm": -1.125,
+      "axial_n": 6.529,
+      "shear_n": 63.329,
+      "bending_nmm": 37.794,
+      "torque_nmm": 1.3498,
+      "stress_mpa": {
+       "axial": 0.23092,
+       "bending": 1.7822,
+       "tension_max": 2.0132,
+       "shear_mean": 2.2398,
+       "shear_max": 2.9864,
+       "torsion": 0.031826
+      }
+     }
+    ],
+    "free_body_residual_n": 0.015287,
+    "regions": {
+     "shank_between_seats": {
+      "s_across_layers_max": 4.0157,
+      "s1": 4.1615,
+      "seqv": 18.648,
+      "tau_interlayer_max": 7.6984
+     },
+     "head_and_its_junction": {
+      "s_across_layers_max": 6.1134,
+      "s1": 9.3934,
+      "seqv": 10.683,
+      "tau_interlayer_max": 3.8636
+     },
+     "retainer_and_its_junction": {
+      "s_across_layers_max": 2.0936,
+      "s1": 2.1477,
+      "seqv": 8.0096,
+      "tau_interlayer_max": 3.6042
+     },
+     "shank_axis_core": {
+      "s_across_layers_max": 0.93604,
+      "s1": 1.2351,
+      "seqv": 6.5269,
+      "tau_interlayer_max": 1.6598
+     }
+    },
+    "nominal_section_tension_mpa": 2.6578,
+    "nominal_section_shear_mpa": 2.9864
+   },
+   "friction": 0.2,
+   "material_model": "isotropic",
+   "checks": {
+    "intended_vs_applied": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8085e-07,
+      -1.5064e-08,
+      1.5496e-07
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "before the solve, undeformed model",
+     "second_point_error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8095e-07,
+      -1.5007e-08,
+      1.5498e-07
+     ]
+    },
+    "applied_vs_reacted": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -6.4243e-09,
+      -2.2056e-06,
+      -1.7554e-08,
+      5.4568,
+      6.7155,
+      0.71197
+     ],
+     "limit": [
+      1.6822,
+      1.6822,
+      1.6822,
+      7.2323,
+      7.2323,
+      7.2323
+     ],
+     "when": "after the solve, displaced positions",
+     "second_point_error": [
+      -6.4243e-09,
+      -2.2056e-06,
+      -1.7554e-08,
+      5.4568,
+      6.7155,
+      0.71199
+     ]
+    },
+    "contact_force_sign": {
+     "ok": true,
+     "failed": [],
+     "error": [],
+     "limit": [
+      0.02
+     ],
+     "when": "after the solve: tongue and pin as free bodies under the contact sums",
+     "second_point_error": []
+    }
+   },
+   "load_travel": {
+    "load_point_travel_mm": [
+     -0.08636,
+     0.22745,
+     2.4594
+    ],
+    "reacted_about_fixed_origin": [
+     1.4353,
+     83.847,
+     6.4944,
+     43.437,
+     -24.86,
+     258.82
+    ],
+    "difference_from_intended": [
+     -6.4243e-09,
+     -2.2056e-06,
+     -1.7554e-08,
+     -199.28,
+     10.806,
+     -6.8555
+    ],
+    "force_times_travel_nmm": 207.87
+   },
+   "supports": {
+    "spring_force_ratio": 0.0022376,
+    "spring_moment_ratio": 0.015285,
+    "step1_hold_share_of_load": 0.20233
+   },
+   "sharing": {
+    "pin_tongue": {
+     "force_n": [
+      4.0917,
+      -80.906,
+      -5.1116
+     ],
+     "pressure_max_mpa": 40.863,
+     "closed_area_mm2": 3.903,
+     "penetration_max_mm": 0.0020432,
+     "closed_elements": 14,
+     "contact_elements": 142,
+     "status_elements": {
+      "sticking": 8,
+      "sliding": 6,
+      "open_near": 128,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.27322,
+      -2.9583,
+      -0.53336
+     ]
+    },
+    "pin_cheek_pos": {
+     "force_n": [
+      -4.8589,
+      17.585,
+      -1.4548
+     ],
+     "pressure_max_mpa": 27.823,
+     "closed_area_mm2": 1.2507,
+     "penetration_max_mm": 0.0013912,
+     "closed_elements": 3,
+     "contact_elements": 131,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 128,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.32578,
+      3.0058,
+      2.8202
+     ]
+    },
+    "pin_cheek_neg": {
+     "force_n": [
+      0.71642,
+      62.858,
+      0.015031
+     ],
+     "pressure_max_mpa": 22.632,
+     "closed_area_mm2": 5.1115,
+     "penetration_max_mm": 0.0011316,
+     "closed_elements": 13,
+     "contact_elements": 96,
+     "status_elements": {
+      "sticking": 9,
+      "sliding": 4,
+      "open_near": 83,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.055819,
+      3.0118,
+      -2.007
+     ]
+    },
+    "face_pos": {
+     "force_n": [
+      0.28227,
+      0.44472,
+      -1.9575
+     ],
+     "pressure_max_mpa": 0.087766,
+     "closed_area_mm2": 66.048,
+     "penetration_max_mm": 4.3883e-06,
+     "closed_elements": 10,
+     "contact_elements": 2290,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 10,
+      "open_near": 2241,
+      "open_far": 39
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      3.2227,
+      24.04,
+      1.0
+     ]
+    },
+    "face_neg": {
+     "force_n": [
+      -0.0010196,
+      0.0763,
+      0.45327
+     ],
+     "pressure_max_mpa": 1.4055,
+     "closed_area_mm2": 0.51892,
+     "penetration_max_mm": 7.0277e-05,
+     "closed_elements": 3,
+     "contact_elements": 2278,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 2051,
+      "open_far": 224
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -13.442,
+      -35.305,
+      -1.0
+     ]
+    },
+    "stop": {
+     "force_n": [
+      -5.8471,
+      -3.5189,
+      0.26057
+     ],
+     "pressure_max_mpa": 9.8468,
+     "closed_area_mm2": 1.1689,
+     "penetration_max_mm": 0.00049234,
+     "closed_elements": 3,
+     "contact_elements": 428,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 422,
+      "open_far": 3
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      13.637,
+      -33.753,
+      -0.78451
+     ]
+    },
+    "edge": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 62,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 32,
+      "open_far": 30
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    },
+    "retain_head": {
+     "force_n": [
+      -0.061536,
+      -0.46583,
+      -6.514
+     ],
+     "pressure_max_mpa": 8.9983,
+     "closed_area_mm2": 1.3647,
+     "penetration_max_mm": 0.00044992,
+     "closed_elements": 5,
+     "contact_elements": 182,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 5,
+      "open_near": 119,
+      "open_far": 58
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -1.3002,
+      -4.5207,
+      -3.1
+     ]
+    },
+    "retain_clip": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 54,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 42,
+      "open_far": 12
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    }
+   },
+   "seats": {
+    "retain_head": {
+     "pin_faces": 182,
+     "seat_faces": 112,
+     "pin_face_area_mm2": 50.264,
+     "seat_area_within_reach_mm2": 33.357,
+     "seat_z_mm": -3.05,
+     "pin_face_z_mm": -3.1
+    },
+    "retain_clip": {
+     "pin_faces": 54,
+     "seat_faces": 163,
+     "pin_face_area_mm2": 18.293,
+     "seat_area_within_reach_mm2": 43.369,
+     "seat_z_mm": 3.05,
+     "pin_face_z_mm": 3.15
+    }
+   },
+   "hardware": {
+    "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+    "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+    "head": {
+     "diameter_mm": 10.0,
+     "height_mm": 1.6
+    },
+    "clip": {
+     "outer_diameter_mm": 7.7,
+     "thickness_mm": 1.6,
+     "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+    },
+    "axial_gap_mm": 0.15,
+    "axial_gap_max_mm": 0.35,
+    "pin_end_mm": 1.2,
+    "cheek_outer_faces_mm": [
+     -3.05,
+     3.05
+    ],
+    "seat_radius_mm": 5.0,
+    "head_gap_mm": 0.05
+   },
+   "zones": {
+    "tongue_hole": {
+     "in_plane_mpa": 17.177,
+     "across_layers_mpa": 11.568,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_hole_side": {
+     "in_plane_mpa": 17.177,
+     "across_layers_mpa": 3.5912,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -2.67,
+      -1.57,
+      -1.0
+     ]
+    },
+    "tongue_net_hole_to_shoulder": {
+     "in_plane_mpa": 8.1755,
+     "across_layers_mpa": 2.6643,
+     "at_in_plane_mm": [
+      5.12,
+      0.75,
+      -1.0
+     ],
+     "at_across_mm": [
+      17.27,
+      0.15,
+      -1.0
+     ]
+    },
+    "tongue_shoulder": {
+     "in_plane_mpa": 6.9497,
+     "across_layers_mpa": 1.5934,
+     "at_in_plane_mm": [
+      -9.93,
+      32.48,
+      -1.0
+     ],
+     "at_across_mm": [
+      -11.19,
+      33.29,
+      -1.0
+     ]
+    },
+    "tail_root": {
+     "in_plane_mpa": 10.717,
+     "across_layers_mpa": 4.8165,
+     "at_in_plane_mm": [
+      6.47,
+      -16.02,
+      -1.0
+     ],
+     "at_across_mm": [
+      6.47,
+      -16.02,
+      0.0
+     ]
+    },
+    "tail_at_wall": {
+     "in_plane_mpa": 4.4092,
+     "across_layers_mpa": 1.1535,
+     "at_in_plane_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ],
+     "at_across_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ]
+    },
+    "tongue_part": {
+     "in_plane_mpa": 17.177,
+     "across_layers_mpa": 11.568,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_coupling_region": {
+     "in_plane_mpa": 6.9302,
+     "across_layers_mpa": 3.3146,
+     "at_in_plane_mm": [
+      23.32,
+      50.29,
+      -1.06
+     ],
+     "at_across_mm": [
+      23.46,
+      49.12,
+      -1.0
+     ]
+    },
+    "stop_wall": {
+     "in_plane_mpa": 18.978,
+     "across_layers_mpa": 15.253,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ]
+    },
+    "clevis_part": {
+     "in_plane_mpa": 18.978,
+     "across_layers_mpa": 15.253,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ]
+    },
+    "pin": {
+     "in_plane_mpa": 6.912,
+     "across_layers_mpa": 6.1134,
+     "at_in_plane_mm": [
+      -0.67,
+      -2.92,
+      -3.1
+     ],
+     "at_across_mm": [
+      -0.67,
+      -2.92,
+      -3.1
+     ]
+    },
+    "cheek_hole_pos": {
+     "in_plane_mpa": 7.6861,
+     "across_layers_mpa": 3.346,
+     "at_in_plane_mm": [
+      -0.38,
+      3.08,
+      2.45
+     ],
+     "at_across_mm": [
+      1.26,
+      2.83,
+      2.33
+     ]
+    },
+    "cheek_pos": {
+     "in_plane_mpa": 4.269,
+     "across_layers_mpa": 1.5576,
+     "at_in_plane_mm": [
+      11.48,
+      -30.69,
+      1.25
+     ],
+     "at_across_mm": [
+      -0.37,
+      5.46,
+      1.25
+     ]
+    },
+    "cheek_root_pos": {
+     "in_plane_mpa": 5.3045,
+     "across_layers_mpa": 1.2501,
+     "at_in_plane_mm": [
+      11.2,
+      -31.81,
+      1.25
+     ],
+     "at_across_mm": [
+      9.55,
+      -32.36,
+      1.25
+     ]
+    },
+    "cheek_root_outer_fibre_pos": {
+     "in_plane_mpa": 0.012562,
+     "across_layers_mpa": 0.1976,
+     "at_in_plane_mm": [
+      -12.05,
+      -36.09,
+      3.11
+     ],
+     "at_across_mm": [
+      3.84,
+      -33.47,
+      2.72
+     ]
+    },
+    "cheek_hole_neg": {
+     "in_plane_mpa": 10.086,
+     "across_layers_mpa": 6.8796,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      -1.25
+     ],
+     "at_across_mm": [
+      -1.69,
+      2.6,
+      -2.13
+     ]
+    },
+    "cheek_neg": {
+     "in_plane_mpa": 6.5767,
+     "across_layers_mpa": 3.022,
+     "at_in_plane_mm": [
+      11.06,
+      -30.63,
+      -2.66
+     ],
+     "at_across_mm": [
+      -0.3,
+      -5.02,
+      -1.25
+     ]
+    },
+    "cheek_root_neg": {
+     "in_plane_mpa": 10.608,
+     "across_layers_mpa": 4.0395,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    },
+    "cheek_root_outer_fibre_neg": {
+     "in_plane_mpa": 10.608,
+     "across_layers_mpa": 4.0395,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    }
+   },
+   "mesh_counts": {
+    "nodes": {
+     "clevis": 48875,
+     "tongue": 28818,
+     "pin": 6045
+    },
+    "elements": {
+     "clevis": 27124,
+     "tongue": 15297,
+     "pin": 3480
+    },
+    "contact_elements": 5663
+   },
+   "solver": {
+    "converged_by_load_step": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "equilibrium_iterations": [
+     31,
+     50,
+     172,
+     173
+    ],
+    "seconds": 722.6
+   },
+   "axial_path": {
+    "applied_fz_n": 6.4944,
+    "on_tongue_from_cheek_faces_z_n": -1.5042,
+    "on_tongue_from_pin_friction_z_n": -5.1116,
+    "on_tongue_from_stop_and_edges_z_n": 0.26057,
+    "on_pin_from_head_z_n": -6.514,
+    "on_pin_from_retainer_z_n": 0.0,
+    "on_pin_from_single_node_hold_z_n": null,
+    "on_pin_from_cheek_holes_friction_z_n": 1.4398,
+    "clamp_reaction_z_n": -6.3084
+   },
+   "strain_energy_nmm": 9.2227,
+   "tongue_rotation_deg": [
+    2.3791,
+    -0.67941,
+    -0.018947
+   ],
+   "load_region_displacement_mm": [
+    -0.085649,
+    0.081865,
+    4.9458
+   ],
+   "demand": {
+    "in_plane_tension": {
+     "mpa": 18.978,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "contact_zone": false
+    },
+    "across_layer_tension": {
+     "mpa": 15.253,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ],
+     "contact_zone": false
+    }
+   },
+   "utilisation": {
+    "safety_factor": 2.0,
+    "criteria": {
+     "in_plane_tension": {
+      "mpa": 18.978,
+      "at_mm": [
+       11.99,
+       -32.85,
+       -2.69
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 40.0,
+      "ratio_to_allowable": 0.47445,
+      "utilisation_with_safety_factor": 0.9489
+     },
+     "across_layer_tension": {
+      "mpa": 15.253,
+      "at_mm": [
+       11.98,
+       -33.02,
+       1.68
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 0.76265,
+      "utilisation_with_safety_factor": 1.5253
+     }
+    },
+    "governing": {
+     "criterion": "across_layer_tension",
+     "mpa": 15.253,
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ],
+     "zone": "stop_wall",
+     "contact_zone": false,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.76265,
+     "utilisation_with_safety_factor": 1.5253
+    },
+    "not_assessed": {
+     "across_layer_compression": "no declared allowable",
+     "interlayer_shear": "no declared allowable",
+     "creep": "not modelled",
+     "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 1.5253,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 15.253,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.9302,
+       "across_layers_mpa": 3.3146
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.912,
+       "across_layers_mpa": 6.1134
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+    }
+   },
+   "coupling_region_peak_in_plane_mpa": 6.9302,
+   "probes": {
+    "tail_root_low": {
+     "s_in_plane_max": 1.3318,
+     "s_across_layers_max": 0.57641,
+     "s1_max": 2.4188,
+     "tau_interlayer_max": 1.5998,
+     "nodes": 65,
+     "elements": 53,
+     "elements_across_thickness": 1.6588,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.38086,
+     "quality_mean": 0.66225,
+     "edge_mean_mm": 1.2057,
+     "at_of_in_plane_max_mm": [
+      -7.27,
+      -15.669,
+      0.009
+     ],
+     "path": {
+      "direction": [
+       1.0,
+       -2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.5,
+       0.899,
+       0.899,
+       2.266,
+       2.266,
+       2.266,
+       3.395,
+       3.395,
+       3.395,
+       4.027,
+       4.027,
+       4.027,
+       4.659,
+       4.659,
+       4.659,
+       6.964,
+       6.964,
+       6.964,
+       7.669,
+       7.669,
+       7.669,
+       8.375,
+       8.375,
+       8.375,
+       9.025,
+       9.025,
+       9.025,
+       10.754,
+       10.754,
+       10.754,
+       12.096,
+       12.297,
+       12.543,
+       12.619,
+       12.619
+      ],
+      "z_mm": [
+       0.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -0.04,
+       -0.54,
+       0.46,
+       1.0,
+       -1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.63,
+       -0.4,
+       0.26,
+       -0.2,
+       -0.7
+      ],
+      "s_in_plane_mpa": [
+       -0.263,
+       0.0,
+       0.825,
+       0.0,
+       -0.133,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.136,
+       0.0,
+       -0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.003,
+       0.0,
+       1.179,
+       -0.0,
+       0.0,
+       1.506,
+       0.0,
+       0.0,
+       0.0,
+       -0.005,
+       0.0,
+       1.956,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.253,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "s1_mpa": [
+       0.29,
+       0.0,
+       0.876,
+       0.0,
+       0.247,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.147,
+       0.0,
+       0.935,
+       0.0,
+       0.0,
+       0.0,
+       1.043,
+       0.0,
+       1.219,
+       1.363,
+       0.0,
+       1.639,
+       0.0,
+       0.0,
+       0.0,
+       1.563,
+       0.0,
+       2.171,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.734,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "tail_root_high": {
+     "s_in_plane_max": 10.717,
+     "s_across_layers_max": 4.8165,
+     "s1_max": 11.421,
+     "tau_interlayer_max": 2.8618,
+     "nodes": 71,
+     "elements": 60,
+     "elements_across_thickness": 1.7497,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.39771,
+     "quality_mean": 0.69432,
+     "edge_mean_mm": 1.143,
+     "at_of_in_plane_max_mm": [
+      6.471,
+      -16.015,
+      -1.0
+     ],
+     "path": {
+      "direction": [
+       -1.0,
+       2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       0.322,
+       0.322,
+       0.398,
+       0.644,
+       0.845,
+       2.188,
+       2.188,
+       2.188,
+       3.917,
+       3.917,
+       3.917,
+       4.566,
+       4.566,
+       4.566,
+       5.272,
+       5.272,
+       5.272,
+       5.978,
+       5.978,
+       5.978,
+       8.282,
+       8.282,
+       8.282,
+       8.914,
+       8.914,
+       8.914,
+       9.546,
+       9.546,
+       9.546,
+       10.676,
+       10.676,
+       10.676,
+       12.042,
+       12.042,
+       12.441,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941
+      ],
+      "z_mm": [
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0,
+       -0.7,
+       -0.2,
+       0.26,
+       -0.4,
+       0.63,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.46,
+       -0.54,
+       -0.04,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0
+      ],
+      "s_in_plane_mpa": [
+       3.178,
+       0.0,
+       10.717,
+       0.0,
+       9.531,
+       0.0,
+       0.0,
+       0.0,
+       4.253,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.956,
+       0.0,
+       -0.005,
+       0.0,
+       0.0,
+       0.0,
+       1.506,
+       0.0,
+       -0.0,
+       1.179,
+       0.0,
+       0.003,
+       0.0,
+       0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.136,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.133,
+       0.0,
+       0.825,
+       0.0,
+       -0.263
+      ],
+      "s1_mpa": [
+       4.986,
+       0.0,
+       11.421,
+       0.0,
+       10.805,
+       0.0,
+       0.0,
+       0.0,
+       4.734,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.171,
+       0.0,
+       1.563,
+       0.0,
+       0.0,
+       0.0,
+       1.639,
+       0.0,
+       1.363,
+       1.219,
+       0.0,
+       1.043,
+       0.0,
+       0.0,
+       0.0,
+       0.935,
+       0.0,
+       1.147,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.247,
+       0.0,
+       0.876,
+       0.0,
+       0.29
+      ]
+     }
+    },
+    "stop_wall_corner": {
+     "s_in_plane_max": 13.868,
+     "s_across_layers_max": 15.253,
+     "s1_max": 18.062,
+     "tau_interlayer_max": 5.0361,
+     "nodes": 131,
+     "elements": 104,
+     "elements_across_thickness": null,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.21356,
+     "quality_mean": 0.62312,
+     "edge_mean_mm": 0.61529,
+     "at_of_in_plane_max_mm": [
+      11.977,
+      -33.018,
+      1.25
+     ],
+     "path": null
+    }
+   }
+  },
+  {
+   "label": "rotor_hold_node",
+   "note": "external resultant at candidate's own speed; metal pin Ø6 held along its axis at one end node (the second model's hold)",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "9b651e57044379f94e1284179a3463cc81d6f6e5c67e2c83ef3f649b89697318",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": true,
+   "error": null,
+   "usable": true,
+   "reasons": [],
+   "retention": {
+    "class": "single_node_axial_hold",
+    "pin_verdict": "none",
+    "why": "the pin is held along its axis at one end node. A stress near that node is a point-support stress, and leaving it out by a distance rule is not evidence that the peak is harmless or that the rest of the pin passes"
+   },
+   "identity": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+   "physical_sha256": "recorded-fields:279edd27dda4418f603b3602144ea76498893f1160e0d9625eb2492d05460280",
+   "mesh_sha256": "recorded-fields:ab0826d5d6e4e29c8bcbc64ab1d0162ad4828ff8a905ae0957b6e25230ab1871",
+   "model_revision": null,
+   "solver_options": "{}",
+   "mesh": {
+    "h_contact_mm": 0.9,
+    "refine": {},
+    "nodes": 80624
+   },
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "sections": [
+     {
+      "z_mm": 1.125,
+      "axial_n": 4.3952,
+      "shear_n": 30.327,
+      "bending_nmm": 66.411,
+      "torque_nmm": 8.2306,
+      "stress_mpa": {
+       "axial": 0.15545,
+       "bending": 3.1317,
+       "tension_max": 3.2872,
+       "shear_mean": 1.0726,
+       "shear_max": 1.4301,
+       "torsion": 0.19407
+      }
+     },
+     {
+      "z_mm": -1.125,
+      "axial_n": 9.6178,
+      "shear_n": 51.945,
+      "bending_nmm": 59.058,
+      "torque_nmm": 1.3215,
+      "stress_mpa": {
+       "axial": 0.34016,
+       "bending": 2.785,
+       "tension_max": 3.1251,
+       "shear_mean": 1.8372,
+       "shear_max": 2.4496,
+       "torsion": 0.031159
+      }
+     }
+    ],
+    "free_body_residual_n": 0.016307,
+    "regions": {
+     "whole_pin": {
+      "s_across_layers_max": 11.409,
+      "s1": 15.683,
+      "seqv": 18.348,
+      "tau_interlayer_max": 6.7041
+     }
+    },
+    "nominal_section_tension_mpa": 3.2872,
+    "nominal_section_shear_mpa": 2.4496
+   },
+   "friction": 0.2,
+   "material_model": "isotropic",
+   "checks": {
+    "intended_vs_applied": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8085e-07,
+      -1.5064e-08,
+      1.5496e-07
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "before the solve, undeformed model",
+     "second_point_error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8095e-07,
+      -1.5007e-08,
+      1.5498e-07
+     ]
+    },
+    "applied_vs_reacted": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -2.2261e-08,
+      8.9626e-07,
+      7.6974e-09,
+      5.7754,
+      5.2077,
+      0.507
+     ],
+     "limit": [
+      1.6822,
+      1.6822,
+      1.6822,
+      7.2323,
+      7.2323,
+      7.2323
+     ],
+     "when": "after the solve, displaced positions",
+     "second_point_error": [
+      -2.2261e-08,
+      8.9626e-07,
+      7.6974e-09,
+      5.7754,
+      5.2077,
+      0.507
+     ]
+    },
+    "contact_force_sign": {
+     "ok": true,
+     "failed": [],
+     "error": [],
+     "limit": [
+      0.02
+     ],
+     "when": "after the solve: tongue and pin as free bodies under the contact sums",
+     "second_point_error": []
+    }
+   },
+   "load_travel": {
+    "load_point_travel_mm": [
+     -0.077171,
+     0.26547,
+     1.133
+    ],
+    "reacted_about_fixed_origin": [
+     1.4353,
+     83.847,
+     6.4944,
+     155.21,
+     -28.332,
+     259.33
+    ],
+    "difference_from_intended": [
+     -2.2261e-08,
+     8.9626e-07,
+     7.6974e-09,
+     -87.503,
+     7.3351,
+     -6.3445
+    ],
+    "force_times_travel_nmm": 98.096
+   },
+   "supports": {
+    "spring_force_ratio": 0.00097479,
+    "spring_moment_ratio": 0.0087783,
+    "step1_hold_share_of_load": 0.19723
+   },
+   "sharing": {
+    "pin_tongue": {
+     "force_n": [
+      4.2613,
+      -82.047,
+      -5.2092
+     ],
+     "pressure_max_mpa": 31.84,
+     "closed_area_mm2": 5.6562,
+     "penetration_max_mm": 0.001592,
+     "closed_elements": 19,
+     "contact_elements": 142,
+     "status_elements": {
+      "sticking": 12,
+      "sliding": 7,
+      "open_near": 123,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.29941,
+      -2.971,
+      -0.3458
+     ]
+    },
+    "pin_cheek_pos": {
+     "force_n": [
+      -3.5792,
+      30.115,
+      -4.3952
+     ],
+     "pressure_max_mpa": 33.22,
+     "closed_area_mm2": 1.7837,
+     "penetration_max_mm": 0.001661,
+     "closed_elements": 5,
+     "contact_elements": 131,
+     "status_elements": {
+      "sticking": 1,
+      "sliding": 4,
+      "open_near": 126,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.063801,
+      3.0111,
+      2.7773
+     ]
+    },
+    "pin_cheek_neg": {
+     "force_n": [
+      -0.67577,
+      51.934,
+      0.39105
+     ],
+     "pressure_max_mpa": 17.652,
+     "closed_area_mm2": 4.7211,
+     "penetration_max_mm": 0.00088258,
+     "closed_elements": 13,
+     "contact_elements": 96,
+     "status_elements": {
+      "sticking": 8,
+      "sliding": 5,
+      "open_near": 83,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.010184,
+      3.025,
+      -2.1995
+     ]
+    },
+    "face_pos": {
+     "force_n": [
+      0.38136,
+      0.73107,
+      -3.2288
+     ],
+     "pressure_max_mpa": 0.23386,
+     "closed_area_mm2": 93.504,
+     "penetration_max_mm": 1.1693e-05,
+     "closed_elements": 27,
+     "contact_elements": 2290,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 27,
+      "open_near": 2224,
+      "open_far": 39
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      3.5801,
+      22.331,
+      1.0
+     ]
+    },
+    "face_neg": {
+     "force_n": [
+      -0.027617,
+      0.12896,
+      1.015
+     ],
+     "pressure_max_mpa": 1.9428,
+     "closed_area_mm2": 1.8928,
+     "penetration_max_mm": 9.714e-05,
+     "closed_elements": 4,
+     "contact_elements": 2278,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 4,
+      "open_near": 2050,
+      "open_far": 224
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -13.35,
+      -28.392,
+      -1.0
+     ]
+    },
+    "stop": {
+     "force_n": [
+      -6.1074,
+      -2.7603,
+      0.93249
+     ],
+     "pressure_max_mpa": 9.9979,
+     "closed_area_mm2": 1.6332,
+     "penetration_max_mm": 0.00049989,
+     "closed_elements": 6,
+     "contact_elements": 428,
+     "status_elements": {
+      "sticking": 1,
+      "sliding": 5,
+      "open_near": 419,
+      "open_far": 3
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      13.561,
+      -33.565,
+      -0.74915
+     ]
+    },
+    "edge": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 62,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 32,
+      "open_far": 30
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    }
+   },
+   "seats": {},
+   "hardware": null,
+   "zones": {
+    "tongue_hole": {
+     "in_plane_mpa": 17.597,
+     "across_layers_mpa": 10.843,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_hole_side": {
+     "in_plane_mpa": 17.597,
+     "across_layers_mpa": 3.6047,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -2.67,
+      -1.57,
+      -1.0
+     ]
+    },
+    "tongue_net_hole_to_shoulder": {
+     "in_plane_mpa": 8.6964,
+     "across_layers_mpa": 2.9606,
+     "at_in_plane_mm": [
+      5.12,
+      0.75,
+      -1.0
+     ],
+     "at_across_mm": [
+      17.27,
+      0.15,
+      -1.0
+     ]
+    },
+    "tongue_shoulder": {
+     "in_plane_mpa": 6.1534,
+     "across_layers_mpa": 1.3699,
+     "at_in_plane_mm": [
+      -9.93,
+      32.48,
+      -1.0
+     ],
+     "at_across_mm": [
+      -11.19,
+      33.29,
+      -1.0
+     ]
+    },
+    "tail_root": {
+     "in_plane_mpa": 13.182,
+     "across_layers_mpa": 4.7817,
+     "at_in_plane_mm": [
+      6.47,
+      -16.02,
+      -1.0
+     ],
+     "at_across_mm": [
+      6.47,
+      -16.02,
+      0.0
+     ]
+    },
+    "tail_at_wall": {
+     "in_plane_mpa": 1.8788,
+     "across_layers_mpa": 0.94637,
+     "at_in_plane_mm": [
+      14.01,
+      -34.67,
+      -0.52
+     ],
+     "at_across_mm": [
+      12.89,
+      -31.9,
+      -1.0
+     ]
+    },
+    "tongue_part": {
+     "in_plane_mpa": 17.597,
+     "across_layers_mpa": 10.843,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_coupling_region": {
+     "in_plane_mpa": 6.2214,
+     "across_layers_mpa": 2.7586,
+     "at_in_plane_mm": [
+      23.32,
+      50.29,
+      -1.06
+     ],
+     "at_across_mm": [
+      23.32,
+      50.29,
+      -1.06
+     ]
+    },
+    "stop_wall": {
+     "in_plane_mpa": 7.766,
+     "across_layers_mpa": 6.3134,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      1.68
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.25
+     ]
+    },
+    "clevis_part": {
+     "in_plane_mpa": 9.7317,
+     "across_layers_mpa": 6.3134,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      1.25
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.25
+     ]
+    },
+    "pin": {
+     "in_plane_mpa": 6.5284,
+     "across_layers_mpa": 11.409,
+     "at_in_plane_mm": [
+      0.25,
+      0.21,
+      -4.05
+     ],
+     "at_across_mm": [
+      -0.59,
+      -0.04,
+      -4.05
+     ]
+    },
+    "cheek_hole_pos": {
+     "in_plane_mpa": 9.7317,
+     "across_layers_mpa": 3.7718,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      1.25
+     ],
+     "at_across_mm": [
+      1.26,
+      2.83,
+      2.33
+     ]
+    },
+    "cheek_pos": {
+     "in_plane_mpa": 6.0889,
+     "across_layers_mpa": 3.152,
+     "at_in_plane_mm": [
+      -4.5,
+      3.09,
+      1.25
+     ],
+     "at_across_mm": [
+      -0.37,
+      5.46,
+      1.25
+     ]
+    },
+    "cheek_root_pos": {
+     "in_plane_mpa": 2.8352,
+     "across_layers_mpa": 0.62535,
+     "at_in_plane_mm": [
+      11.2,
+      -31.81,
+      1.25
+     ],
+     "at_across_mm": [
+      9.55,
+      -32.36,
+      1.25
+     ]
+    },
+    "cheek_root_outer_fibre_pos": {
+     "in_plane_mpa": 1.6164,
+     "across_layers_mpa": 0.5014,
+     "at_in_plane_mm": [
+      2.67,
+      -37.15,
+      2.82
+     ],
+     "at_across_mm": [
+      -12.05,
+      -36.09,
+      3.11
+     ]
+    },
+    "cheek_hole_neg": {
+     "in_plane_mpa": 7.0559,
+     "across_layers_mpa": 5.4901,
+     "at_in_plane_mm": [
+      3.1,
+      0.0,
+      -2.81
+     ],
+     "at_across_mm": [
+      -1.69,
+      2.6,
+      -2.13
+     ]
+    },
+    "cheek_neg": {
+     "in_plane_mpa": 2.6671,
+     "across_layers_mpa": 1.1152,
+     "at_in_plane_mm": [
+      5.29,
+      -0.91,
+      -2.64
+     ],
+     "at_across_mm": [
+      4.87,
+      1.26,
+      -2.67
+     ]
+    },
+    "cheek_root_neg": {
+     "in_plane_mpa": 2.8706,
+     "across_layers_mpa": 0.81115,
+     "at_in_plane_mm": [
+      10.93,
+      -31.85,
+      -2.68
+     ],
+     "at_across_mm": [
+      9.59,
+      -32.39,
+      -1.25
+     ]
+    },
+    "cheek_root_outer_fibre_neg": {
+     "in_plane_mpa": 2.8706,
+     "across_layers_mpa": 0.6992,
+     "at_in_plane_mm": [
+      10.93,
+      -31.85,
+      -2.68
+     ],
+     "at_across_mm": [
+      9.74,
+      -32.22,
+      -2.71
+     ]
+    }
+   },
+   "mesh_counts": {
+    "nodes": {
+     "clevis": 48875,
+     "tongue": 28818,
+     "pin": 2931
+    },
+    "elements": {
+     "clevis": 27124,
+     "tongue": 15297,
+     "pin": 1690
+    },
+    "contact_elements": 5427
+   },
+   "solver": {
+    "converged_by_load_step": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "equilibrium_iterations": [
+     32,
+     52,
+     137,
+     139
+    ],
+    "seconds": 557.4
+   },
+   "axial_path": {
+    "applied_fz_n": 6.4944,
+    "on_tongue_from_cheek_faces_z_n": -2.2138,
+    "on_tongue_from_pin_friction_z_n": -5.2092,
+    "on_tongue_from_stop_and_edges_z_n": 0.93249,
+    "on_pin_from_head_z_n": null,
+    "on_pin_from_retainer_z_n": null,
+    "on_pin_from_single_node_hold_z_n": -9.2265,
+    "on_pin_from_cheek_holes_friction_z_n": 4.0041,
+    "clamp_reaction_z_n": 2.7924
+   },
+   "strain_energy_nmm": 7.1335,
+   "tongue_rotation_deg": [
+    1.1968,
+    -0.71757,
+    -0.026621
+   ],
+   "load_region_displacement_mm": [
+    -0.070973,
+    0.17173,
+    3.0658
+   ],
+   "demand": {
+    "in_plane_tension": {
+     "mpa": 17.597,
+     "zone": "tongue_hole",
+     "at_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "contact_zone": true
+    },
+    "across_layer_tension": {
+     "mpa": 10.843,
+     "zone": "tongue_hole",
+     "at_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ],
+     "contact_zone": true
+    }
+   },
+   "utilisation": {
+    "safety_factor": 2.0,
+    "criteria": {
+     "in_plane_tension": {
+      "mpa": 17.597,
+      "at_mm": [
+       2.97,
+       -0.89,
+       -1.0
+      ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
+      "allowable_mpa": 40.0,
+      "ratio_to_allowable": 0.43993,
+      "utilisation_with_safety_factor": 0.87985
+     },
+     "across_layer_tension": {
+      "mpa": 10.843,
+      "at_mm": [
+       -1.76,
+       -2.55,
+       -0.47
+      ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 0.54215,
+      "utilisation_with_safety_factor": 1.0843
+     }
+    },
+    "governing": {
+     "criterion": "across_layer_tension",
+     "mpa": 10.843,
+     "at_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.54215,
+     "utilisation_with_safety_factor": 1.0843
+    },
+    "not_assessed": {
+     "across_layer_compression": "no declared allowable",
+     "interlayer_shear": "no declared allowable",
+     "creep": "not modelled",
+     "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.87985,
+     "criterion": "in_plane_tension",
+     "zone": "tongue_hole_side",
+     "mpa": 17.597,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.2214,
+       "across_layers_mpa": 2.7586
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.5284,
+       "across_layers_mpa": 11.409
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+    }
+   },
+   "coupling_region_peak_in_plane_mpa": 6.2214,
+   "probes": {
+    "tail_root_low": {
+     "s_in_plane_max": 3.2116,
+     "s_across_layers_max": 0.51685,
+     "s1_max": 3.2118,
+     "tau_interlayer_max": 2.2398,
+     "nodes": 65,
+     "elements": 53,
+     "elements_across_thickness": 1.6588,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.38086,
+     "quality_mean": 0.66225,
+     "edge_mean_mm": 1.2057,
+     "at_of_in_plane_max_mm": [
+      -6.471,
+      -16.015,
+      -1.0
+     ],
+     "path": {
+      "direction": [
+       1.0,
+       -2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.5,
+       0.899,
+       0.899,
+       2.266,
+       2.266,
+       2.266,
+       3.395,
+       3.395,
+       3.395,
+       4.027,
+       4.027,
+       4.027,
+       4.659,
+       4.659,
+       4.659,
+       6.964,
+       6.964,
+       6.964,
+       7.669,
+       7.669,
+       7.669,
+       8.375,
+       8.375,
+       8.375,
+       9.025,
+       9.025,
+       9.025,
+       10.754,
+       10.754,
+       10.754,
+       12.096,
+       12.297,
+       12.543,
+       12.619,
+       12.619
+      ],
+      "z_mm": [
+       0.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -0.04,
+       -0.54,
+       0.46,
+       1.0,
+       -1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.63,
+       -0.4,
+       0.26,
+       -0.2,
+       -0.7
+      ],
+      "s_in_plane_mpa": [
+       -0.018,
+       0.0,
+       3.212,
+       0.0,
+       -0.178,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.495,
+       0.0,
+       -0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.001,
+       0.0,
+       2.455,
+       -0.001,
+       0.0,
+       2.756,
+       0.0,
+       0.0,
+       0.0,
+       -0.006,
+       0.0,
+       3.242,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.934,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "s1_mpa": [
+       0.872,
+       0.0,
+       3.212,
+       0.0,
+       0.144,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.496,
+       0.0,
+       0.696,
+       0.0,
+       0.0,
+       0.0,
+       0.818,
+       0.0,
+       2.457,
+       1.155,
+       0.0,
+       2.791,
+       0.0,
+       0.0,
+       0.0,
+       1.387,
+       0.0,
+       3.325,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       5.227,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "tail_root_high": {
+     "s_in_plane_max": 13.182,
+     "s_across_layers_max": 4.7817,
+     "s1_max": 13.722,
+     "tau_interlayer_max": 3.1554,
+     "nodes": 71,
+     "elements": 60,
+     "elements_across_thickness": 1.7497,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.39771,
+     "quality_mean": 0.69432,
+     "edge_mean_mm": 1.143,
+     "at_of_in_plane_max_mm": [
+      6.471,
+      -16.015,
+      -1.0
+     ],
+     "path": {
+      "direction": [
+       -1.0,
+       2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       0.322,
+       0.322,
+       0.398,
+       0.644,
+       0.845,
+       2.188,
+       2.188,
+       2.188,
+       3.917,
+       3.917,
+       3.917,
+       4.566,
+       4.566,
+       4.566,
+       5.272,
+       5.272,
+       5.272,
+       5.978,
+       5.978,
+       5.978,
+       8.282,
+       8.282,
+       8.282,
+       8.914,
+       8.914,
+       8.914,
+       9.546,
+       9.546,
+       9.546,
+       10.676,
+       10.676,
+       10.676,
+       12.042,
+       12.042,
+       12.441,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941
+      ],
+      "z_mm": [
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0,
+       -0.7,
+       -0.2,
+       0.26,
+       -0.4,
+       0.63,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.46,
+       -0.54,
+       -0.04,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0
+      ],
+      "s_in_plane_mpa": [
+       0.931,
+       0.0,
+       13.182,
+       0.0,
+       9.44,
+       0.0,
+       0.0,
+       0.0,
+       4.934,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.242,
+       0.0,
+       -0.006,
+       0.0,
+       0.0,
+       0.0,
+       2.756,
+       0.0,
+       -0.001,
+       2.455,
+       0.0,
+       0.001,
+       0.0,
+       0.0,
+       0.0,
+       -0.001,
+       0.0,
+       2.495,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.178,
+       0.0,
+       3.212,
+       0.0,
+       -0.018
+      ],
+      "s1_mpa": [
+       3.903,
+       0.0,
+       13.722,
+       0.0,
+       10.826,
+       0.0,
+       0.0,
+       0.0,
+       5.227,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.325,
+       0.0,
+       1.387,
+       0.0,
+       0.0,
+       0.0,
+       2.791,
+       0.0,
+       1.155,
+       2.457,
+       0.0,
+       0.818,
+       0.0,
+       0.0,
+       0.0,
+       0.696,
+       0.0,
+       2.496,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.144,
+       0.0,
+       3.212,
+       0.0,
+       0.872
+      ]
+     }
+    },
+    "stop_wall_corner": {
+     "s_in_plane_max": 7.766,
+     "s_across_layers_max": 6.3134,
+     "s1_max": 8.872,
+     "tau_interlayer_max": 2.6903,
+     "nodes": 131,
+     "elements": 104,
+     "elements_across_thickness": null,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.21356,
+     "quality_mean": 0.62312,
+     "edge_mean_mm": 0.61529,
+     "at_of_in_plane_max_mm": [
+      11.988,
+      -32.854,
+      1.682
+     ],
+     "path": null
+    }
+   }
+  },
+  {
+   "label": "rotor_pla570",
+   "note": "external resultant at candidate's own speed; printed pin Ø5.7 with its head and retainer",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "6eae86b348ba484347f3dc11d03ea02e1e1337b5530182c75534cdad84ffca8b",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": true,
+   "error": null,
+   "usable": true,
+   "reasons": [],
+   "retention": {
+    "class": "head_and_clip_contact",
+    "pin_verdict": "by section resultants; local peaks unresolved",
+    "why": "the pin bears on the cheeks' outer faces through a head and a retainer with their axial clearance; its axial, shear and bending resultants are recovered on whole sections"
+   },
+   "identity": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+   "physical_sha256": "recorded-fields:f3bae0fb98603b5a161496787879b28039e4ba0b6956bf1b937668a9635afd39",
+   "mesh_sha256": "recorded-fields:78b0ef37108e72658aa7f855021eb8688f54e17a0d233f73622c909ce4fa3cc9",
+   "model_revision": null,
+   "solver_options": "{}",
+   "mesh": {
+    "h_contact_mm": 0.9,
+    "refine": {},
+    "nodes": 83505
+   },
+   "pin": {
+    "material": "pla",
+    "diameter_mm": 5.7,
+    "sections": [
+     {
+      "z_mm": 1.125,
+      "axial_n": 1.3722,
+      "shear_n": 20.53,
+      "bending_nmm": 61.545,
+      "torque_nmm": 10.114,
+      "stress_mpa": {
+       "axial": 0.053774,
+       "bending": 3.3851,
+       "tension_max": 3.4389,
+       "shear_mean": 0.80455,
+       "shear_max": 1.0727,
+       "torsion": 0.27813
+      }
+     },
+     {
+      "z_mm": -1.125,
+      "axial_n": 6.5094,
+      "shear_n": 60.728,
+      "bending_nmm": 35.736,
+      "torque_nmm": 6.5551,
+      "stress_mpa": {
+       "axial": 0.2551,
+       "bending": 1.9655,
+       "tension_max": 2.2206,
+       "shear_mean": 2.3798,
+       "shear_max": 3.1731,
+       "torsion": 0.18027
+      }
+     }
+    ],
+    "free_body_residual_n": 0.015805,
+    "regions": {
+     "shank_between_seats": {
+      "s_across_layers_max": 4.3264,
+      "s1": 4.7131,
+      "seqv": 21.807,
+      "tau_interlayer_max": 7.4772
+     },
+     "head_and_its_junction": {
+      "s_across_layers_max": 5.4954,
+      "s1": 8.1708,
+      "seqv": 11.803,
+      "tau_interlayer_max": 4.6057
+     },
+     "retainer_and_its_junction": {
+      "s_across_layers_max": 3.1999,
+      "s1": 3.2298,
+      "seqv": 13.121,
+      "tau_interlayer_max": 5.8267
+     },
+     "shank_axis_core": {
+      "s_across_layers_max": 0.85372,
+      "s1": 1.3001,
+      "seqv": 6.9816,
+      "tau_interlayer_max": 1.8349
+     }
+    },
+    "nominal_section_tension_mpa": 3.4389,
+    "nominal_section_shear_mpa": 3.1731,
+    "printed_pin_section": {
+     "across_layer_tension_mpa": 3.4389,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.17194,
+     "utilisation_with_safety_factor": 0.34389,
+     "status": "nominal section value from the contact forces; the head and retainer junctions and the contact edges are not resolved, and shear on the layers has no declared allowable: not a verdict on the pin"
+    }
+   },
+   "friction": 0.2,
+   "material_model": "isotropic",
+   "checks": {
+    "intended_vs_applied": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8085e-07,
+      -1.5064e-08,
+      1.5496e-07
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "before the solve, undeformed model",
+     "second_point_error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8095e-07,
+      -1.5007e-08,
+      1.5498e-07
+     ]
+    },
+    "applied_vs_reacted": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      9.4163e-08,
+      6.2259e-08,
+      -3.1943e-08,
+      5.4566,
+      6.6151,
+      0.73703
+     ],
+     "limit": [
+      1.6822,
+      1.6822,
+      1.6822,
+      7.2323,
+      7.2323,
+      7.2323
+     ],
+     "when": "after the solve, displaced positions",
+     "second_point_error": [
+      9.4163e-08,
+      6.2259e-08,
+      -3.1943e-08,
+      5.4566,
+      6.6151,
+      0.73703
+     ]
+    },
+    "contact_force_sign": {
+     "ok": true,
+     "failed": [],
+     "error": [],
+     "limit": [
+      0.02
+     ],
+     "when": "after the solve: tongue and pin as free bodies under the contact sums",
+     "second_point_error": []
+    }
+   },
+   "load_travel": {
+    "load_point_travel_mm": [
+     -0.044539,
+     0.53845,
+     2.5282
+    ],
+    "reacted_about_fixed_origin": [
+     1.4353,
+     83.847,
+     6.4944,
+     39.686,
+     -25.134,
+     261.91
+    ],
+    "difference_from_intended": [
+     9.4163e-08,
+     6.2259e-08,
+     -3.1943e-08,
+     -203.03,
+     10.533,
+     -3.7703
+    ],
+    "force_times_travel_nmm": 217.45
+   },
+   "supports": {
+    "spring_force_ratio": 0.0023935,
+    "spring_moment_ratio": 0.015918,
+    "step1_hold_share_of_load": 0.40109
+   },
+   "sharing": {
+    "pin_tongue": {
+     "force_n": [
+      4.1201,
+      -80.764,
+      -5.1798
+     ],
+     "pressure_max_mpa": 50.721,
+     "closed_area_mm2": 4.412,
+     "penetration_max_mm": 0.002536,
+     "closed_elements": 12,
+     "contact_elements": 142,
+     "status_elements": {
+      "sticking": 5,
+      "sliding": 7,
+      "open_near": 130,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.40035,
+      -2.9857,
+      -0.42186
+     ]
+    },
+    "pin_cheek_pos": {
+     "force_n": [
+      -4.4963,
+      20.032,
+      -1.3722
+     ],
+     "pressure_max_mpa": 34.996,
+     "closed_area_mm2": 1.2507,
+     "penetration_max_mm": 0.0017498,
+     "closed_elements": 4,
+     "contact_elements": 131,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 4,
+      "open_near": 127,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.13997,
+      3.0382,
+      2.8013
+     ]
+    },
+    "pin_cheek_neg": {
+     "force_n": [
+      -0.70651,
+      60.324,
+      0.16947
+     ],
+     "pressure_max_mpa": 32.947,
+     "closed_area_mm2": 3.5692,
+     "penetration_max_mm": 0.0016473,
+     "closed_elements": 10,
+     "contact_elements": 96,
+     "status_elements": {
+      "sticking": 7,
+      "sliding": 3,
+      "open_near": 86,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.043884,
+      3.0402,
+      -1.9979
+     ]
+    },
+    "face_pos": {
+     "force_n": [
+      0.17912,
+      0.53332,
+      -2.0388
+     ],
+     "pressure_max_mpa": 0.16836,
+     "closed_area_mm2": 67.39,
+     "penetration_max_mm": 8.4182e-06,
+     "closed_elements": 12,
+     "contact_elements": 2290,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 12,
+      "open_near": 2241,
+      "open_far": 37
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      3.1665,
+      23.85,
+      1.0
+     ]
+    },
+    "face_neg": {
+     "force_n": [
+      0.019874,
+      -0.12126,
+      0.55387
+     ],
+     "pressure_max_mpa": 1.7597,
+     "closed_area_mm2": 0.51892,
+     "penetration_max_mm": 8.7986e-05,
+     "closed_elements": 3,
+     "contact_elements": 2278,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 2054,
+      "open_far": 221
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -13.065,
+      -35.456,
+      -1.0
+     ]
+    },
+    "stop": {
+     "force_n": [
+      -5.8341,
+      -3.7067,
+      0.29165
+     ],
+     "pressure_max_mpa": 9.2015,
+     "closed_area_mm2": 1.1689,
+     "penetration_max_mm": 0.00046008,
+     "closed_elements": 3,
+     "contact_elements": 428,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 420,
+      "open_far": 5
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      13.601,
+      -33.665,
+      -0.75988
+     ]
+    },
+    "edge": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 62,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 32,
+      "open_far": 30
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    },
+    "retain_head": {
+     "force_n": [
+      -1.0981,
+      -0.40309,
+      -6.34
+     ],
+     "pressure_max_mpa": 4.6314,
+     "closed_area_mm2": 2.0977,
+     "penetration_max_mm": 0.00023157,
+     "closed_elements": 5,
+     "contact_elements": 175,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 5,
+      "open_near": 116,
+      "open_far": 54
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -1.1155,
+      -4.4277,
+      -3.1
+     ]
+    },
+    "retain_clip": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 63,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 47,
+      "open_far": 16
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    }
+   },
+   "seats": {
+    "retain_head": {
+     "pin_faces": 175,
+     "seat_faces": 112,
+     "pin_face_area_mm2": 53.019,
+     "seat_area_within_reach_mm2": 33.357,
+     "seat_z_mm": -3.05,
+     "pin_face_z_mm": -3.1
+    },
+    "retain_clip": {
+     "pin_faces": 63,
+     "seat_faces": 163,
+     "pin_face_area_mm2": 21.047,
+     "seat_area_within_reach_mm2": 43.369,
+     "seat_z_mm": 3.05,
+     "pin_face_z_mm": 3.15
+    }
+   },
+   "hardware": {
+    "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+    "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+    "head": {
+     "diameter_mm": 10.0,
+     "height_mm": 1.6
+    },
+    "clip": {
+     "outer_diameter_mm": 7.7,
+     "thickness_mm": 1.6,
+     "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+    },
+    "axial_gap_mm": 0.15,
+    "axial_gap_max_mm": 0.35,
+    "pin_end_mm": 1.2,
+    "cheek_outer_faces_mm": [
+     -3.05,
+     3.05
+    ],
+    "seat_radius_mm": 5.0,
+    "head_gap_mm": 0.05
+   },
+   "zones": {
+    "tongue_hole": {
+     "in_plane_mpa": 16.54,
+     "across_layers_mpa": 12.423,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      1.63,
+      -2.64,
+      -0.46
+     ]
+    },
+    "tongue_hole_side": {
+     "in_plane_mpa": 16.54,
+     "across_layers_mpa": 3.2421,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -2.67,
+      -1.57,
+      -1.0
+     ]
+    },
+    "tongue_net_hole_to_shoulder": {
+     "in_plane_mpa": 7.9244,
+     "across_layers_mpa": 2.6403,
+     "at_in_plane_mm": [
+      5.12,
+      0.75,
+      -1.0
+     ],
+     "at_across_mm": [
+      17.27,
+      0.15,
+      -1.0
+     ]
+    },
+    "tongue_shoulder": {
+     "in_plane_mpa": 7.0271,
+     "across_layers_mpa": 1.6104,
+     "at_in_plane_mm": [
+      -9.93,
+      32.48,
+      -1.0
+     ],
+     "at_across_mm": [
+      -11.19,
+      33.29,
+      -1.0
+     ]
+    },
+    "tail_root": {
+     "in_plane_mpa": 11.266,
+     "across_layers_mpa": 4.9137,
+     "at_in_plane_mm": [
+      6.47,
+      -16.02,
+      -1.0
+     ],
+     "at_across_mm": [
+      6.47,
+      -16.02,
+      0.0
+     ]
+    },
+    "tail_at_wall": {
+     "in_plane_mpa": 4.3873,
+     "across_layers_mpa": 1.0413,
+     "at_in_plane_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ],
+     "at_across_mm": [
+      13.7,
+      -33.92,
+      -0.29
+     ]
+    },
+    "tongue_part": {
+     "in_plane_mpa": 16.54,
+     "across_layers_mpa": 12.423,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      1.63,
+      -2.64,
+      -0.46
+     ]
+    },
+    "tongue_coupling_region": {
+     "in_plane_mpa": 6.919,
+     "across_layers_mpa": 3.3847,
+     "at_in_plane_mm": [
+      23.32,
+      50.29,
+      -1.06
+     ],
+     "at_across_mm": [
+      23.46,
+      49.12,
+      -1.0
+     ]
+    },
+    "stop_wall": {
+     "in_plane_mpa": 19.379,
+     "across_layers_mpa": 15.507,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ]
+    },
+    "clevis_part": {
+     "in_plane_mpa": 19.379,
+     "across_layers_mpa": 15.507,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ]
+    },
+    "pin": {
+     "in_plane_mpa": 5.9529,
+     "across_layers_mpa": 5.4954,
+     "at_in_plane_mm": [
+      0.0,
+      -2.85,
+      -3.1
+     ],
+     "at_across_mm": [
+      0.0,
+      -2.85,
+      -3.1
+     ]
+    },
+    "cheek_hole_pos": {
+     "in_plane_mpa": 7.6913,
+     "across_layers_mpa": 4.9235,
+     "at_in_plane_mm": [
+      -0.38,
+      3.08,
+      2.45
+     ],
+     "at_across_mm": [
+      0.89,
+      2.97,
+      3.02
+     ]
+    },
+    "cheek_pos": {
+     "in_plane_mpa": 4.4042,
+     "across_layers_mpa": 1.7458,
+     "at_in_plane_mm": [
+      11.48,
+      -30.69,
+      1.25
+     ],
+     "at_across_mm": [
+      -0.37,
+      5.46,
+      1.25
+     ]
+    },
+    "cheek_root_pos": {
+     "in_plane_mpa": 5.4645,
+     "across_layers_mpa": 1.2614,
+     "at_in_plane_mm": [
+      11.2,
+      -31.81,
+      1.25
+     ],
+     "at_across_mm": [
+      9.55,
+      -32.36,
+      1.25
+     ]
+    },
+    "cheek_root_outer_fibre_pos": {
+     "in_plane_mpa": 0.014604,
+     "across_layers_mpa": 0.1736,
+     "at_in_plane_mm": [
+      -12.05,
+      -36.09,
+      3.11
+     ],
+     "at_across_mm": [
+      3.84,
+      -33.47,
+      2.72
+     ]
+    },
+    "cheek_hole_neg": {
+     "in_plane_mpa": 9.6357,
+     "across_layers_mpa": 6.7067,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      -1.25
+     ],
+     "at_across_mm": [
+      -1.29,
+      2.82,
+      -1.25
+     ]
+    },
+    "cheek_neg": {
+     "in_plane_mpa": 6.7132,
+     "across_layers_mpa": 2.6442,
+     "at_in_plane_mm": [
+      11.06,
+      -30.63,
+      -2.66
+     ],
+     "at_across_mm": [
+      -0.3,
+      -5.02,
+      -1.25
+     ]
+    },
+    "cheek_root_neg": {
+     "in_plane_mpa": 10.85,
+     "across_layers_mpa": 4.1984,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    },
+    "cheek_root_outer_fibre_neg": {
+     "in_plane_mpa": 10.85,
+     "across_layers_mpa": 4.1984,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    }
+   },
+   "mesh_counts": {
+    "nodes": {
+     "clevis": 48875,
+     "tongue": 28818,
+     "pin": 5812
+    },
+    "elements": {
+     "clevis": 27124,
+     "tongue": 15297,
+     "pin": 3317
+    },
+    "contact_elements": 5665
+   },
+   "solver": {
+    "converged_by_load_step": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "equilibrium_iterations": [
+     92,
+     109,
+     240,
+     241
+    ],
+    "seconds": 1044.5
+   },
+   "axial_path": {
+    "applied_fz_n": 6.4944,
+    "on_tongue_from_cheek_faces_z_n": -1.4849,
+    "on_tongue_from_pin_friction_z_n": -5.1798,
+    "on_tongue_from_stop_and_edges_z_n": 0.29165,
+    "on_pin_from_head_z_n": -6.34,
+    "on_pin_from_retainer_z_n": 0.0,
+    "on_pin_from_single_node_hold_z_n": null,
+    "on_pin_from_cheek_holes_friction_z_n": 1.2027,
+    "clamp_reaction_z_n": -6.3031
+   },
+   "strain_energy_nmm": 10.139,
+   "tongue_rotation_deg": [
+    2.4602,
+    -0.66435,
+    -0.16833
+   ],
+   "load_region_displacement_mm": [
+    0.027138,
+    0.37339,
+    5.0576
+   ],
+   "demand": {
+    "in_plane_tension": {
+     "mpa": 19.379,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "contact_zone": false
+    },
+    "across_layer_tension": {
+     "mpa": 15.507,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ],
+     "contact_zone": false
+    },
+    "pin_across_layer_tension": {
+     "mpa": 5.4954,
+     "zone": "pin",
+     "at_mm": [
+      0.0,
+      -2.85,
+      -3.1
+     ],
+     "contact_zone": false
+    }
+   },
+   "utilisation": {
+    "safety_factor": 2.0,
+    "criteria": {
+     "in_plane_tension": {
+      "mpa": 19.379,
+      "at_mm": [
+       11.99,
+       -32.85,
+       -2.69
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 40.0,
+      "ratio_to_allowable": 0.48448,
+      "utilisation_with_safety_factor": 0.96895
+     },
+     "across_layer_tension": {
+      "mpa": 15.507,
+      "at_mm": [
+       11.98,
+       -33.02,
+       1.68
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 0.77535,
+      "utilisation_with_safety_factor": 1.5507
+     },
+     "pin_across_layer_tension": {
+      "mpa": 5.4954,
+      "at_mm": [
+       0.0,
+       -2.85,
+       -3.1
+      ],
+      "zone": "pin",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 0.27477,
+      "utilisation_with_safety_factor": 0.54954
+     }
+    },
+    "governing": {
+     "criterion": "across_layer_tension",
+     "mpa": 15.507,
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.68
+     ],
+     "zone": "stop_wall",
+     "contact_zone": false,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.77535,
+     "utilisation_with_safety_factor": 1.5507
+    },
+    "not_assessed": {
+     "across_layer_compression": "no declared allowable",
+     "interlayer_shear": "no declared allowable",
+     "creep": "not modelled",
+     "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 1.5507,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 15.507,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.919,
+       "across_layers_mpa": 3.3847
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+    }
+   },
+   "coupling_region_peak_in_plane_mpa": 6.919,
+   "probes": {
+    "tail_root_low": {
+     "s_in_plane_max": 1.4193,
+     "s_across_layers_max": 0.58086,
+     "s1_max": 2.5981,
+     "tau_interlayer_max": 1.7668,
+     "nodes": 65,
+     "elements": 53,
+     "elements_across_thickness": 1.6588,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.38086,
+     "quality_mean": 0.66225,
+     "edge_mean_mm": 1.2057,
+     "at_of_in_plane_max_mm": [
+      -7.27,
+      -15.669,
+      0.009
+     ],
+     "path": {
+      "direction": [
+       1.0,
+       -2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.5,
+       0.899,
+       0.899,
+       2.266,
+       2.266,
+       2.266,
+       3.395,
+       3.395,
+       3.395,
+       4.027,
+       4.027,
+       4.027,
+       4.659,
+       4.659,
+       4.659,
+       6.964,
+       6.964,
+       6.964,
+       7.669,
+       7.669,
+       7.669,
+       8.375,
+       8.375,
+       8.375,
+       9.025,
+       9.025,
+       9.025,
+       10.754,
+       10.754,
+       10.754,
+       12.096,
+       12.297,
+       12.543,
+       12.619,
+       12.619
+      ],
+      "z_mm": [
+       0.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -0.04,
+       -0.54,
+       0.46,
+       1.0,
+       -1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.63,
+       -0.4,
+       0.26,
+       -0.2,
+       -0.7
+      ],
+      "s_in_plane_mpa": [
+       -0.143,
+       0.0,
+       1.397,
+       0.0,
+       -0.13,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.46,
+       0.0,
+       -0.001,
+       0.0,
+       0.0,
+       0.0,
+       0.002,
+       0.0,
+       1.474,
+       -0.0,
+       0.0,
+       1.777,
+       0.0,
+       0.0,
+       0.0,
+       -0.005,
+       0.0,
+       2.223,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.421,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "s1_mpa": [
+       0.482,
+       0.0,
+       1.441,
+       0.0,
+       0.27,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.472,
+       0.0,
+       0.921,
+       0.0,
+       0.0,
+       0.0,
+       1.032,
+       0.0,
+       1.512,
+       1.359,
+       0.0,
+       1.901,
+       0.0,
+       0.0,
+       0.0,
+       1.564,
+       0.0,
+       2.43,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.907,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "tail_root_high": {
+     "s_in_plane_max": 11.266,
+     "s_across_layers_max": 4.9137,
+     "s1_max": 12.003,
+     "tau_interlayer_max": 2.9726,
+     "nodes": 71,
+     "elements": 60,
+     "elements_across_thickness": 1.7497,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.39771,
+     "quality_mean": 0.69432,
+     "edge_mean_mm": 1.143,
+     "at_of_in_plane_max_mm": [
+      6.471,
+      -16.015,
+      -1.0
+     ],
+     "path": {
+      "direction": [
+       -1.0,
+       2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       0.322,
+       0.322,
+       0.398,
+       0.644,
+       0.845,
+       2.188,
+       2.188,
+       2.188,
+       3.917,
+       3.917,
+       3.917,
+       4.566,
+       4.566,
+       4.566,
+       5.272,
+       5.272,
+       5.272,
+       5.978,
+       5.978,
+       5.978,
+       8.282,
+       8.282,
+       8.282,
+       8.914,
+       8.914,
+       8.914,
+       9.546,
+       9.546,
+       9.546,
+       10.676,
+       10.676,
+       10.676,
+       12.042,
+       12.042,
+       12.441,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941
+      ],
+      "z_mm": [
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0,
+       -0.7,
+       -0.2,
+       0.26,
+       -0.4,
+       0.63,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.46,
+       -0.54,
+       -0.04,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0
+      ],
+      "s_in_plane_mpa": [
+       2.815,
+       0.0,
+       11.266,
+       0.0,
+       9.648,
+       0.0,
+       0.0,
+       0.0,
+       4.421,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.223,
+       0.0,
+       -0.005,
+       0.0,
+       0.0,
+       0.0,
+       1.777,
+       0.0,
+       -0.0,
+       1.474,
+       0.0,
+       0.002,
+       0.0,
+       0.0,
+       0.0,
+       -0.001,
+       0.0,
+       1.46,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.13,
+       0.0,
+       1.397,
+       0.0,
+       -0.143
+      ],
+      "s1_mpa": [
+       4.777,
+       0.0,
+       12.003,
+       0.0,
+       10.972,
+       0.0,
+       0.0,
+       0.0,
+       4.907,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.43,
+       0.0,
+       1.564,
+       0.0,
+       0.0,
+       0.0,
+       1.901,
+       0.0,
+       1.359,
+       1.512,
+       0.0,
+       1.032,
+       0.0,
+       0.0,
+       0.0,
+       0.921,
+       0.0,
+       1.472,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.27,
+       0.0,
+       1.441,
+       0.0,
+       0.482
+      ]
+     }
+    },
+    "stop_wall_corner": {
+     "s_in_plane_max": 14.153,
+     "s_across_layers_max": 15.507,
+     "s1_max": 18.365,
+     "tau_interlayer_max": 5.1472,
+     "nodes": 131,
+     "elements": 104,
+     "elements_across_thickness": null,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.21356,
+     "quality_mean": 0.62312,
+     "edge_mean_mm": 0.61529,
+     "at_of_in_plane_max_mm": [
+      11.977,
+      -33.018,
+      1.25
+     ],
+     "path": null
+    }
+   }
+  },
+  {
+   "label": "rotor_wall_300",
+   "note": "external resultant at candidate's own speed; metal pin Ø6, head and retainer by contact; local size 0.3 mm on stop_wall_corner",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "ec0d5089fc6ce10f43beadd7f69155c584b43eeca25dd36b81d9fc41d959c2c8",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": true,
+   "error": null,
+   "usable": true,
+   "reasons": [],
+   "retention": {
+    "class": "head_and_clip_contact",
+    "pin_verdict": "by section resultants; local peaks unresolved",
+    "why": "the pin bears on the cheeks' outer faces through a head and a retainer with their axial clearance; its axial, shear and bending resultants are recovered on whole sections"
+   },
+   "identity": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+   "physical_sha256": "recorded-fields:089b71c44abbf8e6edac2e651f9e4595fe0ba92ad526eaa7058b66e3817b9b71",
+   "mesh_sha256": "recorded-fields:534fb780ea1d887cbb420dcae2074dbcc7afe223761ef87b1c02434b2afd147e",
+   "model_revision": null,
+   "solver_options": "{}",
+   "mesh": {
+    "h_contact_mm": 0.9,
+    "refine": {
+     "stop_wall_corner": 0.3
+    },
+    "nodes": 84774
+   },
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "sections": [
+     {
+      "z_mm": 1.125,
+      "axial_n": 1.4605,
+      "shear_n": 18.263,
+      "bending_nmm": 55.355,
+      "torque_nmm": 8.5646,
+      "stress_mpa": {
+       "axial": 0.051653,
+       "bending": 2.6104,
+       "tension_max": 2.662,
+       "shear_mean": 0.64594,
+       "shear_max": 0.86125,
+       "torsion": 0.20194
+      }
+     },
+     {
+      "z_mm": -1.125,
+      "axial_n": 6.5239,
+      "shear_n": 63.258,
+      "bending_nmm": 37.66,
+      "torque_nmm": 2.9131,
+      "stress_mpa": {
+       "axial": 0.23073,
+       "bending": 1.7759,
+       "tension_max": 2.0067,
+       "shear_mean": 2.2373,
+       "shear_max": 2.9831,
+       "torsion": 0.068687
+      }
+     }
+    ],
+    "free_body_residual_n": 0.022005,
+    "regions": {
+     "shank_between_seats": {
+      "s_across_layers_max": 3.9983,
+      "s1": 4.1329,
+      "seqv": 18.622,
+      "tau_interlayer_max": 7.7096
+     },
+     "head_and_its_junction": {
+      "s_across_layers_max": 6.0799,
+      "s1": 9.3334,
+      "seqv": 10.503,
+      "tau_interlayer_max": 3.7929
+     },
+     "retainer_and_its_junction": {
+      "s_across_layers_max": 2.094,
+      "s1": 2.1488,
+      "seqv": 8.0113,
+      "tau_interlayer_max": 3.6176
+     },
+     "shank_axis_core": {
+      "s_across_layers_max": 0.9361,
+      "s1": 1.2335,
+      "seqv": 6.5214,
+      "tau_interlayer_max": 1.6561
+     }
+    },
+    "nominal_section_tension_mpa": 2.662,
+    "nominal_section_shear_mpa": 2.9831
+   },
+   "friction": 0.2,
+   "material_model": "isotropic",
+   "checks": {
+    "intended_vs_applied": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8085e-07,
+      -1.5064e-08,
+      1.5496e-07
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "before the solve, undeformed model",
+     "second_point_error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8095e-07,
+      -1.5007e-08,
+      1.5498e-07
+     ]
+    },
+    "applied_vs_reacted": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      4.2449e-08,
+      -2.4624e-07,
+      -2.4489e-09,
+      5.4716,
+      6.7206,
+      0.71412
+     ],
+     "limit": [
+      1.6822,
+      1.6822,
+      1.6822,
+      7.2323,
+      7.2323,
+      7.2323
+     ],
+     "when": "after the solve, displaced positions",
+     "second_point_error": [
+      4.2449e-08,
+      -2.4624e-07,
+      -2.4489e-09,
+      5.4716,
+      6.7206,
+      0.71412
+     ]
+    },
+    "contact_force_sign": {
+     "ok": true,
+     "failed": [],
+     "error": [],
+     "limit": [
+      0.02
+     ],
+     "when": "after the solve: tongue and pin as free bodies under the contact sums",
+     "second_point_error": []
+    }
+   },
+   "load_travel": {
+    "load_point_travel_mm": [
+     -0.087055,
+     0.22744,
+     2.461
+    ],
+    "reacted_about_fixed_origin": [
+     1.4353,
+     83.847,
+     6.4944,
+     43.316,
+     -24.849,
+     258.77
+    ],
+    "difference_from_intended": [
+     4.2449e-08,
+     -2.4624e-07,
+     -2.4489e-09,
+     -199.4,
+     10.818,
+     -6.9116
+    ],
+    "force_times_travel_nmm": 208.0
+   },
+   "supports": {
+    "spring_force_ratio": 0.0022391,
+    "spring_moment_ratio": 0.015297,
+    "step1_hold_share_of_load": 0.20239
+   },
+   "sharing": {
+    "pin_tongue": {
+     "force_n": [
+      4.168,
+      -80.836,
+      -5.1019
+     ],
+     "pressure_max_mpa": 40.982,
+     "closed_area_mm2": 4.1404,
+     "penetration_max_mm": 0.0020491,
+     "closed_elements": 14,
+     "contact_elements": 142,
+     "status_elements": {
+      "sticking": 7,
+      "sliding": 7,
+      "open_near": 128,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.25834,
+      -2.9589,
+      -0.53441
+     ]
+    },
+    "pin_cheek_pos": {
+     "force_n": [
+      -4.9003,
+      17.594,
+      -1.4605
+     ],
+     "pressure_max_mpa": 27.891,
+     "closed_area_mm2": 1.2507,
+     "penetration_max_mm": 0.0013945,
+     "closed_elements": 3,
+     "contact_elements": 131,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 128,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.33261,
+      3.005,
+      2.8206
+     ]
+    },
+    "pin_cheek_neg": {
+     "force_n": [
+      0.72997,
+      62.797,
+      0.04841
+     ],
+     "pressure_max_mpa": 22.663,
+     "closed_area_mm2": 5.1115,
+     "penetration_max_mm": 0.0011332,
+     "closed_elements": 14,
+     "contact_elements": 96,
+     "status_elements": {
+      "sticking": 8,
+      "sliding": 6,
+      "open_near": 82,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.033854,
+      3.0118,
+      -2.0067
+     ]
+    },
+    "face_pos": {
+     "force_n": [
+      0.28471,
+      0.4435,
+      -1.9592
+     ],
+     "pressure_max_mpa": 0.087495,
+     "closed_area_mm2": 66.048,
+     "penetration_max_mm": 4.3748e-06,
+     "closed_elements": 12,
+     "contact_elements": 2289,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 12,
+      "open_near": 2240,
+      "open_far": 37
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      3.2282,
+      24.012,
+      1.0
+     ]
+    },
+    "face_neg": {
+     "force_n": [
+      -0.0049991,
+      0.078101,
+      0.45199
+     ],
+     "pressure_max_mpa": 1.4146,
+     "closed_area_mm2": 0.51892,
+     "penetration_max_mm": 7.0729e-05,
+     "closed_elements": 3,
+     "contact_elements": 2278,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 2051,
+      "open_far": 224
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -13.45,
+      -35.302,
+      -1.0
+     ]
+    },
+    "stop": {
+     "force_n": [
+      -5.8944,
+      -3.5408,
+      0.25733
+     ],
+     "pressure_max_mpa": 9.4419,
+     "closed_area_mm2": 1.1689,
+     "penetration_max_mm": 0.0004721,
+     "closed_elements": 3,
+     "contact_elements": 428,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 422,
+      "open_far": 3
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      13.645,
+      -33.774,
+      -0.7831
+     ]
+    },
+    "edge": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 62,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 32,
+      "open_far": 30
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    },
+    "retain_head": {
+     "force_n": [
+      -0.016002,
+      -0.45669,
+      -6.4755
+     ],
+     "pressure_max_mpa": 8.9486,
+     "closed_area_mm2": 1.3647,
+     "penetration_max_mm": 0.00044743,
+     "closed_elements": 5,
+     "contact_elements": 182,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 5,
+      "open_near": 119,
+      "open_far": 58
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -1.3051,
+      -4.5194,
+      -3.1
+     ]
+    },
+    "retain_clip": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 54,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 42,
+      "open_far": 12
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    }
+   },
+   "seats": {
+    "retain_head": {
+     "pin_faces": 182,
+     "seat_faces": 112,
+     "pin_face_area_mm2": 50.264,
+     "seat_area_within_reach_mm2": 33.357,
+     "seat_z_mm": -3.05,
+     "pin_face_z_mm": -3.1
+    },
+    "retain_clip": {
+     "pin_faces": 54,
+     "seat_faces": 163,
+     "pin_face_area_mm2": 18.293,
+     "seat_area_within_reach_mm2": 43.368,
+     "seat_z_mm": 3.05,
+     "pin_face_z_mm": 3.15
+    }
+   },
+   "hardware": {
+    "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+    "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+    "head": {
+     "diameter_mm": 10.0,
+     "height_mm": 1.6
+    },
+    "clip": {
+     "outer_diameter_mm": 7.7,
+     "thickness_mm": 1.6,
+     "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+    },
+    "axial_gap_mm": 0.15,
+    "axial_gap_max_mm": 0.35,
+    "pin_end_mm": 1.2,
+    "cheek_outer_faces_mm": [
+     -3.05,
+     3.05
+    ],
+    "seat_radius_mm": 5.0,
+    "head_gap_mm": 0.05
+   },
+   "zones": {
+    "tongue_hole": {
+     "in_plane_mpa": 17.111,
+     "across_layers_mpa": 11.624,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_hole_side": {
+     "in_plane_mpa": 17.111,
+     "across_layers_mpa": 3.61,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -2.67,
+      -1.57,
+      -1.0
+     ]
+    },
+    "tongue_net_hole_to_shoulder": {
+     "in_plane_mpa": 8.1625,
+     "across_layers_mpa": 2.6704,
+     "at_in_plane_mm": [
+      5.12,
+      0.75,
+      -1.0
+     ],
+     "at_across_mm": [
+      17.27,
+      0.15,
+      -1.0
+     ]
+    },
+    "tongue_shoulder": {
+     "in_plane_mpa": 6.9526,
+     "across_layers_mpa": 1.5942,
+     "at_in_plane_mm": [
+      -9.93,
+      32.48,
+      -1.0
+     ],
+     "at_across_mm": [
+      -11.19,
+      33.29,
+      -1.0
+     ]
+    },
+    "tail_root": {
+     "in_plane_mpa": 10.76,
+     "across_layers_mpa": 4.8398,
+     "at_in_plane_mm": [
+      6.47,
+      -16.02,
+      -1.0
+     ],
+     "at_across_mm": [
+      6.47,
+      -16.02,
+      0.0
+     ]
+    },
+    "tail_at_wall": {
+     "in_plane_mpa": 4.422,
+     "across_layers_mpa": 1.1649,
+     "at_in_plane_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ],
+     "at_across_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ]
+    },
+    "tongue_part": {
+     "in_plane_mpa": 17.111,
+     "across_layers_mpa": 11.624,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_coupling_region": {
+     "in_plane_mpa": 6.933,
+     "across_layers_mpa": 3.3179,
+     "at_in_plane_mm": [
+      23.32,
+      50.29,
+      -1.06
+     ],
+     "at_across_mm": [
+      23.46,
+      49.12,
+      -1.0
+     ]
+    },
+    "stop_wall": {
+     "in_plane_mpa": 18.181,
+     "across_layers_mpa": 21.246,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.47
+     ]
+    },
+    "clevis_part": {
+     "in_plane_mpa": 18.181,
+     "across_layers_mpa": 21.246,
+     "at_in_plane_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.47
+     ]
+    },
+    "pin": {
+     "in_plane_mpa": 6.8635,
+     "across_layers_mpa": 6.0799,
+     "at_in_plane_mm": [
+      -0.67,
+      -2.92,
+      -3.1
+     ],
+     "at_across_mm": [
+      -0.67,
+      -2.92,
+      -3.1
+     ]
+    },
+    "cheek_hole_pos": {
+     "in_plane_mpa": 7.6684,
+     "across_layers_mpa": 3.3277,
+     "at_in_plane_mm": [
+      -0.38,
+      3.08,
+      2.45
+     ],
+     "at_across_mm": [
+      1.26,
+      2.83,
+      2.33
+     ]
+    },
+    "cheek_pos": {
+     "in_plane_mpa": 4.3241,
+     "across_layers_mpa": 1.5609,
+     "at_in_plane_mm": [
+      10.77,
+      -30.72,
+      1.25
+     ],
+     "at_across_mm": [
+      -0.37,
+      5.46,
+      1.25
+     ]
+    },
+    "cheek_root_pos": {
+     "in_plane_mpa": 4.9992,
+     "across_layers_mpa": 1.132,
+     "at_in_plane_mm": [
+      10.68,
+      -32.07,
+      1.25
+     ],
+     "at_across_mm": [
+      9.06,
+      -32.28,
+      1.25
+     ]
+    },
+    "cheek_root_outer_fibre_pos": {
+     "in_plane_mpa": 0.035959,
+     "across_layers_mpa": 0.26039,
+     "at_in_plane_mm": [
+      1.18,
+      -37.65,
+      2.96
+     ],
+     "at_across_mm": [
+      4.71,
+      -33.47,
+      2.63
+     ]
+    },
+    "cheek_hole_neg": {
+     "in_plane_mpa": 10.065,
+     "across_layers_mpa": 6.7447,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      -1.25
+     ],
+     "at_across_mm": [
+      -1.69,
+      2.6,
+      -2.13
+     ]
+    },
+    "cheek_neg": {
+     "in_plane_mpa": 6.5957,
+     "across_layers_mpa": 3.0221,
+     "at_in_plane_mm": [
+      11.06,
+      -30.63,
+      -2.66
+     ],
+     "at_across_mm": [
+      -0.3,
+      -5.02,
+      -1.25
+     ]
+    },
+    "cheek_root_neg": {
+     "in_plane_mpa": 10.641,
+     "across_layers_mpa": 4.0234,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    },
+    "cheek_root_outer_fibre_neg": {
+     "in_plane_mpa": 10.641,
+     "across_layers_mpa": 4.0234,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    }
+   },
+   "mesh_counts": {
+    "nodes": {
+     "clevis": 49911,
+     "tongue": 28818,
+     "pin": 6045
+    },
+    "elements": {
+     "clevis": 27687,
+     "tongue": 15297,
+     "pin": 3480
+    },
+    "contact_elements": 5662
+   },
+   "solver": {
+    "converged_by_load_step": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "equilibrium_iterations": [
+     28,
+     47,
+     165,
+     166
+    ],
+    "seconds": 707.6
+   },
+   "axial_path": {
+    "applied_fz_n": 6.4944,
+    "on_tongue_from_cheek_faces_z_n": -1.5072,
+    "on_tongue_from_pin_friction_z_n": -5.1019,
+    "on_tongue_from_stop_and_edges_z_n": 0.25733,
+    "on_pin_from_head_z_n": -6.4755,
+    "on_pin_from_retainer_z_n": 0.0,
+    "on_pin_from_single_node_hold_z_n": null,
+    "on_pin_from_cheek_holes_friction_z_n": 1.4121,
+    "clamp_reaction_z_n": -6.3083
+   },
+   "strain_energy_nmm": 9.227,
+   "tongue_rotation_deg": [
+    2.3803,
+    -0.68201,
+    -0.018202
+   ],
+   "load_region_displacement_mm": [
+    -0.086872,
+    0.081771,
+    4.9492
+   ],
+   "demand": {
+    "in_plane_tension": {
+     "mpa": 18.181,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.99,
+      -32.85,
+      -2.69
+     ],
+     "contact_zone": false
+    },
+    "across_layer_tension": {
+     "mpa": 21.246,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.47
+     ],
+     "contact_zone": false
+    }
+   },
+   "utilisation": {
+    "safety_factor": 2.0,
+    "criteria": {
+     "in_plane_tension": {
+      "mpa": 18.181,
+      "at_mm": [
+       11.99,
+       -32.85,
+       -2.69
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 40.0,
+      "ratio_to_allowable": 0.45453,
+      "utilisation_with_safety_factor": 0.90905
+     },
+     "across_layer_tension": {
+      "mpa": 21.246,
+      "at_mm": [
+       11.98,
+       -33.02,
+       1.47
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 1.0623,
+      "utilisation_with_safety_factor": 2.1246
+     }
+    },
+    "governing": {
+     "criterion": "across_layer_tension",
+     "mpa": 21.246,
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.47
+     ],
+     "zone": "stop_wall",
+     "contact_zone": false,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 1.0623,
+     "utilisation_with_safety_factor": 2.1246
+    },
+    "not_assessed": {
+     "across_layer_compression": "no declared allowable",
+     "interlayer_shear": "no declared allowable",
+     "creep": "not modelled",
+     "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 2.1246,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 21.246,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.933,
+       "across_layers_mpa": 3.3179
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.8635,
+       "across_layers_mpa": 6.0799
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+    }
+   },
+   "coupling_region_peak_in_plane_mpa": 6.933,
+   "probes": {
+    "tail_root_low": {
+     "s_in_plane_max": 1.3373,
+     "s_across_layers_max": 0.57062,
+     "s1_max": 2.4193,
+     "tau_interlayer_max": 1.5992,
+     "nodes": 65,
+     "elements": 53,
+     "elements_across_thickness": 1.6588,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.38086,
+     "quality_mean": 0.66225,
+     "edge_mean_mm": 1.2057,
+     "at_of_in_plane_max_mm": [
+      -7.27,
+      -15.669,
+      0.009
+     ],
+     "path": {
+      "direction": [
+       1.0,
+       -2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.5,
+       0.899,
+       0.899,
+       2.266,
+       2.266,
+       2.266,
+       3.395,
+       3.395,
+       3.395,
+       4.027,
+       4.027,
+       4.027,
+       4.659,
+       4.659,
+       4.659,
+       6.964,
+       6.964,
+       6.964,
+       7.669,
+       7.669,
+       7.669,
+       8.375,
+       8.375,
+       8.375,
+       9.025,
+       9.025,
+       9.025,
+       10.754,
+       10.754,
+       10.754,
+       12.096,
+       12.297,
+       12.543,
+       12.619,
+       12.619
+      ],
+      "z_mm": [
+       0.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -0.04,
+       -0.54,
+       0.46,
+       1.0,
+       -1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.63,
+       -0.4,
+       0.26,
+       -0.2,
+       -0.7
+      ],
+      "s_in_plane_mpa": [
+       -0.282,
+       0.0,
+       0.786,
+       0.0,
+       -0.137,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.128,
+       0.0,
+       -0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.003,
+       0.0,
+       1.174,
+       -0.0,
+       0.0,
+       1.506,
+       0.0,
+       0.0,
+       0.0,
+       -0.005,
+       0.0,
+       1.96,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.276,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "s1_mpa": [
+       0.266,
+       0.0,
+       0.839,
+       0.0,
+       0.239,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.14,
+       0.0,
+       0.933,
+       0.0,
+       0.0,
+       0.0,
+       1.042,
+       0.0,
+       1.215,
+       1.364,
+       0.0,
+       1.642,
+       0.0,
+       0.0,
+       0.0,
+       1.565,
+       0.0,
+       2.177,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.756,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "tail_root_high": {
+     "s_in_plane_max": 10.76,
+     "s_across_layers_max": 4.8398,
+     "s1_max": 11.469,
+     "tau_interlayer_max": 2.8739,
+     "nodes": 71,
+     "elements": 60,
+     "elements_across_thickness": 1.7497,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.39771,
+     "quality_mean": 0.69432,
+     "edge_mean_mm": 1.143,
+     "at_of_in_plane_max_mm": [
+      6.471,
+      -16.015,
+      -1.0
+     ],
+     "path": {
+      "direction": [
+       -1.0,
+       2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       0.322,
+       0.322,
+       0.398,
+       0.644,
+       0.845,
+       2.188,
+       2.188,
+       2.188,
+       3.917,
+       3.917,
+       3.917,
+       4.566,
+       4.566,
+       4.566,
+       5.272,
+       5.272,
+       5.272,
+       5.978,
+       5.978,
+       5.978,
+       8.282,
+       8.282,
+       8.282,
+       8.914,
+       8.914,
+       8.914,
+       9.546,
+       9.546,
+       9.546,
+       10.676,
+       10.676,
+       10.676,
+       12.042,
+       12.042,
+       12.441,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941
+      ],
+      "z_mm": [
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0,
+       -0.7,
+       -0.2,
+       0.26,
+       -0.4,
+       0.63,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.46,
+       -0.54,
+       -0.04,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0
+      ],
+      "s_in_plane_mpa": [
+       3.222,
+       0.0,
+       10.76,
+       0.0,
+       9.59,
+       0.0,
+       0.0,
+       0.0,
+       4.276,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.96,
+       0.0,
+       -0.005,
+       0.0,
+       0.0,
+       0.0,
+       1.506,
+       0.0,
+       -0.0,
+       1.174,
+       0.0,
+       0.003,
+       0.0,
+       0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.128,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.137,
+       0.0,
+       0.786,
+       0.0,
+       -0.282
+      ],
+      "s1_mpa": [
+       5.018,
+       0.0,
+       11.469,
+       0.0,
+       10.866,
+       0.0,
+       0.0,
+       0.0,
+       4.756,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.177,
+       0.0,
+       1.565,
+       0.0,
+       0.0,
+       0.0,
+       1.642,
+       0.0,
+       1.364,
+       1.215,
+       0.0,
+       1.042,
+       0.0,
+       0.0,
+       0.0,
+       0.933,
+       0.0,
+       1.14,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.239,
+       0.0,
+       0.839,
+       0.0,
+       0.266
+      ]
+     }
+    },
+    "stop_wall_corner": {
+     "s_in_plane_max": 17.195,
+     "s_across_layers_max": 21.246,
+     "s1_max": 25.656,
+     "tau_interlayer_max": 6.2838,
+     "nodes": 640,
+     "elements": 387,
+     "elements_across_thickness": null,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.3297,
+     "quality_mean": 0.66232,
+     "edge_mean_mm": 0.33826,
+     "at_of_in_plane_max_mm": [
+      11.977,
+      -33.018,
+      1.466
+     ],
+     "path": null
+    }
+   }
+  },
+  {
+   "label": "rotor_wall_150",
+   "note": "external resultant at candidate's own speed; metal pin Ø6, head and retainer by contact; local size 0.15 mm on stop_wall_corner",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "ec0d5089fc6ce10f43beadd7f69155c584b43eeca25dd36b81d9fc41d959c2c8",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": true,
+   "error": null,
+   "usable": true,
+   "reasons": [],
+   "retention": {
+    "class": "head_and_clip_contact",
+    "pin_verdict": "by section resultants; local peaks unresolved",
+    "why": "the pin bears on the cheeks' outer faces through a head and a retainer with their axial clearance; its axial, shear and bending resultants are recovered on whole sections"
+   },
+   "identity": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+   "physical_sha256": "recorded-fields:089b71c44abbf8e6edac2e651f9e4595fe0ba92ad526eaa7058b66e3817b9b71",
+   "mesh_sha256": "recorded-fields:1dac1ff94cf1baa542e81f378e4e72db213dd7f462e337c7126803c0f90143c1",
+   "model_revision": null,
+   "solver_options": "{}",
+   "mesh": {
+    "h_contact_mm": 0.9,
+    "refine": {
+     "stop_wall_corner": 0.15
+    },
+    "nodes": 87953
+   },
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "sections": [
+     {
+      "z_mm": 1.125,
+      "axial_n": 1.4568,
+      "shear_n": 18.187,
+      "bending_nmm": 55.129,
+      "torque_nmm": 8.554,
+      "stress_mpa": {
+       "axial": 0.051525,
+       "bending": 2.5997,
+       "tension_max": 2.6513,
+       "shear_mean": 0.64323,
+       "shear_max": 0.85764,
+       "torsion": 0.20169
+      }
+     },
+     {
+      "z_mm": -1.125,
+      "axial_n": 6.5341,
+      "shear_n": 63.296,
+      "bending_nmm": 37.885,
+      "torque_nmm": 1.1184,
+      "stress_mpa": {
+       "axial": 0.2311,
+       "bending": 1.7865,
+       "tension_max": 2.0176,
+       "shear_mean": 2.2386,
+       "shear_max": 2.9849,
+       "torsion": 0.02637
+      }
+     }
+    ],
+    "free_body_residual_n": 0.022192,
+    "regions": {
+     "shank_between_seats": {
+      "s_across_layers_max": 4.0206,
+      "s1": 4.168,
+      "seqv": 18.638,
+      "tau_interlayer_max": 7.7024
+     },
+     "head_and_its_junction": {
+      "s_across_layers_max": 6.1179,
+      "s1": 9.3988,
+      "seqv": 10.695,
+      "tau_interlayer_max": 3.8734
+     },
+     "retainer_and_its_junction": {
+      "s_across_layers_max": 2.0854,
+      "s1": 2.1396,
+      "seqv": 7.9909,
+      "tau_interlayer_max": 3.6042
+     },
+     "shank_axis_core": {
+      "s_across_layers_max": 0.93558,
+      "s1": 1.2344,
+      "seqv": 6.5217,
+      "tau_interlayer_max": 1.6579
+     }
+    },
+    "nominal_section_tension_mpa": 2.6513,
+    "nominal_section_shear_mpa": 2.9849
+   },
+   "friction": 0.2,
+   "material_model": "isotropic",
+   "checks": {
+    "intended_vs_applied": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8085e-07,
+      -1.5064e-08,
+      1.5496e-07
+     ],
+     "limit": [
+      0.8411,
+      0.8411,
+      0.8411,
+      3.6162,
+      3.6162,
+      3.6162
+     ],
+     "when": "before the solve, undeformed model",
+     "second_point_error": [
+      -1.4619e-12,
+      5.9686e-13,
+      4.9303e-12,
+      1.8095e-07,
+      -1.5007e-08,
+      1.5498e-07
+     ]
+    },
+    "applied_vs_reacted": {
+     "ok": true,
+     "failed": [],
+     "error": [
+      -8.6663e-08,
+      -5.1033e-06,
+      -1.1e-07,
+      5.4487,
+      6.715,
+      0.71302
+     ],
+     "limit": [
+      1.6822,
+      1.6822,
+      1.6822,
+      7.2323,
+      7.2323,
+      7.2323
+     ],
+     "when": "after the solve, displaced positions",
+     "second_point_error": [
+      -8.6663e-08,
+      -5.1033e-06,
+      -1.1e-07,
+      5.4487,
+      6.715,
+      0.71308
+     ]
+    },
+    "contact_force_sign": {
+     "ok": true,
+     "failed": [],
+     "error": [],
+     "limit": [
+      0.02
+     ],
+     "when": "after the solve: tongue and pin as free bodies under the contact sums",
+     "second_point_error": []
+    }
+   },
+   "load_travel": {
+    "load_point_travel_mm": [
+     -0.086606,
+     0.22734,
+     2.461
+    ],
+    "reacted_about_fixed_origin": [
+     1.4353,
+     83.847,
+     6.4944,
+     43.292,
+     -24.857,
+     258.8
+    ],
+    "difference_from_intended": [
+     -8.6663e-08,
+     -5.1033e-06,
+     -1.1e-07,
+     -199.42,
+     10.81,
+     -6.8749
+    ],
+    "force_times_travel_nmm": 208.0
+   },
+   "supports": {
+    "spring_force_ratio": 0.002239,
+    "spring_moment_ratio": 0.015298,
+    "step1_hold_share_of_load": 0.20232
+   },
+   "sharing": {
+    "pin_tongue": {
+     "force_n": [
+      4.062,
+      -80.815,
+      -5.112
+     ],
+     "pressure_max_mpa": 40.835,
+     "closed_area_mm2": 3.903,
+     "penetration_max_mm": 0.0020417,
+     "closed_elements": 14,
+     "contact_elements": 142,
+     "status_elements": {
+      "sticking": 8,
+      "sliding": 6,
+      "open_near": 128,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.27484,
+      -2.9582,
+      -0.53401
+     ]
+    },
+    "pin_cheek_pos": {
+     "force_n": [
+      -4.8307,
+      17.534,
+      -1.4568
+     ],
+     "pressure_max_mpa": 27.813,
+     "closed_area_mm2": 1.2507,
+     "penetration_max_mm": 0.0013907,
+     "closed_elements": 3,
+     "contact_elements": 131,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 128,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -0.32446,
+      3.0061,
+      2.8203
+     ]
+    },
+    "pin_cheek_neg": {
+     "force_n": [
+      0.70509,
+      62.831,
+      0.0080321
+     ],
+     "pressure_max_mpa": 22.715,
+     "closed_area_mm2": 5.1115,
+     "penetration_max_mm": 0.0011357,
+     "closed_elements": 14,
+     "contact_elements": 96,
+     "status_elements": {
+      "sticking": 9,
+      "sliding": 5,
+      "open_near": 82,
+      "open_far": 0
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      0.057254,
+      3.0117,
+      -2.0073
+     ]
+    },
+    "face_pos": {
+     "force_n": [
+      0.33576,
+      0.38046,
+      -1.9366
+     ],
+     "pressure_max_mpa": 0.086011,
+     "closed_area_mm2": 64.412,
+     "penetration_max_mm": 4.3006e-06,
+     "closed_elements": 12,
+     "contact_elements": 2290,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 12,
+      "open_near": 2239,
+      "open_far": 39
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      3.1743,
+      24.03,
+      1.0
+     ]
+    },
+    "face_neg": {
+     "force_n": [
+      -0.000534,
+      0.077701,
+      0.45726
+     ],
+     "pressure_max_mpa": 1.4329,
+     "closed_area_mm2": 0.51892,
+     "penetration_max_mm": 7.1647e-05,
+     "closed_elements": 3,
+     "contact_elements": 2278,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 3,
+      "open_near": 2051,
+      "open_far": 224
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -13.451,
+      -35.302,
+      -1.0
+     ]
+    },
+    "stop": {
+     "force_n": [
+      -5.8384,
+      -3.4858,
+      0.26366
+     ],
+     "pressure_max_mpa": 9.778,
+     "closed_area_mm2": 1.1689,
+     "penetration_max_mm": 0.0004889,
+     "closed_elements": 4,
+     "contact_elements": 428,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 4,
+      "open_near": 421,
+      "open_far": 3
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      13.64,
+      -33.76,
+      -0.78623
+     ]
+    },
+    "edge": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 62,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 32,
+      "open_far": 30
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    },
+    "retain_head": {
+     "force_n": [
+      -0.076288,
+      -0.46047,
+      -6.5261
+     ],
+     "pressure_max_mpa": 8.9535,
+     "closed_area_mm2": 1.3647,
+     "penetration_max_mm": 0.00044767,
+     "closed_elements": 5,
+     "contact_elements": 182,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 5,
+      "open_near": 119,
+      "open_far": 58
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": [
+      -1.3009,
+      -4.5197,
+      -3.1
+     ]
+    },
+    "retain_clip": {
+     "force_n": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pressure_max_mpa": 0.0,
+     "closed_area_mm2": 0.0,
+     "penetration_max_mm": 0.0,
+     "closed_elements": 0,
+     "contact_elements": 54,
+     "status_elements": {
+      "sticking": 0,
+      "sliding": 0,
+      "open_near": 42,
+      "open_far": 12
+     },
+     "elements_with_pressure": null,
+     "area_any_pressure_mm2": null,
+     "contact_edge_mean_mm": null,
+     "by_node": null,
+     "pressure_centroid_mm": null
+    }
+   },
+   "seats": {
+    "retain_head": {
+     "pin_faces": 182,
+     "seat_faces": 112,
+     "pin_face_area_mm2": 50.264,
+     "seat_area_within_reach_mm2": 33.357,
+     "seat_z_mm": -3.05,
+     "pin_face_z_mm": -3.1
+    },
+    "retain_clip": {
+     "pin_faces": 54,
+     "seat_faces": 163,
+     "pin_face_area_mm2": 18.293,
+     "seat_area_within_reach_mm2": 43.369,
+     "seat_z_mm": 3.05,
+     "pin_face_z_mm": 3.15
+    }
+   },
+   "hardware": {
+    "configuration": "kit pin hardware: head under the -z cheek, retainer beyond the +z cheek",
+    "status": "the printed pin's own head and clip; for a metal pin a provisional configuration with the same seats (no metal hardware is chosen)",
+    "head": {
+     "diameter_mm": 10.0,
+     "height_mm": 1.6
+    },
+    "clip": {
+     "outer_diameter_mm": 7.7,
+     "thickness_mm": 1.6,
+     "note": "one ring with the pin in the model; the clip's seat in its groove and its opening are not modelled"
+    },
+    "axial_gap_mm": 0.15,
+    "axial_gap_max_mm": 0.35,
+    "pin_end_mm": 1.2,
+    "cheek_outer_faces_mm": [
+     -3.05,
+     3.05
+    ],
+    "seat_radius_mm": 5.0,
+    "head_gap_mm": 0.05
+   },
+   "zones": {
+    "tongue_hole": {
+     "in_plane_mpa": 17.181,
+     "across_layers_mpa": 11.561,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_hole_side": {
+     "in_plane_mpa": 17.181,
+     "across_layers_mpa": 3.5881,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -2.67,
+      -1.57,
+      -1.0
+     ]
+    },
+    "tongue_net_hole_to_shoulder": {
+     "in_plane_mpa": 8.1787,
+     "across_layers_mpa": 2.6648,
+     "at_in_plane_mm": [
+      5.12,
+      0.75,
+      -1.0
+     ],
+     "at_across_mm": [
+      17.27,
+      0.15,
+      -1.0
+     ]
+    },
+    "tongue_shoulder": {
+     "in_plane_mpa": 6.9513,
+     "across_layers_mpa": 1.5939,
+     "at_in_plane_mm": [
+      -9.93,
+      32.48,
+      -1.0
+     ],
+     "at_across_mm": [
+      -11.19,
+      33.29,
+      -1.0
+     ]
+    },
+    "tail_root": {
+     "in_plane_mpa": 10.702,
+     "across_layers_mpa": 4.8043,
+     "at_in_plane_mm": [
+      6.47,
+      -16.02,
+      -1.0
+     ],
+     "at_across_mm": [
+      6.47,
+      -16.02,
+      0.0
+     ]
+    },
+    "tail_at_wall": {
+     "in_plane_mpa": 4.3779,
+     "across_layers_mpa": 1.1549,
+     "at_in_plane_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ],
+     "at_across_mm": [
+      13.33,
+      -32.99,
+      -0.34
+     ]
+    },
+    "tongue_part": {
+     "in_plane_mpa": 17.181,
+     "across_layers_mpa": 11.561,
+     "at_in_plane_mm": [
+      2.97,
+      -0.89,
+      -1.0
+     ],
+     "at_across_mm": [
+      -1.76,
+      -2.55,
+      -0.47
+     ]
+    },
+    "tongue_coupling_region": {
+     "in_plane_mpa": 6.9333,
+     "across_layers_mpa": 3.3196,
+     "at_in_plane_mm": [
+      23.32,
+      50.29,
+      -1.06
+     ],
+     "at_across_mm": [
+      23.46,
+      49.12,
+      -1.0
+     ]
+    },
+    "stop_wall": {
+     "in_plane_mpa": 19.931,
+     "across_layers_mpa": 23.186,
+     "at_in_plane_mm": [
+      11.98,
+      -33.02,
+      1.25
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.54
+     ]
+    },
+    "clevis_part": {
+     "in_plane_mpa": 19.931,
+     "across_layers_mpa": 23.186,
+     "at_in_plane_mm": [
+      11.98,
+      -33.02,
+      1.25
+     ],
+     "at_across_mm": [
+      11.98,
+      -33.02,
+      1.54
+     ]
+    },
+    "pin": {
+     "in_plane_mpa": 6.9147,
+     "across_layers_mpa": 6.1179,
+     "at_in_plane_mm": [
+      -0.67,
+      -2.92,
+      -3.1
+     ],
+     "at_across_mm": [
+      -0.67,
+      -2.92,
+      -3.1
+     ]
+    },
+    "cheek_hole_pos": {
+     "in_plane_mpa": 7.5451,
+     "across_layers_mpa": 3.3356,
+     "at_in_plane_mm": [
+      -0.38,
+      3.08,
+      2.45
+     ],
+     "at_across_mm": [
+      1.26,
+      2.83,
+      2.33
+     ]
+    },
+    "cheek_pos": {
+     "in_plane_mpa": 4.2637,
+     "across_layers_mpa": 1.5589,
+     "at_in_plane_mm": [
+      -5.34,
+      1.44,
+      1.25
+     ],
+     "at_across_mm": [
+      -0.37,
+      5.46,
+      1.25
+     ]
+    },
+    "cheek_root_pos": {
+     "in_plane_mpa": 5.2236,
+     "across_layers_mpa": 1.2474,
+     "at_in_plane_mm": [
+      11.27,
+      -31.78,
+      1.25
+     ],
+     "at_across_mm": [
+      9.61,
+      -32.34,
+      1.25
+     ]
+    },
+    "cheek_root_outer_fibre_pos": {
+     "in_plane_mpa": 0.03377,
+     "across_layers_mpa": 0.31747,
+     "at_in_plane_mm": [
+      1.76,
+      -37.5,
+      2.91
+     ],
+     "at_across_mm": [
+      5.37,
+      -32.8,
+      2.56
+     ]
+    },
+    "cheek_hole_neg": {
+     "in_plane_mpa": 10.116,
+     "across_layers_mpa": 6.8294,
+     "at_in_plane_mm": [
+      3.1,
+      -0.0,
+      -1.25
+     ],
+     "at_across_mm": [
+      -1.69,
+      2.6,
+      -2.13
+     ]
+    },
+    "cheek_neg": {
+     "in_plane_mpa": 6.6061,
+     "across_layers_mpa": 3.0264,
+     "at_in_plane_mm": [
+      11.06,
+      -30.63,
+      -2.66
+     ],
+     "at_across_mm": [
+      -0.3,
+      -5.02,
+      -1.25
+     ]
+    },
+    "cheek_root_neg": {
+     "in_plane_mpa": 10.203,
+     "across_layers_mpa": 3.7034,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    },
+    "cheek_root_outer_fibre_neg": {
+     "in_plane_mpa": 10.203,
+     "across_layers_mpa": 3.7034,
+     "at_in_plane_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ],
+     "at_across_mm": [
+      -18.27,
+      -29.82,
+      -4.17
+     ]
+    }
+   },
+   "mesh_counts": {
+    "nodes": {
+     "clevis": 53090,
+     "tongue": 28818,
+     "pin": 6045
+    },
+    "elements": {
+     "clevis": 29549,
+     "tongue": 15297,
+     "pin": 3480
+    },
+    "contact_elements": 5663
+   },
+   "solver": {
+    "converged_by_load_step": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "equilibrium_iterations": [
+     32,
+     51,
+     166,
+     171
+    ],
+    "seconds": 732.4
+   },
+   "axial_path": {
+    "applied_fz_n": 6.4944,
+    "on_tongue_from_cheek_faces_z_n": -1.4793,
+    "on_tongue_from_pin_friction_z_n": -5.112,
+    "on_tongue_from_stop_and_edges_z_n": 0.26366,
+    "on_pin_from_head_z_n": -6.5261,
+    "on_pin_from_retainer_z_n": 0.0,
+    "on_pin_from_single_node_hold_z_n": null,
+    "on_pin_from_cheek_holes_friction_z_n": 1.4488,
+    "clamp_reaction_z_n": -6.3083
+   },
+   "strain_energy_nmm": 9.2272,
+   "tongue_rotation_deg": [
+    2.3808,
+    -0.67984,
+    -0.018962
+   ],
+   "load_region_displacement_mm": [
+    -0.085759,
+    0.081436,
+    4.9501
+   ],
+   "demand": {
+    "in_plane_tension": {
+     "mpa": 19.931,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.25
+     ],
+     "contact_zone": false
+    },
+    "across_layer_tension": {
+     "mpa": 23.186,
+     "zone": "stop_wall",
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.54
+     ],
+     "contact_zone": false
+    }
+   },
+   "utilisation": {
+    "safety_factor": 2.0,
+    "criteria": {
+     "in_plane_tension": {
+      "mpa": 19.931,
+      "at_mm": [
+       11.98,
+       -33.02,
+       1.25
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 40.0,
+      "ratio_to_allowable": 0.49828,
+      "utilisation_with_safety_factor": 0.99655
+     },
+     "across_layer_tension": {
+      "mpa": 23.186,
+      "at_mm": [
+       11.98,
+       -33.02,
+       1.54
+      ],
+      "zone": "stop_wall",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 1.1593,
+      "utilisation_with_safety_factor": 2.3186
+     }
+    },
+    "governing": {
+     "criterion": "across_layer_tension",
+     "mpa": 23.186,
+     "at_mm": [
+      11.98,
+      -33.02,
+      1.54
+     ],
+     "zone": "stop_wall",
+     "contact_zone": false,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 1.1593,
+     "utilisation_with_safety_factor": 2.3186
+    },
+    "not_assessed": {
+     "across_layer_compression": "no declared allowable",
+     "interlayer_shear": "no declared allowable",
+     "creep": "not modelled",
+     "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 2.3186,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 23.186,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.9333,
+       "across_layers_mpa": 3.3196
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.9147,
+       "across_layers_mpa": 6.1179
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+    }
+   },
+   "coupling_region_peak_in_plane_mpa": 6.9333,
+   "probes": {
+    "tail_root_low": {
+     "s_in_plane_max": 1.3316,
+     "s_across_layers_max": 0.57764,
+     "s1_max": 2.421,
+     "tau_interlayer_max": 1.6025,
+     "nodes": 65,
+     "elements": 53,
+     "elements_across_thickness": 1.6588,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.38086,
+     "quality_mean": 0.66225,
+     "edge_mean_mm": 1.2057,
+     "at_of_in_plane_max_mm": [
+      -7.27,
+      -15.669,
+      0.009
+     ],
+     "path": {
+      "direction": [
+       1.0,
+       -2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.5,
+       0.899,
+       0.899,
+       2.266,
+       2.266,
+       2.266,
+       3.395,
+       3.395,
+       3.395,
+       4.027,
+       4.027,
+       4.027,
+       4.659,
+       4.659,
+       4.659,
+       6.964,
+       6.964,
+       6.964,
+       7.669,
+       7.669,
+       7.669,
+       8.375,
+       8.375,
+       8.375,
+       9.025,
+       9.025,
+       9.025,
+       10.754,
+       10.754,
+       10.754,
+       12.096,
+       12.297,
+       12.543,
+       12.619,
+       12.619
+      ],
+      "z_mm": [
+       0.0,
+       -0.5,
+       -1.0,
+       0.5,
+       1.0,
+       -0.04,
+       -0.54,
+       0.46,
+       1.0,
+       -1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       -1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.63,
+       -0.4,
+       0.26,
+       -0.2,
+       -0.7
+      ],
+      "s_in_plane_mpa": [
+       -0.257,
+       0.0,
+       0.842,
+       0.0,
+       -0.133,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.141,
+       0.0,
+       -0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.003,
+       0.0,
+       1.184,
+       -0.0,
+       0.0,
+       1.508,
+       0.0,
+       0.0,
+       0.0,
+       -0.005,
+       0.0,
+       1.958,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.245,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "s1_mpa": [
+       0.298,
+       0.0,
+       0.892,
+       0.0,
+       0.249,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.153,
+       0.0,
+       0.935,
+       0.0,
+       0.0,
+       0.0,
+       1.043,
+       0.0,
+       1.223,
+       1.362,
+       0.0,
+       1.64,
+       0.0,
+       0.0,
+       0.0,
+       1.561,
+       0.0,
+       2.171,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.723,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "tail_root_high": {
+     "s_in_plane_max": 10.702,
+     "s_across_layers_max": 4.8043,
+     "s1_max": 11.403,
+     "tau_interlayer_max": 2.856,
+     "nodes": 71,
+     "elements": 60,
+     "elements_across_thickness": 1.7497,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.39771,
+     "quality_mean": 0.69432,
+     "edge_mean_mm": 1.143,
+     "at_of_in_plane_max_mm": [
+      6.471,
+      -16.015,
+      -1.0
+     ],
+     "path": {
+      "direction": [
+       -1.0,
+       2.7452e-16
+      ],
+      "band_mm": 0.15,
+      "s_mm": [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       0.322,
+       0.322,
+       0.398,
+       0.644,
+       0.845,
+       2.188,
+       2.188,
+       2.188,
+       3.917,
+       3.917,
+       3.917,
+       4.566,
+       4.566,
+       4.566,
+       5.272,
+       5.272,
+       5.272,
+       5.978,
+       5.978,
+       5.978,
+       8.282,
+       8.282,
+       8.282,
+       8.914,
+       8.914,
+       8.914,
+       9.546,
+       9.546,
+       9.546,
+       10.676,
+       10.676,
+       10.676,
+       12.042,
+       12.042,
+       12.441,
+       12.941,
+       12.941,
+       12.941,
+       12.941,
+       12.941
+      ],
+      "z_mm": [
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0,
+       -0.7,
+       -0.2,
+       0.26,
+       -0.4,
+       0.63,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       -1.0,
+       0.0,
+       1.0,
+       0.0,
+       -1.0,
+       1.0,
+       1.0,
+       0.0,
+       -1.0,
+       0.0,
+       -1.0,
+       1.0,
+       0.46,
+       -0.54,
+       -0.04,
+       1.0,
+       0.5,
+       -1.0,
+       -0.5,
+       0.0
+      ],
+      "s_in_plane_mpa": [
+       3.153,
+       0.0,
+       10.702,
+       0.0,
+       9.503,
+       0.0,
+       0.0,
+       0.0,
+       4.245,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.958,
+       0.0,
+       -0.005,
+       0.0,
+       0.0,
+       0.0,
+       1.508,
+       0.0,
+       -0.0,
+       1.184,
+       0.0,
+       0.003,
+       0.0,
+       0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.141,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.133,
+       0.0,
+       0.842,
+       0.0,
+       -0.257
+      ],
+      "s1_mpa": [
+       4.967,
+       0.0,
+       11.403,
+       0.0,
+       10.775,
+       0.0,
+       0.0,
+       0.0,
+       4.723,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.171,
+       0.0,
+       1.561,
+       0.0,
+       0.0,
+       0.0,
+       1.64,
+       0.0,
+       1.362,
+       1.223,
+       0.0,
+       1.043,
+       0.0,
+       0.0,
+       0.0,
+       0.935,
+       0.0,
+       1.153,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.249,
+       0.0,
+       0.892,
+       0.0,
+       0.298
+      ]
+     }
+    },
+    "stop_wall_corner": {
+     "s_in_plane_max": 19.931,
+     "s_across_layers_max": 23.186,
+     "s1_max": 27.835,
+     "tau_interlayer_max": 8.1279,
+     "nodes": 3067,
+     "elements": 2022,
+     "elements_across_thickness": null,
+     "elements_per_radius": null,
+     "elements_around_hole": null,
+     "quality_min": 0.37256,
+     "quality_mean": 0.77468,
+     "edge_mean_mm": 0.18709,
+     "at_of_in_plane_max_mm": [
+      11.977,
+      -33.018,
+      1.25
+     ],
+     "path": null
+    }
+   }
+  },
+  {
+   "label": "rotor_x",
+   "note": "external resultant at candidate's own speed; metal pin Ø6, head and retainer by contact; beam-spider coupling (no constraint equation)",
+   "purpose": "rotor_equivalent",
+   "case_sha256": "ec0d5089fc6ce10f43beadd7f69155c584b43eeca25dd36b81d9fc41d959c2c8",
+   "wrench": [
+    1.4353,
+    83.847,
+    6.4944,
+    242.71,
+    -35.667,
+    265.68
+   ],
+   "load_point": "candidate's own speed",
+   "converged": false,
+   "error": "RuntimeError: MapdlExitedError: Error: MAPDL server connection terminated unexpectedly while running: <path> called by: input Suggestions: MAPDL *might* have died because it executed a not-allowed command or ran out of memory. Check the MAPDL command output for more details. Open an i | MAPDL errors: Solution not converged at time 1.41685938 (load step 2 substep 10). Run terminated. | last completed: LOAD STEP 2 SUBS",
+   "usable": false,
+   "reasons": [
+    "did not converge: RuntimeError: MapdlExitedError: Error: MAPDL server connection terminated unexpectedly while running: <path> call"
+   ],
+   "retention": {
+    "class": "unknown",
+    "pin_verdict": "none",
+    "why": "the run does not say how the pin is retained"
+   },
+   "identity": null,
+   "physical_sha256": "recorded-fields:43c8d262b82fc23ef42059cf828dc125d39c5e2039b700a4b108a597a411bafe",
+   "mesh_sha256": "recorded-fields:ff95026c985be0cb71902e2c248caccccdfcb3d2aa3262cbb49e77e5782cec03",
+   "model_revision": null,
+   "solver_options": "{}"
+  }
+ ],
+ "counted": [
+  "rotor",
+  "rotor_hold_node",
+  "rotor_pla570",
+  "rotor_wall_300",
+  "rotor_wall_150"
+ ],
+ "not_counted": {
+  "rotor_slab": [
+   "no solver convergence per load step in the record",
+   "applied vs reacted: Mx about the origin",
+   "applied vs reacted: Mx about the second point",
+   "free body: tongue_residual_ratio missing from the record",
+   "free body: pin_residual_ratio missing from the record",
+   "contact force sign: missing from the record",
+   "head gap: the run recorded None, the case has 0.049999999999999996",
+   "load point: the run recorded None, the case has [3.5959, 26.95, -0.081108]"
+  ],
+  "rotor_x": [
+   "did not converge: RuntimeError: MapdlExitedError: Error: MAPDL server connection terminated unexpectedly while running: <path> call"
+  ]
+ },
+ "identity_of_counted": {
+  "rotor": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+  "rotor_hold_node": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+  "rotor_pla570": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+  "rotor_wall_300": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it",
+  "rotor_wall_150": "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+ },
+ "mesh_studies": {
+  "levels_are": "the base mesh and local sizes on the probe regions, contact-zone size unchanged",
+  "wall: stop_wall_corner.s_in_plane_max": {
+   "levels": [
+    "rotor",
+    "rotor_wall_300",
+    "rotor_wall_150"
+   ],
+   "values": [
+    13.868,
+    17.195,
+    19.931
+   ],
+   "sizes_mm": [
+    0.61529,
+    0.33826,
+    0.18709
+   ],
+   "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
+   "last_step_percent": 15.912,
+   "previous_step_percent": 23.99,
+   "verdict": "not converged",
+   "why": "the last step is +15.9 %"
+  },
+  "wall: stop_wall_corner.s_across_layers_max": {
+   "levels": [
+    "rotor",
+    "rotor_wall_300",
+    "rotor_wall_150"
+   ],
+   "values": [
+    15.253,
+    21.246,
+    23.186
+   ],
+   "sizes_mm": [
+    0.61529,
+    0.33826,
+    0.18709
+   ],
+   "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
+   "last_step_percent": 9.1311,
+   "previous_step_percent": 39.291,
+   "verdict": "not converged",
+   "why": "the last step is +9.1 %"
+  },
+  "wall: stop_wall_corner.tau_interlayer_max": {
+   "levels": [
+    "rotor",
+    "rotor_wall_300",
+    "rotor_wall_150"
+   ],
+   "values": [
+    5.0361,
+    6.2838,
+    8.1279
+   ],
+   "sizes_mm": [
+    0.61529,
+    0.33826,
+    0.18709
+   ],
+   "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
+   "last_step_percent": 29.347,
+   "previous_step_percent": 24.775,
+   "verdict": "not converged",
+   "why": "the last step is +29.3 %"
+  },
+  "wall: bodies.governing_ratio": {
+   "levels": [
+    "rotor",
+    "rotor_wall_300",
+    "rotor_wall_150"
+   ],
+   "values": [
+    0.76265,
+    1.0623,
+    1.1593
+   ],
+   "sizes_mm": [
+    0.61529,
+    0.33826,
+    0.18709
+   ],
+   "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
+   "last_step_percent": 9.1311,
+   "previous_step_percent": 39.291,
+   "verdict": "not converged",
+   "why": "the last step is +9.1 %"
+  },
+  "wall: stop.force_n": {
+   "levels": [
+    "rotor",
+    "rotor_wall_300",
+    "rotor_wall_150"
+   ],
+   "values": [
+    6.8293,
+    6.8809,
+    6.8049
+   ],
+   "sizes_mm": [
+    0.61529,
+    0.33826,
+    0.18709
+   ],
+   "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
+   "last_step_percent": -1.1046,
+   "previous_step_percent": 0.75648,
+   "verdict": "not converged",
+   "why": "the steps are growing (+0.8 %, then -1.1 %)"
+  },
+  "wall: strain_energy_nmm": {
+   "levels": [
+    "rotor",
+    "rotor_wall_300",
+    "rotor_wall_150"
+   ],
+   "values": [
+    9.2227,
+    9.227,
+    9.2272
+   ],
+   "sizes_mm": [
+    0.61529,
+    0.33826,
+    0.18709
+   ],
+   "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
+   "last_step_percent": 0.0021676,
+   "previous_step_percent": 0.046624,
+   "verdict": "converged",
+   "why": "last step +0.0 % after +0.0 %"
+  }
+ },
+ "against_base": {
+  "rotor_slab": null,
+  "rotor_hold_node": {
+   "governing": [
+    1.5253,
+    1.0843
+   ],
+   "zones": [
+    "stop_wall",
+    "tongue_hole"
+   ],
+   "stop_force_n": [
+    6.8293,
+    6.7668
+   ],
+   "pin_axial_n": [
+    6.529,
+    9.6178
+   ],
+   "probe_in_plane_max_mpa": {
+    "tail_root_low": [
+     1.3318,
+     3.2116
+    ],
+    "tail_root_high": [
+     10.717,
+     13.182
+    ],
+    "stop_wall_corner": [
+     13.868,
+     7.766
+    ]
+   }
+  },
+  "rotor_pla570": {
+   "governing": [
+    1.5253,
+    1.5507
+   ],
+   "zones": [
+    "stop_wall",
+    "stop_wall"
+   ],
+   "stop_force_n": [
+    6.8293,
+    6.9182
+   ],
+   "pin_axial_n": [
+    6.529,
+    6.5094
+   ],
+   "probe_in_plane_max_mpa": {
+    "tail_root_low": [
+     1.3318,
+     1.4193
+    ],
+    "tail_root_high": [
+     10.717,
+     11.266
+    ],
+    "stop_wall_corner": [
+     13.868,
+     14.153
+    ]
+   }
+  },
+  "rotor_wall_300": {
+   "governing": [
+    1.5253,
+    2.1246
+   ],
+   "zones": [
+    "stop_wall",
+    "stop_wall"
+   ],
+   "stop_force_n": [
+    6.8293,
+    6.8809
+   ],
+   "pin_axial_n": [
+    6.529,
+    6.5239
+   ],
+   "probe_in_plane_max_mpa": {
+    "tail_root_low": [
+     1.3318,
+     1.3373
+    ],
+    "tail_root_high": [
+     10.717,
+     10.76
+    ],
+    "stop_wall_corner": [
+     13.868,
+     17.195
+    ]
+   }
+  },
+  "rotor_wall_150": {
+   "governing": [
+    1.5253,
+    2.3186
+   ],
+   "zones": [
+    "stop_wall",
+    "stop_wall"
+   ],
+   "stop_force_n": [
+    6.8293,
+    6.8049
+   ],
+   "pin_axial_n": [
+    6.529,
+    6.5341
+   ],
+   "probe_in_plane_max_mpa": {
+    "tail_root_low": [
+     1.3318,
+     1.3316
+    ],
+    "tail_root_high": [
+     10.717,
+     10.702
+    ],
+    "stop_wall_corner": [
+     13.868,
+     19.931
+    ]
+   }
+  },
+  "rotor_x": null
+ },
+ "not_assessed": [
+  "compression across the layers and shear on the layer plane (no declared allowable)",
+  "creep, fatigue, temperature",
+  "measured material values",
+  "the clip's seat in its groove",
+  "the couple of the retained stub's own body load along the stub"
+ ]
+}

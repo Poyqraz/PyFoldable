@@ -55,3 +55,53 @@ def test_pe0_parser_fails_closed_on_digest_or_missing_provenance():
     malformed = PE0.replace(b"0.0600 22.0", b"nan 22.0")
     with pytest.raises(APCPE0Error, match="finite and physical"):
         parse_apc_pe0(malformed, source_url=SOURCE_URL)
+
+
+def test_pe0_parser_keeps_leading_edge_datum_and_section_checks():
+    """Sweep and rake place the leading-edge parting line; max thickness, area and the highest point are the
+    file's own checks of a reconstructed section. They are kept with their units, not dropped."""
+    row = b" 2.5000 1.1400 4.7 4.7 4.7 0.4100 0.2200 0.0425 16.0 0.0485 0.0371 0.2600 -0.0150 0.1600"
+    geometry = parse_apc_pe0(
+        PE0.replace(b" 2.5000 1.1400 4.7 4.7 4.7 0.0 0.0 0.0425 16.0 0.05 0.04 0.1 0.0 0.0", row),
+        source_url=SOURCE_URL,
+    )
+    station = geometry.stations[1]
+
+    assert station.sweep_m == pytest.approx(0.41 * 0.0254)
+    assert station.rake_m == pytest.approx(0.22 * 0.0254)
+    assert station.max_thickness_m == pytest.approx(0.0485 * 0.0254)
+    assert station.cross_section_m2 == pytest.approx(0.0371 * 0.0254**2)
+    assert station.zhigh_m == pytest.approx(0.26 * 0.0254)
+    assert station.cg_y_m == pytest.approx(-0.015 * 0.0254)
+    assert station.cg_z_m == pytest.approx(0.16 * 0.0254)
+    assert geometry.notes == ()
+
+
+def test_pe0_parser_keeps_the_declared_airfoil_equivalence_note():
+    geometry = parse_apc_pe0(
+        PE0
+        + b" AIRFOILS ARE SCALED BASED ON THICKNESS RATIO IN TABLE ABOVE.\n"
+        + b" NOTE: APC12 airfoil is equivalent to NACA 4412\n",
+        source_url=SOURCE_URL,
+    )
+
+    assert geometry.notes == (
+        "AIRFOILS ARE SCALED BASED ON THICKNESS RATIO IN TABLE ABOVE.",
+        "NOTE: APC12 airfoil is equivalent to NACA 4412",
+    )
+
+
+def test_pe0_parser_refuses_a_station_table_with_other_columns():
+    """The fourteen columns are read by position: a header that names them otherwise is not read into the wrong fields."""
+    good = b" STATION CHORD PITCH PITCH PITCH SWEEP(Y) RAKE(Z) THICKNESS TWIST MAX-THICK CROSS-SECTION ZHIGH CGY CGZ"
+    lines = PE0.splitlines()
+    with_header = b"\n".join([*lines[:3], good, *lines[3:]]) + b"\n"
+    assert len(parse_apc_pe0(with_header, source_url=SOURCE_URL).stations) == 4
+    swapped = with_header.replace(b"SWEEP(Y) RAKE(Z)", b"RAKE(Z) SWEEP(Y)")
+    with pytest.raises(APCPE0Error, match="other columns"):
+        parse_apc_pe0(swapped, source_url=SOURCE_URL)
+    # the same fourteen columns under the other spellings the project's own tables use are the same table
+    other = b" STATION CHORD PITCH_A PITCH_B PITCH_C SWEEP RAKE THICKNESS TWIST MAX_THICK AREA ZHIGH CGY CGZ"
+    assert len(parse_apc_pe0(with_header.replace(good, other), source_url=SOURCE_URL).stations) == 4
+    with pytest.raises(APCPE0Error, match="other columns"):                        # a column short
+        parse_apc_pe0(with_header.replace(b" CGY CGZ", b" CGY"), source_url=SOURCE_URL)

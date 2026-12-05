@@ -1,0 +1,1669 @@
+{
+ "schema": "pyfoldable.prototype.alternatives/1",
+ "physical_qualification": false,
+ "pivot": "S5",
+ "load_point": "candidate's own speed",
+ "matched_conditions": "one parent blade, one rotor size, one pin place and lap radius, one pivot, the reference candidate's speed and aerodynamic resultant for the loads (mass and its place are each alternative's own), one strip model and polar route, one fold check. The contact model could be run for none of the alternatives (licence server down on 2026-12-05): the reference's stored solutions are the only ones",
+ "alternatives": {
+  "R0": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13",
+   "what": "the reference: the seat revision of 2026-12-04 as it stands (cosine blends, tongue 2.0, cheeks 1.8, sharp hole rims)",
+   "joint_sha256": "caa56bd87fed0e23545169a164783c7657abe0f4ca24ad2d401087da287f2da7",
+   "profile": {
+    "blend_law": "cosine",
+    "transition_mm": "the issued joint's blend lengths scaled with the local chord (private: station-level)",
+    "against_R0": {
+     "skin_at_the_pin_each_side_mm": 0.0,
+     "largest_thickness_ratio": 1.0,
+     "steepest_spanwise_thickness_change": 1.0,
+     "largest_spanwise_curvature_of_the_thickness": 1.0,
+     "curvature_jump_at_the_blend_ends": 1.0,
+     "thickened_span": "the same"
+    },
+    "recess_beside_cheeks_mm": 0.65,
+    "gaps_mm": {
+     "axial_gap_mm": 0.25,
+     "radial_gap_mm": 0.3,
+     "face_gap_mm": 0.3
+    },
+    "solid_against_defined_sections_mm": 0.0033,
+    "solid_check_method": "defined section points against the solid's faces (BRepExtrema), no tessellation",
+    "camber_and_pitch": "unchanged by construction (thickness scaled about the camber line; checked: largest camber-line change 2.1e-17 of the chord)"
+   },
+   "structure": {
+    "tongue_mm": 2.0,
+    "cheek_mm": 1.8,
+    "knuckle_thickness_mm": 6.1,
+    "hole_relief_mm": 0.0,
+    "straight_bearing_mm": {
+     "tongue": 2.0,
+     "cheek_each": 1.8
+    },
+    "hand_rows_governing": {
+     "key": "cheek_root",
+     "stress_mpa": 9.1014,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.4551
+    },
+    "contact_model": {
+     "status": "solved",
+     "safety_factor": 2.0,
+     "allowables": {
+      "in_plane_mpa": 40.0,
+      "interlayer_mpa": 20.0
+     },
+     "runs": {
+      "rotor_contact_600": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 0.9678,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 9.6777,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.98,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.699
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 15.742,
+          "across_layers_mpa": 2.9309
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 8.4569,
+          "across_layers_mpa": 5.4012
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_contact_400": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 1.1389,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 11.389,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.935,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6967
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 18.417,
+          "across_layers_mpa": 2.0847
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 9.9802,
+          "across_layers_mpa": 6.8819
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_gapmax": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 0.9428,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 9.4278,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.62,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.681
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 18.399,
+          "across_layers_mpa": 2.4471
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 2.2708,
+          "across_layers_mpa": 3.2778
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_at_coupling": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 0.8466,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 8.4659,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 12.504,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6252
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 18.346,
+          "across_layers_mpa": 2.9582
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 8.3139,
+          "across_layers_mpa": 5.6473
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_contactp_600": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 0.9637,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 9.6365,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.982,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6991
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 15.742,
+          "across_layers_mpa": 2.9269
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 8.9083,
+          "across_layers_mpa": 6.7868
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_contactp_400": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 1.1549,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 11.549,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.911,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6956
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 18.416,
+          "across_layers_mpa": 2.0862
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 12.364,
+          "across_layers_mpa": 9.4676
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_allowance_speed_knuckle_": {
+       "counted": false,
+       "why_not": [
+        "applied vs reacted: My about the origin",
+        "applied vs reacted: My about the second point"
+       ],
+       "governing_utilisation_with_safety_factor": 1.2059,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 12.059,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 19.411,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.9706
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 26.391,
+          "across_layers_mpa": 9.0583
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 12.927,
+          "across_layers_mpa": 8.3391
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "fixture_tab": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 0.8548,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 8.5481,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 12.103,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6051
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 8.6886,
+          "across_layers_mpa": 5.7359
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 4.7422,
+          "across_layers_mpa": 3.059
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor_rootlow_250": {
+       "counted": false,
+       "why_not": [
+        "applied vs reacted: My about the origin",
+        "applied vs reacted: My about the second point"
+       ],
+       "governing_utilisation_with_safety_factor": 0.8954,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 8.9544,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.893,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6946
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 20.59,
+          "across_layers_mpa": 3.1735
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 9.0385,
+          "across_layers_mpa": 5.7506
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      },
+      "rotor": {
+       "counted": true,
+       "why_not": null,
+       "governing_utilisation_with_safety_factor": 0.8919,
+       "zone": "tongue_hole",
+       "criterion": "across_layer_tension",
+       "mpa": 8.9186,
+       "contact_zone": true,
+       "in_plane": {
+        "mpa": 13.852,
+        "zone": "tongue_hole",
+        "utilisation_with_safety_factor": 0.6926
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": {
+        "excluded": {
+         "tongue_coupling_region": {
+          "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+          "in_plane_mpa": 18.395,
+          "across_layers_mpa": 2.4296
+         },
+         "pin": {
+          "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+          "in_plane_mpa": 9.0603,
+          "across_layers_mpa": 5.7732
+         }
+        },
+        "empty_zones": [],
+        "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
+       }
+      }
+     },
+     "mesh_studies": {
+      "rootlow: bodies.governing_ratio": {
+       "verdict": "insufficient levels",
+       "values": [
+        0.4459,
+        null
+       ],
+       "sizes_mm": [
+        0.9065,
+        null
+       ]
+      },
+      "contact: cheek_hole_neg.s_in_plane_max": {
+       "verdict": "converged",
+       "values": [
+        11.037,
+        11.029,
+        10.923
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: cheek_hole_neg.s_across_layers_max": {
+       "verdict": "not converged",
+       "values": [
+        6.8489,
+        7.0647,
+        8.2303
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: cheek_hole_neg.tau_interlayer_max": {
+       "verdict": "converged",
+       "values": [
+        5.5343,
+        6.0783,
+        5.7914
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: cheek_hole_pos.s_in_plane_max": {
+       "verdict": "converged",
+       "values": [
+        9.0166,
+        9.0782,
+        9.0236
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: cheek_hole_pos.s_across_layers_max": {
+       "verdict": "not converged",
+       "values": [
+        2.0622,
+        2.5232,
+        3.8206
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: cheek_hole_pos.tau_interlayer_max": {
+       "verdict": "not converged",
+       "values": [
+        5.8883,
+        7.6201,
+        7.0053
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: tongue_hole.s_in_plane_max": {
+       "verdict": "converged",
+       "values": [
+        13.852,
+        13.98,
+        13.935
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: tongue_hole.s_across_layers_max": {
+       "verdict": "not converged",
+       "values": [
+        8.9186,
+        9.6777,
+        11.389
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: tongue_hole.tau_interlayer_max": {
+       "verdict": "converged",
+       "values": [
+        11.755,
+        12.86,
+        13.424
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: bodies.governing_ratio": {
+       "verdict": "not converged",
+       "values": [
+        0.4459,
+        0.4839,
+        0.5695
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: zone cheek_hole_neg.in_plane_mpa": {
+       "verdict": "converged",
+       "values": [
+        11.037,
+        11.029,
+        10.923
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: zone cheek_hole_neg.across_layers_mpa": {
+       "verdict": "not converged",
+       "values": [
+        6.8489,
+        7.0647,
+        8.2303
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: zone cheek_hole_pos.in_plane_mpa": {
+       "verdict": "converged",
+       "values": [
+        9.0166,
+        9.0782,
+        9.0236
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: zone cheek_hole_pos.across_layers_mpa": {
+       "verdict": "not converged",
+       "values": [
+        2.0622,
+        2.5232,
+        3.8206
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: zone tongue_hole.in_plane_mpa": {
+       "verdict": "converged",
+       "values": [
+        13.852,
+        13.98,
+        13.935
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contact: zone tongue_hole.across_layers_mpa": {
+       "verdict": "not converged",
+       "values": [
+        8.9186,
+        9.6777,
+        11.389
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: cheek_hole_neg.s_in_plane_max": {
+       "verdict": "converged",
+       "values": [
+        11.037,
+        11.024,
+        10.975
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: cheek_hole_neg.s_across_layers_max": {
+       "verdict": "not converged",
+       "values": [
+        6.8489,
+        7.0459,
+        8.0698
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: cheek_hole_neg.tau_interlayer_max": {
+       "verdict": "not converged",
+       "values": [
+        5.5343,
+        6.0625,
+        5.7568
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: cheek_hole_pos.s_in_plane_max": {
+       "verdict": "converged",
+       "values": [
+        9.0166,
+        9.0536,
+        9.0318
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: cheek_hole_pos.s_across_layers_max": {
+       "verdict": "not converged",
+       "values": [
+        2.0622,
+        2.5272,
+        3.7173
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: cheek_hole_pos.tau_interlayer_max": {
+       "verdict": "not converged",
+       "values": [
+        5.8883,
+        7.6132,
+        6.9152
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: tongue_hole.s_in_plane_max": {
+       "verdict": "converged",
+       "values": [
+        13.852,
+        13.982,
+        13.911
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: tongue_hole.s_across_layers_max": {
+       "verdict": "not converged",
+       "values": [
+        8.9186,
+        9.6365,
+        11.549
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: tongue_hole.tau_interlayer_max": {
+       "verdict": "converged",
+       "values": [
+        11.755,
+        12.853,
+        13.461
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: bodies.governing_ratio": {
+       "verdict": "not converged",
+       "values": [
+        0.4459,
+        0.4818,
+        0.5775
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: zone cheek_hole_neg.in_plane_mpa": {
+       "verdict": "converged",
+       "values": [
+        11.037,
+        11.024,
+        10.975
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: zone cheek_hole_neg.across_layers_mpa": {
+       "verdict": "not converged",
+       "values": [
+        6.8489,
+        7.0459,
+        8.0698
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: zone cheek_hole_pos.in_plane_mpa": {
+       "verdict": "converged",
+       "values": [
+        9.0166,
+        9.0536,
+        9.0318
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: zone cheek_hole_pos.across_layers_mpa": {
+       "verdict": "not converged",
+       "values": [
+        2.0622,
+        2.5272,
+        3.7173
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: zone tongue_hole.in_plane_mpa": {
+       "verdict": "converged",
+       "values": [
+        13.852,
+        13.982,
+        13.911
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      },
+      "contactp: zone tongue_hole.across_layers_mpa": {
+       "verdict": "not converged",
+       "values": [
+        8.9186,
+        9.6365,
+        11.549
+       ],
+       "sizes_mm": [
+        1.0328,
+        0.7687,
+        0.5336
+       ]
+      }
+     }
+    }
+   },
+   "hardware": {
+    "pivot_mass_g": 7.1925,
+    "seat_support": {
+     "washer_12mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      }
+     },
+     "washer_10mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      }
+     }
+    }
+   },
+   "motion": {
+    "nominal_fold": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stop_engages": true,
+     "law_travel_deg": 84.2585
+    },
+    "short_joint": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stub_mm": [
+      12.0,
+      15.0
+     ]
+    },
+    "rotor_reach_within": [],
+    "design_travel_deg": 84.2585,
+    "envelope_mm": {
+     "folded_xyz": [
+      178.9056,
+      532.0482,
+      36.135
+     ],
+     "folded_at_deg": 87.0,
+     "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
+     "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
+    }
+   },
+   "rotor": {
+    "rotor_g": 234.5419,
+    "outer_g": 9.8524,
+    "inner_g": 58.4461,
+    "blade_half_g": 75.4909,
+    "rotor_cg_mm": [
+     -0.0,
+     -0.0,
+     4.8359
+    ],
+    "polar_inertia_kg_m2": 0.0048,
+    "at_load_point": {
+     "rpm": 1750.6339,
+     "cf_force_n": 85.6597,
+     "pin_force_inplane_n": 85.8817,
+     "pin_axial_force_n": -6.3278,
+     "pin_couple_nmm": 247.6955,
+     "seating_moment_nmm": 257.5426,
+     "seated": true,
+     "stop_force_n": 7.0766
+    },
+    "aero": {
+     "zone_polar_cells_complete_of_planned": [
+      [
+       51,
+       80
+      ],
+      [
+       61,
+       80
+      ],
+      [
+       60,
+       80
+      ],
+      [
+       64,
+       80
+      ],
+      [
+       66,
+       80
+      ],
+      [
+       49,
+       80
+      ]
+     ],
+     "points": [
+      {
+       "speed_m_s": 4.0,
+       "thrust_n": 1.753,
+       "status": "not covered",
+       "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+      },
+      {
+       "speed_m_s": 6.0,
+       "thrust_n": 2.8766,
+       "status": "not covered",
+       "reason": "no usable bracket in J (0.2, 0.55) (31/71 grid points usable)"
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 4.276,
+       "status": "ok",
+       "rpm": 1582.3878,
+       "power_w": 53.8606,
+       "over_parent": {
+        "rpm": 0.9726,
+        "power_w": 1.0106,
+        "torque_nm": 1.039
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 7.4104,
+       "status": "ok",
+       "rpm": 1750.6339,
+       "power_w": 87.6739,
+       "over_parent": {
+        "rpm": 0.9713,
+        "power_w": 0.9882,
+        "torque_nm": 1.0174
+       }
+      },
+      {
+       "speed_m_s": 10.0,
+       "thrust_n": 5.8719,
+       "status": "ok",
+       "rpm": 1920.4649,
+       "power_w": 91.9757,
+       "over_parent": {
+        "rpm": 0.968,
+        "power_w": 0.9793,
+        "torque_nm": 1.0117
+       }
+      }
+     ]
+    }
+   },
+   "against_R0": {
+    "rotor_g": 0.0,
+    "outer_g": 0.0,
+    "pin_force_ratio": 1.0
+   }
+  },
+  "A1": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+   "what": "smoother skin only: curvature-continuous (quintic) blends, 43 % longer inboard and 66 % longer outboard; the stack unchanged",
+   "joint_sha256": "cbc37af2a650723b50c665f9c9813c6d0c329954bdb60866ba8a7726b616be93",
+   "profile": {
+    "blend_law": "quintic",
+    "transition_mm": [
+     36.0,
+     26.0
+    ],
+    "against_R0": {
+     "skin_at_the_pin_each_side_mm": 0.0,
+     "largest_thickness_ratio": 1.0,
+     "steepest_spanwise_thickness_change": 0.8363,
+     "largest_spanwise_curvature_of_the_thickness": 0.5606,
+     "curvature_jump_at_the_blend_ends": 0.0085,
+     "thickened_span": "longer"
+    },
+    "recess_beside_cheeks_mm": 0.65,
+    "gaps_mm": {
+     "axial_gap_mm": 0.25,
+     "radial_gap_mm": 0.3,
+     "face_gap_mm": 0.3
+    },
+    "solid_against_defined_sections_mm": 0.0025,
+    "solid_check_method": "defined section points against the solid's faces (BRepExtrema), no tessellation",
+    "camber_and_pitch": "unchanged by construction (thickness scaled about the camber line; checked: largest camber-line change 2.1e-17 of the chord)"
+   },
+   "structure": {
+    "tongue_mm": 2.0,
+    "cheek_mm": 1.8,
+    "knuckle_thickness_mm": 6.1,
+    "hole_relief_mm": 0.0,
+    "straight_bearing_mm": {
+     "tongue": 2.0,
+     "cheek_each": 1.8
+    },
+    "hand_rows_governing": {
+     "key": "cheek_root",
+     "stress_mpa": 9.4196,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.471
+    },
+    "contact_model": {
+     "status": "attempted: no run gave a result (see why_not of each run and solver_launch_failures.json)",
+     "safety_factor": 2.0,
+     "allowables": {
+      "in_plane_mpa": 40.0,
+      "interlayer_mpa": 20.0
+     },
+     "runs": {
+      "rotor": {
+       "counted": false,
+       "why_not": [
+        "did not converge: MapdlConnectionError: Unable to connect to MAPDL gRPC instance at dns:///127.0.0.1:50510.\nReached either maximum amount of connection attempts (5) or timeout (2"
+       ],
+       "governing_utilisation_with_safety_factor": null,
+       "zone": null,
+       "criterion": null,
+       "mpa": null,
+       "contact_zone": null,
+       "in_plane": {
+        "mpa": null,
+        "zone": null,
+        "utilisation_with_safety_factor": null
+       },
+       "by_zone_across_layers_mpa": null,
+       "tongue_tilt_about_chord_deg": null,
+       "coverage": null
+      }
+     },
+     "mesh_studies": {}
+    }
+   },
+   "hardware": {
+    "pivot_mass_g": 7.1925,
+    "seat_support": {
+     "washer_12mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      }
+     },
+     "washer_10mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.8
+      }
+     }
+    }
+   },
+   "motion": {
+    "nominal_fold": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stop_engages": true,
+     "law_travel_deg": 84.2585
+    },
+    "short_joint": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stub_mm": [
+      12.0,
+      15.0
+     ]
+    },
+    "rotor_reach_within": [],
+    "design_travel_deg": 84.2585,
+    "envelope_mm": {
+     "folded_xyz": [
+      178.9056,
+      532.0479,
+      36.135
+     ],
+     "folded_at_deg": 87.0,
+     "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
+     "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
+    }
+   },
+   "rotor": {
+    "rotor_g": 237.6134,
+    "outer_g": 10.1222,
+    "inner_g": 59.7119,
+    "blade_half_g": 77.0266,
+    "rotor_cg_mm": [
+     -0.0,
+     0.0,
+     4.8718
+    ],
+    "polar_inertia_kg_m2": 0.0049,
+    "at_load_point": {
+     "rpm": 1750.6339,
+     "cf_force_n": 88.2125,
+     "pin_force_inplane_n": 88.4574,
+     "pin_axial_force_n": -6.4818,
+     "pin_couple_nmm": 256.1556,
+     "seating_moment_nmm": 270.991,
+     "seated": true,
+     "stop_force_n": 7.4461
+    },
+    "aero": {
+     "zone_polar_cells_complete_of_planned": [
+      [
+       56,
+       80
+      ],
+      [
+       61,
+       80
+      ],
+      [
+       60,
+       80
+      ],
+      [
+       64,
+       80
+      ],
+      [
+       66,
+       80
+      ],
+      [
+       55,
+       80
+      ]
+     ],
+     "points": [
+      {
+       "speed_m_s": 4.0,
+       "thrust_n": 1.753,
+       "status": "not covered",
+       "reason": "no usable bracket in J (0.2, 0.55) (32/71 grid points usable)"
+      },
+      {
+       "speed_m_s": 6.0,
+       "thrust_n": 2.8766,
+       "status": "ok",
+       "rpm": 1239.8986,
+       "power_w": 27.6919,
+       "over_parent": {
+        "rpm": 0.9776,
+        "power_w": 1.0187,
+        "torque_nm": 1.042
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 4.276,
+       "status": "ok",
+       "rpm": 1578.7097,
+       "power_w": 53.8288,
+       "over_parent": {
+        "rpm": 0.9704,
+        "power_w": 1.01,
+        "torque_nm": 1.0408
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 7.4104,
+       "status": "ok",
+       "rpm": 1746.7945,
+       "power_w": 87.6048,
+       "over_parent": {
+        "rpm": 0.9692,
+        "power_w": 0.9874,
+        "torque_nm": 1.0188
+       }
+      },
+      {
+       "speed_m_s": 10.0,
+       "thrust_n": 5.8719,
+       "status": "ok",
+       "rpm": 1914.3046,
+       "power_w": 91.6119,
+       "over_parent": {
+        "rpm": 0.9649,
+        "power_w": 0.9754,
+        "torque_nm": 1.0109
+       }
+      }
+     ]
+    }
+   },
+   "against_R0": {
+    "rotor_g": 3.0715,
+    "outer_g": 0.2699,
+    "pin_force_ratio": 1.03
+   }
+  },
+  "A2": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36-c14-hr25",
+   "what": "lowest bump: A1's skin on a knuckle 0.8 mm thinner (cheeks 1.4), hole entries eased by 0.25 mm",
+   "joint_sha256": "6a60e7ac950d50f0e1ccd08798bb89e4c8b2a3c65e6edcf1cd690547c2857327",
+   "profile": {
+    "blend_law": "quintic",
+    "transition_mm": [
+     36.0,
+     26.0
+    ],
+    "against_R0": {
+     "skin_at_the_pin_each_side_mm": -0.4,
+     "largest_thickness_ratio": 0.8695,
+     "steepest_spanwise_thickness_change": 0.6335,
+     "largest_spanwise_curvature_of_the_thickness": 0.4891,
+     "curvature_jump_at_the_blend_ends": 0.0085,
+     "thickened_span": "longer"
+    },
+    "recess_beside_cheeks_mm": 0.65,
+    "gaps_mm": {
+     "axial_gap_mm": 0.25,
+     "radial_gap_mm": 0.3,
+     "face_gap_mm": 0.3
+    },
+    "solid_against_defined_sections_mm": 0.0025,
+    "solid_check_method": "defined section points against the solid's faces (BRepExtrema), no tessellation",
+    "camber_and_pitch": "unchanged by construction (thickness scaled about the camber line; checked: largest camber-line change 1.4e-17 of the chord)"
+   },
+   "structure": {
+    "tongue_mm": 2.0,
+    "cheek_mm": 1.4,
+    "knuckle_thickness_mm": 5.3,
+    "hole_relief_mm": 0.25,
+    "straight_bearing_mm": {
+     "tongue": 1.5,
+     "cheek_each": 1.15
+    },
+    "hand_rows_governing": {
+     "key": "cheek_root",
+     "stress_mpa": 14.3664,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.7183
+    },
+    "contact_model": {
+     "status": "no contact solution"
+    }
+   },
+   "hardware": {
+    "pivot_mass_g": 6.8768,
+    "seat_support": {
+     "washer_12mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.3864
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.3864
+      }
+     },
+     "washer_10mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.3681
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.3681
+      }
+     }
+    }
+   },
+   "motion": {
+    "nominal_fold": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stop_engages": true,
+     "law_travel_deg": 84.2585
+    },
+    "short_joint": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stub_mm": [
+      12.0,
+      15.0
+     ]
+    },
+    "rotor_reach_within": [],
+    "design_travel_deg": 84.2585,
+    "envelope_mm": {
+     "folded_xyz": [
+      178.9056,
+      532.0479,
+      36.135
+     ],
+     "folded_at_deg": 87.0,
+     "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
+     "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
+    }
+   },
+   "rotor": {
+    "rotor_g": 230.1763,
+    "outer_g": 10.0885,
+    "inner_g": 56.3428,
+    "blade_half_g": 73.3081,
+    "rotor_cg_mm": [
+     -0.0,
+     -0.0,
+     4.8132
+    ],
+    "polar_inertia_kg_m2": 0.0046,
+    "at_load_point": {
+     "rpm": 1750.6339,
+     "cf_force_n": 87.9246,
+     "pin_force_inplane_n": 88.1657,
+     "pin_axial_force_n": -6.4646,
+     "pin_couple_nmm": 256.314,
+     "seating_moment_nmm": 269.0444,
+     "seated": true,
+     "stop_force_n": 7.3926
+    },
+    "aero": {
+     "zone_polar_cells_complete_of_planned": [
+      [
+       56,
+       80
+      ],
+      [
+       64,
+       80
+      ],
+      [
+       62,
+       80
+      ],
+      [
+       63,
+       80
+      ],
+      [
+       66,
+       80
+      ],
+      [
+       55,
+       80
+      ]
+     ],
+     "points": [
+      {
+       "speed_m_s": 4.0,
+       "thrust_n": 1.753,
+       "status": "not covered",
+       "reason": "no usable bracket in J (0.2, 0.55) (32/71 grid points usable)"
+      },
+      {
+       "speed_m_s": 6.0,
+       "thrust_n": 2.8766,
+       "status": "ok",
+       "rpm": 1245.1857,
+       "power_w": 27.7388,
+       "over_parent": {
+        "rpm": 0.9818,
+        "power_w": 1.0204,
+        "torque_nm": 1.0393
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 4.276,
+       "status": "ok",
+       "rpm": 1584.5252,
+       "power_w": 53.8757,
+       "over_parent": {
+        "rpm": 0.974,
+        "power_w": 1.0109,
+        "torque_nm": 1.0379
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 7.4104,
+       "status": "ok",
+       "rpm": 1752.6665,
+       "power_w": 87.8259,
+       "over_parent": {
+        "rpm": 0.9724,
+        "power_w": 0.9899,
+        "torque_nm": 1.0179
+       }
+      },
+      {
+       "speed_m_s": 10.0,
+       "thrust_n": 5.8719,
+       "status": "ok",
+       "rpm": 1921.2312,
+       "power_w": 91.7401,
+       "over_parent": {
+        "rpm": 0.9684,
+        "power_w": 0.9768,
+        "torque_nm": 1.0087
+       }
+      }
+     ]
+    }
+   },
+   "against_R0": {
+    "rotor_g": -4.3655,
+    "outer_g": 0.2361,
+    "pin_force_ratio": 1.0266
+   }
+  },
+  "A3": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36-t26c16-hr30",
+   "what": "material moved to the tongue: A1's skin, tongue 2.6 and cheeks 1.6 (knuckle 0.2 mm thicker), hole entries eased by 0.30 mm so the tongue keeps 2.0 mm of straight bore",
+   "joint_sha256": "873bc5685ae0a5d4c7689780a40ecc8b635cc2c25b1b4d0d73b274767b657dcb",
+   "profile": {
+    "blend_law": "quintic",
+    "transition_mm": [
+     36.0,
+     26.0
+    ],
+    "against_R0": {
+     "skin_at_the_pin_each_side_mm": 0.1,
+     "largest_thickness_ratio": 1.0326,
+     "steepest_spanwise_thickness_change": 0.8908,
+     "largest_spanwise_curvature_of_the_thickness": 0.5785,
+     "curvature_jump_at_the_blend_ends": 0.0113,
+     "thickened_span": "longer"
+    },
+    "recess_beside_cheeks_mm": 0.65,
+    "gaps_mm": {
+     "axial_gap_mm": 0.25,
+     "radial_gap_mm": 0.3,
+     "face_gap_mm": 0.3
+    },
+    "solid_against_defined_sections_mm": 0.0025,
+    "solid_check_method": "defined section points against the solid's faces (BRepExtrema), no tessellation",
+    "camber_and_pitch": "unchanged by construction (thickness scaled about the camber line; checked: largest camber-line change 2.1e-17 of the chord)"
+   },
+   "structure": {
+    "tongue_mm": 2.6,
+    "cheek_mm": 1.6,
+    "knuckle_thickness_mm": 6.3,
+    "hole_relief_mm": 0.3,
+    "straight_bearing_mm": {
+     "tongue": 2.0,
+     "cheek_each": 1.3
+    },
+    "hand_rows_governing": {
+     "key": "cheek_root",
+     "stress_mpa": 11.5787,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.5789
+    },
+    "contact_model": {
+     "status": "no contact solution"
+    }
+   },
+   "hardware": {
+    "pivot_mass_g": 7.2714,
+    "seat_support": {
+     "washer_12mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.5803
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.5803
+      }
+     },
+     "washer_10mm": {
+      "plus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.5538
+      },
+      "minus_w": {
+       "supported_share": 1.0,
+       "proud_inside_ring_mm3": 0.0,
+       "mean_cheek_thinnest_wedge_mm": 1.5538
+      }
+     }
+    }
+   },
+   "motion": {
+    "nominal_fold": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stop_engages": true,
+     "law_travel_deg": 84.2585
+    },
+    "short_joint": {
+     "clear_to_deg": 87.0,
+     "first_contact_deg": 88.0,
+     "failed_poses_deg": [],
+     "step_deg": 1.0,
+     "stub_mm": [
+      12.0,
+      15.0
+     ]
+    },
+    "rotor_reach_within": [],
+    "design_travel_deg": 84.2585,
+    "envelope_mm": {
+     "folded_xyz": [
+      178.9056,
+      532.083,
+      36.135
+     ],
+     "folded_at_deg": 87.0,
+     "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
+     "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
+    }
+   },
+   "rotor": {
+    "rotor_g": 240.2144,
+    "outer_g": 12.0403,
+    "inner_g": 59.0155,
+    "blade_half_g": 78.3272,
+    "rotor_cg_mm": [
+     -0.0,
+     -0.0,
+     4.8631
+    ],
+    "polar_inertia_kg_m2": 0.0051,
+    "at_load_point": {
+     "rpm": 1750.6339,
+     "cf_force_n": 103.7174,
+     "pin_force_inplane_n": 104.0041,
+     "pin_axial_force_n": -7.4541,
+     "pin_couple_nmm": 270.4543,
+     "seating_moment_nmm": 314.1577,
+     "seated": true,
+     "stop_force_n": 8.6322
+    },
+    "aero": {
+     "zone_polar_cells_complete_of_planned": [
+      [
+       56,
+       80
+      ],
+      [
+       60,
+       80
+      ],
+      [
+       61,
+       80
+      ],
+      [
+       63,
+       80
+      ],
+      [
+       58,
+       80
+      ],
+      [
+       55,
+       80
+      ]
+     ],
+     "points": [
+      {
+       "speed_m_s": 4.0,
+       "thrust_n": 1.753,
+       "status": "not covered",
+       "reason": "no usable bracket in J (0.2, 0.55) (32/71 grid points usable)"
+      },
+      {
+       "speed_m_s": 6.0,
+       "thrust_n": 2.8766,
+       "status": "ok",
+       "rpm": 1237.2731,
+       "power_w": 27.7905,
+       "over_parent": {
+        "rpm": 0.9756,
+        "power_w": 1.0223,
+        "torque_nm": 1.0479
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 4.276,
+       "status": "ok",
+       "rpm": 1574.4509,
+       "power_w": 53.7671,
+       "over_parent": {
+        "rpm": 0.9678,
+        "power_w": 1.0088,
+        "torque_nm": 1.0424
+       }
+      },
+      {
+       "speed_m_s": 8.0,
+       "thrust_n": 7.4104,
+       "status": "ok",
+       "rpm": 1743.8989,
+       "power_w": 87.5421,
+       "over_parent": {
+        "rpm": 0.9676,
+        "power_w": 0.9867,
+        "torque_nm": 1.0197
+       }
+      },
+      {
+       "speed_m_s": 10.0,
+       "thrust_n": 5.8719,
+       "status": "ok",
+       "rpm": 1910.4229,
+       "power_w": 91.5516,
+       "over_parent": {
+        "rpm": 0.9629,
+        "power_w": 0.9748,
+        "torque_nm": 1.0123
+       }
+      }
+     ]
+    }
+   },
+   "against_R0": {
+    "rotor_g": 5.6725,
+    "outer_g": 2.1879,
+    "pin_force_ratio": 1.211
+   }
+  }
+ }
+}

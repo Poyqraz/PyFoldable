@@ -1,0 +1,77 @@
+{
+ "B-h231-interface": {
+  "counted_before": 2,
+  "counted_now": 2,
+  "dropped": {},
+  "gained": [],
+  "verdicts_changed": {},
+  "studies_gone": [],
+  "identity": [
+   "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+  ]
+ },
+ "SB-h231-p6-t20-c18-back40-r73": {
+  "counted_before": 5,
+  "counted_now": 5,
+  "dropped": {},
+  "gained": [],
+  "verdicts_changed": {},
+  "studies_gone": [],
+  "identity": [
+   "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+  ]
+ },
+ "SB-h231-p8-t20-c18-fwd55-r73": {
+  "counted_before": 11,
+  "counted_now": 10,
+  "dropped": {
+   "rotor_c400": [
+    "no solver convergence per load step in the record",
+    "free body: tongue_residual_ratio missing from the record",
+    "free body: pin_residual_ratio missing from the record",
+    "contact force sign: missing from the record",
+    "head gap: the run recorded None, the case has 0.049999999999999996",
+    "load point: the run recorded None, the case has [-6.543, 54.059, 0.21667]"
+   ]
+  },
+  "gained": [],
+  "verdicts_changed": {},
+  "studies_gone": [],
+  "identity": [
+   "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+  ]
+ },
+ "SB-h231-p8-t20-c18-fwd55-r73-ls28": {
+  "counted_before": 1,
+  "counted_now": 1,
+  "dropped": {},
+  "gained": [],
+  "verdicts_changed": {},
+  "studies_gone": [],
+  "identity": [
+   "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+  ]
+ },
+ "SB-h231-p8-t20-c18-fwd55-r73-rf2": {
+  "counted_before": 6,
+  "counted_now": 6,
+  "dropped": {},
+  "gained": [],
+  "verdicts_changed": {},
+  "studies_gone": [],
+  "identity": [
+   "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+  ]
+ },
+ "SB-h231-p8-t20-c18-fwd55-r73-rf4": {
+  "counted_before": 4,
+  "counted_now": 4,
+  "dropped": {},
+  "gained": [],
+  "verdicts_changed": {},
+  "studies_gone": [],
+  "identity": [
+   "recorded fields only: the run predates stored physical-case identities; the solids it read and its clamp are not in it"
+  ]
+ }
+}
