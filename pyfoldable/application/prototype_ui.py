@@ -23,7 +23,7 @@ import streamlit as st
 
 from pyfoldable.core.profile_catalog import PROJECT_AIRFOIL_IDS
 from pyfoldable.prototype import (cad, checks, clevis, clevis_kit, design, explore, export, fit, loads, printed_pin,
-                                  rotor_family, strength, study)
+                                  rotor_family, rotor_fe, strength, study)
 
 from . import figure_style
 from . import research_ui as rui
@@ -1090,6 +1090,7 @@ def _cl_fe_cases(fe):
         dem = clevis_kit.fe_run_demands(fe, name) if ok else None      # by material axis; None for a run of the first model
         peak = clevis_kit.fe_peak(r) if ok and dem is None else None
         gov = (dem or {}).get("governing")
+        full = _cl_fe_full(fe, r) if dem else "—"
         force = load.get("force_n")
         rows.append({"Durum": name, "Pim": {"steel": "çelik", "pla": "PLA"}.get(pin.get("material"), str(pin.get("material", "?")))
                      + f" Ø{_f(pin.get('diameter_mm'))}",
@@ -1105,8 +1106,31 @@ def _cl_fe_cases(fe):
                      "Basılı pim: katmanlar arası çekme [MPa]": "—" if not dem or "pin_across_layer_tension" not in dem
                      else _f(dem["pin_across_layer_tension"]["mpa"], 1),
                      "Yöneten ölçüt ve yeri": ("—" if not peak else f"asal gerilme {_f(peak['s1_mpa'], 1)} MPa · {peak['label']} (ilk model)")
-                     if not gov else f"{clevis_kit.FE_CRITERIA[gov['criterion']]} · {gov['label']} · izin verilenin %{100.0 * gov['ratio_to_allowable']:.0f}'i"})
+                     if not gov else f"{clevis_kit.FE_CRITERIA[gov['criterion']]} · {gov['label']} · izin verilenin %{100.0 * gov['ratio_to_allowable']:.0f}'i",
+                     FULL_COVERAGE: full})
     return good, rows
+
+
+FULL_COVERAGE = "Tüm yapısal bölgelerde çekme (2026-12-05)"
+SCREENING_CORRECTION = ("Düzeltme (2026-12-05): bu tarama değeri, yayımlanan kitlerin sabit bölge listesindendir; liste dil deliğinin pim "
+                        "yatağındaki duvarını ve gövde bütünü bölgelerini dışarıda bırakır.")
+
+
+def _cl_scr_note(fe, scr) -> str:
+    """The dated correction beside a screening figure of the fixed zone list, with the governing run read over every zone."""
+    run = ((fe or {}).get("runs") or {}).get((scr or {}).get("run"))
+    return SCREENING_CORRECTION + ("" if not isinstance(run, dict) else f" Aynı durum (`{scr['run']}`) tüm yapısal bölgeler üzerinden: {_cl_fe_full(fe, run)}.")
+
+
+def _cl_fe_full(fe, r) -> str:
+    """The run's largest tensile ratio over every zone of its stress record (``rotor_fe.demands``): the earlier zone list
+    leaves the tongue's hole wall and the whole-body zones out. Incomplete data reads as not assessed, never as a pass."""
+    allow, cov = clevis_kit._fe_allowables(fe), rotor_fe.demands(r)
+    if allow is None or not cov["assessed"]:
+        return "değerlendirilmedi: " + ("beyan edilmiş değer yok" if allow is None else cov["why"])
+    g = rotor_fe.utilisation(cov["criteria"], {"in_plane_mpa": allow[0], "interlayer_mpa": allow[1]}, 1.0)["governing"]
+    return (f"{clevis_kit.FE_CRITERIA[g['criterion']]} · {g['zone']} · izin verilenin %{100.0 * g['ratio_to_allowable']:.0f}'i"
+            + (" · delik kenarında temas tepesi, ağa bağlı" if g["contact_zone"] else ""))
 
 
 def _cl_rotor(sel):
@@ -1213,7 +1237,7 @@ def _cl_selected(root: Path, where: dict):
                    f"Aynı durumda katman düzleminde çekme {_f(dm['in_plane_tension']['mpa'], 1)} MPa, katmanlar arası çekme "
                    f"{_f(dm['across_layer_tension']['mpa'], 1)} MPa, katmanlar arası basınç {_f(dm['across_layer_compression']['mpa'], 1)} MPa, "
                    f"katmanlar arası kayma {_f(dm['interlayer_shear']['mpa'], 1)} MPa (basınç ve kayma için beyan edilmiş değer yoktur: "
-                   "yalnız büyüklük). Düğüm tepe değeridir, ağa bağlıdır; sınır veya izin değildir.")
+                   "yalnız büyüklük). Düğüm tepe değeridir, ağa bağlıdır; sınır veya izin değildir. " + _cl_scr_note(fe, scr))
     if sel.get("loads_by_rpm"):
         st.markdown("**Yük durumları (tam kanat, yalnız merkezkaç; referans durumlar, izin değil)**")
         st.dataframe([{"Devir [dev/dk]": f"{r['rpm']:.0f}", "Merkezkaç [N]": _f(r["cf_force_n"], 0),
@@ -1264,6 +1288,10 @@ def _cl_selected(root: Path, where: dict):
         axis = {0: "u (veter)", 1: "v (açıklık)", 2: "w (pim ekseni)"}
         st.markdown("**Temas çözümleri (kısa numune, ANSYS MAPDL; keşif malzeme değerleri, izin değil)**")
         st.dataframe(case_rows, hide_index=True, **figure_style.dataframe_width_kwargs())
+        st.caption("Düzeltme (2026-12-05): «Yöneten ölçüt ve yeri» sütunu, yayımlanan kitlerin kullandığı sabit bölge listesindendir; bu liste dil "
+                   "deliğinin pim yatağındaki duvarını ve gövde bütünü bölgelerini dışarıda bırakır. Son sütun aynı çözümü bütün yapısal bölgeler "
+                   "üzerinden okur (çelik pim ve yük uygulama bölgesi hariç; basılı pim kendi ölçütüyle dahildir). Delik kenarındaki tepeler temas tepesidir ve ağa bağlıdır: ne hasar "
+                   "tahmini ne de pay verir. Yayımlanan kitlerin dosyaları ve yük adımları değiştirilmedi.")
         st.caption("Sayılmayan veya çözülemeyen durumlar tabloda kalır. Pimin gerçek boşluğu ve basılı pim ayrı durumlardır. "
                    + ("Katman yığılma ekseni her gövde için baskı dönüşümünden alınır: "
                       + "; ".join(f"{n} {axis.get(frames[k].get('axis'), '?')}" for k, n in (("clevis", "çatal"), ("tongue", "dil"), ("pin", "pim"))
@@ -1411,7 +1439,7 @@ def _cl_column(sel, fe=None):
             "En düşük elle tarama satırı": "—" if not low else f"{low[0]}: {_f(low[1], 0)} dev/dk",
             "Temas SE taraması (aynı model, kendi referans yükü)": "çözüm yok" if not scr else
             f"{scr['criterion_label']}, {scr['label']}: {_f(scr['demand_mpa'], 1)} / {_f(scr['allowable_mpa'], 0)} MPa → {_f(scr['rpm_screening'], 0)} dev/dk"
-            + ("" if not scr["runs_missing"] else " (yalnız çekme; birleşik referans durumu çözülmedi)"),
+            + ("" if not scr["runs_missing"] else " (yalnız çekme; birleşik referans durumu çözülmedi)") + " · " + _cl_scr_note(fe, scr),
             "Katlı çevrel çap": f"{_f(sel['folded']['circumscribed_diameter_mm'], 0)} mm"}
 
 
@@ -1440,7 +1468,8 @@ def _cl_compare(root: Path):
                 f"{SELECTED_CLEVIS} referans yükte CT1'den " + ("**daha dayanıklı değildir**" if new["rpm_screening"] <= ref["rpm_screening"]
                                                                 else "daha yüksek tarama değeri verir")
                 + ". Seçilme nedeni açık yüzey ve stopa oturma koludur (aşağıdaki satırlar). Düğüm tepe değerleri, keşif malzeme "
-                "değerleri: sınır değildir.")
+                "değerleri: sınır değildir. " + SCREENING_CORRECTION + " Tablodaki «Temas SE taraması» satırı her mafsal için bu değeri de verir; "
+                "yukarıdaki karşılaştırma sabit bölge listesiyle yapılmıştır ve tek başına bir sıralama kanıtı değildir.")
     own = next(v for v in sels.values() if v)["f1s_r1_own"]
     f1_key, f1 = min(((k, v) for k, v in own["strength_6000"].items() if v.get("rpm")), key=lambda kv: kv[1]["rpm"])
     f1_name = {"stop_nose_root": "stop burnu kökü", "stop_pad_root": "stop pedi kökü"}.get(f1_key, f1_key)

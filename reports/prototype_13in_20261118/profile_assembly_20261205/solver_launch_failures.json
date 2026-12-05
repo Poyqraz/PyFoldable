@@ -1,0 +1,38 @@
+{
+ "schema": "pyfoldable.prototype.solver_launch_failures/1",
+ "date": "2026-12-05",
+ "solver": "ANSYS MAPDL 2025 R1 (build 25.1) through PyMAPDL (gRPC)",
+ "launches": [
+  {
+   "specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+   "label": "rotor",
+   "port": 50510,
+   "started": "18:03",
+   "stored_as": "fe_rotor_p.json (the specimen's run file; not counted)"
+  },
+  {
+   "specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+   "label": "rotor",
+   "port": 50710,
+   "started": "18:13",
+   "stored_as": "launch_retries/fe_rotor_r_licence_retry.json (kept beside the run file)"
+  }
+ ],
+ "what_pymapdl_reported": "MapdlConnectionError: Unable to connect to MAPDL gRPC instance ... Reached either maximum amount of connection attempts (5) or timeout (240 s). The MAPDL process has died",
+ "what_the_solver_wrote": [
+  "Beta activation of the GRPC server.",
+  "ANSYS LICENSE MANAGER ERROR:",
+  "License path:  1055@localhost;",
+  "FlexNet Licensing error:-97,121",
+  "(the block repeats eight times; then the run statistics and RUN COMPLETED after 5 s: the process exits instead of serving)"
+ ],
+ "read_only_observations": {
+  "licence_features_expiry": "not expired (every feature of the local licence file ends in 2035)",
+  "windows_service 'ANSYS, Inc. License Manager'": "Stopped (start type Automatic)",
+  "vendor_daemon_process": "not running; four lmgrd processes present since the last boot",
+  "session": "not elevated"
+ },
+ "action_taken": "none: starting a licence service is an administrator action and was not authorised. The solves ran on this machine until 01:30 of the same day",
+ "consequence": "no contact solution of A1, A2 or A3; the queued labels (rotor, rotor_contactp_600, rotor_contactp_400) were not run",
+ "physical_qualification": false
+}

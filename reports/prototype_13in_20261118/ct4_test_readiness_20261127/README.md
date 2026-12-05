@@ -7,6 +7,8 @@ files (3MF, STL) that the code writes today hold exactly what the issued ones ho
 meshes, names and placements, apart from the exporter's random object UUIDs), and the updated package carries the
 issued geometry files themselves (13 files, STEP included, byte for byte).
 
+**Correction, 2026-12-05 (tensile coverage).** The governing tensile figures of this record's contact solutions were taken over a fixed list of zones that left out the tongue's hole wall inside the pin's bearing zone, the tail at the wall, the cheek roots' outer fibre and the two whole-body zones. Read again over every structural zone, 11 of this record's 33 judged runs change and 0 move from at most 1.00 to above 1.00 with the safety factor (runs the evidence contract does not count included); old and new figures stand side by side in [TENSILE_COVERAGE_CORRECTION.md](../profile_assembly_20261205/TENSILE_COVERAGE_CORRECTION.md). Where a sentence below says a governing value is inside or under the exploratory limit, that table decides. The peaks concerned are contact peaks at a hole rim and are not mesh-converged: they are neither a failure prediction nor a margin. The stored solutions and every other number of this record are unchanged.
+
 **Physical qualification is false for everything here.** Nothing was sliced, printed or measured. Every number is
 geometry, a contact solution with exploratory material values, a 2-D numerical polar or a strip-theory rotor
 solution. Speeds are reference or what-if cases; none is a limit or a permitted speed.

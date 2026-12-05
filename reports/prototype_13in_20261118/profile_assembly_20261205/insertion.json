@@ -1,0 +1,212 @@
+{
+ "schema": "pyfoldable.prototype.insertion_path/1",
+ "physical_qualification": false,
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+ "key": "A1",
+ "bodies": "the short joint (stubs of 12 and 15 mm), nominal solids, no pivot in the hole",
+ "direction": "outboard along the span (hinge frame v)",
+ "poses": {
+  "open": {
+   "rows": [
+    {
+     "out_by_mm": 0.25,
+     "overlap_mm3": 0.48849032174907214,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 0.5,
+     "overlap_mm3": 0.8898889351346886,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 1.0,
+     "overlap_mm3": 1.431598130079338,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 1.5,
+     "overlap_mm3": 1.6255017973021602,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 2.0,
+     "overlap_mm3": 1.4719742131390179,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 2.5,
+     "overlap_mm3": 0.9713897497609848,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 3.0,
+     "overlap_mm3": 0.12412290718322136,
+     "state": "overlap"
+    },
+    {
+     "out_by_mm": 3.5,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 4.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 6.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 8.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 12.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 16.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 20.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 25.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 30.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 35.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 40.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 45.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    }
+   ],
+   "straight_path_clear": false,
+   "first_blocked_at_mm": 0.25
+  },
+  "folded 87 deg": {
+   "rows": [
+    {
+     "out_by_mm": 0.25,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 0.5,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 1.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 1.5,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 2.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 2.5,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 3.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 3.5,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 4.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 6.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 8.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 12.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 16.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 20.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 25.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 30.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 35.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 40.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    },
+    {
+     "out_by_mm": 45.0,
+     "overlap_mm3": 0.0,
+     "state": "clear"
+    }
+   ],
+   "straight_path_clear": true,
+   "first_blocked_at_mm": null
+  }
+ }
+}

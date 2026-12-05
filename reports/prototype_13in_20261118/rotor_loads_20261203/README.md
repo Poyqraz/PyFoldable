@@ -6,6 +6,8 @@ finds out why the forward candidate's stop-tail root did not converge, compares 
 check with clearances. **Physical qualification is false for everything here.** Nothing was printed, measured, spun, sent
 or bought. Speeds are comparison points and no speed is permitted by this record. Material values are exploratory.
 
+**Correction, 2026-12-05 (tensile coverage).** The governing tensile figures of this record's contact solutions were taken over a fixed list of zones that left out the tongue's hole wall inside the pin's bearing zone, the tail at the wall, the cheek roots' outer fibre and the two whole-body zones. Read again over every structural zone, 26 of this record's 34 judged runs change and 6 move from at most 1.00 to above 1.00 with the safety factor (runs the evidence contract does not count included); old and new figures stand side by side in [TENSILE_COVERAGE_CORRECTION.md](../profile_assembly_20261205/TENSILE_COVERAGE_CORRECTION.md). Where a sentence below says a governing value is inside or under the exploratory limit, that table decides. The peaks concerned are contact peaks at a hole rim and are not mesh-converged: they are neither a failure prediction nor a margin. The stored solutions and every other number of this record are unchanged.
+
 The earlier record is unchanged except where it says so itself (its play records and motion table were regenerated, and
 one paragraph of its decision text is marked as updated). **Its contact section 7 is superseded by this record**: those
 runs used the single-tab loading and the single-node pin hold described below and are not used to rank anything here.
@@ -352,6 +354,8 @@ candidate's own equal-thrust speed; the template control at its parent's referen
 safety factor 2), on a provisional pin head and retainer, and on a reconstructed blade. Utilisation is given only for
 tension in and across the layer plane; compression across the layers, shear on the layers, creep and fatigue are not
 assessed. Every number is in the tables above or in `candidates/*/fe_summary.json`.
+
+**Correction, 2026-12-05 (tensile coverage).** The governing tensile figures of this record's contact solutions were taken over a fixed list of zones that left out the tongue's hole wall inside the pin's bearing zone, the tail at the wall, the cheek roots' outer fibre and the two whole-body zones. Read again over every structural zone, 26 of this record's 34 judged runs change and 6 move from at most 1.00 to above 1.00 with the safety factor (runs the evidence contract does not count included); old and new figures stand side by side in [TENSILE_COVERAGE_CORRECTION.md](../profile_assembly_20261205/TENSILE_COVERAGE_CORRECTION.md). Where a sentence below says a governing value is inside or under the exploratory limit, that table decides. The peaks concerned are contact peaks at a hole rim and are not mesh-converged: they are neither a failure prediction nor a margin. The stored solutions and every other number of this record are unchanged.
 
 **Numerical questions that are resolved**
 

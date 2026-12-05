@@ -320,10 +320,82 @@ def usable(run: dict, case: dict, physical: dict | None = None, strict: bool = F
     return {"usable": not reasons, "reasons": reasons, **({} if identity is None else {"identity": identity})}
 
 
+# Regions of a model-3 run that are not structure of the joint, with the reason. Everything else in a run's stress record is
+# assessed: a zone is never left out because nobody listed it.
+ARTIFICIAL_ZONES = {"tongue_coupling_region": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load "
+                                               "introduction, not a joint stress",
+                    "pin": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: "
+                           "its across-layer tension is a criterion of its own"}
+DEMAND_KEYS = {"in_plane_tension": "s_in_plane_max", "across_layer_tension": "s_across_layers_max"}
+# A record counts as complete only with these zones: the tongue's hole wall, both whole-body zones and at least one cheek-hole
+# zone. A record that lacks one (an older or truncated run, a renamed zone) is not read as "nothing there".
+CORE_ZONES = ("tongue_hole", "tongue_part", "clevis_part")
+CORE_PREFIXES = ("cheek_hole",)
+
+
+def demands(run: dict, artificial: dict | None = None) -> dict:
+    """The tensile demands of the printed bodies over EVERY structural zone of a run's stress record.
+
+    The earlier aggregation (``clevis_kit.fe_demands``) read a fixed list of zones, which left out the whole
+    neighbourhood of the tongue's hole and the two whole-body zones: a positive tension there never reached the
+    governing figure. Here a zone counts unless it is named in ``ARTIFICIAL_ZONES``; those are returned with their
+    peaks and the reason. A zone at a pin hole is marked ``contact_zone``: its peak sits where the pin bears on a
+    hole's rim and has not converged with the mesh in any series so far, so a ratio from it is neither a failure
+    prediction nor a margin. Missing, malformed or non-finite data make the run *not assessed*; they never pass."""
+    artificial = ARTIFICIAL_ZONES if artificial is None else artificial
+    stress = run.get("stress") if isinstance(run, dict) else None
+    if not isinstance(stress, dict) or not stress:
+        return {"assessed": False, "why": "the run has no stress record"}
+    pin = run.get("pin") if isinstance(run.get("pin"), dict) else {}
+    printed_pin = pin.get("material") == "pla"                    # an upright printed pin: bending pulls across its layers
+    by_zone, excluded, empty, pin_row = {}, {}, [], None
+    for name, z in stress.items():
+        if z is None:                                        # a zone with no nodes in this geometry
+            empty.append(name)
+            continue
+        vals = {}
+        for crit, key in DEMAND_KEYS.items():
+            v = z.get(key) if isinstance(z, dict) else None
+            if not (isinstance(v, (list, tuple)) and v and _ratio(v[0]) is not None):
+                return {"assessed": False, "why": f"zone {name}: {key} is missing or not a finite number"}
+            if not all(_ratio(x) is not None or x == 0 for x in v[1:4]):
+                return {"assessed": False, "why": f"zone {name}: the place of {key} is not three finite numbers"}
+            vals[crit] = {"mpa": float(v[0]), "at_mm": [float(x) for x in v[1:4]]}
+        if name == "pin" and printed_pin:
+            pin_row = {**vals["across_layer_tension"], "zone": "pin", "contact_zone": False}
+        elif name in artificial:
+            excluded[name] = {"why": artificial[name], "in_plane_mpa": vals["in_plane_tension"]["mpa"], "across_layers_mpa": vals["across_layer_tension"]["mpa"]}
+        else:
+            by_zone[name] = vals
+    if not by_zone:
+        return {"assessed": False, "why": "no structural zone with stresses in the record"}
+    absent = [z for z in CORE_ZONES if z not in by_zone] + [p + "_*" for p in CORE_PREFIXES if not any(z.startswith(p) for z in by_zone)]
+    if absent:
+        return {"assessed": False, "why": f"the stress record has no values for {', '.join(absent)}: a record without them is incomplete, not clean"}
+    if printed_pin and pin_row is None:
+        return {"assessed": False, "why": "a printed pin without its own stress zone"}
+    criteria = {}
+    for crit in DEMAND_KEYS:
+        top = max(by_zone, key=lambda n: by_zone[n][crit]["mpa"])
+        # the same peak is usually also the whole-body zone's: name the most local zone that holds it
+        same = [n for n in by_zone if by_zone[n][crit]["mpa"] == by_zone[top][crit]["mpa"]]
+        zone = min(same, key=lambda n: (n.endswith("_part"), "hole" not in n, len(n)))
+        criteria[crit] = {**by_zone[zone][crit], "zone": zone, "contact_zone": "hole" in zone}
+    if pin_row is not None:
+        criteria["pin_across_layer_tension"] = pin_row
+    return {"assessed": True, "criteria": criteria, "by_zone": {n: {c: v["mpa"] for c, v in z.items()} for n, z in by_zone.items()},
+            "excluded": excluded, "empty_zones": sorted(empty),
+            "coverage": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; "
+                        "the clevis within 3 mm of its clamp is outside every zone (a fixed support)"}
+
+
 def utilisation(demand: dict, allowables: dict, safety_factor: float) -> dict:
     """Ratios for the criteria that have a declared allowable, each with and without the safety factor. Compression
     across the layers and shear on the layer plane are demands only: no allowable is declared for them."""
-    limit = {"in_plane_tension": allowables["in_plane_mpa"], "across_layer_tension": allowables["interlayer_mpa"]}
+    limit = {"in_plane_tension": allowables["in_plane_mpa"], "across_layer_tension": allowables["interlayer_mpa"],
+             "pin_across_layer_tension": allowables["interlayer_mpa"]}
+    if not isinstance(demand, dict) or not any(k in demand for k in limit):
+        raise ValueError("not assessed: no tensile demand to judge (missing or malformed stress data is not a pass)")
     crit = {k: {**demand[k], "allowable_mpa": lim, "ratio_to_allowable": demand[k]["mpa"] / lim,
                 "utilisation_with_safety_factor": safety_factor * demand[k]["mpa"] / lim} for k, lim in limit.items() if k in demand}
     top = max(crit, key=lambda k: crit[k]["ratio_to_allowable"]) if crit else None

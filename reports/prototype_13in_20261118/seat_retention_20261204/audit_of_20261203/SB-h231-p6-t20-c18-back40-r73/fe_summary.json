@@ -1097,7 +1097,8 @@
       11.99,
       -32.85,
       -2.69
-     ]
+     ],
+     "contact_zone": false
     },
     "across_layer_tension": {
      "mpa": 14.297,
@@ -1106,25 +1107,8 @@
       11.98,
       -33.02,
       1.68
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -12.098,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.13,
-      3.1,
-      -1.73
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 9.1222,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -1.06,
-      2.91,
-      3.05
-     ]
+     ],
+     "contact_zone": false
     }
    },
    "utilisation": {
@@ -1132,26 +1116,26 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 16.77,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.99,
        -32.85,
        -2.69
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.41925,
       "utilisation_with_safety_factor": 0.8385
      },
      "across_layer_tension": {
       "mpa": 14.297,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.98,
        -33.02,
        1.68
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 20.0,
       "ratio_to_allowable": 0.71485,
       "utilisation_with_safety_factor": 1.4297
@@ -1160,13 +1144,13 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 14.297,
-     "zone": "stop_wall",
-     "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
      "at_mm": [
       11.98,
       -33.02,
       1.68
      ],
+     "zone": "stop_wall",
+     "contact_zone": false,
      "allowable_mpa": 20.0,
      "ratio_to_allowable": 0.71485,
      "utilisation_with_safety_factor": 1.4297
@@ -1176,6 +1160,29 @@
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 1.4297,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 14.297,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 5.9288,
+       "across_layers_mpa": 2.4938
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 7.2601,
+       "across_layers_mpa": 7.2431
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 5.9288,
@@ -3008,7 +3015,8 @@
       11.99,
       -32.85,
       -2.69
-     ]
+     ],
+     "contact_zone": false
     },
     "across_layer_tension": {
      "mpa": 15.253,
@@ -3017,25 +3025,8 @@
       11.98,
       -33.02,
       1.68
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -17.149,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 12.258,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
+     ],
+     "contact_zone": false
     }
    },
    "utilisation": {
@@ -3043,26 +3034,26 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 18.978,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.99,
        -32.85,
        -2.69
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.47445,
       "utilisation_with_safety_factor": 0.9489
      },
      "across_layer_tension": {
       "mpa": 15.253,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.98,
        -33.02,
        1.68
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 20.0,
       "ratio_to_allowable": 0.76265,
       "utilisation_with_safety_factor": 1.5253
@@ -3071,13 +3062,13 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 15.253,
-     "zone": "stop_wall",
-     "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
      "at_mm": [
       11.98,
       -33.02,
       1.68
      ],
+     "zone": "stop_wall",
+     "contact_zone": false,
      "allowable_mpa": 20.0,
      "ratio_to_allowable": 0.76265,
      "utilisation_with_safety_factor": 1.5253
@@ -3087,6 +3078,29 @@
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 1.5253,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 15.253,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.9302,
+       "across_layers_mpa": 3.3146
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.912,
+       "across_layers_mpa": 6.1134
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 6.9302,
@@ -4212,39 +4226,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 17.597,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       2.97,
       -0.89,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 6.3134,
-     "zone": "stop_wall",
+     "mpa": 10.843,
+     "zone": "tongue_hole",
      "at_mm": [
-      11.98,
-      -33.02,
-      1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -19.858,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 9.227,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
+      -1.76,
+      -2.55,
+      -0.47
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -4252,50 +4250,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 17.597,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        2.97,
        -0.89,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.43993,
       "utilisation_with_safety_factor": 0.87985
      },
      "across_layer_tension": {
-      "mpa": 6.3134,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
+      "mpa": 10.843,
       "at_mm": [
-       11.98,
-       -33.02,
-       1.25
+       -1.76,
+       -2.55,
+       -0.47
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.31567,
-      "utilisation_with_safety_factor": 0.63134
+      "ratio_to_allowable": 0.54215,
+      "utilisation_with_safety_factor": 1.0843
      }
     },
     "governing": {
-     "criterion": "in_plane_tension",
-     "mpa": 17.597,
-     "zone": "tongue_hole_side",
-     "label": "dil deliği yanı",
+     "criterion": "across_layer_tension",
+     "mpa": 10.843,
      "at_mm": [
-      2.97,
-      -0.89,
-      -1.0
+      -1.76,
+      -2.55,
+      -0.47
      ],
-     "allowable_mpa": 40.0,
-     "ratio_to_allowable": 0.43993,
-     "utilisation_with_safety_factor": 0.87985
+     "zone": "tongue_hole",
+     "contact_zone": true,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.54215,
+     "utilisation_with_safety_factor": 1.0843
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.87985,
+     "criterion": "in_plane_tension",
+     "zone": "tongue_hole_side",
+     "mpa": 17.597,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.2214,
+       "across_layers_mpa": 2.7586
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.5284,
+       "across_layers_mpa": 11.409
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 6.2214,
@@ -5539,7 +5560,8 @@
       11.99,
       -32.85,
       -2.69
-     ]
+     ],
+     "contact_zone": false
     },
     "across_layer_tension": {
      "mpa": 15.507,
@@ -5548,25 +5570,18 @@
       11.98,
       -33.02,
       1.68
-     ]
+     ],
+     "contact_zone": false
     },
-    "across_layer_compression": {
-     "mpa": -20.149,
-     "zone": "cheek_hole",
+    "pin_across_layer_tension": {
+     "mpa": 5.4954,
+     "zone": "pin",
      "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 13.42,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
+      0.0,
+      -2.85,
+      -3.1
+     ],
+     "contact_zone": false
     }
    },
    "utilisation": {
@@ -5574,41 +5589,54 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 19.379,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.99,
        -32.85,
        -2.69
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.48448,
       "utilisation_with_safety_factor": 0.96895
      },
      "across_layer_tension": {
       "mpa": 15.507,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.98,
        -33.02,
        1.68
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 20.0,
       "ratio_to_allowable": 0.77535,
       "utilisation_with_safety_factor": 1.5507
+     },
+     "pin_across_layer_tension": {
+      "mpa": 5.4954,
+      "at_mm": [
+       0.0,
+       -2.85,
+       -3.1
+      ],
+      "zone": "pin",
+      "contact_zone": false,
+      "allowable_mpa": 20.0,
+      "ratio_to_allowable": 0.27477,
+      "utilisation_with_safety_factor": 0.54954
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 15.507,
-     "zone": "stop_wall",
-     "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
      "at_mm": [
       11.98,
       -33.02,
       1.68
      ],
+     "zone": "stop_wall",
+     "contact_zone": false,
      "allowable_mpa": 20.0,
      "ratio_to_allowable": 0.77535,
      "utilisation_with_safety_factor": 1.5507
@@ -5618,6 +5646,24 @@
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 1.5507,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 15.507,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.919,
+       "across_layers_mpa": 3.3847
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 6.919,
@@ -6856,7 +6902,8 @@
       11.99,
       -32.85,
       -2.69
-     ]
+     ],
+     "contact_zone": false
     },
     "across_layer_tension": {
      "mpa": 21.246,
@@ -6865,25 +6912,8 @@
       11.98,
       -33.02,
       1.47
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -17.088,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 12.312,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
+     ],
+     "contact_zone": false
     }
    },
    "utilisation": {
@@ -6891,26 +6921,26 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 18.181,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.99,
        -32.85,
        -2.69
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.45453,
       "utilisation_with_safety_factor": 0.90905
      },
      "across_layer_tension": {
       "mpa": 21.246,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.98,
        -33.02,
        1.47
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 20.0,
       "ratio_to_allowable": 1.0623,
       "utilisation_with_safety_factor": 2.1246
@@ -6919,13 +6949,13 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 21.246,
-     "zone": "stop_wall",
-     "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
      "at_mm": [
       11.98,
       -33.02,
       1.47
      ],
+     "zone": "stop_wall",
+     "contact_zone": false,
      "allowable_mpa": 20.0,
      "ratio_to_allowable": 1.0623,
      "utilisation_with_safety_factor": 2.1246
@@ -6935,6 +6965,29 @@
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 2.1246,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 21.246,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.933,
+       "across_layers_mpa": 3.3179
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.8635,
+       "across_layers_mpa": 6.0799
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 6.933,
@@ -8173,7 +8226,8 @@
       11.98,
       -33.02,
       1.25
-     ]
+     ],
+     "contact_zone": false
     },
     "across_layer_tension": {
      "mpa": 23.186,
@@ -8182,25 +8236,8 @@
       11.98,
       -33.02,
       1.54
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -17.284,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 12.196,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.77,
-      3.0,
-      3.05
-     ]
+     ],
+     "contact_zone": false
     }
    },
    "utilisation": {
@@ -8208,26 +8245,26 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 19.931,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.98,
        -33.02,
        1.25
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.49828,
       "utilisation_with_safety_factor": 0.99655
      },
      "across_layer_tension": {
       "mpa": 23.186,
-      "zone": "stop_wall",
-      "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
       "at_mm": [
        11.98,
        -33.02,
        1.54
       ],
+      "zone": "stop_wall",
+      "contact_zone": false,
       "allowable_mpa": 20.0,
       "ratio_to_allowable": 1.1593,
       "utilisation_with_safety_factor": 2.3186
@@ -8236,13 +8273,13 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 23.186,
-     "zone": "stop_wall",
-     "label": "çatal kökünde yuva ve stop cebi kenarı (kuyruğun girdiği cebin üstündeki ince kabuk)",
      "at_mm": [
       11.98,
       -33.02,
       1.54
      ],
+     "zone": "stop_wall",
+     "contact_zone": false,
      "allowable_mpa": 20.0,
      "ratio_to_allowable": 1.1593,
      "utilisation_with_safety_factor": 2.3186
@@ -8252,6 +8289,29 @@
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 2.3186,
+     "criterion": "across_layer_tension",
+     "zone": "stop_wall",
+     "mpa": 23.186,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.9333,
+       "across_layers_mpa": 3.3196
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 6.9147,
+       "across_layers_mpa": 6.1179
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 6.9333,
@@ -8887,11 +8947,11 @@
   "rotor_hold_node": {
    "governing": [
     1.5253,
-    0.87985
+    1.0843
    ],
    "zones": [
     "stop_wall",
-    "tongue_hole_side"
+    "tongue_hole"
    ],
    "stop_force_n": [
     6.8293,

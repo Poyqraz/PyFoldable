@@ -122,16 +122,16 @@ Specimen `SB-h231-p8-t20-c18-fwd55-r73-rf2-s13` (joint `caa56bd87fed`, specimen 
 
 | Run | Counted | Identity | Governing utilisation with safety factor 2 (stress, criterion, zone) | Stop force [N] | Tongue tilt about the chord [°] | Moment error [N·mm] | Solve [s] |
 |---|---|---|---|---|---|---|---|
-| `rotor_contact_600` | yes | stored | 0.71 (7.1 MPa, across layer tension, cheek_hole) | 7.94 | 1.68 | 4.0 | 1540 |
-| `rotor_contact_400` | yes | stored | 0.82 (8.2 MPa, across layer tension, cheek_hole) | 7.81 | 1.64 | 5.5 | 2368 |
-| `rotor_gapmax` | yes | stored | 0.75 (7.5 MPa, across layer tension, cheek_hole) | 7.90 | 1.74 | 6.1 | 1258 |
-| `rotor_at_coupling` | yes | stored | 0.65 (6.5 MPa, across layer tension, cheek_hole) | 7.94 | 1.34 | 2.2 | 549 |
-| `rotor_contactp_600` | yes | stored | 0.70 (7.0 MPa, across layer tension, cheek_hole) | 7.93 | 1.68 | 4.0 | 1588 |
-| `rotor_contactp_400` | yes | stored | 0.81 (8.1 MPa, across layer tension, cheek_hole) | 7.88 | 1.64 | 5.5 | 5860 |
+| `rotor_contact_600` | yes | stored | 0.97 (9.7 MPa, across layer tension, tongue_hole) | 7.94 | 1.68 | 4.0 | 1540 |
+| `rotor_contact_400` | yes | stored | 1.14 (11.4 MPa, across layer tension, tongue_hole) | 7.81 | 1.64 | 5.5 | 2368 |
+| `rotor_gapmax` | yes | stored | 0.94 (9.4 MPa, across layer tension, tongue_hole) | 7.90 | 1.74 | 6.1 | 1258 |
+| `rotor_at_coupling` | yes | stored | 0.85 (8.5 MPa, across layer tension, tongue_hole) | 7.94 | 1.34 | 2.2 | 549 |
+| `rotor_contactp_600` | yes | stored | 0.96 (9.6 MPa, across layer tension, tongue_hole) | 7.93 | 1.68 | 4.0 | 1588 |
+| `rotor_contactp_400` | yes | stored | 1.15 (11.5 MPa, across layer tension, tongue_hole) | 7.88 | 1.64 | 5.5 | 5860 |
 | `rotor_allowance_speed_knuckle_` | **no**: applied vs reacted: My about the origin; applied vs reacted: My about the second point | stored | — | — | — | 15.8 | 2370 |
-| `fixture_tab` | yes | stored | 0.61 (12.1 MPa, in plane tension, tongue_hole_side) | 7.90 | 1.09 | 0.4 | 913 |
+| `fixture_tab` | yes | stored | 0.85 (8.5 MPa, across layer tension, tongue_hole) | 7.90 | 1.09 | 0.4 | 913 |
 | `rotor_rootlow_250` | **no**: applied vs reacted: My about the origin; applied vs reacted: My about the second point | stored | — | — | — | 7.4 | 705 |
-| `rotor` | yes | stored | 0.69 (13.9 MPa, in plane tension, tongue_hole_side) | 7.85 | 1.69 | 6.1 | 1272 |
+| `rotor` | yes | stored | 0.89 (8.9 MPa, across layer tension, tongue_hole) | 7.85 | 1.69 | 6.1 | 1272 |
 
 *Counted* means: every load step converged, intended against applied and applied against reacted loads agree about two points, the weak supports carry under 2 % of the load, tongue and pin balance as free bodies, and the run's physical case is the one the current files give. It says nothing about mesh convergence, which is judged per quantity below.
 
@@ -169,14 +169,14 @@ Criterion, declared before the first study and unchanged: at least three solved 
 
 | Quantity | Values, coarse to fine | Region size [mm] | Verdict | Why |
 |---|---|---|---|---|
-| contact: bodies.governing_ratio | 0.346, 0.353, 0.412 | 1.03, 0.77, 0.53 | **not converged** | the last step is +16.5 % |
+| contact: bodies.governing_ratio | 0.446, 0.484, 0.569 | 1.03, 0.77, 0.53 | **not converged** | the last step is +17.7 % |
 | contact: zone cheek_hole_neg.in_plane_mpa | 11.037, 11.029, 10.923 | 1.03, 0.77, 0.53 | **converged** | last step -1.0 % after -0.1 % |
 | contact: zone cheek_hole_neg.across_layers_mpa | 6.849, 7.065, 8.230 | 1.03, 0.77, 0.53 | **not converged** | the last step is +16.5 % |
 | contact: zone cheek_hole_pos.in_plane_mpa | 9.017, 9.078, 9.024 | 1.03, 0.77, 0.53 | **converged** | last step -0.6 % after +0.7 % |
 | contact: zone cheek_hole_pos.across_layers_mpa | 2.062, 2.523, 3.821 | 1.03, 0.77, 0.53 | **not converged** | the last step is +51.4 % |
 | contact: zone tongue_hole.in_plane_mpa | 13.852, 13.980, 13.935 | 1.03, 0.77, 0.53 | **converged** | last step -0.3 % after +0.9 % |
 | contact: zone tongue_hole.across_layers_mpa | 8.919, 9.678, 11.389 | 1.03, 0.77, 0.53 | **not converged** | the last step is +17.7 % |
-| contactp: bodies.governing_ratio | 0.346, 0.352, 0.403 | 1.03, 0.77, 0.53 | **not converged** | the last step is +14.5 % |
+| contactp: bodies.governing_ratio | 0.446, 0.482, 0.577 | 1.03, 0.77, 0.53 | **not converged** | the last step is +19.8 % |
 | contactp: zone cheek_hole_neg.in_plane_mpa | 11.037, 11.024, 10.975 | 1.03, 0.77, 0.53 | **converged** | last step -0.4 % after -0.1 % |
 | contactp: zone cheek_hole_neg.across_layers_mpa | 6.849, 7.046, 8.070 | 1.03, 0.77, 0.53 | **not converged** | the last step is +14.5 % |
 | contactp: zone cheek_hole_pos.in_plane_mpa | 9.017, 9.054, 9.032 | 1.03, 0.77, 0.53 | **converged** | last step -0.2 % after +0.4 % |
@@ -289,8 +289,8 @@ Solver convergence (every load step, in the runs table), root convergence, conta
 
 | Case | Governing utilisation with safety factor (zone) | −w cheek hole, across layers [MPa] | Tongue hole, in plane [MPa] | Stop force [N] | Tilt about the chord [°] | Head washer force [N] |
 |---|---|---|---|---|---|---|
-| stub 15 mm beyond the knuckle (the specimen) | 0.69 (tongue_hole_side) | 6.85 | 13.85 | 7.85 | 1.69 | 4.98 |
-| stub 28 mm beyond the knuckle | 0.68 (cheek_hole) | 6.78 | 13.19 | 8.09 | 1.59 | 4.85 |
+| stub 15 mm beyond the knuckle (the specimen) | 0.89 (tongue_hole) | 6.85 | 13.85 | 7.85 | 1.69 | 4.98 |
+| stub 28 mm beyond the knuckle | 0.97 (tongue_hole) | 6.78 | 13.19 | 8.09 | 1.59 | 4.85 |
 | stub 56 mm beyond the knuckle | no stored run (stopped by hand or not started: section 3.6) |  |  |  |  |  |
 
 The same joint, load and mesh sizes; only the length of blade between the knuckle and the coupled end changes (the coupling takes the last 12 mm). The differences are observed differences between three models, not an error bound.
@@ -299,8 +299,8 @@ The same joint, load and mesh sizes; only the length of blade between the knuckl
 
 | Case | Governing utilisation with safety factor (zone) | −w cheek hole, across layers [MPa] | Tongue hole, in plane [MPa] | Stop force [N] | Tilt about the chord [°] | Head washer force [N] |
 |---|---|---|---|---|---|---|
-| dead load at the outer blade's centre of mass (the reference) | 0.69 (tongue_hole_side) | 6.85 | 13.85 | 7.85 | 1.69 | 4.98 |
-| dead load at the coupled stub end | 0.65 (cheek_hole) | 6.48 | 12.50 | 7.94 | 1.34 | 4.70 |
+| dead load at the outer blade's centre of mass (the reference) | 0.89 (tongue_hole) | 6.85 | 13.85 | 7.85 | 1.69 | 4.98 |
+| dead load at the coupled stub end | 0.85 (tongue_hole) | 6.48 | 12.50 | 7.94 | 1.34 | 4.70 |
 
 In the reference run the load point travels 1.91 mm and the moment reacted about the fixed hinge origin is M = (88.4, 3.1, -258.6) N·mm against the intended (247.6, 5.7, -257.5); with the load at the stub end it is (45.6, 8.1, -260.1) N·mm.
 
@@ -310,10 +310,10 @@ Both are dead loads: a fixed force and couple that travel with a point of the bl
 
 | Case | Governing utilisation with safety factor (zone) | −w cheek hole, across layers [MPa] | Tongue hole, in plane [MPa] | Stop force [N] | Tilt about the chord [°] | Head washer force [N] |
 |---|---|---|---|---|---|---|
-| nominal play 0.15 mm (the reference) | 0.69 (tongue_hole_side) | 6.85 | 13.85 | 7.85 | 1.69 | 4.98 |
-| largest play 0.35 mm | 0.75 (cheek_hole) | 7.46 | 13.62 | 7.90 | 1.74 | 1.14 |
+| nominal play 0.15 mm (the reference) | 0.89 (tongue_hole) | 6.85 | 13.85 | 7.85 | 1.69 | 4.98 |
+| largest play 0.35 mm | 0.94 (tongue_hole) | 7.46 | 13.62 | 7.90 | 1.74 | 1.14 |
 | adverse point (2097 rpm scenario) | not counted: applied vs reacted: My about the origin; applied vs reacted: My about the second point |  |  |  |  |  |
-| fixture: one force at the tab hole | 0.61 (tongue_hole_side) | 5.99 | 12.10 | 7.90 | 1.09 | 2.40 |
+| fixture: one force at the tab hole | 0.85 (tongue_hole) | 5.99 | 12.10 | 7.90 | 1.09 | 2.40 |
 
 The adverse point is a scenario (the knuckle's span carrying no thrust and a drag coefficient of 1 on its thickness), not a measured requirement and not an upper bound. No speed margin follows from one nominal point, and a contact result is not scaled to another load. The fixture case is the single force a tab fixture can apply: another loading, kept under its own name.
 
@@ -335,8 +335,8 @@ Together with the earlier record's failed runs (every one of them ended by the s
 
 | Design | Run | Governing utilisation with safety factor 2 | Identity |
 |---|---|---|---|
-| forward, 2 mm root, whole seats, pivot S5 (this revision) | `rotor` | 0.69 (13.9 MPa, in plane tension, tongue_hole_side) | stored |
-| forward, 2 mm root, issued seats, kit-size head (earlier record) | `rotor_rootlow_500_x` | 0.72 (7.2 MPa, across layer tension, cheek_hole) | recorded fields |
+| forward, 2 mm root, whole seats, pivot S5 (this revision) | `rotor` | 0.89 (8.9 MPa, across layer tension, tongue_hole) | stored |
+| forward, 2 mm root, issued seats, kit-size head (earlier record) | `rotor_rootlow_500_x` | 0.81 (8.1 MPa, across layer tension, tongue_hole) | recorded fields |
 | backward, Ø6 pin (comparator, base mesh) | `rotor` | 1.53 (15.3 MPa, across layer tension, stop_wall) | recorded fields |
 
 The backward comparator's base-mesh value and its refined values are not of equal confidence. Its governing place is the stop wall's corner: across-layer tension 15.25, 21.25, 23.19 MPa at region sizes 0.62, 0.34, 0.19 mm (**not converged**: the last step is +9.1 %). With the safety factor that is 1.53 on the base mesh and 2.32 at the finest level solved, and still rising: the comparison says the backward design is above the exploratory limit, not by how much.
@@ -444,8 +444,8 @@ Folder `outputs/private/seat_specimen_20261204/` (git-ignored: the solids are cu
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `docs/BASLANGIC.md` | 4705 | `e21cb68a576530c9…` |
-| `docs/OLCUM_PROTOKOLU.md` | 8487 | `8579719f6b5b88b6…` |
+| `docs/BASLANGIC.md` | 4771 | `ad28bf1282032152…` |
+| `docs/OLCUM_PROTOKOLU.md` | 8975 | `4a2f2fa14af1a4ff…` |
 | `docs/OPERATOR_NOTU.md` | 5986 | `80f4abf65a3935fe…` |
 | `drawings/drawing_1_plan.png` | 197870 | `93b6809e3b5fbb7b…` |
 | `drawings/drawing_2_section_chord.png` | 104246 | `07f9d2addeb2b617…` |
@@ -537,30 +537,40 @@ above and in the JSON files beside this text; where a sentence here and a table 
 
 ### Not resolved
 
-- **The governing demand is not converged.** Tension across the layers at the cheek-hole wall rises with the mesh:
-  6.85, 7.06, 8.23 MPa at region sizes of about 1.0, 0.77 and 0.53 mm (pin at 1.5 times the local size) and 6.85,
-  7.05, 8.07 MPa with the pin refined alike. With the safety factor that is 0.69, 0.71, 0.82 and 0.69, 0.70, 0.81 of
-  the exploratory 20 MPa. The peak sits on the hole wall at the cheek's inner face, where the tilted pin bears on the
-  hole's rim: a contact at a sharp edge. Three levels cannot say whether it levels off. **The utilisation of this
-  revision is therefore "0.69 on the base mesh, 0.81 to 0.82 at the finest level solved, rising", not a number.** The
-  same holds, more strongly, at the tongue hole's wall inside the bearing zone (8.9 to 11.5 MPa across the layers),
-  which the zone rule of the earlier records leaves out of the governing set; it is reported here, not hidden.
+- **The tensile assessment is unresolved, and the governing value is not below the limit (corrected 2026-12-05).**
+  The largest tension across the layers is at the tongue hole's wall, inside the pin's bearing zone: 8.92, 9.68,
+  11.39 MPa at region sizes of about 1.0, 0.77 and 0.53 mm (pin at 1.5 times the local size) and 8.92, 9.64, 11.55 MPa
+  with the pin refined alike. With the safety factor against the exploratory 20 MPa that is 0.89, 0.97, 1.14 and 0.89,
+  0.96, 1.155. At the cheek-hole wall it is 6.85, 7.06, 8.23 and 6.85, 7.05, 8.07 MPa (0.69 to 0.82). Both peaks sit
+  where the tilted pin bears on a hole's rim: a contact at a sharp edge, rising with every level. Three levels cannot
+  say whether they level off. **These positive tensile peaks are unconverged: they establish neither a reliable
+  failure prediction nor a reliable margin, and no statement that the revision is below the limit follows from
+  them.**
+  *What the text of 2026-12-04 said, and why it was wrong:* it gave "0.69 on the base mesh, 0.81 to 0.82 at the
+  finest level" as the governing utilisation. Those are the cheek-hole values. The aggregation used then
+  (`clevis_kit.fe_demands`) reads a fixed list of zones that leaves out the tongue's hole wall and the whole-body
+  zones, so the larger tongue-hole tension never reached the governing figure; the text mentioned it and still called
+  the smaller number governing. `rotor_fe.demands` now counts every zone of a run's stress record except the two it
+  names with a reason (the load-introduction region at the coupled stub end; the pin, steel here, judged by its
+  section resultants), the tables above are generated with it, and every older run is read again in
+  [TENSILE_COVERAGE_CORRECTION.md](../profile_assembly_20261205/TENSILE_COVERAGE_CORRECTION.md).
 - **Head contact pressure.** With the pin refined, the head's largest pressure rises (5.8, 5.6, 8.9 MPa by node) while
   its area shrinks (0.99, 0.65, 0.43 mm²) at a constant force: a washer rim on a flat seat. The pressure is not a
   resolved quantity; the force and the place are.
 - **Tongue tilt** moves from 1.69° to 1.64° with steps that grow: not converged by the declared rule.
-- **Boundary.** The 28 mm stub gives a governing utilisation of 0.68 against 0.69 at 15 mm on the base mesh: an
-  observed difference of two models, not an error bound. A 56 mm stub did not get through its first load step in 41
+- **Boundary.** The 28 mm stub gives a governing utilisation of 0.97 against 0.89 at 15 mm on the base mesh (corrected
+  2026-12-05: 0.68 against 0.69 by the earlier zone list): an observed difference of two models, not an error bound. A 56 mm stub did not get through its first load step in 41
   minutes (time step at 0.005) and was stopped by hand: no result. The earlier record's 5 % (sharp root, issued seat)
   is not reproduced here and not contradicted either.
 - **Where the load acts and the axial play** (base mesh, sections 3.4 and 3.5). With the dead load at the coupled stub
-  end instead of the centre of mass the governing utilisation is 0.65 against 0.69 and the tilt 1.34° against 1.69°. At
-  the largest axial play (0.35 mm) it is 0.75, and the head washer carries 1.1 N instead of 5.0 N: with more play the
-  washers restrain the pin less. These are single runs on the base mesh, on a quantity that is not mesh-converged.
+  end instead of the centre of mass the governing utilisation is 0.85 against 0.89 and the tilt 1.34° against 1.69°. At
+  the largest axial play (0.35 mm) it is 0.94, and the head washer carries 1.1 N instead of 5.0 N: with more play the
+  washers restrain the pin less (figures corrected 2026-12-05; by the earlier zone list 0.65, 0.69 and 0.75). These are single runs on the base mesh, on a quantity that is not mesh-converged.
 - **The adverse point is not solved.** Its run converged in the solver and missed the equilibrium gate (moment error
   15.8 N·mm against 7.1), as it did in the earlier record: not counted, no value. It is a scenario, not a requirement or
   a bound, and no speed margin follows from the one point that is solved.
-- **The fixture case** (one force at the tab hole) is counted: 0.61. It is another loading and defines no protocol.
+- **The fixture case** (one force at the tab hole) is counted: 0.85 (corrected 2026-12-05; 0.61 by the earlier zone
+  list). It is another loading and defines no protocol.
 - **Coupling.** The linear coupling's moment error is 2 to 6 N·mm in the counted runs against a gate of 7.1 N·mm:
   inside the gate, close to it. Two runs exceeded it (7.4 and 15.8 N·mm) and are not counted. No beam-spider run of
   this revision exists to cross-check the counted ones.
@@ -589,15 +599,19 @@ above and in the JSON files beside this text; where a sentence here and a table 
 ### Comparators
 
 The backward design with a Ø6 pin stays above the exploratory limit at its stop wall (1.53 with the safety factor on
-its base mesh, 2.3 at the finest level solved, rising: section 4). The forward revision is below the limit at every
-level solved and also rising. The ranking does not change: forward remains preferable under these assumptions. Both
-governing values are unconverged, so the distance between the two designs is not a number either.
+its base mesh, 2.3 at the finest level solved, rising: section 4; its figures do not change with the full zone
+coverage). The forward revision reads 0.89 on its base mesh and 1.14 to 1.155 at the finest level solved, rising
+(corrected 2026-12-05: the earlier text said it was below the limit at every level solved, which the tongue-hole
+peak does not support). On the same footing the forward revision's values are lower at every level compared, so the
+ranking does not change: forward remains preferable under these assumptions. Both governing values are unconverged
+contact or corner peaks, so neither is a margin and the distance between the two designs is not a number either.
 
 ### Readiness
 
 **The specimen package is a design draft, not a ready print instruction.** Two things keep it there:
 
-1. the governing demand has no converged value (above);
+1. the tensile assessment is unresolved: the governing peak has no converged value and is above the exploratory
+   limit at the finest level solved (above);
 2. in the reference slicing the tongue's stop face and lower tail root are printed over support.
 
 It is complete as an inspectable draft: one revision of STEP, STL and saved slicer projects with hashes, drawings,

@@ -296,6 +296,8 @@ printed or spun; the issued kits are unchanged.
 
 ## Head seat, retention and evidence checks (2026-12-05)
 
+`profile_assembly_20261205/` follows the seat record: the tensile-assessment defect corrected over every stored contact run (`TENSILE_COVERAGE_CORRECTION.md`), the profile reference of the source-derived blade, the reference joint and three alternatives as solids, a provisional selection (A1: the reference joint with curvature-continuous blends), its native SolidWorks assembly with the pivot hardware, and its short specimen with a slicer pose comparison and a Turkish observation form. No new contact solution could be made on its date (licence server down).
+
 `seat_retention_20261204/` continues the rotor-loads record for the forward candidate: the checks that decide whether a stored contact run counts (complete check set, physical-case identity, real mesh levels), the earlier record read again under them, the pin seat redesigned as a whole flat ring with a provisional sleeve-and-washer pivot, its own contact runs with one mesh verdict per quantity, the folding check of the exact assembly with its hardware, slicer evidence, and an owner-private specimen package that is a design draft. Start with its `README.md`; summaries are in `candidates/*/fe_summary.json`, `candidates/*/motion.json`, `seat_alternatives.json` and `slicer_summary.json`.
 
 ## F1S printed-pin demonstrator

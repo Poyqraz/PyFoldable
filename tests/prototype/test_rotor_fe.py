@@ -447,3 +447,63 @@ def test_the_tool_gives_mesh_levels_one_physical_case_and_a_changed_head_load_po
     lvl = specs["rotor_contact_400"]
     assert fe.mesh_of(fe.physical_of(GEO, wider, lvl, STEPS), lvl, wider)["sha256"] != fe.mesh_of(phys["rotor_contact_400"], lvl, RC)["sha256"]
     assert fe.physical_of(GEO, wider, lvl, STEPS)["sha256"] == phys["rotor_contact_400"]["sha256"]
+
+
+# ---- which regions a tensile verdict covers (the 2026-12-05 correction)
+def _zone(in_plane, across, at=(1.0, 2.0, 0.5)):
+    return {"s_in_plane_max": [in_plane, *at], "s_across_layers_max": [across, *at], "s1": [max(in_plane, across), *at]}
+
+
+STRESS = {"tongue_hole": _zone(13.852, 8.9186), "tongue_hole_side": _zone(13.852, 2.4735), "tongue_part": _zone(13.852, 8.9186),
+          "tail_root": _zone(9.67, 4.77), "cheek_hole_neg": _zone(11.037, 6.8489), "cheek_hole_pos": _zone(9.017, 2.062),
+          "clevis_part": _zone(11.037, 6.8489), "stop_wall": _zone(7.32, 6.36), "tongue_coupling_region": _zone(18.39, 2.43),
+          "pin": _zone(9.06, 5.77), "cheek_root_outer_fibre_pos": None}
+ALLOW = {"in_plane_mpa": 40.0, "interlayer_mpa": 20.0}
+
+
+def test_the_tongue_hole_peak_is_in_the_governing_set_and_no_below_limit_claim_survives_it():
+    d = rf.demands({"stress": STRESS})
+    assert d["assessed"] and d["criteria"]["across_layer_tension"]["mpa"] == pytest.approx(8.9186)
+    assert d["criteria"]["across_layer_tension"]["zone"] in ("tongue_hole", "tongue_part") and d["criteria"]["across_layer_tension"]["contact_zone"]
+    u = rf.utilisation(d["criteria"], ALLOW, safety_factor=2.0)
+    assert u["governing"]["criterion"] == "across_layer_tension" and u["governing"]["utilisation_with_safety_factor"] == pytest.approx(0.89186)
+    # the finest stored level of the seat revision: above one, and said to be an unresolved contact-edge peak, not a failure prediction
+    fine = rf.demands({"stress": {**STRESS, "tongue_hole": _zone(13.935, 11.389), "tongue_part": _zone(13.935, 11.389)}})
+    g = rf.utilisation(fine["criteria"], ALLOW, 2.0)["governing"]
+    assert g["utilisation_with_safety_factor"] == pytest.approx(1.1389) and g["contact_zone"] is True
+    # the coupling region and the steel pin are named as left out, with the reason, and their peaks stay visible
+    assert set(d["excluded"]) == {"tongue_coupling_region", "pin"} and all(v["why"] and v["in_plane_mpa"] for v in d["excluded"].values())
+    assert d["criteria"]["in_plane_tension"]["mpa"] == pytest.approx(13.852)             # not the coupling region's 18.39
+    assert d["empty_zones"] == ["cheek_root_outer_fibre_pos"]
+
+
+def test_a_zone_nobody_listed_is_counted_and_incomplete_data_is_never_a_pass():
+    new = rf.demands({"stress": {**STRESS, "seat_land_edge_neg": _zone(5.0, 17.5)}})         # a region added by a later model
+    assert new["criteria"]["across_layer_tension"]["zone"] == "seat_land_edge_neg" and new["criteria"]["across_layer_tension"]["mpa"] == 17.5
+    for broken in ({"stress": {**STRESS, "tongue_hole": {"s_in_plane_max": [13.8, 0, 0, 0]}}},              # one criterion missing in a zone
+                   {"stress": {**STRESS, "tongue_hole": _zone(float("nan"), 8.9)}}, {"stress": {**STRESS, "tongue_hole": "n/a"}},
+                   {"stress": {}}, {"stress": {"pin": _zone(9.0, 5.0)}}, {}, {"stress": {k: None for k in STRESS}}):
+        d = rf.demands(broken)
+        assert d["assessed"] is False and d["why"] and "criteria" not in d
+    with pytest.raises(ValueError, match="not assessed"):
+        rf.utilisation(rf.demands({}).get("criteria"), ALLOW, 2.0)
+
+
+def test_an_absent_core_zone_a_bad_place_and_a_printed_pin_are_not_passed_over():
+    """Review of 2026-12-05: a record without the tongue-hole zone read as complete, and the pin was left out whatever it was made of."""
+    for gone in ("tongue_hole", "tongue_part", "clevis_part"):
+        d = rf.demands({"stress": {k: v for k, v in STRESS.items() if k != gone}})
+        assert d["assessed"] is False and gone in d["why"]
+    no_cheek = rf.demands({"stress": {k: v for k, v in STRESS.items() if not k.startswith("cheek_hole")}})
+    assert no_cheek["assessed"] is False and "cheek_hole" in no_cheek["why"]
+    assert rf.demands({"stress": {**STRESS, "cheek_hole_pos": None}})["assessed"] is True                     # one cheek zone with no nodes: the other one is there
+    bad_place = {"stress": {**STRESS, "tongue_hole": {"s_in_plane_max": [13.8, None, 0, 0], "s_across_layers_max": [8.9, "x", 0, 0]}}}
+    assert rf.demands(bad_place)["assessed"] is False                                                        # not a crash, and not a pass
+    with pytest.raises(ValueError, match="not assessed"):
+        rf.utilisation({"tau_interlayer": {"mpa": 1.0}}, ALLOW, 2.0)                                          # a demand with no tensile criterion
+    steel = rf.demands({"stress": STRESS, "pin": {"material": "steel"}})
+    assert "pin_across_layer_tension" not in steel["criteria"] and "steel" in steel["excluded"]["pin"]["why"]
+    printed = rf.demands({"stress": {**STRESS, "pin": _zone(3.0, 16.6)}, "pin": {"material": "pla"}})
+    assert printed["criteria"]["pin_across_layer_tension"]["mpa"] == 16.6 and "pin" not in printed["excluded"]
+    g = rf.utilisation(printed["criteria"], ALLOW, 2.0)["governing"]
+    assert g["criterion"] == "pin_across_layer_tension" and g["utilisation_with_safety_factor"] == pytest.approx(1.66)

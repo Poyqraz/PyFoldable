@@ -1,6 +1,8 @@
 **Nothing here is a qualified design.** The statements below rank options on a reconstructed blade with hand rows, CAD motion and
 contact screening at exploratory material values. Every number is in the table above or in the section named.
 
+**Correction, 2026-12-05 (tensile coverage).** The governing tensile figures of this record's contact solutions were taken over a fixed list of zones that left out the tongue's hole wall inside the pin's bearing zone, the tail at the wall, the cheek roots' outer fibre and the two whole-body zones. Read again over every structural zone, 23 of this record's 27 judged runs change and 7 move from at most 1.00 to above 1.00 with the safety factor (runs the evidence contract does not count included); old and new figures stand side by side in [TENSILE_COVERAGE_CORRECTION.md](../profile_assembly_20261205/TENSILE_COVERAGE_CORRECTION.md). Where a sentence below says a governing value is inside or under the exploratory limit, that table decides. The peaks concerned are contact peaks at a hole rim and are not mesh-converged: they are neither a failure prediction nor a margin. The stored solutions and every other number of this record are unchanged.
+
 **Options that remain**
 
 1. **660.4 mm, hinge at 0.70 R, forward fold, metal Ø8 pin, 1.8 mm cheeks (`SB-h231-p8-t20-c18-fwd55-r73`): leading source-derived

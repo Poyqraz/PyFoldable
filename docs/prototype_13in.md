@@ -774,11 +774,17 @@ Physical qualification is false; nothing was printed, measured, spun, sent or bo
     orthotropic stiffness 0.73, all on the base mesh. **The mesh study does not converge:** 0.66, 0.67 and 0.82 at
     contact-zone sizes 0.6, 0.5 and 0.4 mm, governed by in-plane tension at the root of the stop tail (+23 % in the
     last step). No solved run is above the limit, and no margin is stated: the tail root needs a local study.
+    *Corrected 2026-12-05:* those figures left the tongue's hole wall out of the governing set. Over every structural
+    zone the combined case reads 1.00 on the base mesh and 0.97, 1.12 at the two finer levels (across the layers, at
+    the tongue hole: a contact peak), and the backward candidate's combined case 1.11 and 1.23; the table is
+    `profile_assembly_20261205/TENSILE_COVERAGE_CORRECTION.md`.
   - Backward candidate, steel pin: pull 0.54, stop 0.56, combined 0.90, all across the layers at the stop wall;
     friction 0.05 gives 0.89. Two mesh levels only (0.90, then 0.83 at 0.5 mm): no mesh verdict.
   - Printed pins: with a printed pin's stiffness and clearance the printed bodies are at 0.75 (forward) and 0.91
     (backward). The pin itself gets **no verdict** from these runs: its peak tension sits at the single node that
     holds the pin along its axis in the model, a point-support stress, not bending.
+    *Corrected 2026-12-05:* over every structural zone the printed bodies read 1.00 (forward) and 1.18 (backward),
+    across the layers at the tongue hole's wall (a contact peak).
   - Control `B-h231-interface` at its own centrifugal load: above the exploratory limit already in the pull case
     (1.17), so the earlier "1.12 times the speed" was never a reserve (a speed ratio r is a load factor r²). Its
     combined runs applied 113 N·mm about the chord axis instead of its own 32 N·mm and were not rerun.
@@ -852,11 +858,14 @@ Physical qualification is false; nothing was printed, purchased, measured, run o
   12 mm washers by an M5 screw and nut; the washers are head and retainer, the sleeve's length sets the play, no clip or
   groove. H12: a turned headed pin with a retaining washer in a groove, on the same seats, lower on the blade, its
   groove connection unassessed.
-- **Contact runs of the revision** (`SB-h231-p8-t20-c18-fwd55-r73-rf2-s13`, linear coupling). Base mesh: governing
-  utilisation 0.69 with the safety factor. Two three-level series at the holes and seats: tension in the layer plane,
-  the pin's bearing forces and the strain energy are converged; tension across the layers at the cheek-hole wall is
-  not (6.85, 7.06, 8.23 MPa; 0.69, 0.71, 0.82 with the safety factor), nor is the head's contact pressure. The value of
-  this revision is "0.69 on the base mesh, about 0.8 at the finest level solved, rising". The beam-spider coupling was
+- **Contact runs of the revision** (`SB-h231-p8-t20-c18-fwd55-r73-rf2-s13`, linear coupling; figures corrected
+  2026-12-05 for the full zone coverage, see the profile-and-assembly section below). Base mesh: governing
+  utilisation 0.89 with the safety factor, at the tongue hole's wall. Two three-level series at the holes and seats:
+  tension in the layer plane, the pin's bearing forces and the strain energy are converged; tension across the layers
+  is not, at the tongue-hole wall (8.92, 9.68, 11.39 MPa; 0.89, 0.97, 1.14 with the safety factor; 1.155 with the pin
+  refined alike) or at the cheek-hole wall (6.85, 7.06, 8.23 MPa), nor is the head's contact pressure. The tensile
+  assessment of this revision is unresolved: an unconverged contact peak, above the exploratory limit at the finest
+  level solved, neither a failure prediction nor a margin. The beam-spider coupling was
   slow or stuck in the second load step in four runs that were stopped by hand; the 56 mm stub run was stopped in its
   first load step. Backward comparator: 1.53 on its base mesh, 2.3 at its finest level, rising.
 - **Folding of the exact assembly** (`clevis_motion.account`, `tools/motion.py`). Nominal fold clear to 87.00°, contact
@@ -868,6 +877,56 @@ Physical qualification is false; nothing was printed, purchased, measured, run o
   reference slicing prints the seat rings clean; it puts the tongue's stop face and lower tail root over support, brim
   into the slot mouth and closes the bore's crown over air. With the unconverged governing demand that makes the package
   **a design draft, not a ready print instruction**. No static load protocol is issued.
+
+## Blade profile, buildable assembly and the tensile-coverage correction (2026-12-05)
+
+Record: `reports/prototype_13in_20261118/profile_assembly_20261205/` (`README.md`). Physical qualification is false;
+nothing was printed, purchased, measured, run on a motor or sent. **No new contact solution exists in this record:**
+the solver's licence server was down on this date; the alternatives and the selected design have none of their own.
+
+- **Tensile coverage** (`pyfoldable/prototype/rotor_fe.py`, `demands`). The governing tensile figure of a run used to
+  come from a fixed zone list (`clevis_kit.FE_ZONES`) that left out the tongue's hole wall inside the pin's bearing
+  zone, the tail at the wall, the cheek roots' outer fibre and the whole-body zones. Every zone of a run's stress
+  record now counts unless it is named artificial with a reason (the load-introduction region; the pin), and missing
+  or malformed data is *not assessed*, never a pass; a record without the tongue-hole, cheek-hole or whole-body zones is
+  incomplete, and a printed pin is a criterion of its own. 108 judged runs read again: 71 figures change and 16 move
+  above 1.00 with the safety factor; of the 100 runs the evidence contract counts, 64 and 11
+  (`TENSILE_COVERAGE_CORRECTION.md`). The seat revision reads 0.89 on its base mesh and 1.14
+  to 1.155 at the finest level, rising: an unconverged contact peak, neither a failure prediction nor a margin. Dated
+  notices stand in the three older records (introductions and decision texts); stored solutions and issued kits are
+  unchanged; the *Prototip* page shows the full-coverage figure beside every figure of the kits' own zone list.
+- **Generator levers** (`pyfoldable/prototype/clevis.py`). `blend` ("cosine" as issued, or "quintic":
+  curvature-continuous thickness blends), `hole_relief_mm` (a chamfer at the pin hole's entries on both tongue faces
+  and the slot side of both cheeks; the straight bore is reported), `seat_cove_mm` (the seat land's cove, until now a
+  build rule outside the identity). At their defaults every earlier joint keeps its identity.
+- **Profile reference** (`tools/design.py profile`). The source geometry is an inferred reconstruction from a station
+  table and two named section families, not measured coordinates, an imported B-rep or a template. Source section,
+  printable parent and each alternative are read at the six joint stations in one frame (private station tables).
+  The built solids follow the defined sections within 0.003 mm (kernel distance, no tessellation).
+- **Four designs as solids** (`tools/alt.py`): the reference R0 and A1 (quintic blends, 36 and 26 mm), A2 (A1's skin,
+  cheeks 1.4 mm, 0.25 mm chamfers), A3 (A1's skin, tongue 2.6 mm, cheeks 1.6 mm, 0.30 mm chamfers); each with mass,
+  recomputed loads, hand rows, its own zone polars at equal thrust, the full-blade fold at 1 deg (all clear to 87 deg)
+  and STEP. **A1 is selected, provisionally:** the reference joint with a smoother skin (largest spanwise curvature of
+  the thickness 44 % lower, the curvature jump at the blend ends gone) for a longer thickened span, 3.1 g and
+  3 % more pin force; a thickness ripple past the hole remains in every design. A2 has the smallest bump but a
+  cheek-root hand row of 0.72 against 0.46 and no contact evidence; A3 gives nothing back on the computed rows for
+  17.6 % more pin force than A1. Absolute profile values of the source-derived blade stay private; the record
+  publishes ratios to the reference.
+- **Assembly** (`tools/sw_assembly.py`, SolidWorks 2023 by COM automation). Fifteen named components: hub, two inner
+  and two outer blades (STEP imports saved as native parts, labelled as imported geometry without feature history),
+  and the pivot S5 as native feature parts (sleeve, two washers, button-head screw, thin nut per blade). The outer
+  blades are mated on the pin axis with the fold angle free; the second blade is the first turned 180 deg, not a
+  mirror. Configurations open, both folded, one folded, free, exploded; interference detection, mass and envelope per
+  configuration; reopened with no rebuild error. The blade goes in and comes out folded (in the open pose the stop
+  tail rides onto its wall over the first 2.5 mm of a straight pull; nominal solids, no play).
+- **Hardware.** The 6.4 x 12 x 1.6 washer (Bossard BN 715, DIN 125 A for M6; read on its sheet) is a candidate with
+  conditions: on an M5 screw it can sit 0.70 mm off centre and then leaves the flat seat ring by 0.20 mm.
+- **Specimen of A1.** Inside the knuckle its parts lie on the full rotor's parts (every differing point lies beyond
+  the specimen's print flat) and on the reference specimen's to 0.031 mm. Print poses were compared in the slicer
+  (29 candidates): the clevis keeps its pose without a brim, the tongue is turned onto its other edge so that its
+  working stop flank prints on its own layers; open points are the bore crowns, the tail's other root over support and
+  a tongue with almost no flat on the bed. Turkish start-here note, operator note and observation form
+  (`specimen/`). The first physical experiment is unloaded assembly and measurement.
 
 ## Next full-size prototype: from the measurements to the print
 

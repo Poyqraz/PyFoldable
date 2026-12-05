@@ -72,6 +72,12 @@ class ClevisSpec:
     # that plane where the skin lies below it (the thin side of the section), so the seat is a whole ring.
     seat_radius_mm: float = 5.0
     seat_land: bool = False
+    seat_cove_mm: float = 1.0             # with a seat land: radius of the concave transition from the seat ring up to the skin
+    # chamfer at the pin hole's entries on the slot side of both cheeks and on both tongue faces (0: sharp rims, as issued):
+    # a tilted pin then bears on the bore, not on a rim. It shortens the straight bearing by the chamfer on each of those faces
+    hole_relief_mm: float = 0.0
+    # law of the spanwise thickness blends: "cosine" (slope-continuous, as issued) or "quintic" (curvature-continuous too)
+    blend: str = "cosine"
 
     @property
     def thickness_mm(self):               # the knuckle: tongue + two gaps + two cheeks
@@ -101,6 +107,10 @@ def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
     if joint.get("seat_radius_mm") == SEAT_RADIUS_MM and not joint.get("seat_land"):     # likewise: the issued seats
         joint.pop("seat_radius_mm", None)
         joint.pop("seat_land", None)
+    # fields of 2026-12-05, left out at the values every earlier joint was built with (a land's cove was 1 mm from the start)
+    for k, v in (("seat_cove_mm", SEAT_COVE_MM), ("hole_relief_mm", 0.0), ("blend", "cosine")):
+        if joint.get(k) == v or (k == "seat_cove_mm" and not joint.get("seat_land")):          # without a land there is no cove to name
+            joint.pop(k, None)
     planform = asdict(d.planform)
     if not planform["sections"]:                             # field added after the issued kits: left out when unused
         del planform["sections"]
@@ -121,6 +131,13 @@ def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
         errs.append("skin: 'plates' veya 'blended' olmalı.")
     if not (math.isfinite(spec.seat_radius_mm) and 0.5 * spec.hole_diameter_mm + 0.5 <= spec.seat_radius_mm <= spec.tab_radius_mm):
         errs.append("seat_radius_mm: pim deliğinin en az 0,5 mm dışında ve sekme yarıçapının içinde olmalı.")
+    if spec.blend not in ("cosine", "quintic"):
+        errs.append("blend: 'cosine' veya 'quintic' olmalı.")
+    if not (math.isfinite(spec.seat_cove_mm) and 0.0 < spec.seat_cove_mm <= 3.0):
+        errs.append("seat_cove_mm: 0 ile 3 mm arasında olmalı.")
+    # the tongue is eased on both faces, a cheek on one: each keeps at least half its thickness as straight bore
+    if not (math.isfinite(spec.hole_relief_mm) and 0.0 <= spec.hole_relief_mm <= min(0.25 * spec.tongue_mm, 0.5 * spec.cheek_mm)):
+        errs.append("hole_relief_mm: 0 ile dil kalınlığının dörtte biri ve yanak kalınlığının yarısından küçüğü arasında olmalı.")
     for k in ("zone_in_mm", "zone_out_mm", "rim_cheek_mm", "cheek_min_mm"):
         if not (math.isfinite(getattr(spec, k)) and getattr(spec, k) > 0):
             errs.append(f"{k} pozitif olmalı.")
@@ -319,6 +336,12 @@ def zone_scale(d: PrototypeDesign, spec: ClevisSpec, fr: dict | None = None):
             return 1.0
         for (v0, s0), (v1, s1) in zip(pts, pts[1:]):
             if v0 <= v <= v1:
+                t = (v - v0) / (v1 - v0)
+                # cosine: no step, no kink. quintic: its second derivative is zero at both ends too, so the curvature does not jump
+                if spec.blend == "quintic":
+                    return s0 + (s1 - s0) * (t * t * t * (t * (6.0 * t - 15.0) + 10.0))
+                # the issued expression, kept to the last bit: the solids of the issued joints depend on it (a reordered product
+                # moved the skin by one rounding and a boolean of two nearly coincident skins then failed)
                 return s0 + (s1 - s0) * 0.5 * (1.0 - math.cos(math.pi * (v - v0) / (v1 - v0)))
         return 1.0
     return scale, pts
@@ -598,11 +621,11 @@ def _tail_root_fill(b3d, tab_radius_mm, flank_deg, side, radius_mm, w0, w1):
     return b3d.Pos(0.0, 0.0, w0) * b3d.extrude(b3d.Polygon(*[tuple(float(v) for v in q) for q in pts], align=None), w1 - w0)
 
 
-def _seat_cut(b3d, seat_radius_mm: float, plane_mm: float, sign: float, reach_mm: float = 30.0):
+def _seat_cut(b3d, seat_radius_mm: float, plane_mm: float, sign: float, cove_mm: float = SEAT_COVE_MM, reach_mm: float = 30.0):
     """What is removed above a knuckle plane (w = sign x plane) for a seat with a land: everything over the flat ring,
     and beyond it everything over a quarter-circle cove of ``SEAT_COVE_MM`` that leaves the seat plane tangentially.
     A solid of revolution about the pin axis (the cove as 16 straight segments)."""
-    rho = SEAT_COVE_MM
+    rho = cove_mm
     arc = [(seat_radius_mm + rho * math.sin(a), plane_mm + rho * (1.0 - math.cos(a))) for a in np.linspace(0.0, 0.5 * math.pi, 17)]
     profile = [(0.0, plane_mm)] + arc + [(seat_radius_mm + rho, plane_mm + reach_mm), (0.0, plane_mm + reach_mm)]
     face = b3d.Plane.XZ * b3d.Polygon(*[(r, sign * z) for r, z in profile], align=None)
@@ -729,7 +752,7 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
             inner = _bool("+", inner, g(_bool("&", land, prism)))
             # and where the skin stands above a plane it is cut away flat inside the seat radius and then along a cove of
             # SEAT_COVE_MM radius, tangent to the seat: the pocket has no wall and no sharp inside corner at its foot
-            inner = _bool("-", inner, g(_seat_cut(b3d, sr, 0.5 * T, 1.0)), g(_seat_cut(b3d, sr, 0.5 * T, -1.0)))
+            inner = _bool("-", inner, g(_seat_cut(b3d, sr, 0.5 * T, 1.0, s.seat_cove_mm)), g(_seat_cut(b3d, sr, 0.5 * T, -1.0, s.seat_cove_mm)))
         else:                                               # as issued: plain spot faces
             inner = _bool("-", inner, g(disc(sr, 0.5 * T, BIG)), g(disc(sr, -BIG, -0.5 * T)))
     else:
@@ -737,6 +760,11 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
         inner = _bool("+", _bool("-", inboard, g(lap_all)), g(_bool("+", root, cheeks)))
     # the slot and the tail's pocket are cut from everything, the blade's own material included
     inner = _bool("-", inner, g(disc(Rw, -slot, slot)), g(pocket), g(hole))
+    if s.hole_relief_mm > 0.0:
+        # the hole's entries eased by a chamfer: both tongue faces, and the slot side of both cheeks (where a tilted pin met a rim)
+        c, rh, cone = s.hole_relief_mm, 0.5 * s.hole_diameter_mm, b3d.Solid.make_cone
+        outer = _bool("-", outer, g(b3d.Pos(0.0, 0.0, 0.5 * tt - c) * cone(rh, rh + c, c)), g(b3d.Pos(0.0, 0.0, -0.5 * tt) * cone(rh + c, rh, c)))
+        inner = _bool("-", inner, g(b3d.Pos(0.0, 0.0, slot) * cone(rh + c, rh, c)), g(b3d.Pos(0.0, 0.0, -slot - c) * cone(rh, rh + c, c)))
     if stub_mm is not None:                                  # flat cut ends of the specimen
         keep = cad._box(b3d, -BIG, BIG, r_in, r_out, -BIG, BIG)
         inner, outer = _bool("&", inner, keep), _bool("&", outer, keep)
@@ -781,7 +809,10 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
             "tongue_neck_mm2": float(neck),
             "cheek_net_mm2": float(cheek_net), "cheek_root_wt_mm": root_wt, "skin": s.skin, "zone_points": zone,
             "cheek_band_uv_mm": band, "tab_cut_to": tab_skin,
-            "seat": {"radius_mm": s.seat_radius_mm, "land": bool(s.seat_land), **({"cove_mm": SEAT_COVE_MM} if s.seat_land else {})} if blended else None,
+            "seat": {"radius_mm": s.seat_radius_mm, "land": bool(s.seat_land), **({"cove_mm": s.seat_cove_mm} if s.seat_land else {})} if blended else None,
+            "hole_relief": {"chamfer_mm": s.hole_relief_mm, "tongue_straight_bearing_mm": tt - 2.0 * s.hole_relief_mm,
+                            "cheek_straight_bearing_mm": s.cheek_mm - s.hole_relief_mm} if s.hole_relief_mm > 0.0 else None,
+            "blend": s.blend if blended else None,
             "stub_mm": stub_mm, "axis": b3d.Axis(tuple(P), tuple(n)), "location": loc}
     return {"design": d, "spec": s, "inner": inner, "outer": outer, "hub": hub, "pin": pin, "meta": meta}
 

@@ -1,0 +1,323 @@
+{
+ "kind": "pyfoldable.prototype.seat_specimen_manifest/1",
+ "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+ "joint_sha256": "cbc37af2a650723b50c665f9c9813c6d0c329954bdb60866ba8a7726b616be93",
+ "specimen_sha256": "6fad3dcae61f62b12cefa5859920848cff7273afc0f4002ee6c27b05a420a431",
+ "physical_qualification": false,
+ "status": "design draft: not sliced by the operator, not printed, not measured",
+ "files": {
+  "docs/BASLANGIC.md": {
+   "sha256": "b306cd53f2f4acd3db119a45be99c7a961503da1a23db37fe8eaf57e3d28cc4c",
+   "bytes": 3323
+  },
+  "docs/OLCUM_FORMU.md": {
+   "sha256": "c3718369902bd3b467f9c8d3467cc770f051459c21ccc7f94528f68d8f757bf0",
+   "bytes": 14071
+  },
+  "docs/OPERATOR_NOTU.md": {
+   "sha256": "de624a92a08057f90fe7aff93cb7fa2ad6260337624ecce712769a0447724541",
+   "bytes": 7063
+  },
+  "drawings/drawing_1_plan.png": {
+   "sha256": "c8d878b82b8b198cacdad6f0afd9ca303ae430c62433c3e9ca166ef1b101f7f8",
+   "bytes": 196639
+  },
+  "drawings/drawing_2_section_chord.png": {
+   "sha256": "d3967ca6fde782e94f544535314192b292eb5cefdb48df246c49cef38328b45d",
+   "bytes": 105021
+  },
+  "drawings/drawing_3_section_span.png": {
+   "sha256": "49fea3f875eb331e7c0627142e7207b5d9a19dcf92f6a1e4cf2b3493bf506707",
+   "bytes": 94816
+  },
+  "drawings/drawing_4_stack_schematic.png": {
+   "sha256": "1e7b7509c7b0952d68de71632b8f02219b3aac44bdc023a992f3bb6f1935b5d4",
+   "bytes": 100829
+  },
+  "package.json": {
+   "sha256": "30a7cee892b3561fccc97836cb6c8481433ecbe3834a7c1ab5164cced26e9be2",
+   "bytes": 5739
+  },
+  "reopen_check.json": {
+   "sha256": "7ec1a7d827f3a784838a17bd1caa78f4b69909e05294798caea7249510bf7e7c",
+   "bytes": 1763
+  },
+  "slicer/POSE_COMPARISON.md": {
+   "sha256": "13811663546420cc2360be8df2637795e7837128588847db8cd01d3fa1e9171d",
+   "bytes": 35355
+  },
+  "slicer/differences_to_R0.json": {
+   "sha256": "7978fdea4e076b9d218f981e64ebda32583e913ad6b588ce6cf952c15d5012af",
+   "bytes": 30942
+  },
+  "slicer/figures/fig_C0b0_1_faces_under_first_layer.jpg": {
+   "sha256": "4f1b15886cf31ca3a04f06267bc2b6a8fda48958056ba06841c1801570e897ea",
+   "bytes": 261962
+  },
+  "slicer/figures/fig_C0b0_2_walls_under_first_layer.jpg": {
+   "sha256": "013cfa0a9370bb29a8e579e015afb6126c528fecc39fb494975b0a87cf47a3f2",
+   "bytes": 181536
+  },
+  "slicer/figures/fig_C0b0_3_sections.jpg": {
+   "sha256": "9b7170fb810aac537257c644423fe60ce03a453ffaf8a81058b44b0b242a0129",
+   "bytes": 144991
+  },
+  "slicer/figures/fig_C0b0_4_layers.jpg": {
+   "sha256": "ec191fe05fdea3b704dd2844adb22b010358817c84c252e2a9223b4d94595620",
+   "bytes": 139179
+  },
+  "slicer/figures/fig_T1ba_1_faces_under_first_layer.jpg": {
+   "sha256": "cd6ebc68dd887c5dc3ae894b661633f25a927e958a08c9c560b7aa978e1b51b5",
+   "bytes": 155449
+  },
+  "slicer/figures/fig_T1ba_2_walls_under_first_layer.jpg": {
+   "sha256": "1ee673c8a251d2b2221d168e37f2f4ca1fb08fcd603558be5c1bba4ad53ccd73",
+   "bytes": 237920
+  },
+  "slicer/figures/fig_T1ba_3_sections.jpg": {
+   "sha256": "0d04566df38fe8713ef1940e79f1bcbc4706b1c808ca31adaa42901930b71ed9",
+   "bytes": 138482
+  },
+  "slicer/figures/fig_T1ba_4_layers.jpg": {
+   "sha256": "cb56c28a8b468b49eedb8e5eed2b4f8ba038e1528e12010a1e4a5ba553ebbf5d",
+   "bytes": 102302
+  },
+  "slicer/manifest.json": {
+   "sha256": "2c9b8f05d73cb84cf6ca4f1ec2875b95c09e0fdca47eefe47ae8c8e54fe4b17d",
+   "bytes": 79123
+  },
+  "slicer/pose_comparison.json": {
+   "sha256": "a5bb1194cc0ea7ce6a1385910f52f225cf722748c3f2f86c1554f8aa8188e638",
+   "bytes": 747097
+  },
+  "slicer/poses/catal_edge_u_neg.json": {
+   "sha256": "ea8c9ace5d4db88316d15e73c2e98561f3f0bc262c30cfb1276f04777afb6ccc",
+   "bytes": 640
+  },
+  "slicer/poses/catal_edge_u_neg.stl": {
+   "sha256": "95cfe7c71b2be9232ac1617a90179a782a401608c817bef0a60b73c053ed47ff",
+   "bytes": 344384
+  },
+  "slicer/poses/catal_edge_u_pos.json": {
+   "sha256": "46b24304a9c06fcff0a5c6667722b3a23f8a9044d19c6fb5c6580fb7f62d176e",
+   "bytes": 643
+  },
+  "slicer/poses/catal_edge_u_pos.stl": {
+   "sha256": "743e6ecb83e53231876a2472c0f7a8438cb35d59004264c2c0309dcdf7d9e52b",
+   "bytes": 344384
+  },
+  "slicer/poses/catal_flat_w_neg.json": {
+   "sha256": "d98e3ad7c01f9adc42d6997264defef350920ed4ce189aa832fb42d02c5dfdfc",
+   "bytes": 643
+  },
+  "slicer/poses/catal_flat_w_neg.stl": {
+   "sha256": "efa23c0779205ddb74dd88fc5bf01bd9d2a781d7d7e78ff72b92d476fc6510c1",
+   "bytes": 344384
+  },
+  "slicer/poses/catal_flat_w_pos.json": {
+   "sha256": "1c0170f9011a1b0cb0f677bd3e49d664360790c40842a7be4556f831b7bd86a8",
+   "bytes": 638
+  },
+  "slicer/poses/catal_flat_w_pos.stl": {
+   "sha256": "13abdc2fa62b3f85d5cb1e989e5f1579a4376d8d64f8b19a786adfa059abfe74",
+   "bytes": 344384
+  },
+  "slicer/poses/catal_hinge.stl": {
+   "sha256": "d5c2b6dd9dd4f85b73e4f23dbdc6a6312ccd8f096c2e5acdc247be4d4597cff8",
+   "bytes": 344384
+  },
+  "slicer/poses/dil_edge_u_neg.json": {
+   "sha256": "ec129165d5a08611ba4a15bcf321f670f4b941f53af2fd0e704faa9421414650",
+   "bytes": 635
+  },
+  "slicer/poses/dil_edge_u_neg.stl": {
+   "sha256": "cef8010ec68fdc8b49554e911eedd9bfdcde972f666416e12436a890b0a39c6e",
+   "bytes": 338134
+  },
+  "slicer/poses/dil_edge_u_pos.json": {
+   "sha256": "2562969e8973439bad59bbbfddd2eeedd49f3879a5cd3187b8664e78074c6aaf",
+   "bytes": 638
+  },
+  "slicer/poses/dil_edge_u_pos.stl": {
+   "sha256": "a0db79d2f2f75ecedbfe59339dc88eab20da98290b8b4cde84f9c29b3356894d",
+   "bytes": 338134
+  },
+  "slicer/poses/dil_flat_w_neg.json": {
+   "sha256": "ffb1996579dfd3e6e251f3d17d3a7c0d4e7d6006de7cac1fe8f958b64c67bbb2",
+   "bytes": 638
+  },
+  "slicer/poses/dil_flat_w_neg.stl": {
+   "sha256": "4670241d8926d7b2c10533c3719ee3fb4961c461a5fa5c3c319d9015f5a2c847",
+   "bytes": 338134
+  },
+  "slicer/poses/dil_flat_w_pos.json": {
+   "sha256": "e74478b57c9ddead7fcc2342f41908a345f51b7d63ca1a90c7e6b55b9da6fd0b",
+   "bytes": 633
+  },
+  "slicer/poses/dil_flat_w_pos.stl": {
+   "sha256": "6899438c9432de273a6b39ead6660e833c77ca4b405bc2c4641c9471f500a9cf",
+   "bytes": 338134
+  },
+  "slicer/poses/dil_hinge.stl": {
+   "sha256": "4807de3e9065ffd61524ebd6a4367acc998c191424047e09b4199f30ce973330",
+   "bytes": 338134
+  },
+  "slicer/poses/poses.json": {
+   "sha256": "452a718f48b3541812c985a34bcfa5c9258d10fe4556447ce521bc44cac0bd70",
+   "bytes": 4803
+  },
+  "slicer/projects/A1_C0b0_catal_edge_u_pos.3mf": {
+   "sha256": "ead8748638c0bbff6c91cc541b4860cc427372bc97ef0e8fd738eadcd60cd818",
+   "bytes": 1505818
+  },
+  "slicer/projects/A1_T1ba_dil_edge_u_neg.3mf": {
+   "sha256": "23d368bc46a74008a462638883cec5d3bce952fcd3052ee6e7cdce96deb99628",
+   "bytes": 732828
+  },
+  "slicer/reopen_check.json": {
+   "sha256": "e85f6ddd6b8bd1bc5df569286333e82616e0a65ee68adc2dd77d443157004b61",
+   "bytes": 32971
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_cmdline.txt": {
+   "sha256": "8d682d5aa48d1fca518ed157c27e1005cc289305916db69d6560bfd64423a490",
+   "bytes": 556
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_filament.json": {
+   "sha256": "ce2d16e1c8d5e63c53c07ee8c985640415ea4ba86f2f3b0b4c8afa6b6ae00a5c",
+   "bytes": 7633
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_input_stl_sha256.txt": {
+   "sha256": "412f65d652f6836aacf594556c99e76b3011dc304f2c200b9f583aacdf71fc1d",
+   "bytes": 87
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_machine.json": {
+   "sha256": "8694b0e2698d8058aab1b6364952f3cb07ba45e6bf3e9dea8da1e48888a94eb7",
+   "bytes": 19986
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_overrides.json": {
+   "sha256": "445cc4d3b72b9c643a745766e25c0ea199cb1ce7e4cbda373aec419f5a79a363",
+   "bytes": 504
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_placement.json": {
+   "sha256": "9b57f36630f74a628a107598b1a23d3190fdf12b4c957f2634e2071cffe0b8c6",
+   "bytes": 89
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_process.json": {
+   "sha256": "8eec47049e5800507b759d79aa154f8abdd12084820748213b6c2026166a169e",
+   "bytes": 8278
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_process_profile_default.json": {
+   "sha256": "22803411b92235d67ed478f2bfaf3afdd1858752f059142d3f85ee95f189a58c",
+   "bytes": 8228
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_project_settings_as_saved.json": {
+   "sha256": "4a7a1bebd58bc352dabf0289f022ad32987f292ebda83a6f2a16217c0a493b86",
+   "bytes": 47448
+  },
+  "slicer/settings/A1_C0b0_catal_edge_u_pos_slicer_result.json": {
+   "sha256": "a60600d7fc734702e0cec4e9af79ac1d69d477acdf888b89004607d7cab5c0a8",
+   "bytes": 2991
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_cmdline.txt": {
+   "sha256": "0a8f255b47a1f2b161a5164e6d1851d908db75e7e2892fed67c9c485c4b0ca76",
+   "bytes": 552
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_filament.json": {
+   "sha256": "ce2d16e1c8d5e63c53c07ee8c985640415ea4ba86f2f3b0b4c8afa6b6ae00a5c",
+   "bytes": 7633
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_input_stl_sha256.txt": {
+   "sha256": "77361cbd0920ad1f03c8a97990116e7c39b5c86015d32e9b1205020695d3f8de",
+   "bytes": 85
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_machine.json": {
+   "sha256": "8694b0e2698d8058aab1b6364952f3cb07ba45e6bf3e9dea8da1e48888a94eb7",
+   "bytes": 19986
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_overrides.json": {
+   "sha256": "f4f23761b7d483922e1f88b51e58ab35b51a09c3b2b6f3a9088cc21ce656645b",
+   "bytes": 506
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_placement.json": {
+   "sha256": "62cb3e561fa124d47d8eaa036604c5233b8a2b23f7af358415a7546ed7389c06",
+   "bytes": 89
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_process.json": {
+   "sha256": "a0c072a7296f651315ae45be399d87159399fd2eb47b5be2aa5c39b98327a9f1",
+   "bytes": 8280
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_process_profile_default.json": {
+   "sha256": "22803411b92235d67ed478f2bfaf3afdd1858752f059142d3f85ee95f189a58c",
+   "bytes": 8228
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_project_settings_as_saved.json": {
+   "sha256": "1208c7670acb6fcead21cdd85e6407fd661de2bfbf3c98f2a29a820f020d4067",
+   "bytes": 47450
+  },
+  "slicer/settings/A1_T1ba_dil_edge_u_neg_slicer_result.json": {
+   "sha256": "f8b6b6f1cf11c2b61b053eda8cf347f707e0e6d550ae09f4941c6e93d98db414",
+   "bytes": 2982
+  },
+  "step/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_assembly_open_with_pivot_S5.step": {
+   "sha256": "6ad754a7912f5e435071d4f5854f738eac1144a225b55d8047094aac0890a02c",
+   "bytes": 8197775
+  },
+  "step/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_catal_assembly_frame.step": {
+   "sha256": "66c7ae86d1bb8d0a21b91d65aa8e1904daf85ffb34b990478028a49d7f1c590f",
+   "bytes": 5038924
+  },
+  "step/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_dil_assembly_frame.step": {
+   "sha256": "3c81ac9743f6c3f29aaed38429746b3eed60cfc10d84c17fcac636f55ebf1c16",
+   "bytes": 3245613
+  },
+  "step/gauge_clip.step": {
+   "sha256": "d0621814ec46c3460b9364e1db8b78edf6cf9638f637b60aa8ad7630c7f6bfd8",
+   "bytes": 32848
+  },
+  "step/gauge_pin_770.step": {
+   "sha256": "6f5a038f306f8e699d398f55a8a9aed1299998d9c71272827bb47e07103b3d95",
+   "bytes": 19832
+  },
+  "step/gauge_pin_780.step": {
+   "sha256": "4fa1b653fcd007b0931eb31b272daca0f0699d267dd45723c48d89c3e70edcf8",
+   "bytes": 34863
+  },
+  "step/gauge_pin_790.step": {
+   "sha256": "cff66460450cedda1e209840807111a6b04dbd5d70346259549227551d1531a3",
+   "bytes": 47367
+  },
+  "step/pivot_S5_nominal_play.step": {
+   "sha256": "b9f9f2771219a07f58964217050c47e5edcbca61a0bce24fd0cea47955441170",
+   "bytes": 30109
+  },
+  "stl/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_catal_print_pose.stl": {
+   "sha256": "8a2434d09924b82f750cdee9b686ddd1c3bb8809727062f80bf8eab03ac0c3d9",
+   "bytes": 344384
+  },
+  "stl/SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_dil_print_pose.stl": {
+   "sha256": "f9490ac48af357e8f88fd4d7087d65163317923ed92007ae6a8c28049ea46c1b",
+   "bytes": 338134
+  },
+  "stl/gauge_clip_print_pose.stl": {
+   "sha256": "23a22cac3c51af3ac2b9116e6f9f63e91c340aba54d1d32b2dbdb8925c32d9a7",
+   "bytes": 32284
+  },
+  "stl/gauge_pin_770_print_pose.stl": {
+   "sha256": "09d6ccb656f2d396223b7b153f1a1d1bf84759e5e7245079aa81b8ab29e1554b",
+   "bytes": 119584
+  },
+  "stl/gauge_pin_780_print_pose.stl": {
+   "sha256": "4ed0695d9cf0c379d540013ee9c80b41f5bcd06ef67378ed2d9262fb2658e95b",
+   "bytes": 119784
+  },
+  "stl/gauge_pin_790_print_pose.stl": {
+   "sha256": "51dd3058262168ee3d0dbb991e46b424fc3efdd7fd91b40e4709ef00c41832fe",
+   "bytes": 119984
+  }
+ },
+ "reopened": {
+  "step_files": 8,
+  "projects": 2,
+  "not_reopened": []
+ }
+}

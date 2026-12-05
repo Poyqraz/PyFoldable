@@ -1080,39 +1080,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 14.145,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.0595,
-     "zone": "cheek_hole",
+     "mpa": 8.9366,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -20.589,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.316,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.83,
-      4.01,
-      3.05
-     ]
+      2.01,
+      -3.58,
+      -1.0
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -1120,50 +1104,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.145,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.35362,
       "utilisation_with_safety_factor": 0.70725
      },
      "across_layer_tension": {
-      "mpa": 7.0595,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.9366,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.01,
+       -3.58,
+       -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.35297,
-      "utilisation_with_safety_factor": 0.70595
+      "ratio_to_allowable": 0.44683,
+      "utilisation_with_safety_factor": 0.89366
      }
     },
     "governing": {
-     "criterion": "in_plane_tension",
-     "mpa": 14.145,
-     "zone": "tongue_hole_side",
-     "label": "dil deliği yanı",
+     "criterion": "across_layer_tension",
+     "mpa": 8.9366,
      "at_mm": [
-      -4.04,
-      -0.71,
+      2.01,
+      -3.58,
       -1.0
      ],
-     "allowable_mpa": 40.0,
-     "ratio_to_allowable": 0.35362,
-     "utilisation_with_safety_factor": 0.70725
+     "zone": "tongue_hole",
+     "contact_zone": true,
+     "allowable_mpa": 20.0,
+     "ratio_to_allowable": 0.44683,
+     "utilisation_with_safety_factor": 0.89366
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.70725,
+     "criterion": "in_plane_tension",
+     "zone": "tongue_hole_side",
+     "mpa": 14.145,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 16.583,
+       "across_layers_mpa": 2.4065
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.233,
+       "across_layers_mpa": 4.4431
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 16.583,
@@ -2967,39 +2974,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 14.046,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.1914,
-     "zone": "cheek_hole",
+     "mpa": 8.1822,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -20.858,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.3271,
-     "zone": "tail_root",
-     "at_mm": [
-      1.98,
-      -5.89,
+      2.01,
+      -3.58,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -3007,50 +2998,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.046,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.35115,
       "utilisation_with_safety_factor": 0.7023
      },
      "across_layer_tension": {
-      "mpa": 7.1914,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.1822,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.01,
+       -3.58,
+       -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.35957,
-      "utilisation_with_safety_factor": 0.71914
+      "ratio_to_allowable": 0.40911,
+      "utilisation_with_safety_factor": 0.81822
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
-     "mpa": 7.1914,
-     "zone": "cheek_hole",
-     "label": "yanak deliği kenarı",
+     "mpa": 8.1822,
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
+      2.01,
+      -3.58,
+      -1.0
      ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
      "allowable_mpa": 20.0,
-     "ratio_to_allowable": 0.35957,
-     "utilisation_with_safety_factor": 0.71914
+     "ratio_to_allowable": 0.40911,
+     "utilisation_with_safety_factor": 0.81822
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.71914,
+     "criterion": "across_layer_tension",
+     "zone": "cheek_hole",
+     "mpa": 7.1914,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 15.666,
+       "across_layers_mpa": 2.1014
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.2881,
+       "across_layers_mpa": 4.4937
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 15.666,
@@ -5205,39 +5219,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 13.839,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.1848,
-     "zone": "cheek_hole",
+     "mpa": 8.314,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -21.249,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.3319,
-     "zone": "tail_root",
-     "at_mm": [
-      1.98,
-      -5.89,
-      -1.0
-     ]
+      2.37,
+      -3.34,
+      -0.45
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -5245,50 +5243,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 13.839,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.34598,
       "utilisation_with_safety_factor": 0.69195
      },
      "across_layer_tension": {
-      "mpa": 7.1848,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.314,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.37,
+       -3.34,
+       -0.45
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.35924,
-      "utilisation_with_safety_factor": 0.71848
+      "ratio_to_allowable": 0.4157,
+      "utilisation_with_safety_factor": 0.8314
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
-     "mpa": 7.1848,
-     "zone": "cheek_hole",
-     "label": "yanak deliği kenarı",
+     "mpa": 8.314,
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
+      2.37,
+      -3.34,
+      -0.45
      ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
      "allowable_mpa": 20.0,
-     "ratio_to_allowable": 0.35924,
-     "utilisation_with_safety_factor": 0.71848
+     "ratio_to_allowable": 0.4157,
+     "utilisation_with_safety_factor": 0.8314
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.71848,
+     "criterion": "across_layer_tension",
+     "zone": "cheek_hole",
+     "mpa": 7.1848,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 18.959,
+       "across_layers_mpa": 1.466
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.3697,
+       "across_layers_mpa": 4.5767
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 18.959,
@@ -7436,39 +7457,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 14.079,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.1815,
-     "zone": "cheek_hole",
+     "mpa": 8.3404,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -20.666,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.3417,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.83,
-      4.01,
-      3.05
-     ]
+      2.32,
+      -3.38,
+      -0.46
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -7476,50 +7481,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.079,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.35198,
       "utilisation_with_safety_factor": 0.70395
      },
      "across_layer_tension": {
-      "mpa": 7.1815,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.3404,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.32,
+       -3.38,
+       -0.46
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.35907,
-      "utilisation_with_safety_factor": 0.71815
+      "ratio_to_allowable": 0.41702,
+      "utilisation_with_safety_factor": 0.83404
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
-     "mpa": 7.1815,
-     "zone": "cheek_hole",
-     "label": "yanak deliği kenarı",
+     "mpa": 8.3404,
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
+      2.32,
+      -3.38,
+      -0.46
      ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
      "allowable_mpa": 20.0,
-     "ratio_to_allowable": 0.35907,
-     "utilisation_with_safety_factor": 0.71815
+     "ratio_to_allowable": 0.41702,
+     "utilisation_with_safety_factor": 0.83404
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.71815,
+     "criterion": "across_layer_tension",
+     "zone": "cheek_hole",
+     "mpa": 7.1815,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 14.381,
+       "across_layers_mpa": 2.6878
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.2627,
+       "across_layers_mpa": 4.4648
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 14.381,
@@ -9700,39 +9728,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 13.946,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.2318,
-     "zone": "cheek_hole",
+     "mpa": 8.1423,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -19.851,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.2544,
-     "zone": "tail_root",
-     "at_mm": [
-      1.98,
-      -5.89,
-      -1.0
-     ]
+      2.37,
+      -3.34,
+      -0.45
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -9740,50 +9752,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 13.946,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.34865,
       "utilisation_with_safety_factor": 0.6973
      },
      "across_layer_tension": {
-      "mpa": 7.2318,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.1423,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.37,
+       -3.34,
+       -0.45
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.36159,
-      "utilisation_with_safety_factor": 0.72318
+      "ratio_to_allowable": 0.40712,
+      "utilisation_with_safety_factor": 0.81423
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
-     "mpa": 7.2318,
-     "zone": "cheek_hole",
-     "label": "yanak deliği kenarı",
+     "mpa": 8.1423,
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
+      2.37,
+      -3.34,
+      -0.45
      ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
      "allowable_mpa": 20.0,
-     "ratio_to_allowable": 0.36159,
-     "utilisation_with_safety_factor": 0.72318
+     "ratio_to_allowable": 0.40712,
+     "utilisation_with_safety_factor": 0.81423
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.72318,
+     "criterion": "across_layer_tension",
+     "zone": "cheek_hole",
+     "mpa": 7.2318,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 6.2944,
+       "across_layers_mpa": 2.509
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.0826,
+       "across_layers_mpa": 4.3842
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 6.2944,
@@ -11933,39 +11968,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 13.882,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.2051,
-     "zone": "cheek_hole",
+     "mpa": 8.3617,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -19.978,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.2446,
-     "zone": "tail_root",
-     "at_mm": [
-      1.98,
-      -5.89,
-      -1.0
-     ]
+      2.37,
+      -3.34,
+      -0.45
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -11973,50 +11992,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 13.882,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.34705,
       "utilisation_with_safety_factor": 0.6941
      },
      "across_layer_tension": {
-      "mpa": 7.2051,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.3617,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.37,
+       -3.34,
+       -0.45
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.36025,
-      "utilisation_with_safety_factor": 0.72051
+      "ratio_to_allowable": 0.41809,
+      "utilisation_with_safety_factor": 0.83617
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
-     "mpa": 7.2051,
-     "zone": "cheek_hole",
-     "label": "yanak deliği kenarı",
+     "mpa": 8.3617,
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
+      2.37,
+      -3.34,
+      -0.45
      ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
      "allowable_mpa": 20.0,
-     "ratio_to_allowable": 0.36025,
-     "utilisation_with_safety_factor": 0.72051
+     "ratio_to_allowable": 0.41809,
+     "utilisation_with_safety_factor": 0.83617
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.72051,
+     "criterion": "across_layer_tension",
+     "zone": "cheek_hole",
+     "mpa": 7.2051,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 3.578,
+       "across_layers_mpa": 2.0364
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.0957,
+       "across_layers_mpa": 4.4007
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 3.578,
@@ -14166,39 +14208,23 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 14.037,
-     "zone": "tongue_hole_side",
+     "zone": "tongue_hole",
      "at_mm": [
       -4.04,
       -0.71,
       -1.0
-     ]
+     ],
+     "contact_zone": true
     },
     "across_layer_tension": {
-     "mpa": 7.121,
-     "zone": "cheek_hole",
+     "mpa": 8.2585,
+     "zone": "tongue_hole",
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
-    },
-    "across_layer_compression": {
-     "mpa": -19.509,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
-    },
-    "interlayer_shear": {
-     "mpa": 6.2347,
-     "zone": "tail_root",
-     "at_mm": [
-      1.98,
-      -5.89,
-      -1.0
-     ]
+      2.32,
+      -3.38,
+      -0.46
+     ],
+     "contact_zone": true
     }
    },
    "utilisation": {
@@ -14206,50 +14232,73 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.037,
-      "zone": "tongue_hole_side",
-      "label": "dil deliği yanı",
       "at_mm": [
        -4.04,
        -0.71,
        -1.0
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.35093,
       "utilisation_with_safety_factor": 0.70185
      },
      "across_layer_tension": {
-      "mpa": 7.121,
-      "zone": "cheek_hole",
-      "label": "yanak deliği kenarı",
+      "mpa": 8.2585,
       "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
+       2.32,
+       -3.38,
+       -0.46
       ],
+      "zone": "tongue_hole",
+      "contact_zone": true,
       "allowable_mpa": 20.0,
-      "ratio_to_allowable": 0.35605,
-      "utilisation_with_safety_factor": 0.7121
+      "ratio_to_allowable": 0.41292,
+      "utilisation_with_safety_factor": 0.82585
      }
     },
     "governing": {
      "criterion": "across_layer_tension",
-     "mpa": 7.121,
-     "zone": "cheek_hole",
-     "label": "yanak deliği kenarı",
+     "mpa": 8.2585,
      "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
+      2.32,
+      -3.38,
+      -0.46
      ],
+     "zone": "tongue_hole",
+     "contact_zone": true,
      "allowable_mpa": 20.0,
-     "ratio_to_allowable": 0.35605,
-     "utilisation_with_safety_factor": 0.7121
+     "ratio_to_allowable": 0.41292,
+     "utilisation_with_safety_factor": 0.82585
     },
     "not_assessed": {
      "across_layer_compression": "no declared allowable",
      "interlayer_shear": "no declared allowable",
      "creep": "not modelled",
      "fatigue": "not modelled"
+    },
+    "earlier_zone_list": {
+     "utilisation_with_safety_factor": 0.7121,
+     "criterion": "across_layer_tension",
+     "zone": "cheek_hole",
+     "mpa": 7.121,
+     "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the whole-body zones. Kept for comparison; it is not the governing value"
+    },
+    "coverage": {
+     "excluded": {
+      "tongue_coupling_region": {
+       "why": "the blade stub's end where the load is coupled in (point loads on sixty nodes): a load introduction, not a joint stress",
+       "in_plane_mpa": 4.3032,
+       "across_layers_mpa": 1.9473
+      },
+      "pin": {
+       "why": "a steel pin: judged by its section resultants, not by the printed bodies' allowables. A printed pin is NOT left out: its across-layer tension is a criterion of its own",
+       "in_plane_mpa": 4.0334,
+       "across_layers_mpa": 4.3327
+      }
+     },
+     "empty_zones": [],
+     "what": "every zone of the run's stress record except the excluded ones; whole-body zones (tongue_part, clevis_part) included; the clevis within 3 mm of its clamp is outside every zone (a fixed support)"
     }
    },
    "coupling_region_peak_in_plane_mpa": 4.3032,
@@ -15715,10 +15764,10 @@
     "rotor_rootlow_125"
    ],
    "values": [
-    0.35362,
-    0.35957,
+    0.44683,
+    0.40911,
     null,
-    0.35907
+    0.41702
    ],
    "sizes_mm": [
     0.92539,
@@ -15855,9 +15904,9 @@
     "rotor_rootlow_125_x"
    ],
    "values": [
-    0.36159,
-    0.36025,
-    0.35605
+    0.40712,
+    0.41809,
+    0.41292
    ],
    "sizes_mm": [
     0.55981,
@@ -15865,10 +15914,10 @@
     0.16592
    ],
    "criterion": "at least three solved levels of one fixed-region quantity; the last step is at most 5 % and not larger than the step before it (unless both are within 1 %). A value below an allowable is not convergence.",
-   "last_step_percent": -1.1672,
-   "previous_step_percent": -0.3692,
-   "verdict": "not converged",
-   "why": "the steps are growing (-0.4 %, then -1.2 %)"
+   "last_step_percent": -1.2342,
+   "previous_step_percent": 2.6946,
+   "verdict": "converged",
+   "why": "last step -1.2 % after +2.7 %"
   },
   "rootlow (beam-spider coupling) (starting at rotor_rootlow_500_x: rotor_x not counted): stop.force_n": {
    "levels": [

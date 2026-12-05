@@ -1053,3 +1053,24 @@ def test_the_seat_revision_shows_seat_alternatives_run_identities_and_every_mesh
     # a file that claims qualification is not shown
     (base / "seat_alternatives.json").write_text(json.dumps({**alt, "physical_qualification": True}), encoding="utf-8")
     assert not any("Pim başı yuvası" in h.value for h in go(app(), PAGE).subheader)
+
+
+def test_the_kit_contact_table_shows_the_tension_over_every_zone_beside_the_earlier_zone_list():
+    """The earlier zone list leaves the tongue's hole wall out; the table must not show its figure alone as governing."""
+    import json
+
+    fe = json.loads((ROOT / "reports/prototype_13in_20261118/ct4_test_readiness_20261127/fe_ct4/fe_cases.json").read_text(encoding="utf-8"))
+    _, rows = prototype_ui._cl_fe_cases(fe)
+    row = next(r for r in rows if r["Durum"] == "pla480_pull20")
+    assert "yanak deliği" in row["Yöneten ölçüt ve yeri"] and "%10" in row["Yöneten ölçüt ve yeri"]          # 2.0 of 20 MPa by the zone list
+    full = row["Tüm yapısal bölgelerde çekme (2026-12-05)"]
+    assert "tongue_hole" in full and "%13" in full and "temas tepesi" in full                                # 2.66 of 20 MPa at the tongue hole
+    assert all("Tüm yapısal bölgelerde çekme (2026-12-05)" in r for r in rows)
+    note = prototype_ui._cl_scr_note(fe, {"run": "pla480_pull20"})                                           # beside every screening figure of the fixed list
+    assert "Düzeltme (2026-12-05)" in note and "tongue_hole" in note and "%13" in note
+    assert prototype_ui._cl_scr_note(fe, {"run": "no such run"}) == prototype_ui.SCREENING_CORRECTION
+    assert all("değerlendirilmedi" not in r[prototype_ui.FULL_COVERAGE] for r in rows if r["Sonuç"] == "yakınsadı, dengede" and r["Pim"].startswith("PLA"))
+    broken = json.loads(json.dumps(fe))
+    del broken["runs"]["pla480_pull20"]["stress"]["tongue_hole"]["s_across_layers_max"]                      # incomplete data is never a pass
+    _, rows = prototype_ui._cl_fe_cases(broken)
+    assert "değerlendirilmedi" in next(r for r in rows if r["Durum"] == "pla480_pull20")["Tüm yapısal bölgelerde çekme (2026-12-05)"]

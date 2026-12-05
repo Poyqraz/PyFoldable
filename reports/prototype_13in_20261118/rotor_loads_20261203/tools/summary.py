@@ -69,11 +69,22 @@ def row(r: dict, case: dict | None, allow: dict, physical: dict | None = None, m
         return out
     s, e = r["spec"], r["equilibrium"]
     pair = (allow["in_plane_mpa"], allow["interlayer_mpa"])
-    dem = clevis_kit.fe_demands({**r, "pin": {"material": "steel"}}, pair) or {}          # printed bodies only: the pin is judged from its sections
-    if use["usable"] and "in_plane_tension" not in dem:
-        use = {"usable": False, "reasons": ["no material-axis stresses in the record"]}
+    # Every structural zone of the printed bodies counts (rotor_fe.demands, 2026-12-05). The earlier aggregation read a fixed zone list
+    # that left out the neighbourhood of the tongue's hole and the whole-body zones; its figure is kept beside the new one, as that.
+    cov = rfe.demands(r)
+    dem = cov.get("criteria") or {}
+    if use["usable"] and not cov["assessed"]:
+        use = {"usable": False, "reasons": ["tensile demand not assessed: " + cov["why"]]}
         out.update(usable=False, reasons=use["reasons"])
-    util = rfe.utilisation({k: dem[k] for k in ("in_plane_tension", "across_layer_tension") if k in dem}, allow, SAFETY_FACTOR) if dem else None
+    util = rfe.utilisation(dem, allow, SAFETY_FACTOR) if dem else None
+    old = clevis_kit.fe_demands({**r, "pin": {"material": "steel"}}, pair) or {}
+    if util and old.get("governing"):
+        g = old["governing"]
+        util["earlier_zone_list"] = {"utilisation_with_safety_factor": SAFETY_FACTOR * g["ratio_to_allowable"], "criterion": g["criterion"], "zone": g["zone"],
+                                     "mpa": g["mpa"], "note": "the figure the records up to 2026-12-04 published: it left out tongue_hole and the "
+                                                              "whole-body zones. Kept for comparison; it is not the governing value"}
+    if util:
+        util["coverage"] = {"excluded": cov["excluded"], "empty_zones": cov["empty_zones"], "what": cov["coverage"]}
     c = r["contacts"]
     sec = r["pin"]["sections"]
     worst = max(sec["sections"], key=lambda x: x["stress_mpa"]["tension_max"])
@@ -110,7 +121,7 @@ def row(r: dict, case: dict | None, allow: dict, physical: dict | None = None, m
         solver={"converged_by_load_step": r.get("solver_converged"), "equilibrium_iterations": r.get("equilibrium_iterations"), "seconds": r.get("seconds")},
         axial_path=r["axial_path"], strain_energy_nmm=r.get("strain_energy_nmm"),
         tongue_rotation_deg=r["tongue_rigid_fit"]["rotation_deg"], load_region_displacement_mm=r["load_region"]["mean_displacement_mm"],
-        demand={k: {"mpa": v["mpa"], "zone": v["zone"], "at_mm": v["at_mm"]} for k, v in dem.items() if k != "governing"},
+        demand={k: {"mpa": v["mpa"], "zone": v["zone"], "at_mm": v["at_mm"], "contact_zone": v.get("contact_zone")} for k, v in dem.items()},
         utilisation=util,
         coupling_region_peak_in_plane_mpa=first((r["stress"].get("tongue_coupling_region") or {}).get("s_in_plane_max")),
         probes={k: {q: (first(v[q]) if isinstance(v.get(q), list) else v.get(q)) for q in PROBE_QUANTITIES + ("nodes", "elements", "elements_across_thickness",
