@@ -1,0 +1,56 @@
+{
+ "schema": "pyfoldable.prototype.print_observation/1",
+ "instance": "CT4-print-2",
+ "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+ "kit_confirmation": "not confirmed: which CT4 package or slicer project was printed was not reported; the two issued CT4 packages hold identical printed parts",
+ "reported": "2026-12-05",
+ "owner_clarification": "the second print is CT4; it was opened by hand; no motor was involved",
+ "state": "printed, assembled and moved by hand; qualitative evidence only; no dimension, force, torque or angle supplied; physical qualification absent",
+ "source": {
+  "kind": "five photographs supplied by the owner outside the repository",
+  "file_names_end_in": [
+   "192407",
+   "192410",
+   "192413",
+   "192416",
+   "192421"
+  ],
+  "found_on_this_machine": false,
+  "note": "the image files were searched for by name in the repository, the WSL home and the user's Downloads, Desktop, Pictures and Documents folders on 2026-12-05 and not found: the author of this record did not see them. What they show is taken from the owner-directed task text, word for word below, and is not an inspection made for this record",
+  "operator_video": "none identified for this print; the A1 CAD animation in the private package is not an operator video"
+ },
+ "owner_statements": [
+  "the specimen was opened by hand",
+  "closing feels more difficult than opening",
+  "the owner suspects surface roughness"
+ ],
+ "photographs_as_described_in_the_task_text": [
+  "visibly different surface quality on opposite faces",
+  "irregular features around some holes and edges"
+ ],
+ "what_the_photographs_do_not_establish": [
+  "the cause of the resistance",
+  "friction coefficients",
+  "torque",
+  "fold angle",
+  "motor behaviour",
+  "strength",
+  "a crack or a layer separation (not to be diagnosed from photographs)"
+ ],
+ "unknown": {
+  "kit_hash": null,
+  "fitted_pin": null,
+  "retainer_fitted": null,
+  "print_settings": null,
+  "print_pose": null,
+  "finishing": null,
+  "dimensions": null
+ },
+ "must_not_be_filled_from": [
+  "an A1 package",
+  "a reference slicer project"
+ ],
+ "relation_to_other_designs": "a CT4 observation. It is not a test of A1 or of any revision of the 660 mm rotor: another blade, another size, another pin, a short specimen with other mass, inertia and aerodynamic load than a complete outer blade",
+ "next": "ct4_second_print/TEZGAH_GOZLEM_FORMU.md (unloaded bench observation of this specimen; blank)",
+ "physical_qualification": false
+}

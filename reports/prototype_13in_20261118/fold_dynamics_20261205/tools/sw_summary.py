@@ -1,0 +1,82 @@
+"""The public summary of the SolidWorks rotor record: what ``sw_rotor.py`` reported, without paths or blade geometry.
+
+    python reports/prototype_13in_20261118/fold_dynamics_20261205/tools/sw_summary.py B3
+
+Reads ``outputs/private/fold_dynamics_20261205/solidworks_<KEY>/sw_report.json`` (the copy of the report written beside
+the native files) and writes ``assembly/solidworks_<KEY>.json``: application and licence, parts with masses, the
+relationships, configurations, the fold end SolidWorks finds, interference per configuration, rotor mass properties and
+envelope, Motion Analysis facts, set-up and what its runs gave, the replays, the reopen check and file names with size
+and SHA-256. Left out: bounds, centres of mass and placements of the blade parts (source-derived geometry).
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+PRIVATE = HERE.parents[2] / "outputs/private/fold_dynamics_20261205"
+IMPORTED = ("gobek_alt", "gobek_ust", "ic_kanat_kok", "dis_kanat")
+
+
+def main(key: str):
+    r = json.loads((PRIVATE / f"solidworks_{key}" / "sw_report.json").read_text(encoding="utf-8"))
+    checks = {}
+    for cfg, c in r["checks"].items():
+        if not isinstance(c, dict) or "interference" not in c:
+            continue
+        rot = c["rotor_solidworks"]
+        checks[cfg] = {"interference": {k: c["interference"][k] for k in ("count", "total_volume_mm3", "pose", "detected")},
+                       "rotor_mass_g": rot["mass_g"], "rotor_centre_of_mass_mm": rot["centre_of_mass_mm"],
+                       "rotor_inertia_about_shaft_axis_kg_m2": rot["inertia_about_shaft_axis_kg_m2"],
+                       "rotor_mass_summed_from_parts_g": c["rotor_summed_from_parts"]["mass_g"],
+                       "blade_mass_g": [c[f"blade_{i}_solidworks_selection"]["mass_g"] for i in (1, 2)],
+                       "envelope_mm": {k: c["bounding_box_mm"][k] for k in ("size", "method") if k in c["bounding_box_mm"]}}
+    ob, ma = r["outer_blade_inertia_about_pin_axis"], r["motion_analysis"]
+    out = {"schema": "pyfoldable.prototype.solidworks_rotor/1", "physical_qualification": False, "key": key,
+           "application": "SOLIDWORKS", "revision": r["solidworks"]["revision"], "license": r["solidworks"]["license_type_meaning"],
+           "route": "COM automation from Windows Python (pywin32); tools/sw_rotor.py",
+           "native_documents": "private: <home>/Documents/PyFoldable_CAD/fold_dynamics_20261205/<KEY>/ with a copy under outputs/private/fold_dynamics_20261205/solidworks_<KEY>/",
+           "imported_geometry": "gobek_alt, gobek_ust, ic_kanat_kok and dis_kanat are STEP imports saved as native part files: imported bodies with no feature history, "
+                                "labelled so in each part. The pivot and clamp hardware are native features (simplified cylinders and hexagons, no threads). The parametric "
+                                "source is the repository generator",
+           "components": {k: {x: v[x] for x in ("component", "part", "role") if x in v} for k, v in r["components"].items()},
+           "relationships": r["relationships"], "hardware": r["hardware"],
+           "parts": {k: ({x: v.get(x) for x in ("solid_bodies", "mass_g", "volume_mm3", "density_kg_m3") if v.get(x) is not None} if k not in IMPORTED else
+                         {**{x: v.get(x) for x in ("solid_bodies", "mass_g") if v.get(x) is not None},
+                          **({"volume_against_generator_percent": v["compare_with_json"].get("volume_difference_percent")} if isinstance(v.get("compare_with_json"), dict) else {})})
+                     for k, v in r["parts"].items()},
+           "configurations": {k: {x: v[x] for x in ("components_suppressed", "mates_suppressed", "fold_angles_deg", "largest_rotation_error_deg", "largest_translation_error_mm") if x in v}
+                              for k, v in r["configurations"].items()},
+           "fold_check": r["fold_check"],
+           "fold_end": {"deg": r["fold_end"]["deg"], "used": r["fold_end"]["used"],
+                        "interference_of_the_outer_blades_by_angle": [{"deg": x["deg"], "outer_blade_interference_mm3": x["outer_blade_interference_mm3"], "pairs": len(x["pairs"])}
+                                                                       for x in r["fold_end"]["interference_of_the_outer_blades_by_angle"]]},
+           "checks": checks, "interference_settings": r["interference_settings"],
+           "outer_blade_about_its_pin_axis": {"inertia_g_mm2": ob["g_mm2"], "mass_g": ob["mass_g"], "design_model_inertia_g_mm2": r["design_mass_model_for_comparison"]["outer_inertia_about_pin_axis_g_mm2"],
+                                              "how": ob.get("how")},
+           "inertia_method": r["inertia_method"],
+           "exploded_view": {k: r["exploded_view"][k] for k in ("configuration", "steps_in_order", "components_that_must_not_move", "largest_difference_over_all_components_mm", "saved_state")
+                             if k in r["exploded_view"]},
+           "kinematic_sequence": {k: v for k, v in r["kinematic_sequence"].items() if k != "frame_folder"},
+           "motion_analysis": {"facts": ma["facts"], "setup": ma["setup"], "gravity_check": ma.get("gravity_check"), "output_sampling": ma.get("output_sampling"),
+                               "runs": ma["runs"], "tried_and_not_used": ma.get("tried_and_not_used"),
+                               "statement": "a SolidWorks Motion solution with its own declared contact and friction values and a frictionless pin: a cross-check of the sequence, "
+                                            "not a calibration of the fold-cycle model and not a measurement"},
+           "playback": {k: {x: v[x] for x in ("csv", "csv_sha256", "rows", "every_nth_row_used", "frames", "caption_on_every_frame", "shaft_scale", "largest_pose_error_deg", "gif", "mp4")
+                            if x in v} for k, v in r["playback"].items()},
+           "reopen_check": r["reopen_check"], "failed_or_skipped": r["failed_or_skipped"], "superseded_failures": r["superseded_failures"],
+           "documents_open_before_not_ours": len(r["documents_open_before_not_ours"]), "foreign_documents_untouched": r["foreign_documents_untouched"],
+           "files": {"count": len(r["files"]), "native_and_exports": [f for f in r["files"] if "/" not in f["file"] and "\\" not in f["file"]],
+                     "folders": "captures, frame sets and motion tables are listed with their hashes in the private report"},
+           "limits": ["a CAD model and its own mass properties: nothing printed, weighed or assembled", "the STEP exports were written with the pose checked and were not re-imported here",
+                      "fastener heads, sockets and threads are not modelled; the hub has no counterbores or nut pockets"]}
+    (HERE / "assembly").mkdir(exist_ok=True)
+    text = json.dumps(out, indent=1, ensure_ascii=False, default=float)
+    for leak in ("Users", "\\\\wsl", "cancor", "poyqraz"):
+        if leak in text:
+            raise SystemExit(f"a local path or name would be published ({leak})")
+    (HERE / "assembly" / f"solidworks_{key}.json").write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(key, "components", len(out["components"]), "configurations", list(out["configurations"]), "files", out["files"]["count"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

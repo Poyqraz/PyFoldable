@@ -1,0 +1,186 @@
+{
+ "schema": "pyfoldable.prototype.packed_envelope/1",
+ "physical_qualification": false,
+ "key": "A1",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+ "what": "both outer blades folded by the same angle; extreme points on a tessellation (0.05 mm); placeholder hub",
+ "rows": [
+  {
+   "fold_deg": 0.0,
+   "box_xyz_mm": [
+    71.40812966393557,
+    660.4,
+    31.79602937308932
+   ],
+   "plan_box_smallest_area_mm": [
+    661.3152589673149,
+    62.64800924029976
+   ],
+   "plan_area_mm2": 41430.08445453557,
+   "radius_about_axis_mm": 330.6738620639679,
+   "box_volume_cm3": 1499.4348902547404,
+   "beyond_first_contact": false,
+   "against_87deg": {
+    "length_mm": 128.37946654887946,
+    "width_mm": -107.49673456980383,
+    "plan_area_ratio": 0.5777266277291728,
+    "radius_mm": 64.50746904572594
+   }
+  },
+  {
+   "fold_deg": 60.0,
+   "box_xyz_mm": [
+    159.66142154464964,
+    579.6323638236628,
+    31.79602937308932
+   ],
+   "plan_box_smallest_area_mm": [
+    588.1948674112648,
+    121.98533613980238
+   ],
+   "plan_area_mm2": 71751.14861686963,
+   "radius_about_axis_mm": 298.5044967086221,
+   "box_volume_cm3": 2942.5612229893018,
+   "beyond_first_contact": false,
+   "against_87deg": {
+    "length_mm": 47.61183037254227,
+    "width_mm": -19.24344268908976,
+    "plan_area_ratio": 1.0005422308904022,
+    "radius_mm": 32.338103690380194
+   }
+  },
+  {
+   "fold_deg": 80.0,
+   "box_xyz_mm": [
+    177.97219737675255,
+    532.0205334511205,
+    35.19748662463992
+   ],
+   "plan_box_smallest_area_mm": [
+    530.5276917774167,
+    135.1051166796492
+   ],
+   "plan_area_mm2": 71677.00569937285,
+   "radius_about_axis_mm": 272.69646382641713,
+   "box_volume_cm3": 3332.669212649638,
+   "beyond_first_contact": false,
+   "against_87deg": {
+    "length_mm": 0.0,
+    "width_mm": -0.9326668569868559,
+    "plan_area_ratio": 0.9995083363603918,
+    "radius_mm": 6.530070808175196
+   }
+  },
+  {
+   "fold_deg": 87.0,
+   "box_xyz_mm": [
+    178.9048642337394,
+    532.0205334511205,
+    36.134532680110055
+   ],
+   "plan_box_smallest_area_mm": [
+    528.2905512199569,
+    135.74398377275492
+   ],
+   "plan_area_mm2": 71712.26401210159,
+   "radius_about_axis_mm": 266.16639301824193,
+   "box_volume_cm3": 3439.3231703121364,
+   "beyond_first_contact": true,
+   "against_87deg": {
+    "length_mm": 0.0,
+    "width_mm": 0.0,
+    "plan_area_ratio": 1.0,
+    "radius_mm": 0.0
+   }
+  },
+  {
+   "fold_deg": 97.0,
+   "box_xyz_mm": [
+    179.22289393784644,
+    532.0205334511205,
+    36.99161349016414
+   ],
+   "plan_box_smallest_area_mm": [
+    528.2905512199569,
+    135.7439837727539
+   ],
+   "plan_area_mm2": 71712.26401210103,
+   "radius_about_axis_mm": 266.16639301824193,
+   "box_volume_cm3": 3527.159950769948,
+   "beyond_first_contact": true,
+   "against_87deg": {
+    "length_mm": 0.0,
+    "width_mm": 0.31802970410703324,
+    "plan_area_ratio": 0.9999999999999923,
+    "radius_mm": 0.0
+   }
+  },
+  {
+   "fold_deg": 107.0,
+   "box_xyz_mm": [
+    175.32004541078143,
+    532.0205334511205,
+    37.31491232869266
+   ],
+   "plan_box_smallest_area_mm": [
+    528.2905512199569,
+    135.74398377274753
+   ],
+   "plan_area_mm2": 71712.26401209767,
+   "radius_about_axis_mm": 266.16639301824193,
+   "box_volume_cm3": 3480.5060608572808,
+   "beyond_first_contact": true,
+   "against_87deg": {
+    "length_mm": 0.0,
+    "width_mm": -3.5848188229579705,
+    "plan_area_ratio": 0.9999999999999454,
+    "radius_mm": 0.0
+   }
+  },
+  {
+   "fold_deg": 120.0,
+   "box_xyz_mm": [
+    161.56507273400527,
+    532.0205334511205,
+    36.93325203597375
+   ],
+   "plan_box_smallest_area_mm": [
+    529.2972556975941,
+    131.1332693316649
+   ],
+   "plan_area_mm2": 69408.47958790371,
+   "radius_about_axis_mm": 266.16639301824193,
+   "box_volume_cm3": 3174.6322550353525,
+   "beyond_first_contact": true,
+   "against_87deg": {
+    "length_mm": 0.0,
+    "width_mm": -17.339791499734133,
+    "plan_area_ratio": 0.9678746103482508,
+    "radius_mm": 0.0
+   }
+  },
+  {
+   "fold_deg": 140.0,
+   "box_xyz_mm": [
+    122.9576016525144,
+    534.4029361277003,
+    34.729824784034584
+   ],
+   "plan_box_smallest_area_mm": [
+    531.6299368251615,
+    108.39790830883886
+   ],
+   "plan_area_mm2": 57627.57314620766,
+   "radius_about_axis_mm": 267.91172866323205,
+   "box_volume_cm3": 2282.0586998299723,
+   "beyond_first_contact": true,
+   "against_87deg": {
+    "length_mm": 2.3824026765797726,
+    "width_mm": -55.947262581225004,
+    "plan_area_ratio": 0.8035943912812862,
+    "radius_mm": 1.7453356449901207
+   }
+  }
+ ],
+ "note": "angles beyond the checked fold are what-ifs with overlapping bodies: they say what a relief could buy, not that the fold is possible"
+}

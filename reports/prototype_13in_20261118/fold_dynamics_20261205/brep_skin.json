@@ -1,0 +1,162 @@
+{
+ "schema": "pyfoldable.prototype.brep_skin/1",
+ "physical_qualification": false,
+ "reference": "R0",
+ "what": "the exported inner and outer blade STEP bodies read back and cut by rays along the pin axis on spanwise lines; outer-skin thickness and the upper skin's own normals at the hits",
+ "lines": {
+  "chord_positions_from_the_pin_mm": [
+   -9.0,
+   0.0,
+   7.0
+  ],
+  "span_from_the_pin_mm": [
+   -85.0,
+   65.0
+  ],
+  "step_mm": 0.25
+ },
+ "zones": {
+  "blade_and_blends": "outside the wall radius (plus 1.5 mm): the lofted skin with its thickened blends, both parts",
+  "knuckle": "between the seat pocket and the wall radius: designed faces (cheek band edges, recess, seats); steps there are counted, not judged"
+ },
+ "kink_ratio": "largest second difference of the thickness at the step over that at twice the step: about 1 for a curvature the steps resolve, about 2 for a tangent break, about 4 for a step",
+ "private": "absolute values in millimetres: outputs/private/fold_dynamics_20261205/brep_skin_full.json",
+ "designs": {
+  "R0": {
+   "blade_and_blends": {
+    "u-9": {
+     "slope_max_over_reference": 1.0,
+     "second_difference_max_over_reference": 1.0,
+     "normal_turn_max_over_reference": 1.0,
+     "kink_ratio": 1.0113027736386888,
+     "steps_over_0p5_mm": 0,
+     "stations": 316
+    },
+    "u+0": {
+     "slope_max_over_reference": 1.0,
+     "second_difference_max_over_reference": 1.0,
+     "normal_turn_max_over_reference": 1.0,
+     "kink_ratio": 1.016599959523756,
+     "steps_over_0p5_mm": 0,
+     "stations": 308
+    },
+    "u+7": {
+     "slope_max_over_reference": 1.0,
+     "second_difference_max_over_reference": 1.0,
+     "normal_turn_max_over_reference": 1.0,
+     "kink_ratio": 1.0120724866597892,
+     "steps_over_0p5_mm": 0,
+     "stations": 314
+    }
+   },
+   "knuckle": {
+    "u-9": {
+     "stations": 263,
+     "steps_over_0p5_mm": 0,
+     "kink_ratio": 1.0151327268032497
+    },
+    "u+0": {
+     "stations": 208,
+     "steps_over_0p5_mm": 0,
+     "kink_ratio": 1.0187193502484824
+    },
+    "u+7": {
+     "stations": 236,
+     "steps_over_0p5_mm": 1,
+     "kink_ratio": 3.968526014972499
+    }
+   }
+  },
+  "A1": {
+   "blade_and_blends": {
+    "u-9": {
+     "slope_max_over_reference": 0.8355795155072635,
+     "second_difference_max_over_reference": 0.4767320747110351,
+     "normal_turn_max_over_reference": 0.4824649870725913,
+     "kink_ratio": 1.0053737548902666,
+     "steps_over_0p5_mm": 0,
+     "stations": 316
+    },
+    "u+0": {
+     "slope_max_over_reference": 0.8356165321030837,
+     "second_difference_max_over_reference": 0.4805890810077132,
+     "normal_turn_max_over_reference": 0.49905154037654686,
+     "kink_ratio": 1.0086673104271218,
+     "steps_over_0p5_mm": 0,
+     "stations": 308
+    },
+    "u+7": {
+     "slope_max_over_reference": 0.836451851902513,
+     "second_difference_max_over_reference": 0.5286874794579469,
+     "normal_turn_max_over_reference": 0.6127045248964443,
+     "kink_ratio": 1.0108008596099602,
+     "steps_over_0p5_mm": 0,
+     "stations": 314
+    }
+   },
+   "knuckle": {
+    "u-9": {
+     "stations": 263,
+     "steps_over_0p5_mm": 0,
+     "kink_ratio": 1.0145569403470351
+    },
+    "u+0": {
+     "stations": 208,
+     "steps_over_0p5_mm": 0,
+     "kink_ratio": 1.0047377836331302
+    },
+    "u+7": {
+     "stations": 236,
+     "steps_over_0p5_mm": 1,
+     "kink_ratio": 3.9672890516951727
+    }
+   }
+  },
+  "B3": {
+   "blade_and_blends": {
+    "u-9": {
+     "slope_max_over_reference": 0.7857691021106461,
+     "second_difference_max_over_reference": 0.42724055811636513,
+     "normal_turn_max_over_reference": 0.4266880867433812,
+     "kink_ratio": 1.0020308188442242,
+     "steps_over_0p5_mm": 0,
+     "stations": 316
+    },
+    "u+0": {
+     "slope_max_over_reference": 0.7848843476766194,
+     "second_difference_max_over_reference": 0.420214556210975,
+     "normal_turn_max_over_reference": 0.4483352166483399,
+     "kink_ratio": 1.0022553956685112,
+     "steps_over_0p5_mm": 0,
+     "stations": 308
+    },
+    "u+7": {
+     "slope_max_over_reference": 0.7845565894701658,
+     "second_difference_max_over_reference": 0.45705823169770265,
+     "normal_turn_max_over_reference": 0.5588199967834921,
+     "kink_ratio": 1.0040603751707906,
+     "steps_over_0p5_mm": 0,
+     "stations": 314
+    }
+   },
+   "knuckle": {
+    "u-9": {
+     "stations": 263,
+     "steps_over_0p5_mm": 0,
+     "kink_ratio": 1.0052335760347257
+    },
+    "u+0": {
+     "stations": 204,
+     "steps_over_0p5_mm": 0,
+     "kink_ratio": 1.0034201762157968
+    },
+    "u+7": {
+     "stations": 228,
+     "steps_over_0p5_mm": 1,
+     "kink_ratio": 3.975355059191049
+    }
+   }
+  }
+ },
+ "limits": "three lines per design at one step size and its double; the thickness along the pin axis, not a full curvature map of the faces; the file is the generator's STEP export, not a file re-exported by SolidWorks"
+}

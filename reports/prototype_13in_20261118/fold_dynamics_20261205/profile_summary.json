@@ -1,0 +1,184 @@
+{
+ "schema": "pyfoldable.prototype.profile_summary/1",
+ "physical_qualification": false,
+ "provenance": {
+  "kind": "inferred reconstruction from a manufacturer's station table and two named section families: not measured coordinates, not an imported B-rep, not a template profile",
+  "source_file": "13x55MR-PERF.PE0 (owner upload; private, not redistributed)",
+  "source_file_sha256": "2972e1b99215f2eb052e586e48cc59730cbfd4f08c6627ea7461a8afa150c30f",
+  "what_is_inferred": [
+   "the section shape between the file's two named sections (linear blend in radius: the file names no law)",
+   "the second section (the file's own note names it as equivalent to NACA 4412)",
+   "the thickness rule (scaled about the camber line to the table's ratio)",
+   "everything inboard of the hub transition (a placeholder hub)"
+  ],
+  "frames": {
+   "blade": "x toward the trailing edge, y along the span from the rotor axis, z up (thrust side); units mm, degrees",
+   "rotor_axis": "z through the origin; the second blade is the first turned 180 deg about z (not a mirror image)",
+   "rotation": "leading edge at -x on the +y blade: the rotor turns counter-clockwise seen from +z",
+   "hinge": "origin on the pin axis at the tongue's mid plane; u along the chord line (e1), v along the span, w the pin axis (blade normal at the hinge)"
+  },
+  "lengths": {
+   "rotor_diameter_mm": 660.4,
+   "tip_radius_mm": 330.2,
+   "hinge_radius_mm": 231.14,
+   "hub_radius_mm": 30.0,
+   "blade_radial_span_mm": 300.2,
+   "inner_span_mm": 201.14,
+   "outer_span_mm": 99.06,
+   "note": "the blade's stations end at 0.98 of the source tip radius scaled to this size; lengths are radial, from the rotor axis"
+  },
+  "scale_from_source": 2.0,
+  "parent_design": "src-R330.2-print",
+  "parent_design_sha256": "8ff358768791822d315f91ca7ae84d410de6d7d31087f17a1f98edb5afceacd3"
+ },
+ "station_values": "private (source-derived): outputs/private/profile_assembly_20261205/profile_stations.json",
+ "alternatives": {
+  "R0": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13",
+   "what": "the reference: the seat revision of 2026-12-04 as it stands (cosine blends, tongue 2.0, cheeks 1.8, sharp hole rims)",
+   "joint_sha256": "caa56bd87fed0e23545169a164783c7657abe0f4ca24ad2d401087da287f2da7",
+   "blend_law": "cosine",
+   "knuckle_thickness_mm": 6.1,
+   "tongue_mm": 2.0,
+   "cheek_mm": 1.8,
+   "hole_relief_mm": 0.0,
+   "transition_mm": "the issued joint's blend lengths scaled with the local chord (private: station-level)",
+   "camber_line_change_over_c_max": 2.0816681711721685e-17,
+   "pitch_change_deg": 0.0,
+   "chordwise_fade": "the thickening fades to nothing over the last quarter of the chord: the trailing edge keeps its printable thickness",
+   "against_R0": {
+    "skin_at_the_pin_each_side_mm": 0.0,
+    "largest_thickness_ratio": 1.0,
+    "steepest_spanwise_thickness_change": 1.0,
+    "largest_spanwise_curvature_of_the_thickness": 1.0,
+    "curvature_jump_at_the_blend_ends": 1.0,
+    "thickened_span": "the same"
+   }
+  },
+  "A1": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+   "what": "smoother skin only: curvature-continuous (quintic) blends, longer than the reference's (36 mm inboard, 26 mm outboard); the stack unchanged",
+   "joint_sha256": "cbc37af2a650723b50c665f9c9813c6d0c329954bdb60866ba8a7726b616be93",
+   "blend_law": "quintic",
+   "knuckle_thickness_mm": 6.1,
+   "tongue_mm": 2.0,
+   "cheek_mm": 1.8,
+   "hole_relief_mm": 0.0,
+   "transition_mm": [
+    36.0,
+    26.0
+   ],
+   "camber_line_change_over_c_max": 2.0816681711721685e-17,
+   "pitch_change_deg": 0.0,
+   "chordwise_fade": "the thickening fades to nothing over the last quarter of the chord: the trailing edge keeps its printable thickness",
+   "against_R0": {
+    "skin_at_the_pin_each_side_mm": 0.0,
+    "largest_thickness_ratio": 1.0000124077293768,
+    "steepest_spanwise_thickness_change": 0.8363020582359116,
+    "largest_spanwise_curvature_of_the_thickness": 0.5605825469117057,
+    "curvature_jump_at_the_blend_ends": 0.008472098261071736,
+    "thickened_span": "longer"
+   }
+  },
+  "B1": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36",
+   "what": "A1's joint with one thickness ramp over the knuckle (envelope law) instead of two eased steps; blends of 36 and 26 mm as in A1",
+   "joint_sha256": "55757297499c5d40617dc0f5575a12a103dc68b58bb9899bf01d50f61ff79bd7",
+   "blend_law": "envelope",
+   "knuckle_thickness_mm": 6.1,
+   "tongue_mm": 2.0,
+   "cheek_mm": 1.8,
+   "hole_relief_mm": 0.0,
+   "transition_mm": [
+    36.0,
+    26.0
+   ],
+   "camber_line_change_over_c_max": 2.0816681711721685e-17,
+   "pitch_change_deg": 0.0,
+   "chordwise_fade": "the thickening fades to nothing over the last quarter of the chord: the trailing edge keeps its printable thickness",
+   "against_R0": {
+    "skin_at_the_pin_each_side_mm": 0.0,
+    "largest_thickness_ratio": 1.0000129400490465,
+    "steepest_spanwise_thickness_change": 0.7858010246764816,
+    "largest_spanwise_curvature_of_the_thickness": 0.4879323925205583,
+    "curvature_jump_at_the_blend_ends": 0.00590013597836275,
+    "thickened_span": "longer"
+   }
+  },
+  "B2": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env28",
+   "what": "the envelope law on a shorter thickened zone (blends of 28 and 18 mm): a more local reinforcement",
+   "joint_sha256": "51d86d5cef311832eaf1dd4b6d4e0360022b70daa091fff9da4effe3abebbf21",
+   "blend_law": "envelope",
+   "knuckle_thickness_mm": 6.1,
+   "tongue_mm": 2.0,
+   "cheek_mm": 1.8,
+   "hole_relief_mm": 0.0,
+   "transition_mm": [
+    28.0,
+    18.0
+   ],
+   "camber_line_change_over_c_max": 2.0816681711721685e-17,
+   "pitch_change_deg": 0.0,
+   "chordwise_fade": "the thickening fades to nothing over the last quarter of the chord: the trailing edge keeps its printable thickness",
+   "against_R0": {
+    "skin_at_the_pin_each_side_mm": 0.0,
+    "largest_thickness_ratio": 1.0000129400490465,
+    "steepest_spanwise_thickness_change": 1.0316393052966484,
+    "largest_spanwise_curvature_of_the_thickness": 0.7963185175701514,
+    "curvature_jump_at_the_blend_ends": 0.019238017247909696,
+    "thickened_span": "longer"
+   }
+  },
+  "B3": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+   "what": "B1 with the catalogue pivot S5C: flat seat rings of 14 mm, and annular lands of 8.1 mm radius on the cheeks' slot faces (0.15 mm relief outside them)",
+   "joint_sha256": "97581ea68d7a0bacf20b2dbfbb627fca68f8051f6b0a47f4eb670cc03ddae8fd",
+   "blend_law": "envelope",
+   "knuckle_thickness_mm": 6.1,
+   "tongue_mm": 2.0,
+   "cheek_mm": 1.8,
+   "hole_relief_mm": 0.0,
+   "transition_mm": [
+    36.0,
+    26.0
+   ],
+   "camber_line_change_over_c_max": 2.0816681711721685e-17,
+   "pitch_change_deg": 0.0,
+   "chordwise_fade": "the thickening fades to nothing over the last quarter of the chord: the trailing edge keeps its printable thickness",
+   "against_R0": {
+    "skin_at_the_pin_each_side_mm": 0.0,
+    "largest_thickness_ratio": 1.0000129400490465,
+    "steepest_spanwise_thickness_change": 0.7858010246764816,
+    "largest_spanwise_curvature_of_the_thickness": 0.4879323925205583,
+    "curvature_jump_at_the_blend_ends": 0.00590013597836275,
+    "thickened_span": "longer"
+   }
+  },
+  "B4": {
+   "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-fr10",
+   "what": "B3 with the outer blade's fold-side shoulder corner cut back by 10 degrees about the pin: more fold travel",
+   "joint_sha256": "d3021d36184afbd8ba1dd3d870b3305ab08a893db2403aa788448a00cf95b9f8",
+   "blend_law": "envelope",
+   "knuckle_thickness_mm": 6.1,
+   "tongue_mm": 2.0,
+   "cheek_mm": 1.8,
+   "hole_relief_mm": 0.0,
+   "transition_mm": [
+    36.0,
+    26.0
+   ],
+   "camber_line_change_over_c_max": 2.0816681711721685e-17,
+   "pitch_change_deg": 0.0,
+   "chordwise_fade": "the thickening fades to nothing over the last quarter of the chord: the trailing edge keeps its printable thickness",
+   "against_R0": {
+    "skin_at_the_pin_each_side_mm": 0.0,
+    "largest_thickness_ratio": 1.0000129400490465,
+    "steepest_spanwise_thickness_change": 0.7858010246764816,
+    "largest_spanwise_curvature_of_the_thickness": 0.4879323925205583,
+    "curvature_jump_at_the_blend_ends": 0.00590013597836275,
+    "thickened_span": "longer"
+   }
+  }
+ }
+}

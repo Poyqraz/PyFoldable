@@ -928,6 +928,57 @@ the solver's licence server was down on this date; the alternatives and the sele
   a tongue with almost no flat on the bed. Turkish start-here note, operator note and observation form
   (`specimen/`). The first physical experiment is unloaded assembly and measurement.
 
+## Revision B3: one thickness ramp, a buildable pivot and hub, and the complete fold cycle (2026-12-06)
+
+Record: `reports/prototype_13in_20261118/fold_dynamics_20261205/` (`README.md`, `TABLES_B3.md`, `DYNAMICS.md`,
+`REVIEW.md`). Physical qualification is false; nothing was printed, purchased, measured, run on a motor or sent. A1
+stays frozen as issued; the record builds revisions B1 to B5 from it and selects B3.
+
+- **Generator levers** (`pyfoldable/prototype/clevis.py`). `blend="envelope"` (one thickness ramp through the knuckle
+  stations with shape-preserving quintic segments, instead of two eased steps with a plateau), `face_land_mm` (an
+  annular land around the pin on the cheeks' slot faces, 0.15 mm set back outside it), `fold_relief_deg` (the outer
+  blade's fold-side shoulder corner cut back; at most 15 deg), and `specimen(..., tongue_flat="far_side")` with an
+  `edge_gauge` body (the tongue part stands on a flat cut from its own far edge, so its fold-side edge is the rotor's).
+  At their defaults every earlier joint keeps its identity. `clevis_kit.PIVOT_HARDWARE["S5C"]` is the S5 stack with
+  sizes read on standard and catalogue pages; `clevis_kit.pivot_float` adds up the three clearances between hole,
+  sleeve, screw and washer.
+- **B3 against A1.** The envelope law lowers the steepest spanwise thickness change to 0.94 and the largest curvature
+  to 0.87 of A1's; camber line, pitch and chord are the parent's. The exported STEP skin was read back on three
+  spanwise lines: no tangent break and no step outside the knuckle at 0.25 mm resolution in R0, A1 or B3. Seat rings
+  of 14 mm keep the 12 mm washer on the flat in every position of its 0.55 to 0.81 mm float. B2 (a shorter thickened
+  zone) is steeper than A1 and was not selected.
+- **Fold end.** Bisection puts the first contact of the nominal solids at 86.70 deg (the 1 deg sweep's "87 clear"):
+  the outer blade's lower skin beside its shoulder on the inner blade's fold-side edge. The joint has no designed
+  fold-end stop. A positive clearance of 0.5 mm along the path is stated as the requirement; the angle that leaves it
+  is in the private record. A 10 deg corner relief (B4) gains 0.35 deg, because the contact lies about 9 deg along
+  the shoulder; more fold does not shrink the packed envelope before 120 deg (packed length 532 mm from 80 deg on).
+- **Fold cycle** (`pyfoldable/dynamics/skew_hinge_cycle.py`, a contract of its own; `DYNAMICS.md`). A rigid outer blade
+  on the tilted pin under prescribed speed histories, Coulomb friction with a static state, rigid stops. Under assumed
+  friction (0.2 to 0.6): the blade opens and seats in all 54 runs; nothing releases it at steady speed; it folds only
+  through the angular-acceleration torque of a rundown (8 of 9 states for 0.3 s and 1 s, 1 of 9 for 10 s), and only
+  if it is captured at the fold end. A return spring of about 3 N-mm at the folded stop and at most 0.3 N-mm per degree
+  closes every run with the spring; three of nine friction and contact states have no static window. No spring is
+  drawn. The planar formula overstates the seating torque by 12 %.
+- **Hub and root** (`tools/hub.py`). A collared round shank on each inner blade, clamped in a split hub by four M4
+  screws; every screw path is checked against both roots. The motor side is a set of parameters, not a design.
+- **Assembly and motion** (`tools/sw_rotor.py`, `tools/played.py`). A native SolidWorks rotor of 24 named components
+  (hub halves, blades with root shanks and outer blades as labelled STEP imports; pivots and clamp screws as native
+  parts), seven configurations, no interference in any; SolidWorks finds the fold clear at 86.7 deg and touching at
+  86.8 deg. Motion Analysis is licensed and was run on one speed history with a frictionless pin: open, seat, release
+  on the rundown, fold, the same sequence as the fold-cycle model. With play: 81 poses, 1476 states, none unresolved,
+  clear from 15 to 86 deg, no binding; a folding blade cannot reach the hub or the other blade.
+- **Contact model.** A1 has solutions of its own: tension across the layers at the tongue hole's wall, 0.90 on the base
+  mesh and 1.05 with the contact regions at 0.6 mm (rising: an unconverged contact peak, neither a failure prediction
+  nor a margin). B3's and B5's runs converged in the solver but miss the load balance about the span axis and are not
+  counted. Compared like for like, B5 (B3 with 0.25 mm chamfers at the hole entries) reads 7.6 MPa on both meshes
+  against B3's 9.7 and 11.2: the chamfer is the first structural change to carry forward, once counted solutions
+  confirm it.
+- **Specimen and the second CT4 print.** The B3 specimen was sliced in its poses (39 of 39 requirement rows; the
+  tongue stands on its own flat; open points: the tail's other side over support, bore crowns, stair steps on the stop
+  face); Turkish start sheet, operator note and unloaded measurement form are in `specimen/`. The second CT4 print is
+  recorded as the owner stated it (CT4, moved by hand); its photographs were not found on the machine; hypotheses and
+  a bench form are in `ct4_second_print/`.
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be

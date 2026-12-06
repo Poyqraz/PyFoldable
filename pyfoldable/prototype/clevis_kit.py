@@ -53,6 +53,30 @@ PIVOT_HARDWARE = {
            "screw": {"thread": "M5", "head_diameter_mm": 9.5, "head_height_mm": 2.75, "note": "button head, ISO 7380-1 (head 9.5 x 2.75 as supplier sheets give it; the standard's own table was not read)"},
            "nut": {"thread": "M5", "across_flats_mm": 8.0, "height_mm": 2.7, "note": "thin nut (ISO 4035, sizes from memory of the standard: not checked) with thread lock, or a prevailing-torque nut (taller)"},
            "retention": "the washers are clamped on the sleeve's ends by the screw: no clip, no groove; what is left open is that the nut stays tight"},
+    # S5 resolved into parts whose sizes were read on standard tables and catalogue sheets on 2026-12-05 (the same stack and the same
+    # solids as S5; nothing purchased or measured). The sleeve's catalogue bore is wider than S5's, so the screw centres the
+    # washers less well: the seat ring is 14 mm (radius 7.0) for this pivot, and ``pivot_float`` gives the offsets it has to cover.
+    "S5C": {"name": "S5C", "kind": "sleeve, screw, two washers, nut", "status": "catalogue sizes read on sources; nothing purchased or measured",
+            "seat_radius_mm": 7.0,
+            "sleeve": {"outer_diameter_mm": 8.0, "bore_mm": 5.6, "length_over_knuckle_mm": {"nominal": 0.15, "largest": 0.35}, "material": "steel, zinc plated",
+                       "catalogue_lengths_mm": [5.5, 6.0, 7.0], "shim": "DIN 988 5 x 10 rings (0.1 to 0.5 mm) between a sleeve end and its washer lengthen the stack in steps",
+                       "source": "https://artcomponents.com/media/static/pdf/Metall-Distanzhuelsen(DH10-13).pdf (spacer sleeves TL 30 R for M5: 5.6 x 8.0, lengths in "
+                                 "0.1 mm steps on request; length and outside diameter to ISO 2768-m)",
+                       "note": "the sleeve is the pin; its length is chosen to the measured knuckle thickness plus the play, with shim rings if needed"},
+            "washer": {"outer_diameter_mm": 12.0, "bore_mm": 5.3, "bore_max_mm": 5.48, "thickness_mm": 1.0,
+                       "source": "https://fixation.emile-maurin.fr/custom/docs/modele/70501_f1/rondelle-plate-moyenne-m-nfe-25513-acier-100hv-zn-pdf-57-ko-70501-lmod1.pdf "
+                                 "(NF E 25-513 medium series M, M5: 5.3 x 12 x 1.0, steel 100 HV zinc plated; the sheet gives no tolerances)",
+                       "note": "the bore's upper limit is the ISO 7089 M5 washer's (5.48), taken as a bound: this sheet prints none"},
+            "screw": {"thread": "M5", "pitch_mm": 0.8, "head_diameter_mm": 9.5, "head_diameter_min_mm": 9.14, "head_height_mm": 2.75, "socket_mm": 3.0,
+                      "major_diameter_mm": {"nominal": 5.0, "min": 4.826}, "lengths_mm": [12, 14, 16],
+                      "source": "https://cdn.standards.iteh.ai/samples/78699/a175805085534f98983d6c8aa583a5b0/ISO-7380-1-2022.pdf (ISO 7380-1:2022, Table 1: head 9.50/9.14, "
+                                "height 2.75/2.50, socket 3; fully threaded at these lengths)",
+                      "note": "the thread's smallest major diameter (6g, 4.826) is from memory of ISO 965, not read on a source"},
+            "nut": {"thread": "M5", "across_flats_mm": 8.0, "height_mm": 2.7, "height_min_mm": 2.45,
+                    "source": "https://www.fasten.it/norms/norm/din_en_iso_4035 (ISO 4035 thin nut M5: across flats 8/7.78, height 2.7/2.45)",
+                    "note": "with thread lock; a prevailing-torque nut (ISO 10511, height 5.0) needs a 14 mm screw"},
+            "retention": "the washers are clamped on the sleeve's ends by the screw (metal on metal: head, washer, sleeve, washer, nut); the printed faces are not "
+                         "clamped while the sleeve is longer than the knuckle; what is left open is that the nut stays tight"},
     # the same seats with a turned pin: lower on the blade, but its retaining ring and groove are a separate connection
     "H12": {"name": "H12", "kind": "headed pin with a retaining ring in a groove", "status": "provisional sizes: nothing purchased or measured",
             "pin": {"diameter_mm": 8.0, "head_diameter_mm": 12.0, "head_height_mm": 1.6, "material": "steel", "note": "a turned part: no standard pin has this head"},
@@ -76,7 +100,7 @@ def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm:
         if r_in:
             body = body - b3d.Solid.make_cylinder(r_in, w1 - w0)
         return loc * (b3d.Pos(0.0, 0.0, w0 + shift_mm) * body)
-    if name == "S5":
+    if "sleeve" in hw:
         play = hw["sleeve"]["length_over_knuckle_mm"]["nominal"] if play_mm is None else play_mm
         tw, rw = hw["washer"]["thickness_mm"], 0.5 * hw["washer"]["outer_diameter_mm"]
         z0, z1 = -0.5 * T, 0.5 * T + play                            # the sleeve's two ends: the washers lie on them
@@ -94,7 +118,7 @@ def pivot_retention(name: str) -> dict:
     """What the contact model needs of a metal pivot: the two bearing elements as a head and a ring on the pin, the
     nominal and largest axial play, and what the model's ring stands for."""
     hw = PIVOT_HARDWARE[name]
-    if name == "S5":
+    if "sleeve" in hw:
         w, play = hw["washer"], hw["sleeve"]["length_over_knuckle_mm"]
         return {"hardware": name, "head": {"diameter_mm": w["outer_diameter_mm"], "height_mm": w["thickness_mm"]},
                 "clip": {"outer_diameter_mm": w["outer_diameter_mm"], "thickness_mm": w["thickness_mm"]}, "axial_gap_mm": play["nominal"],
@@ -105,6 +129,37 @@ def pivot_retention(name: str) -> dict:
             "clip": {"outer_diameter_mm": hw["ring"]["outer_diameter_mm"], "thickness_mm": hw["ring"]["thickness_mm"]}, "axial_gap_mm": 0.15,
             "axial_gap_max_mm": 0.35, "pin_end_mm": 1.0,
             "interface": "a retaining ring in a groove, drawn as one body with the pin: the ring's seat in its groove is not modelled"}
+
+
+def pivot_float(name: str, hole_diameter_mm: float, seat_radius_mm: float | None = None) -> dict:
+    """How far a washer of a sleeve pivot can sit from the pin hole's centre, and what is left of the flat seat ring beyond its rim.
+
+    Three clearances add up: the sleeve in the printed hole, the screw in the sleeve's bore, the washer on the screw. "nominal":
+    all three at their nominal sizes; "largest": the screw at its smallest major diameter and the washer's bore at its upper limit
+    where the entry names them (the printed hole and the sleeve's bore are taken at nominal: their tolerances are not known).
+    A negative margin means the rim can leave the flat ring and ride onto the cove."""
+    hw = PIVOT_HARDWARE[name]
+    sl, w, sc = hw["sleeve"], hw["washer"], hw["screw"]
+    major = sc.get("major_diameter_mm") or {"nominal": 5.0, "min": 5.0}
+    in_hole = 0.5 * (hole_diameter_mm - sl["outer_diameter_mm"])
+    steps = {"nominal": (in_hole, 0.5 * (sl["bore_mm"] - major["nominal"]), 0.5 * (w["bore_mm"] - major["nominal"])),
+             "largest": (in_hole, 0.5 * (sl["bore_mm"] - major["min"]), 0.5 * (w.get("bore_max_mm", w["bore_mm"]) - major["min"]))}
+    seat = hw.get("seat_radius_mm") if seat_radius_mm is None else seat_radius_mm
+    rim = 0.5 * w["outer_diameter_mm"]
+    ring = 0.5 * (sl["outer_diameter_mm"] - sl["bore_mm"])
+    past = {"nominal": max(0.0, 0.5 * w["bore_mm"] + sum(steps["nominal"][1:]) - 0.5 * sl["bore_mm"]),
+            "largest": max(0.0, 0.5 * w.get("bore_max_mm", w["bore_mm"]) + sum(steps["largest"][1:]) - 0.5 * sl["bore_mm"])}
+    return {"hardware": name, "sleeve_in_hole_mm": in_hole, "screw_in_sleeve_mm": {k: v[1] for k, v in steps.items()},
+            "washer_on_screw_mm": {k: v[2] for k, v in steps.items()},
+            "washer_offset_from_hole_centre_mm": {k: sum(v) for k, v in steps.items()}, "seat_radius_mm": seat,
+            "rim_margin_in_seat_ring_mm": None if seat is None else {"nominal": seat - rim - sum(steps["nominal"]), "least": seat - rim - sum(steps["largest"])},
+            # the washer sits off the sleeve's axis by the last two clearances: on that side its hole reaches past the sleeve's bore
+            # and that much of the sleeve's end ring is under the hole, not under steel
+            "sleeve_end": {"ring_width_mm": ring,
+                           "washer_hole_past_the_sleeve_bore_mm": past,
+                           "bearing_width_at_the_worst_point_mm": {"nominal": ring - past["nominal"], "least": ring - past["largest"]}},
+            "not_included": "the printed hole's and the sleeve bore's own tolerances; the sleeve's outer diameter and length tolerance (ISO 2768-m "
+                            "by its source); out-of-roundness of a horizontally printed hole"}
 
 
 REFERENCE_RPM = 6000.0                                # reference case for the predictions, not a permitted speed

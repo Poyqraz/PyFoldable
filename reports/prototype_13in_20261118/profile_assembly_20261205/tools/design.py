@@ -162,7 +162,7 @@ def stage_profile():
                                          "station_values": "private (source-derived): outputs/private/profile_assembly_20261205/profile_stations.json",
                                          "alternatives": public})
     # ---- figures (all private): the blend laws, section overlays, spanwise curves
-    col = {"R0": "#555555", "A1": "#4c78a8", "A2": "#54a24b", "A3": "#e45756"}
+    col = dict(zip(ctx, ("#555555", "#4c78a8", "#54a24b", "#e45756", "#f58518", "#b279a2", "#9d755d", "#72b7b2")))     # one colour per design, in order
     fig, axes = plt.subplots(3, 1, figsize=(9, 8.5), sharex=True)
     for key in ctx:
         rows = private["stations"][key]

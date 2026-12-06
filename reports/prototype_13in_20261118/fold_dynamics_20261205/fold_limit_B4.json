@@ -1,0 +1,210 @@
+{
+ "schema": "pyfoldable.prototype.fold_limit/1",
+ "physical_qualification": false,
+ "key": "B4",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-fr10",
+ "bodies": "short joint",
+ "noise_floor_mm3": 1e-06,
+ "last_clear_deg": 87.04730224609375,
+ "first_contact_deg": 87.04736328125,
+ "common_volume_by_angle": [
+  {
+   "deg": 60.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 61.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 62.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 63.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 64.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 65.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 66.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 67.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 68.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 69.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 70.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 71.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 72.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 73.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 74.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 75.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 76.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 77.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 78.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 79.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 80.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 81.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 82.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 83.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 84.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 85.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 86.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 87.0,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 87.03125,
+   "common_mm3": 0.0
+  },
+  {
+   "deg": 87.046875,
+   "common_mm3": 8.149088884975682e-07
+  },
+  {
+   "deg": 87.047119140625,
+   "common_mm3": 9.120271417727225e-07
+  },
+  {
+   "deg": 87.0472412109375,
+   "common_mm3": 9.62466227740432e-07
+  },
+  {
+   "deg": 87.04730224609375,
+   "common_mm3": 9.883003387056258e-07
+  },
+  {
+   "deg": 87.04736328125,
+   "common_mm3": 1.0145470981809275e-06
+  },
+  {
+   "deg": 87.0478515625,
+   "common_mm3": 1.2396279977730937e-06
+  },
+  {
+   "deg": 87.048828125,
+   "common_mm3": 1.7736321002671402e-06
+  },
+  {
+   "deg": 87.05078125,
+   "common_mm3": 3.204135990675405e-06
+  },
+  {
+   "deg": 87.0546875,
+   "common_mm3": 7.703204873785563e-06
+  },
+  {
+   "deg": 87.0625,
+   "common_mm3": 2.4445836589577805e-05
+  },
+  {
+   "deg": 87.125,
+   "common_mm3": 0.0007064092909405873
+  },
+  {
+   "deg": 87.25,
+   "common_mm3": 0.00625093979809268
+  },
+  {
+   "deg": 87.5,
+   "common_mm3": 0.0346996963702912
+  },
+  {
+   "deg": 88.0,
+   "common_mm3": 0.14533305078935665
+  }
+ ],
+ "common_solids_one_degree_past_first_contact": [
+  {
+   "volume_mm3": 0.1597954401692691,
+   "w_mm": [
+    -3.0334959543302986,
+    -1.1615564403726673
+   ],
+   "layer": "through the knuckle (tongue and cheek layers)",
+   "polar_angle_deg": 215.51409172762112,
+   "side": "fold side (leading edge for a forward fold)",
+   "radius_over_wall_radius": [
+    0.9999997956140192,
+    1.0109987433048138
+   ]
+  }
+ ],
+ "required_clearance_mm": 0.5,
+ "required_clearance_basis": "stated requirement: about 0.2 mm of print deviation on each of the two parts plus 0.1 mm; nothing measured",
+ "design_travel_law_deg": 94.25848169266104,
+ "limits": [
+  "rigid nominal solids",
+  "no play, no print deviation",
+  "the feature is named from the common solid's place, not from a face identity"
+ ],
+ "clearance": "the clearance along the contact point's path by angle, and the fold angle that leaves the required clearance, are in the owner-private record (they give the joint's wall radius in millimetres)",
+ "kernel_failures_deg": []
+}

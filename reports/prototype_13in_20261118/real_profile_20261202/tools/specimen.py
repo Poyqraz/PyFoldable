@@ -22,6 +22,10 @@ import common as cm  # noqa: E402
 from pyfoldable.prototype import cad, clevis, clevis_kit  # noqa: E402
 
 STUBS = ((12.0, 15.0), (12.0, 14.0), (12.0, 16.0), (14.0, 15.0))    # tried in this order: the kernel refuses some lengths on some blades
+# A later record may ask for another specimen layout (``clevis.specimen`` options, e.g. tongue_flat="far_side"): it sets both of
+# these, and the layout's name is part of the specimen's identity. The defaults are the layout of every specimen made so far.
+OPTIONS = {}
+LAYOUT = "both parts on the edge flat"
 
 
 def main(argv):
@@ -37,7 +41,7 @@ def main(argv):
     kept = tuple((res.get("specimen") or {}).get("stub_mm") or ())
     for stub in ((kept,) if kept else ()) + tuple(s for s in STUBS if s != kept):
         try:
-            sp = clevis.specimen(d, spec, stub_mm=stub)
+            sp = clevis.specimen(d, spec, stub_mm=stub, **OPTIONS)
             break
         except RuntimeError as exc:
             print("stub", stub, "refused by the kernel:", str(exc)[:120], flush=True)
@@ -58,12 +62,19 @@ def main(argv):
             else:
                 b3d.export_stl(shape, str(path), tolerance=0.01, angular_tolerance=0.1)
             files[f"{path.parent.name}/{path.name}"] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size}
+    if sp.get("edge_gauge") is not None:                           # the clevis edge its print flat cut off, as a body of its own (hinge frame)
+        for path, shape, kind in ((fe / f"{spec.name}_kenar_mastari_hinge.step", back * sp["edge_gauge"], "step"), (out / f"{spec.name}_kenar_mastari.stl", back * sp["edge_gauge"], "stl")):
+            if kind == "step":
+                b3d.export_step(shape, str(path))
+            else:
+                b3d.export_stl(shape, str(path), tolerance=0.01, angular_tolerance=0.1)
+            files[f"{path.parent.name}/{path.name}"] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size}
     m, s = sp["meta"], spec
     name, entry = next(iter(res["loads"].items()))
     ld = entry.get("with_aero") or entry["centrifugal"]
     joint_sha = clevis.identity(d, spec)
     key = {"kind": "pyfoldable.prototype.candidate_specimen/1", "joint": joint_sha, "stub_mm": list(stub),
-           "fixtures": [clevis.CLAMP_MM, clevis.TAB_MM, clevis.TAB_HOLE_MM], "layout": "both parts on the edge flat",
+           "fixtures": [clevis.CLAMP_MM, clevis.TAB_MM, clevis.TAB_HOLE_MM], "layout": LAYOUT,
            "pins": clevis_kit.printed_pins(spec), "metal_pin_mm": spec.pin_diameter_mm}
     identity = hashlib.sha256(json.dumps(key, sort_keys=True, default=list).encode()).hexdigest()
     reference = {"load_point": name, "rpm": entry["rpm"], "pin_force_n": ld["pin_force_inplane_n"], "seating_moment_nmm": ld["seating_moment_nmm"],
@@ -82,7 +93,7 @@ def main(argv):
            "clamp_hole_to_pin_mm": m["clamp_hole_to_pin_mm"], "clamp_from_v_mm": -(s.wall_radius_mm + s.root_length_mm + stub[0]),
            "tab_hole_mm": clevis.TAB_HOLE_MM, "stop_lever_mm": m["stop_lever_mm"], "cheek_band_uv_mm": m.get("cheek_band_uv_mm"),
            "printed_pin_diameters_mm": list(clevis_kit.printed_pins(spec)), "volumes_mm3": {"catal": sp["inner"].volume, "dil": sp["outer"].volume},
-           "reference_case": reference, "print": clevis.print_layer_axes(spec),
+           "reference_case": reference, "print": clevis.print_layer_axes(spec, **OPTIONS),
            "print_note": "bed normal of each body in the hinge frame; the layers stack along it (clevis.print_layer_axes: the rotation "
                          "clevis.print_oriented applies)"}
     (fe / "fe_geometry.json").write_text(json.dumps(geo, indent=1, default=float), encoding="utf-8")
@@ -91,7 +102,7 @@ def main(argv):
     doc = {"kind": "pyfoldable.prototype.candidate_specimen/1", "status": "design draft with its own identity: not an issued kit (no protocol, "
            "no load steps, no fixture drawing, no operator instructions); not sliced by the operator, not printed",
            "name": spec.name, "specimen_sha256": identity, "joint_sha256": joint_sha, "candidate_sha256": res["identity"]["candidate_sha256"],
-           "basis": res["identity"]["basis"], "stub_mm": list(stub), "print": clevis.print_layer_axes(spec), "print_base": m["print_base"],
+           "basis": res["identity"]["basis"], "stub_mm": list(stub), "print": clevis.print_layer_axes(spec, **OPTIONS), "print_base": m["print_base"],
            "print_pose_size_mm": {"catal": size(inner), "dil": size(outer)}, "volume_mm3": {"catal": clevis.volume(inner), "dil": clevis.volume(outer)},
            "tab_lever_mm": m["tab_lever_mm"], "clamp_hole_to_pin_mm": m["clamp_hole_to_pin_mm"], "stop_lever_mm": m["stop_lever_mm"],
            "reference_loads": reference,
