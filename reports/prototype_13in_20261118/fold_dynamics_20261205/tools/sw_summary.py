@@ -30,11 +30,15 @@ def main(key: str):
                        "rotor_mass_summed_from_parts_g": c["rotor_summed_from_parts"]["mass_g"],
                        "blade_mass_g": [c[f"blade_{i}_solidworks_selection"]["mass_g"] for i in (1, 2)],
                        "envelope_mm": {k: c["bounding_box_mm"][k] for k in ("size", "method") if k in c["bounding_box_mm"]}}
-    ob, ma = r["outer_blade_inertia_about_pin_axis"], r["motion_analysis"]
+    ob, ma = r["outer_blade_inertia_about_pin_axis"], r.get("motion_analysis") or {}
+    extra = PRIVATE / f"solidworks_{key}" / "sw_extra_views.json"               # written by sw_extra_views.py when it was run
+    probe = (json.loads(extra.read_text(encoding="utf-8")).get("joint") or {}).get(key) if extra.exists() else None
+    shifted = PRIVATE / f"solidworks_{key}" / "sw_float_check.json"             # written by sw_float_check.py when it was run
+    fl = json.loads(shifted.read_text(encoding="utf-8")) if shifted.exists() else None
     out = {"schema": "pyfoldable.prototype.solidworks_rotor/1", "physical_qualification": False, "key": key,
            "application": "SOLIDWORKS", "revision": r["solidworks"]["revision"], "license": r["solidworks"]["license_type_meaning"],
            "route": "COM automation from Windows Python (pywin32); tools/sw_rotor.py",
-           "native_documents": "private: <home>/Documents/PyFoldable_CAD/fold_dynamics_20261205/<KEY>/ with a copy under outputs/private/fold_dynamics_20261205/solidworks_<KEY>/",
+           "native_documents": f"private: <home>/Documents/PyFoldable_CAD/{PRIVATE.name}/<KEY>/ with a copy under outputs/private/{PRIVATE.name}/solidworks_<KEY>/",
            "imported_geometry": "gobek_alt, gobek_ust, ic_kanat_kok and dis_kanat are STEP imports saved as native part files: imported bodies with no feature history, "
                                 "labelled so in each part. The pivot and clamp hardware are native features (simplified cylinders and hexagons, no threads). The parametric "
                                 "source is the repository generator",
@@ -51,19 +55,36 @@ def main(key: str):
                         "interference_of_the_outer_blades_by_angle": [{"deg": x["deg"], "outer_blade_interference_mm3": x["outer_blade_interference_mm3"], "pairs": len(x["pairs"])}
                                                                        for x in r["fold_end"]["interference_of_the_outer_blades_by_angle"]]},
            "checks": checks, "interference_settings": r["interference_settings"],
+           "interference_by_configuration": {k: {x: v[x] for x in ("count", "total_volume_mm3", "pose") if x in v} for k, v in (r.get("interference_by_configuration") or {}).items()},
+           "fold_end_probe": None if not probe else {
+               "what": "the outer blade turned past the folded angle in memory (nothing saved): what interferes first. Touching without overlap is not "
+                       "interference in these settings, so zero at the folded angle alone does not show that a stop engages; this probe does",
+               "folded_angle_deg": probe["folded_angle_deg"], "pieces": len(probe["first_contact_probe"]),
+               "past_the_end_by_deg": [p["folded_past_the_end_by_deg"] for p in probe["first_contact_probe"]],
+               "volume_mm3": [p["volume_mm3"] for p in probe["first_contact_probe"]],
+               "where": "owner-private record (its distance from the pin axis is a length of the joint)"},
+           "float_check": None if not fl else {
+               "what": "one outer blade shifted in the plane normal to its pin axis, in memory (nothing saved), and its interference with its own inner blade read. "
+                       "The sleeve stays where it is in this check, so the blade overlaps the sleeve by the shift itself: that pair is not the question and is not counted",
+               "float_mm": fl["float_mm"], "fold_deg": sorted({c["fold_deg"] for c in fl["cases"]}), "shifts": sorted({c["shift"] for c in fl["cases"]}),
+               "cases_up_to_the_folded_angle": sum(1 for c in fl["cases"] if c["fold_deg"] <= r["fold_end"]["deg"]),
+               "of_them_with_the_outer_blade_in_its_inner_blade": sum(1 for c in fl["cases"] if c["fold_deg"] <= r["fold_end"]["deg"] and c["outer_blade_1_against_its_inner_blade"]),
+               "control_past_the_folded_angle": [{"fold_deg": c["fold_deg"], "shift": c["shift"], "in_its_inner_blade": c["outer_blade_1_against_its_inner_blade"],
+                                                  "volume_mm3": c["volume_mm3"]} for c in fl["cases"] if c["fold_deg"] > r["fold_end"]["deg"]]},
            "outer_blade_about_its_pin_axis": {"inertia_g_mm2": ob["g_mm2"], "mass_g": ob["mass_g"], "design_model_inertia_g_mm2": r["design_mass_model_for_comparison"]["outer_inertia_about_pin_axis_g_mm2"],
                                               "how": ob.get("how")},
            "inertia_method": r["inertia_method"],
            "exploded_view": {k: r["exploded_view"][k] for k in ("configuration", "steps_in_order", "components_that_must_not_move", "largest_difference_over_all_components_mm", "saved_state")
                              if k in r["exploded_view"]},
            "kinematic_sequence": {k: v for k, v in r["kinematic_sequence"].items() if k != "frame_folder"},
-           "motion_analysis": {"facts": ma["facts"], "setup": ma["setup"], "gravity_check": ma.get("gravity_check"), "output_sampling": ma.get("output_sampling"),
+           "motion_analysis": {"status": "not run for this build (see failed_or_skipped)"} if "facts" not in ma else
+                              {"facts": ma["facts"], "setup": ma["setup"], "gravity_check": ma.get("gravity_check"), "output_sampling": ma.get("output_sampling"),
                                "runs": ma["runs"], "tried_and_not_used": ma.get("tried_and_not_used"),
                                "statement": "a SolidWorks Motion solution with its own declared contact and friction values and a frictionless pin: a cross-check of the sequence, "
                                             "not a calibration of the fold-cycle model and not a measurement"},
            "playback": {k: {x: v[x] for x in ("csv", "csv_sha256", "rows", "every_nth_row_used", "frames", "caption_on_every_frame", "shaft_scale", "largest_pose_error_deg", "gif", "mp4")
-                            if x in v} for k, v in r["playback"].items()},
-           "reopen_check": r["reopen_check"], "failed_or_skipped": r["failed_or_skipped"], "superseded_failures": r["superseded_failures"],
+                            if x in v} for k, v in (r.get("playback") or {}).items()},
+           "reopen_check": r["reopen_check"], "failed_or_skipped": r["failed_or_skipped"], "superseded_failures": r.get("superseded_failures"),
            "documents_open_before_not_ours": len(r["documents_open_before_not_ours"]), "foreign_documents_untouched": r["foreign_documents_untouched"],
            "files": {"count": len(r["files"]), "native_and_exports": [f for f in r["files"] if "/" not in f["file"] and "\\" not in f["file"]],
                      "folders": "captures, frame sets and motion tables are listed with their hashes in the private report"},

@@ -219,3 +219,94 @@ def test_zone_anchors_follow_the_blended_joint(source):
     assert anchors[0][1] == 1.0 and anchors[-1][1] == 1.0 and max(s for _, s in anchors) > 1.0
     assert anchors[0][0] < spec.hinge_radius_mm < anchors[-1][0]
     assert sb.zone_anchors(d, clevis.ClevisSpec(hinge_radius_mm=2 * 4.0 * IN)) == []     # plates: no thickened zone
+
+
+def test_a_chord_floor_takes_the_table_to_its_tip_and_keeps_the_trailing_edge(source):
+    """The table runs out to a point at the tip. The reconstruction stops at 0.98 R; with a chord floor it can follow the table
+    to the tip radius and end on a printable section there instead of holding the 0.98 R section: a tip finish."""
+    geo, a, b = source
+    F = 2.0                                                              # the floor; the table's tip chord is 0.5 mm
+    base = sb.planform(geo, a, b, printable=sb.PrintRule())
+    full = sb.planform(geo, a, b, outer_fraction=1.0, printable=sb.PrintRule(min_chord_mm=F))
+    n = len(base.stations) - 1                                          # the interpolated end row at 0.98 R is not a table row
+    assert full.stations[:n] == base.stations[:n] and full.sections[:n] == base.sections[:n]      # nothing changes inboard
+    tip = geo.stations[-1]
+    r, chord, _ = full.stations[-1]
+    assert r == pytest.approx(1000.0 * tip.station_m) and chord == F and tip.chord_m * 1000.0 < F
+    c, s_ = math.cos(tip.twist_rad), math.sin(tip.twist_rad)
+    x0, z0 = full.sections[-1][1:3]                                      # the leading edge moves; the trailing edge is the table's
+    assert x0 + F * c == pytest.approx(-1000.0 * tip.sweep_m + 1000.0 * tip.chord_m * c, abs=1e-6)
+    assert z0 - F * s_ == pytest.approx(1000.0 * tip.rake_m - 1000.0 * tip.chord_m * s_, abs=1e-6)
+    assert all(st[1] >= F for st in full.stations)
+    # a denser table near the tip. Outboard of 0.98 R: stations on an even grid (uneven sections make a spline loft ring), every
+    # column from the table by shape-preserving interpolation, and the chord lifted by a quadratic in the chord itself, so the
+    # taper keeps its slope where the finish begins and never turns back
+    rows = PE0.decode().splitlines()
+    extra = [" 5.9000 0.2000 6.0 6.0 6.0 -0.1300 -0.0200 0.0800 8.95 0.0160 0.0030 0.0 0.0 0.0", " 5.9500 0.1200 6.0 6.0 6.0 -0.2100 -0.0350 0.0800 8.92 0.0100 0.0010 0.0 0.0 0.0"]
+    dense = parse_apc_pe0(chr(10).join(rows[:9] + extra + rows[9:]).encode(), source_url="first-party synthetic table")
+    plain = sb.planform(dense, a, b, outer_fraction=1.0, printable=sb.PrintRule())
+    fin = sb.planform(dense, a, b, outer_fraction=1.0, printable=sb.PrintRule(min_chord_mm=F))
+    tipr, c_end = fin.stations[-1][0], plain.stations[-1][1]
+    zone = [st for st in fin.stations if st[0] > 0.98 * tipr - 1e-6]
+    gaps = np.diff([st[0] for st in zone])
+    assert zone[0][0] == pytest.approx(0.98 * tipr) and gaps.max() <= sb.TIP_FINISH_STEP_MM + 1e-6 and gaps.max() - gaps.min() < 1e-5
+    chords = [st[1] for st in zone]
+    assert chords == sorted(chords, reverse=True) and chords[-1] == F and len(chords) >= 4        # still a taper, ending on the floor
+    for r, c0, _ in plain.stations:                                      # at the table's own rows in the zone: never under the table,
+        if 0.98 * tipr < r < tipr - 1e-6:                                # never more than the lift above it (0.3 mm for the grid)
+            got = float(np.interp(r, [st[0] for st in zone], chords))
+            assert c0 - 0.3 <= got <= c0 + (F - c_end) + 0.3
+    assert [st for st in fin.stations if st[0] < 0.98 * tipr - 1e-6] == [st for st in plain.stations if st[0] < 0.98 * tipr - 1e-6]
+    prof = np.array(fin.sections[-1][3])
+    assert (prof[:, 1].max() - prof[:, 1].min()) * F >= 1.2 - 1e-6       # still the printable minimum thickness
+    for bad, why in ((12.0, "inboard"), (4.0, "bulge")):                 # longer than a chord inboard of 0.98 R; more than half the taper it finishes
+        with pytest.raises(ValueError, match=why):
+            sb.planform(geo, a, b, outer_fraction=1.0, printable=sb.PrintRule(min_chord_mm=bad))
+    held = sb.planform(geo, a, b, printable=sb.PrintRule(min_chord_mm=F))      # stations that stop at 0.98 R: the floor has nothing to finish
+    assert held.stations == base.stations
+    assert sb.PrintRule().tag == "print(te0.8,cap0.4,tmin1.2)" and sb.PrintRule(min_chord_mm=4.0).tag.endswith(",cmin4)")
+    d = sb.design(geo, a, b, printable=sb.PrintRule(min_chord_mm=F), outer_fraction=1.0)
+    assert d.planform.stations[-1][0] == pytest.approx(d.planform.tip_radius_mm) and sb.design(geo, a, b, printable=sb.PrintRule()).planform == base
+
+
+def test_the_tip_loft_takes_the_planform_stations_and_holds_the_end_section_without_ringing(source):
+    """A spline loft on an even grid runs through three identical sections after a swept leading edge and overshoots it (the
+    hooked tip of the 660 mm rotor). With tip_loft="stations" the loft ends on the last station and the held section is a prism."""
+    b3d = pytest.importorskip("build123d")
+    geo, a, b = source
+    d = sb.design(geo, a, b, printable=sb.PrintRule())
+    tip, last = d.planform.tip_radius_mm, d.planform.stations[-1][0]
+    assert last == pytest.approx(0.98 * tip)
+
+    def worst(solid, lo, hi):                                            # leading edge of the solid against the defined sections
+        out = 0.0
+        for r in np.linspace(lo, hi, 13):
+            sec = solid.intersect(b3d.Plane(origin=(0, float(r), 0), z_dir=(0, 1, 0)))
+            x = min(e.position_at(t).X for e in sec.edges() for t in np.linspace(0.0, 1.0, 120))
+            out = max(out, abs(x - cad.section_points(d, float(r))[:, 0].min()))
+        return out
+    grid = clevis.span_loft(d, 0.80 * tip, tip, tip_loft="grid")
+    held = clevis.span_loft(d, 0.80 * tip, tip, tip_loft="stations")
+    assert worst(grid, last + 0.2, tip - 0.2) > 5.0 * max(worst(held, last + 0.2, tip - 0.2), 0.002)   # the overshoot is the grid loft's
+    assert worst(held, last + 0.2, tip - 0.2) < 0.01                    # the held end is the defined section
+    edge = lambda solid, r: min(e.position_at(t).X for e in solid.intersect(b3d.Plane(origin=(0, r, 0), z_dir=(0, 1, 0))).edges()   # noqa: E731
+                                for t in np.linspace(0.0, 1.0, 120))
+    for r in (0.85 * tip, 0.90 * tip, clevis.TIP_ZONE * tip - 6.0):      # inboard of the tip zone it is the grid loft
+        assert edge(held, r) == pytest.approx(edge(grid, r), abs=0.02)
+    def area(r):                                                         # of the defined section (shoelace)
+        p = cad.section_points(d, float(r))[:, [0, 2]]
+        return 0.5 * abs(float(np.dot(p[:, 0], np.roll(p[:, 1], -1)) - np.dot(p[:, 1], np.roll(p[:, 0], -1))))
+    defined = area(last) * (tip - last)                                  # beyond the last station the section is held
+    box = b3d.Solid.make_box(400.0, tip - last, 400.0, b3d.Plane(origin=(-200.0, last, -200.0)))
+    part = lambda solid: clevis.volume(clevis._bool("&", solid, box))    # noqa: E731  (the kernel's default integral is far off on thin skins)
+    assert held.is_valid() and len(held.solids()) == 1
+    assert part(held) == pytest.approx(defined, rel=0.005)               # the held end is a prism of that section
+    assert abs(part(grid) - defined) > 5.0 * abs(part(held) - defined)   # the grid loft's is not
+    from pyfoldable.prototype import mass
+    read = mass.solid_props(b3d.Compound(clevis._bool("&", held, box)))[0]
+    assert read == pytest.approx(defined, rel=0.005)                     # the mass route reads the same volume (adaptive integral)
+    assert clevis.span_radii(d, 0.5 * tip, 0.9 * tip, 3.0, "stations") == cad._radii(d, 0.5 * tip, 0.9 * tip, 3.0)   # away from the tip: the grid
+    with pytest.raises(ValueError):
+        clevis.span_loft(d, 0.80 * tip, tip, tip_loft="smooth")
+    with pytest.raises(ValueError):                                      # nothing to loft: the start is at the last station
+        clevis.span_radii(d, last, tip, 3.0, "stations")

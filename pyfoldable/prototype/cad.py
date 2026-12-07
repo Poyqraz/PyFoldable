@@ -382,5 +382,26 @@ def hole_coupon(d: PrototypeDesign, steps=(0.0, 0.1, 0.2, 0.3, 0.4)):
 
 
 def tessellate(shape, tol=0.05, angular_tol=0.2):
-    v, f = shape.tessellate(tol, angular_tol)
+    """(vertices, triangles). When the mesher returns a face without a triangulation (seams a few hundredths of a millimetre
+    long on a flat face defeat it), the body is meshed again with the faces that lie on one surface merged: nothing is moved or
+    rebuilt (``ShapeUpgrade_UnifySameDomain``, splines not concatenated). A second failure is raised as it is."""
+    try:
+        v, f = shape.tessellate(tol, angular_tol)
+    except AttributeError as exc:
+        if "NbNodes" not in str(exc):                             # only the mesher's "face without a triangulation"
+            raise
+        from OCP.BRepGProp import BRepGProp
+        from OCP.GProp import GProp_GProps
+        from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+        merged = ShapeUpgrade_UnifySameDomain(shape.wrapped, True, True, False)
+        merged.Build()
+
+        def volume(body):
+            p = GProp_GProps()
+            BRepGProp.VolumeProperties_s(body, p, 1e-6)
+            return p.Mass()
+        v0, v1 = volume(shape.wrapped), volume(merged.Shape())
+        if abs(v1 - v0) > 1e-5 * abs(v0):
+            raise RuntimeError(f"tessellate: merging same-surface faces changed the body ({v0:.6g} -> {v1:.6g} mm3); not meshed.") from exc
+        v, f = _b3d().Compound(merged.Shape()).tessellate(tol, angular_tol)
     return np.array([[p.X, p.Y, p.Z] for p in v]), np.array(f, dtype=int)

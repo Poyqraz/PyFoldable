@@ -88,6 +88,19 @@ class ClevisSpec:
     # radius of an annular land around the pin hole on the slot side of both cheeks; outside it the cheek face is set back by
     # FACE_LAND_RELIEF_MM, so the tongue is guided and rubs on the lands only (0: the whole face, as issued)
     face_land_mm: float = 0.0
+    # how the outer blade's loft treats the tip. "grid" (as issued): evenly spaced sections to the tip radius; where the planform's
+    # stations end before the tip the last sections are identical and the spline loft rings around them. "stations": outboard of
+    # TIP_ZONE the loft takes the planform's own stations, ends on the last one, and a held end section is continued as a prism
+    tip_loft: str = "grid"
+    # a deliberate folded-position stop at this fold angle [deg] (0: none; the fold then ends where the two blades' fold-side
+    # corners meet beyond the wall circle, on their skins). The outer blade's shoulder corner is cut by a plane parallel to the
+    # pin axis: the inner blade's fold-side outline at the stop pose, set off by FOLD_STOP_CLEAR_MM. Only the part of the outer
+    # blade that lies on the inner blade's side of that plane goes, so the cut is bounded by the two outlines themselves.
+    fold_stop_deg: float = 0.0
+    # span of radius of the pad left standing on that plane, from FOLD_STOP_PAD_FROM_MM outside the wall radius (the plane is
+    # oblique to the radius, so the pad is longer along it: ``meta["fold_stop"]["pad_along_the_face_mm"]``); it meets a facet of
+    # FOLD_STOP_FACET_MM cut on the inner blade's nose at the stop angle (0: no pad and no facet: a relief without a stop)
+    fold_stop_pad_mm: float = 2.5
 
     @property
     def thickness_mm(self):               # the knuckle: tongue + two gaps + two cheeks
@@ -107,6 +120,15 @@ SEAT_RADIUS_MM = 5.0                       # spot faces for the pin head (Ø8) a
 SEAT_COVE_MM = 1.0                         # with a seat land: radius of the concave transition from the seat ring up to the skin
 FACE_LAND_RELIEF_MM = 0.15                 # with face lands: how far the cheek's slot face is set back outside the land
 FOLD_RELIEF_MAX_DEG = 15.0                 # the shoulder corner's cut stays a corner
+TIP_LOFTS = ("grid", "stations")
+FOLD_STOP_PAD_MM = 2.5                     # default span of radius the stop pad covers (longer along the bite's face, which is oblique)
+FOLD_STOP_CLEAR_MM = 0.5                   # normal distance of the bite's face from the inner blade's outline at the stop pose
+FOLD_STOP_FACET_MM = 0.3                   # depth of the facet on the inner blade's nose that the pad lands on
+FOLD_STOP_PAD_FROM_MM = 0.6                # the pad begins this far outside the wall radius
+FOLD_STOP_FACET_MARGIN_MM = 1.0            # the facet runs this far beyond the pad at either end (the inner blade's own edges may end it sooner)
+FOLD_STOP_MAX_ARC_DEG = 25.0               # the bite may take this much of the shoulder's arc at most: beyond it is not a corner
+FOLD_STOP_MAX_REACH_MM = 8.0               # and may reach this far outside the wall radius at most (measured on the cut body)
+TIP_ZONE = 0.97                            # share of the tip radius outboard of which a "stations" loft takes the planform's stations
 
 
 def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
@@ -120,8 +142,10 @@ def identity(d: PrototypeDesign, spec: ClevisSpec) -> str:
         joint.pop("seat_radius_mm", None)
         joint.pop("seat_land", None)
     # fields of 2026-12-05, left out at the values every earlier joint was built with (a land's cove was 1 mm from the start)
-    for k, v in (("seat_cove_mm", SEAT_COVE_MM), ("hole_relief_mm", 0.0), ("blend", "cosine"), ("fold_relief_deg", 0.0), ("face_land_mm", 0.0)):
-        if joint.get(k) == v or (k == "seat_cove_mm" and not joint.get("seat_land")):          # without a land there is no cove to name
+    for k, v in (("seat_cove_mm", SEAT_COVE_MM), ("hole_relief_mm", 0.0), ("blend", "cosine"), ("fold_relief_deg", 0.0), ("face_land_mm", 0.0),
+                 ("tip_loft", "grid"), ("fold_stop_deg", 0.0), ("fold_stop_pad_mm", FOLD_STOP_PAD_MM)):
+        if (joint.get(k) == v or (k == "seat_cove_mm" and not joint.get("seat_land"))          # without a land there is no cove to name
+                or (k == "fold_stop_pad_mm" and not spec.fold_stop_deg)):                         # and without a stop no pad
             joint.pop(k, None)
     planform = asdict(d.planform)
     if not planform["sections"]:                             # field added after the issued kits: left out when unused
@@ -160,6 +184,16 @@ def validate(d: PrototypeDesign, spec: ClevisSpec) -> list[str]:
     if not (math.isfinite(spec.face_land_mm) and (spec.face_land_mm == 0.0 or
                                                    0.5 * spec.hole_diameter_mm + 1.0 <= spec.face_land_mm <= spec.lap_radius_mm - 2.0)):
         errs.append("face_land_mm: 0 ya da delik yarıçapı + 1 mm ile bindirme yarıçapı - 2 mm arasında olmalı.")
+    if spec.tip_loft not in TIP_LOFTS:
+        errs.append("tip_loft: 'grid' veya 'stations' olmalı.")
+    if not (math.isfinite(spec.fold_stop_deg) and (spec.fold_stop_deg == 0.0 or 60.0 <= spec.fold_stop_deg <= 150.0)):
+        errs.append("fold_stop_deg: 0 ya da 60 ile 150 derece arasında olmalı.")
+    if not (math.isfinite(spec.fold_stop_pad_mm) and (spec.fold_stop_pad_mm == 0.0 or 1.0 <= spec.fold_stop_pad_mm <= 6.0)):
+        errs.append("fold_stop_pad_mm: 0 (pabuçsuz) ya da 1 ile 6 mm arasında olmalı.")
+    if spec.fold_stop_deg and spec.fold_relief_deg:
+        errs.append("fold_stop_deg ile fold_relief_deg birlikte verilemez: katlanma ucunu biri belirler.")
+    if spec.fold_stop_deg and spec.fold < 0:
+        errs.append("fold_stop_deg yalnız öne katlanan mafsal için kuruludur (geriye katlanan kurulmadı).")
     if not (math.isfinite(spec.seat_cove_mm) and 0.0 < spec.seat_cove_mm <= 3.0):
         errs.append("seat_cove_mm: 0 ile 3 mm arasında olmalı.")
     # the tongue is eased on both faces, a cheek on one: each keeps at least half its thickness as straight bore
@@ -431,6 +465,152 @@ def _zone_loft(d: PrototypeDesign, radii, chord_of, scale_of):
     s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(secs[0], axis=0), axis=1))])
     params = [float(x) for x in s / s[-1]]
     return b3d.Solid.make_loft([cad._wire(sec, params) for sec in secs], ruled=False)
+
+
+def fold_outline(d: PrototypeDesign, spec: ClevisSpec, v0: float, v1: float, fr: dict | None = None, step: float = 0.5) -> np.ndarray:
+    """The blade's fold-side outline in plan, in the hinge frame (u, v): for sections ``step`` apart between two span
+    positions from the pin, the point of the section that lies furthest toward the fold side. The joint's thickened skin is
+    used (``zone_scale``); the thickening does not move a section's nose, so inner and outer blade share this one curve."""
+    fr = frame(d, spec) if fr is None else fr
+    P, e1, e2 = (np.array(fr[k], dtype=float) for k in ("P", "e1", "e2"))
+    scale_of = zone_scale(d, spec, fr)[0] if spec.skin == "blended" else (lambda r: 1.0)
+    out = []
+    for v in np.arange(v0, v1 + 1e-9, step):
+        r = spec.hinge_radius_mm + float(v)
+        pts = scaled_section(d, r, None, scale_of(r)) - P
+        uv = np.column_stack([pts @ e1, pts @ e2])
+        out.append(uv[int(np.argmin(spec.fold * uv[:, 0]))])
+    return np.array(out)
+
+
+def _polar_on(outline: np.ndarray, radius: float) -> float:
+    """Polar angle [deg, from +u toward +v] at which an outline crosses a circle about the pin."""
+    r = np.hypot(outline[:, 0], outline[:, 1])
+    if not r.min() <= radius <= r.max():                              # np.interp would hold the end value without a word
+        raise ValueError(f"The outline does not reach the radius {radius:.2f} mm (it runs from {r.min():.2f} to {r.max():.2f}).")
+    a = np.degrees(np.arctan2(outline[:, 1], outline[:, 0])) % 360.0
+    order = np.argsort(r)
+    return float(np.interp(radius, r[order], a[order]))
+
+
+def fold_plan(d: PrototypeDesign, spec: ClevisSpec, fr: dict | None = None) -> dict:
+    """Where the fold closes in plan, from the two outlines alone: at every radius outside the wall circle the fold is free
+    until the outer blade's fold-side outline, turned about the pin, reaches the inner blade's. The smallest of these is at the
+    wall circle (``first_contact_deg``); further out there is more (the table). Plan only: bodies that pass over one another
+    at different heights touch later than this, never earlier. Forward fold only (the polar angles of a rearward fold's
+    outlines cross 0/360 and are not unwrapped here)."""
+    if spec.fold < 0:
+        raise ValueError("fold_plan: forward fold only.")
+    fr = frame(d, spec) if fr is None else fr
+    Rw = spec.wall_radius_mm
+    reach = Rw + 22.0
+    inner, outer = fold_outline(d, spec, -reach, -6.0, fr), fold_outline(d, spec, 6.0, reach, fr)
+    gap = lambda r: spec.fold * (_polar_on(inner, r) - _polar_on(outer, r))        # noqa: E731
+    return {"first_contact_deg": gap(Rw), "inner_on_wall_deg": _polar_on(inner, Rw), "outer_on_wall_deg": _polar_on(outer, Rw),
+            "free_fold_by_radius_deg": [(float(x), gap(Rw + x)) for x in (0.0, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 12.0)],
+            "what": "plan outlines of the sections in the hinge frame; radius is given as the distance outside the wall radius"}
+
+
+def _fold_stop_tools(b3d, d: PrototypeDesign, s: ClevisSpec, fr: dict):
+    """The stop's cutting bodies in the hinge frame and its numbers: (bite for the outer blade, facet for the inner blade
+    in the outer blade's frame at the stop pose or None, meta)."""
+    _, _, sector = _local(b3d)
+    Rw, f = s.wall_radius_mm, s.fold
+    plan = fold_plan(d, s, fr)
+    if s.fold_stop_deg < plan["first_contact_deg"] + 0.5:
+        raise ValueError(f"fold_stop_deg {s.fold_stop_deg:g}: the joint's own fold ends at {plan['first_contact_deg']:.2f} deg in plan; a stop "
+                         "inside that travel has nothing to cut and would need material added.")
+    arc = s.fold_stop_deg - plan["first_contact_deg"]
+    if arc > FOLD_STOP_MAX_ARC_DEG:
+        raise ValueError(f"fold_stop_deg {s.fold_stop_deg:g}: the bite would take {arc:.1f} deg of the shoulder's arc (at most {FOLD_STOP_MAX_ARC_DEG:g}).")
+    reach = Rw + 22.0
+    inner = fold_outline(d, s, -reach, -6.0, fr, step=0.1)
+    a = math.radians(-f * s.fold_stop_deg)                              # the inner outline as the outer blade sees it at the stop
+    q = inner @ np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]])
+    rq = np.hypot(q[:, 0], q[:, 1])
+    pad = max(s.fold_stop_pad_mm, 1.0)                                  # without a pad the line is still taken over a short stretch
+    zone = (rq >= Rw + FOLD_STOP_PAD_FROM_MM) & (rq <= Rw + FOLD_STOP_PAD_FROM_MM + pad)
+    if zone.sum() < 3:
+        raise ValueError("fold_stop_deg: the inner blade's outline has no points over the pad's stretch.")
+    t = q[zone][-1] - q[zone][0]
+    t = t / np.linalg.norm(t)
+    nrm = np.array([-t[1], t[0]])
+    if (np.array([0.0, Rw + 15.0]) - q[zone][0]) @ nrm < 0:             # a point of the outer blade on its span line: the normal points to it
+        nrm = -nrm
+    off = float((q[zone] @ nrm).max())                                  # the line the outline's nose touches over the pad
+    span = (rq >= Rw - 0.5) & (rq <= Rw + 16.0)
+    proud = float((q[span] @ nrm).max() - off)                          # how far the outline stands beyond that line elsewhere in the bite
+    if proud > 0.5 * FOLD_STOP_CLEAR_MM:
+        raise ValueError(f"fold_stop_deg: the inner blade's outline is not straight enough over the bite ({proud:.2f} mm proud of the pad's line).")
+    s0, s1 = sorted((float(q[zone][0] @ t), float(q[zone][-1] @ t)))
+
+    def half(offset, lo=-BIG, hi=BIG):
+        """Through the thickness: everything on the inner blade's side of the line nrm.q = offset, between two positions along it."""
+        c = [nrm * offset + t * lo, nrm * offset + t * hi, nrm * (offset - BIG) + t * hi, nrm * (offset - BIG) + t * lo]
+        face = b3d.Face(b3d.Wire.make_polygon([b3d.Vector(float(x), float(y), -BIG) for x, y in c], close=True))
+        return b3d.Solid.extrude(face, b3d.Vector(0.0, 0.0, 2.0 * BIG))
+    psi_a = plan["inner_on_wall_deg"] - f * s.fold_stop_deg            # where the inner outline sits on the wall circle at the stop
+    lo, hi = sorted((psi_a - f * (6.0 + math.degrees(FOLD_STOP_CLEAR_MM / Rw)), plan["outer_on_wall_deg"] + f * 8.0))
+    # the corner only: never the tail, the tab or the far edge. From the tongue's own rim (the lap radius), not from the wall radius:
+    # what would stay of the shoulder between the two lies within the pin's in-plane float of the inner blade's nose on the way
+    annulus = sector(s.lap_radius_mm - 0.01, Rw + 18.0, lo, hi, -BIG, BIG)
+    bite = _bool("&", half(off + FOLD_STOP_CLEAR_MM), annulus)
+    facet = None
+    if s.fold_stop_pad_mm > 0.0:
+        stand = _bool("-", half(off + FOLD_STOP_CLEAR_MM, s0, s1), half(off - FOLD_STOP_FACET_MM))
+        bite = _bool("-", bite, _bool("&", stand, annulus))             # the pad stays: its face is FACET inside the nose line
+        # the pad comes in obliquely (it slides along the face as it closes) and with the pin's float: the facet is longer than the pad
+        facet = _bool("&", _bool("-", half(BIG, s0 - FOLD_STOP_FACET_MARGIN_MM, s1 + FOLD_STOP_FACET_MARGIN_MM), half(off - FOLD_STOP_FACET_MM)),
+                      sector(Rw - 0.01, Rw + 18.0, psi_a - 8.0, psi_a + 8.0, -BIG, BIG))
+    meta = {"stop_deg": s.fold_stop_deg, "plan_first_contact_deg": plan["first_contact_deg"], "bite_arc_deg": arc,
+            "clearance_mm": FOLD_STOP_CLEAR_MM, "clearance_what": "normal distance in plan between the bite's face and the inner blade's "
+            "fold-side outline at the stop pose; the bodies' own surfaces are at least this far apart there",
+            "outline_proud_of_the_pad_line_mm": proud, "pad_mm": s.fold_stop_pad_mm, "pad_from_wall_mm": FOLD_STOP_PAD_FROM_MM,
+            "sector_deg": [lo, hi], "max_reach_mm": FOLD_STOP_MAX_REACH_MM,
+            "pad_along_the_face_mm": (s1 - s0) if s.fold_stop_pad_mm > 0.0 else 0.0,     # pad_mm is a span of radius; the face is oblique to it
+            "pad_proud_of_the_bite_face_mm": (FOLD_STOP_CLEAR_MM + FOLD_STOP_FACET_MM) if s.fold_stop_pad_mm > 0.0 else 0.0,
+            "facet_mm": FOLD_STOP_FACET_MM if s.fold_stop_pad_mm > 0.0 else 0.0,
+            "what": "the outer blade's fold-side shoulder corner cut by a plane parallel to the pin axis (the inner blade's outline at "
+                    "the stop pose, set off by the clearance); a pad left on that plane meets a facet on the inner blade's nose at the stop "
+                    "angle. Both ends of the cut are outside corners of the body; the only inside corners are the pad's own"}
+    return bite, facet, meta
+
+
+def span_radii(d: PrototypeDesign, r0: float, r1: float, step: float = 3.0, tip_loft: str = "grid") -> list:
+    """Section radii of a blade loft from ``r0`` to ``r1``. "grid": ``cad._radii``. "stations": the same grid up to TIP_ZONE of
+    the tip radius, then the planform's own stations up to the last one (never beyond it: there the section is held)."""
+    if tip_loft not in TIP_LOFTS:
+        raise ValueError("tip_loft: 'grid' or 'stations'.")
+    zone = TIP_ZONE * d.planform.tip_radius_mm
+    if tip_loft == "grid" or r1 <= zone:
+        return cad._radii(d, r0, r1, step)
+    last = d.planform.stations[-1][0]
+    if r0 >= last - 0.25 * step:
+        raise ValueError("tip_loft='stations': the loft has to start inboard of the planform's last station.")
+    end = min(r1, last)
+    grid = cad._radii(d, r0, zone, step) if r0 < zone - 1e-9 else [float(r0)]
+    own = [float(s[0]) for s in d.planform.stations if grid[-1] + 0.25 * step < s[0] < end - 1e-9]
+    return grid + own + [float(end)]
+
+
+def span_loft(d: PrototypeDesign, r0: float, r1: float, step: float = 3.0, tip_loft: str = "grid", scale_of=None):
+    """One blade loft from ``r0`` to ``r1`` (blade frame), plain or through the joint's scaled sections (``scale_of``). With
+    "stations" a length beyond the planform's last station is a prism of that station's section, joined to the loft: the
+    section the planform holds there, exactly, instead of a spline through repeated sections."""
+    b3d = cad._b3d()
+    radii = span_radii(d, r0, r1, step, tip_loft)
+    sec_of = (lambda r: cad.section_points(d, r)) if scale_of is None else (lambda r: scaled_section(d, r, None, scale_of(r)))
+    body = cad._loft(d, radii, 0.0) if scale_of is None else _zone_loft(d, radii, None, scale_of)
+    last = d.planform.stations[-1][0]
+    if tip_loft == "stations" and r1 > last + 1e-6 and radii[-1] >= last - 1e-9:
+        a = sec_of(last)
+        b = a.copy()
+        b[:, 1] = r1
+        t = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))])
+        params = [float(x) for x in t / t[-1]]
+        prism = b3d.Solid.make_loft([cad._wire(a, params), cad._wire(b, params)], ruled=True)
+        body = _solid(_bool("+", body, prism), "blade loft with its held end")
+    return body
 
 
 def _cheek_span(d, spec, fr, scale_of, v: float):
@@ -729,7 +909,7 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     step = 3.0 if blended else 4.0
     blade_in = loft(cad._radii(d, max(r_in - 2.0, hub_r - 1.5), rj + Rw + 6.0, step), _root_chord(d))
     out_from = rj - Rw - 6.0                                 # where the outer loft begins, inboard of the pin
-    blade_out = loft(cad._radii(d, out_from, min(r_out + 2.0, tip), step))
+    blade_out = span_loft(d, out_from, min(r_out + 2.0, tip), step, s.tip_loft, scale_of if blended else None)
     f = s.fold
     # the fold-side edge line: cheeks, tongue and root block stop just inside it (a flat for printing, and no
     # paddle beyond the blade edge)
@@ -740,6 +920,8 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     hole = disc(0.5 * s.hole_diameter_mm, -BIG, BIG)
     psi_t, dl = 270.0, s.tail_half_angle_deg                 # the stop tail points inboard in the open pose
     design_travel = travel_law(fold_edge_distance(fr, s), Rw) + s.fold_relief_deg     # the pocket and the sweeps follow it
+    if s.fold_stop_deg > 0.0:
+        design_travel = s.fold_stop_deg                          # with a stop the travel is designed, not left to the edges
 
     # outer: blade outboard of the split; inside the lap radius only its tongue layer. Inboard of the split the
     # tongue is a tab around the pin and the stop tail on a radial arm (a full disc would add mass on one side of
@@ -833,7 +1015,30 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
     if stub_mm is not None:                                  # flat cut ends of the specimen
         keep = cad._box(b3d, -BIG, BIG, r_in, r_out, -BIG, BIG)
         inner, outer = _bool("&", inner, keep), _bool("&", outer, keep)
+    fold_stop = None
+    if s.fold_stop_deg > 0.0:
+        bite, facet, fold_stop = _fold_stop_tools(b3d, d, s, fr)
+        before, uncut = (volume(outer), volume(inner)), outer
+        outer = _bool("-", outer, g(bite))
+        if facet is not None:                                    # turned from the outer blade's frame at the stop into the inner blade's
+            inner = _bool("-", inner, b3d.Compound(g(facet)).rotate(b3d.Axis(tuple(P), tuple(n)), f * s.fold_stop_deg))
     inner, outer = _solid(inner, "clevis (inner)"), _solid(outer, "tongue (outer)")
+    if fold_stop is not None:
+        fold_stop["removed_outer_mm3"], fold_stop["removed_inner_mm3"] = before[0] - volume(outer), before[1] - volume(inner)
+        piece = loc.inverse() * b3d.Compound(_bool("-", uncut, outer))  # what the bite took, sampled on its edges (slivers may not tessellate)
+        gone = np.array([[q.X, q.Y] for e in piece.edges() for q in (e.position_at(t) for t in np.linspace(0.0, 1.0, 40))])
+        if fold_stop["removed_outer_mm3"] <= 0.0 or not len(gone):
+            raise ValueError(f"fold_stop_deg {s.fold_stop_deg:g}: the bite removes nothing from the outer blade.")
+        fold_stop["reach_mm"] = float(np.hypot(gone[:, 0], gone[:, 1]).max() - Rw)       # how far outside the wall radius the cut goes
+        polar = np.degrees(np.arctan2(gone[:, 1], gone[:, 0])) % 360.0
+        lo, hi = fold_stop["sector_deg"]
+        # bounded, or refused: a cut that runs to the limits of its sector or far up the blade is not a corner relief any more
+        if fold_stop["reach_mm"] > FOLD_STOP_MAX_REACH_MM:
+            raise ValueError(f"fold_stop_deg {s.fold_stop_deg:g}: the bite would reach {fold_stop['reach_mm']:.1f} mm outside the wall radius "
+                             f"(at most {FOLD_STOP_MAX_REACH_MM:g}): not a corner relief.")
+        if polar.min() < lo + 0.05 or polar.max() > hi - 0.05:
+            raise ValueError(f"fold_stop_deg {s.fold_stop_deg:g}: the bite runs into the limits of its sector ({polar.min():.1f} to {polar.max():.1f} deg "
+                             f"in {lo:.1f} to {hi:.1f}): it would end in a step, not on the blade's own edge.")
     hub = None
     if stub_mm is None:
         hub = cad._zcyl(b3d, 0.0, 0.0, -d.hub_height_mm / 2.0, d.hub_height_mm / 2.0, hub_r)
@@ -878,6 +1083,7 @@ def build(d: PrototypeDesign, spec: ClevisSpec, stub_mm: tuple | None = None) ->
             "hole_relief": {"chamfer_mm": s.hole_relief_mm, "tongue_straight_bearing_mm": tt - 2.0 * s.hole_relief_mm,
                             "cheek_straight_bearing_mm": s.cheek_mm - s.hole_relief_mm} if s.hole_relief_mm > 0.0 else None,
             "blend": s.blend if blended else None,
+            "fold_stop": fold_stop,
             "fold_relief": {"deg": s.fold_relief_deg, "what": "the outer blade's fold-side shoulder corner cut back by this polar angle; the "
                             "tail's pocket runs as much further. Not the gain in fold: that depends on where along the shoulder "
                             "the first contact lies"} if s.fold_relief_deg > 0.0 else None,

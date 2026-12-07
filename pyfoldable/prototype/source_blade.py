@@ -34,6 +34,7 @@ from . import cad, clevis
 from .design import Planform, PrototypeDesign
 
 N_SIDE = 48                         # chord stations per side, as ``cad.printable_profile``
+TIP_FINISH_STEP_MM = 1.0            # stations of a tip finish are no further apart than this (``PrintRule.min_chord_mm``)
 OUTER_FRACTION = 0.98               # the blade's stations end here, as the project template's do (the source tip runs
 #                                     out to a point: not printable, and outside the rotor route's span)
 BLEND_LAW = "linear in radius between the file's transition start and end (assumed: the file names no law)"
@@ -48,10 +49,15 @@ class PrintRule:
     te_fraction: float = 0.4            # ... but never more than this fraction of the section's largest thickness
     min_thickness_mm: float = 1.2       # thinner sections are thickened about the camber line (three extrusion widths)
     te_blend_start: float = 0.5         # x/c where the trailing-edge thickening starts (as ``PrintModel.te_blend_start``)
+    min_chord_mm: float = 0.0           # tip finish (0: none): the table's tip runs out to a point; outboard of OUTER_FRACTION the
+    #                                     stations are set on a fine grid and the chord is lifted, by a quadratic in the chord, to
+    #                                     this length at the tip radius, at the table's trailing edge. Stations more than half
+    #                                     a grid step inboard of OUTER_FRACTION are the table's own and do not change
 
     @property
     def tag(self) -> str:
-        return f"print(te{self.te_mm:g},cap{self.te_fraction:g},tmin{self.min_thickness_mm:g})"
+        return (f"print(te{self.te_mm:g},cap{self.te_fraction:g},tmin{self.min_thickness_mm:g}"
+                + (f",cmin{self.min_chord_mm:g}" if self.min_chord_mm > 0.0 else "") + ")")
 
     def thickness_ratio(self, table_ratio: float, chord_mm: float) -> float:
         return max(table_ratio, self.min_thickness_mm / chord_mm)
@@ -144,6 +150,21 @@ def _span_stations(geo, outer_fraction: float) -> list:
     return rows
 
 
+def _fine_tip_rows(rows: list, r_from: float, step_m: float) -> list:
+    """The rows with the span outboard of ``r_from`` on an even grid no coarser than ``step_m``, every column by shape-preserving
+    cubic interpolation of the table (its last row kept as it is). A tip's last sections differ so much from one another that a
+    loft through them alone rings; uneven spacing (a table row close to ``r_from``) makes a loft ring as well, so the table's
+    rows inside the zone are not stations of their own."""
+    from scipy.interpolate import PchipInterpolator
+    names = ("chord_m", "thickness_ratio", "twist_rad", "sweep_m", "rake_m")
+    x = np.array([s.station_m for s in rows])
+    law = {n: PchipInterpolator(x, [getattr(s, n) for s in rows]) for n in names}
+    r_end = rows[-1].station_m
+    grid = np.linspace(r_from, r_end, int(math.ceil((r_end - r_from) / step_m - 1e-9)) + 1)[:-1]
+    keep = [s for s in rows if s.station_m < r_from - 0.5 * (grid[1] - grid[0] if len(grid) > 1 else step_m)]
+    return keep + [type(rows[0])(float(r), *(float(law[n](r)) for n in names)) for r in grid] + [rows[-1]]
+
+
 def printed_profile(prof: np.ndarray, te_over_chord: float, blend_start: float) -> np.ndarray:
     """A section with its trailing edge opened to ``te_over_chord`` by a smooth ramp from ``blend_start``, symmetric
     about the camber line (the rule of ``cad.printable_profile``)."""
@@ -163,28 +184,53 @@ def planform(geo, first: AirfoilDefinition, second: AirfoilDefinition, *, diamet
     tip = source_tip_m(geo)
     k = 1000.0 if diameter_mm is None else 0.5 * diameter_mm / tip
     rows = _span_stations(geo, outer_fraction)
-    stations = tuple((round(s.station_m * k, 6), round(s.chord_m * k, 6), round(math.degrees(s.twist_rad), 6)) for s in rows)
+    floor = 0.0 if printable is None else printable.min_chord_mm
+    r_from, r_end = OUTER_FRACTION * tip, rows[-1].station_m
+    lift = max(0.0, floor - rows[-1].chord_m * k)                  # what the last station's own chord lacks of the floor
+    if any(s.chord_m * k < floor for s in rows if s.station_m <= r_from + 1e-12):
+        raise ValueError(f"min_chord_mm {floor:g}: a station inboard of {OUTER_FRACTION:g} R has a shorter chord; the floor is a tip finish only.")
+    if lift > 0.0 and r_end > r_from + 1e-12:
+        rows = _fine_tip_rows(rows, r_from, TIP_FINISH_STEP_MM / k)
+
+    c_end = rows[-1].chord_m * k
+    c_from = next((s.chord_m * k for s in rows if abs(s.station_m - r_from) < 1e-12), c_end)
+    if lift > 0.0 and 2.0 * lift >= c_from - c_end:
+        raise ValueError(f"min_chord_mm {floor:g}: more than half of the taper outboard of {OUTER_FRACTION:g} R; the finish would bulge.")
+
+    def chord_of(s):
+        """The table's chord, outboard of OUTER_FRACTION lifted by a quadratic in the chord: the table's slope where the finish
+        begins (no kink), the floor at the tip, and falling all the way when the table's chord falls."""
+        c = s.chord_m * k
+        if lift <= 0.0 or s.station_m <= r_from + 1e-12:
+            return c
+        u = min(1.0, max(0.0, (c_from - c) / (c_from - c_end)))
+        return max(floor, c + lift * u * u)                       # never under the floor, whatever the table does on the way
+    more = lambda s: chord_of(s) - s.chord_m * k                   # noqa: E731  what the floor adds, toward the leading edge
+    stations = tuple((round(s.station_m * k, 6), round(chord_of(s), 6), round(math.degrees(s.twist_rad), 6)) for s in rows)
 
     def profile(s):
-        chord = s.chord_m * k
+        chord = chord_of(s)
         ratio = s.thickness_ratio if printable is None else printable.thickness_ratio(s.thickness_ratio, chord)
         prof = section_profile(first, second, blend_at(geo, s.station_m), ratio)
         if printable is not None:
             prof = printed_profile(prof, printable.te_over_chord(ratio, chord), printable.te_blend_start)
         return tuple((round(float(x), 9), round(float(z), 9)) for x, z in prof)
-    sections = tuple((round(s.station_m * k, 6), round(-s.sweep_m * k, 6), round(s.rake_m * k, 6), profile(s)) for s in rows)
+    # the leading-edge datum; a lengthened chord keeps the table's trailing edge, so its leading edge moves along the chord line
+    sections = tuple((round(s.station_m * k, 6), round(-s.sweep_m * k - more(s) * math.cos(s.twist_rad), 6),
+                      round(s.rake_m * k + more(s) * math.sin(s.twist_rad), 6), profile(s)) for s in rows)
     profile_id = f"pe0-{geo.source_sha256[:12]}:{first.id}>{second.id}" + ("" if printable is None else f":{printable.tag}")
     return Planform(profile_id, 2.0 * tip * k, stations, f"apc_pe0:{geo.title.split()[0]}", 1.0, 1.0, geo.blade_count,
                     sections=sections)
 
 
 def design(geo, first: AirfoilDefinition, second: AirfoilDefinition, *, diameter_mm: float | None = None,
-           name: str | None = None, printable: PrintRule | None = None, **changes) -> PrototypeDesign:
+           name: str | None = None, printable: PrintRule | None = None, outer_fraction: float = OUTER_FRACTION,
+           **changes) -> PrototypeDesign:
     """The planform as a design with the project's placeholder hub (``changes``: dotted fields as
     ``design.with_changes``). The print model's own trailing-edge rule is switched off: a source blade's print
     changes are in its sections (``printable``), or it has none."""
     from .design import with_changes
-    plan = planform(geo, first, second, diameter_mm=diameter_mm, printable=printable)
+    plan = planform(geo, first, second, diameter_mm=diameter_mm, outer_fraction=outer_fraction, printable=printable)
     d = PrototypeDesign(plan, name=name or f"{plan.template_id.split(':')[1]}-D{plan.diameter_mm:.0f}")
     return with_changes(d, **{"print_model.min_te_thickness_mm": 0.0, **changes})
 

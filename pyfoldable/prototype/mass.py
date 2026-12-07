@@ -39,11 +39,12 @@ class MassProps:
 
 
 def solid_props(shape):
-    """(volume mm³, surface area mm², centroid mm, inertia about the centroid for unit density mm⁵)."""
+    """(volume mm³, surface area mm², centroid mm, inertia about the centroid for unit density mm⁵).
+    Adaptive integration: the kernel's fixed-order one is off by 0.2 to 1 % (18 % on a short piece) on thin spline skins."""
     from OCP.BRepGProp import BRepGProp
     from OCP.GProp import GProp_GProps
     p = GProp_GProps()
-    BRepGProp.VolumeProperties_s(shape.wrapped, p)
+    BRepGProp.VolumeProperties_s(shape.wrapped, p, 1e-6)
     m, c, M = p.Mass(), p.CentreOfMass(), p.MatrixOfInertia()
     I = np.array([[M.Value(i, j) for j in (1, 2, 3)] for i in (1, 2, 3)])
     return float(m), float(shape.area), (c.X(), c.Y(), c.Z()), I

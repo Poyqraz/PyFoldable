@@ -246,3 +246,81 @@ def test_a_far_side_tongue_flat_keeps_the_real_fold_side_edge_and_the_gauge_give
     assert far - 0.5 * spec.hole_diameter_mm >= spec.hole_diameter_mm                               # the cut stays a hole diameter clear of the bore
     with pytest.raises(ValueError):
         clevis.specimen(d, spec, tongue_flat="top")
+
+
+def test_the_fold_stop_fields_keep_every_identity_and_are_bounded(spec):
+    d = clevis.reference_design(ROOT)
+    assert (spec.fold_stop_deg, spec.fold_stop_pad_mm, spec.tip_loft) == (0.0, 2.5, "grid")
+    assert clevis.identity(d, spec).startswith("3294b58688e6")                                   # the issued CT4 joint
+    assert clevis.identity(d, replace(spec, fold_stop_pad_mm=1.0)) == clevis.identity(d, spec)   # no stop: its pad names nothing
+    stop = replace(spec, fold_stop_deg=95.0)
+    assert len({clevis.identity(d, x) for x in (spec, stop, replace(stop, fold_stop_pad_mm=1.0), replace(spec, tip_loft="stations"))}) == 4
+    assert not clevis.validate(d, stop) and not clevis.validate(d, replace(stop, fold_stop_pad_mm=0.0))
+    for bad in (dict(fold_stop_deg=59.9), dict(fold_stop_deg=150.1), dict(fold_stop_deg=95.0, fold_relief_deg=5.0),
+                dict(fold_stop_deg=95.0, fold_stop_pad_mm=-0.1), dict(fold_stop_deg=95.0, fold_stop_pad_mm=6.1),
+                dict(fold_stop_deg=95.0, fold_stop_pad_mm=0.5),                                  # a pad is at least 1 mm long, or there is none
+                dict(fold_stop_deg=95.0, fold=-1, pin_x_mm=3.0), dict(tip_loft="smooth")):
+        assert clevis.validate(d, replace(spec, **bad)), bad
+
+
+def test_the_fold_stop_is_a_bounded_bite_with_a_pad_that_meets_a_facet_at_the_stop_angle(spec):
+    """More fold is paid for where the two leading-edge corners meet beyond the wall circle: a bite of the outer blade's shoulder
+    corner bounded by the inner blade's outline at the stop pose, a pad left on it and a small facet on the inner blade's nose."""
+    pytest.importorskip("build123d")
+    d = clevis.reference_design(ROOT)
+    plan = clevis.fold_plan(d, spec)
+    t0 = plan["first_contact_deg"]                                                               # where the two plan outlines meet on the wall circle
+    assert plan["free_fold_by_radius_deg"][0][1] == pytest.approx(t0) and plan["free_fold_by_radius_deg"][-1][1] > t0 + 5.0   # more radius, more fold
+    stop_deg = float(round(t0)) + 9.0
+    base = clevis.build(d, spec, stub_mm=clevis.SPECIMEN_STUB_MM)
+    new = clevis.build(d, replace(spec, name="CT4-stop", fold_stop_deg=stop_deg), stub_mm=clevis.SPECIMEN_STUB_MM)
+    bare = clevis.build(d, replace(spec, name="CT4-bite", fold_stop_deg=stop_deg, fold_stop_pad_mm=0.0), stub_mm=clevis.SPECIMEN_STUB_MM)
+    common = lambda j, deg: clevis.volume(clevis._bool("&", j["inner"], clevis.outer_at(j, j["spec"].fold * deg)))   # noqa: E731
+    assert common(base, t0 - 1.0) == pytest.approx(0.0, abs=1e-6) and common(base, t0 + 1.5) > 1e-3   # the solids touch where the plan says
+    assert common(base, stop_deg - 0.3) > 1.0                                                     # as issued the joint is far into itself there
+    m = new["meta"]["fold_stop"]
+    assert new["meta"]["design_travel_deg"] == stop_deg and m["stop_deg"] == stop_deg and m["clearance_mm"] == clevis.FOLD_STOP_CLEAR_MM
+    assert common(new, stop_deg - 0.3) == pytest.approx(0.0, abs=1e-6)                             # free up to the stop
+    assert common(new, stop_deg + 0.4) > 1e-3                                                      # and the pad is on its facet just past it
+    assert common(bare, stop_deg + 0.4) == pytest.approx(0.0, abs=1e-6)                            # without the pad nothing touches yet:
+    later = math.degrees(clevis.FOLD_STOP_CLEAR_MM / spec.wall_radius_mm)                         # the clearance as an angle at the wall radius
+    assert common(bare, stop_deg + 4.0 * later) > 1e-3                                             # the bite's face follows with its clearance
+    # with the pin's in-plane float the stop is still the first contact: nothing of the shoulder is left within the float's
+    # reach of the inner blade's nose on the way, and the pad does not catch the end of its facet as it comes in obliquely
+    fr = new["meta"]["frame"]
+    e1, e2 = (np.array(fr[k], dtype=float) for k in ("e1", "e2"))
+    early = math.degrees(0.19 / spec.wall_radius_mm)                                               # how much earlier the float lets the pad land
+    for deg in (0.5 * (t0 + stop_deg), stop_deg - 3.0 * early, stop_deg - 1.6 * early):
+        for k in range(8):
+            v = 0.19 * (math.cos(0.25 * math.pi * k) * e1 + math.sin(0.25 * math.pi * k) * e2)
+            moved = clevis.outer_at(new, spec.fold * deg).translate(tuple(float(x) for x in v))
+            assert clevis.volume(clevis._bool("&", new["inner"], moved)) == pytest.approx(0.0, abs=1e-6), (deg, 45 * k)
+    # bounded: a corner of the shoulder inside fixed limits (reach, sector, arc), and the inner blade loses a facet only with a pad
+    assert 0.0 < m["reach_mm"] < clevis.FOLD_STOP_MAX_REACH_MM == m["max_reach_mm"] == 8.0
+    lo, hi = m["sector_deg"]
+    assert 0.0 < lo < hi < 360.0                                         # a forward fold's corner: no wrap of the polar angle
+    _, _, pie = clevis._local(pytest.importorskip("build123d"))
+    outside = clevis._w(clevis._bool("-", pie(0.5, 400.0, 0.0, 360.0, -50.0, 50.0), pie(0.4, 401.0, lo, hi, -51.0, 51.0))).Moved(base["meta"]["location"].wrapped)
+    assert clevis.volume(clevis._bool("&", new["outer"], outside)) == pytest.approx(clevis.volume(clevis._bool("&", base["outer"], outside)), abs=0.01)
+    lost = clevis.volume(base["outer"]) - clevis.volume(new["outer"])
+    assert 0.0 < lost < 0.03 * clevis.volume(base["outer"]) and lost == pytest.approx(m["removed_outer_mm3"], rel=1e-6)
+    b3d = pytest.importorskip("build123d")
+    _, _, sector = clevis._local(b3d)
+    far = clevis._w(sector(spec.wall_radius_mm + m["reach_mm"] + 0.3, 400.0, 0.0, 360.0, -50.0, 50.0)).Moved(base["meta"]["location"].wrapped)
+    assert clevis.volume(clevis._bool("&", new["outer"], far)) == pytest.approx(clevis.volume(clevis._bool("&", base["outer"], far)), abs=0.01)
+    assert 0.0 < clevis.volume(base["inner"]) - clevis.volume(new["inner"]) < 5.0
+    assert clevis.volume(bare["inner"]) == pytest.approx(clevis.volume(base["inner"]), abs=0.01) and bare["meta"]["fold_stop"]["pad_mm"] == 0.0
+    assert 0.0 < m["bite_arc_deg"] <= clevis.FOLD_STOP_MAX_ARC_DEG and m["plan_first_contact_deg"] == pytest.approx(t0)
+    with pytest.raises(ValueError, match="arc"):                                                  # too much of the shoulder's arc: refused before any cut
+        clevis._fold_stop_tools(pytest.importorskip("build123d"), d, replace(spec, fold_stop_deg=float(round(t0)) + 30.0), clevis.frame(d, spec))
+    with pytest.raises(ValueError, match="forward fold"):
+        clevis.fold_plan(d, replace(spec, fold=-1))
+    limit = clevis.FOLD_STOP_MAX_REACH_MM                                 # the same stop under a reach limit it exceeds: refused, not built
+    clevis.FOLD_STOP_MAX_REACH_MM = 0.5 * m["reach_mm"]
+    try:
+        with pytest.raises(ValueError, match="not a corner relief"):
+            clevis.build(d, replace(spec, name="CT4-reach", fold_stop_deg=stop_deg), stub_mm=clevis.SPECIMEN_STUB_MM)
+    finally:
+        clevis.FOLD_STOP_MAX_REACH_MM = limit
+    with pytest.raises(ValueError):                                                               # a stop inside the joint's own travel has nothing to cut
+        clevis.build(d, replace(spec, name="CT4-early", fold_stop_deg=float(round(t0)) - 3.0), stub_mm=clevis.SPECIMEN_STUB_MM)

@@ -73,10 +73,39 @@ def test_inertia_follows_the_tensor_convention_used_by_the_loads():
     assert J[0, 1] == pytest.approx(2.0 * 1.0 * 2.0 - (I / V)[0, 1])
 
 
+def test_tessellate_falls_back_to_the_body_with_seams_merged_when_the_mesher_drops_a_face():
+    """The kernel's mesher returns no triangulation for a flat face that carries seams a few hundredths of a millimetre long
+    (the outer blade of the 660 mm rotor with its tip lofted through stations). Merging faces that lie on one surface moves
+    nothing and lets it mesh."""
+    box = b3d.Box(10, 20, 30)
+
+    class Dropped:                                                       # stands for a body whose mesh fails as the kernel's does
+        wrapped = box.wrapped
+
+        def tessellate(self, tol, angular_tol):
+            raise AttributeError("'NoneType' object has no attribute 'NbNodes'")
+    v, f = cad.tessellate(Dropped(), 0.05, 0.2)
+    assert len(f) == 12 and v.max(axis=0) - v.min(axis=0) == pytest.approx([10.0, 20.0, 30.0])
+    a, b, c = (v[f[:, i]] for i in range(3))
+    assert abs(np.einsum("ij,ij->i", a, np.cross(b, c)).sum()) / 6.0 == pytest.approx(6000.0)      # the mesh encloses the body's volume
+    v0, f0 = cad.tessellate(box, 0.05, 0.2)
+    assert len(f0) == 12 and len(v0) == len(v)
+
+    class Other:                                                         # any other missing attribute is not the mesher's failure
+        wrapped = box.wrapped
+
+        def tessellate(self, tol, angular_tol):
+            raise AttributeError("something else")
+    with pytest.raises(AttributeError, match="something else"):
+        cad.tessellate(Other(), 0.05, 0.2)
+
+
 def test_mass_properties_seat_the_distal_on_the_stop(parts, base):
     mp = mass.properties(parts)
     rho = 1.24e-3
-    assert mp["distal"].mass_g == pytest.approx(rho * parts.distal.volume)          # solid infill: exact
+    from pyfoldable.prototype import clevis
+    assert mp["distal"].mass_g == pytest.approx(rho * clevis.volume(parts.distal))  # solid infill: exact (adaptive integral, as the mass route)
+    assert mp["distal"].mass_g == pytest.approx(rho * parts.distal.volume, rel=0.01)  # the kernel's fixed-order integral is within a per cent
     assert mp["fold"]["chordwise_cg_offset_mm"] > 0                                 # CG aft of the pin
     assert mp["blade"].mass_g == pytest.approx(mp["proximal"].mass_g + mp["distal"].mass_g + mp["pin_set"].mass_g)
     half = pd.with_changes(base, **{"print_model.infill_fraction": 0.5})

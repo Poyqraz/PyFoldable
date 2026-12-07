@@ -979,6 +979,48 @@ stays frozen as issued; the record builds revisions B1 to B5 from it and selects
   recorded as the owner stated it (CT4, moved by hand); its photographs were not found on the machine; hypotheses and
   a bench form are in `ct4_second_print/`.
 
+## Revision C1: the distal tip and a folded-position stop (2026-12-06)
+
+Record: `reports/prototype_13in_20261118/tip_fold_refinement_20261206/` (`README.md`, `KARAR.md` in Turkish,
+`COMPARISON.md`, `REVIEW.md`). Physical qualification is false; nothing was printed, purchased, measured, run on a motor
+or sent. B3 and every issued kit stay as they are; C1 is a geometric candidate with no strength statement.
+
+- **Why B3's tip was hooked and blunt.** Blunt: the planform's stations stop at 0.98 R and that section is held to the
+  tip radius, while the source table tapers to a point. Hooked: the outer loft ran a spline through evenly spaced
+  sections of which the last three were that same held section after a swept leading edge; in the exported solid the
+  leading edge leaves the held section by 0.77 mm and reverses. Shown by a controlled change, not by appearance.
+- **Generator levers.** `ClevisSpec.tip_loft="stations"` ends the spline on the planform's last station and continues a
+  held section as a ruled prism (T1: 0.012 mm off, no reversal). `PrintRule.min_chord_mm` with
+  `source_blade.design(outer_fraction=1.0)` is a tip finish (T2): outboard of 0.98 R the stations follow the source
+  table to the tip radius on an even grid, and the chord is lifted by a quadratic in the chord to 4 mm at the tip, at
+  the table's trailing edge; nothing inboard changes, and a floor that would lengthen an inboard chord or bulge the
+  taper is refused. `ClevisSpec.fold_stop_deg` cuts a bounded bite from the outer blade's fold-side shoulder corner
+  (the inner blade's outline at the stop pose, set off by 0.5 mm), leaves a pad on it and cuts a 0.3 mm facet on the
+  inner blade's nose that the pad meets at the stop angle; `build()` refuses a bite over 25 deg of arc, over 8 mm of
+  reach, touching its sector's limits or removing nothing. At their defaults every earlier joint keeps its identity.
+- **Two fixes in shared code.** `mass.solid_props` integrates adaptively (the kernel's fixed-order integral read thin
+  spline skins 0.2 to 1 % off; issued records keep their numbers). `cad.tessellate` meshes a body whose flat face
+  carries seams of a few hundredths of a millimetre by merging faces that lie on one surface.
+- **C1 = tip finish + stop at 100 deg.** Fold end 100.00 deg on the nominal solids (B3: 86.70 deg, first contact of
+  two corners with no stop): +13.30 deg. Without pad and facet the joint touches later than the stop; at the stop every
+  other surface is 0.5 mm away. The bite takes 63.8 mm3 and leaves 0.848 of the outer blade's section on a shell just
+  outside the wall radius (plane cuts through the corner itself lose more: 0.72 of the area, 0.30 of the out-of-plane
+  modulus); bore, seats, cheeks, tongue, tail, deployed stop and root are B3's. Stops at 90 and 95 deg
+  were built as well; beyond 100 deg the cut stops being a corner (105 deg: 156 mm3, 0.77).
+- **Checks.** Full-blade fold sweep clear to 100 deg; native SolidWorks rotor (24 components, 7 configurations)
+  without interference at 100.0 deg, reopened and rebuilt without error; its STEP re-exports equal the generator's to
+  two parts in a million; hub and roots unchanged and clear. Fold with combined play (81 poses, 1722 states, none
+  unresolved): every pose clear from 15 to 99 deg, the earliest contact at 99.75 deg and on the pad. A first version of
+  the stop failed this check (the bite ended at the wall circle and the facet was too short for the pad's oblique
+  approach); both were corrected and a test with the pin's float now holds it.
+- **Costs and limits.** The packed rotor does not get smaller (532.0 mm long at 87 and at 100 deg; width +0.6 mm,
+  height +1.3 mm). In five representative fold-cycle cases the blade still opens and seats, but reaches the deployed
+  stop with 1.40 to 1.45 times the kinetic energy and 1.17 to 1.19 times the shaft impulse. No contact solution was
+  made (the load-balance gate is not repaired and was not relaxed). The tip's aerodynamic effect is not evaluated: the
+  rotor route's stations end at 0.98 R. Slicing shows the 0.3 mm facet as 0.2 mm terraces, the 4 mm tip end at the
+  limit of a 0.4 mm nozzle, and that the B3-type specimen cannot show the stop (its facet falls on the edge gauge).
+  B5's hole-entry chamfer stays a separately identified option outside C1.
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be

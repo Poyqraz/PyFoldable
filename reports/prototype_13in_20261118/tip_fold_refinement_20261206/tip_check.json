@@ -1,0 +1,199 @@
+{
+ "schema": "pyfoldable.prototype.tip_check/1",
+ "physical_qualification": false,
+ "what": "the outer blade's exported STEP solid of each design, imported again and cut by planes of constant radius over the outer 10 % of the tip radius, 0.25 mm apart and at the planform stations; leading and trailing edge against the sections the generator defines at the same radii",
+ "designs": {
+  "B3": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+   "step_sha256": "dfa057efabc1563e6fdfa5a0c12894c67fe87cb39743fac86fadd5e7177a23a4",
+   "valid_single_solid": true,
+   "faces": 95,
+   "cuts": 134,
+   "cuts_with_one_closed_section": 134,
+   "solid_ends_at_the_tip_radius": true,
+   "volume_by_the_fixed_order_integral_over_adaptive": 1.001679422947271,
+   "leading_edge_swing_about_the_held_section_mm": 1.120084261558487,
+   "leading_edge_off_at_the_stations_inboard_of_the_last_mm": 0.056353540541088876,
+   "turning_points_outboard_of_0.96_R": {
+    "leading_edge": 2,
+    "trailing_edge": 2,
+    "upper_surface": 2,
+    "what": "changes of direction of each curve along the span, on the cuts; steps under 0.002 mm not counted"
+   },
+   "leading_edge_runs_one_way": false,
+   "largest_step_back_of_the_leading_edge_mm": 0.13674599692907452,
+   "stations_in_the_zone": 8,
+   "leading_edge_against_defined_mm": {
+    "at_the_stations": 0.2999523726841514,
+    "outboard_of_last_station": 0.7705260953728125,
+    "between_stations_inboard_of_the_last": 0.12421386842259807
+   },
+   "trailing_edge_against_defined_mm": {
+    "at_the_stations": 0.04987293178457364,
+    "outboard_of_last_station": 0.10507867276608351,
+    "between_stations_inboard_of_the_last": 0.021649290782537634
+   },
+   "last_station_over_tip_radius": 0.9800000000000001,
+   "every_cut_at_least_1.15_mm_high": true
+  },
+  "T1": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-tls",
+   "step_sha256": "3e845b83da99446fba013d770134217f92cb3a135d16acaebcadc00a40b88be0",
+   "valid_single_solid": true,
+   "faces": 94,
+   "cuts": 134,
+   "cuts_with_one_closed_section": 134,
+   "solid_ends_at_the_tip_radius": true,
+   "volume_by_the_fixed_order_integral_over_adaptive": 1.0115249503097217,
+   "leading_edge_swing_about_the_held_section_mm": 0.0,
+   "leading_edge_off_at_the_stations_inboard_of_the_last_mm": 0.057825415531624014,
+   "turning_points_outboard_of_0.96_R": {
+    "leading_edge": 0,
+    "trailing_edge": 0,
+    "upper_surface": 0,
+    "what": "changes of direction of each curve along the span, on the cuts; steps under 0.002 mm not counted"
+   },
+   "leading_edge_runs_one_way": true,
+   "largest_step_back_of_the_leading_edge_mm": 0.0,
+   "stations_in_the_zone": 8,
+   "leading_edge_against_defined_mm": {
+    "at_the_stations": 0.057825415531624014,
+    "outboard_of_last_station": 0.012031156992817316,
+    "between_stations_inboard_of_the_last": 0.0542280723729589
+   },
+   "trailing_edge_against_defined_mm": {
+    "at_the_stations": 0.0014460553339432636,
+    "outboard_of_last_station": 3.588240815588506e-13,
+    "between_stations_inboard_of_the_last": 0.0035950921756651155
+   },
+   "last_station_over_tip_radius": 0.9800000000000001,
+   "against_B3": {
+    "edges_differ_by_0.02_mm_from_radius_over_tip_radius": 0.9514839491217445,
+    "affected_span_share_of_tip_radius": 0.04851605087825555,
+    "span_share_with_more_than_0.10_mm": 0.021259842519684984,
+    "zone_read_from_radius_over_tip_radius": 0.9,
+    "plan_area_of_the_zone_ratio": 0.9984740834383093,
+    "outer_blade_volume_ratio": 0.999693371521556,
+    "outer_mass_g": [
+     10.033435194726668,
+     10.030358657759342
+    ],
+    "outer_mass_difference_g": -0.0030765369673257936,
+    "outer_centre_of_mass_from_pin_axis_ratio": 0.99921941665041,
+    "outer_inertia_about_pin_axis_ratio": 0.9984290350848981,
+    "rotor_mass_difference_g": -0.006153073934651587,
+    "rotor_polar_inertia_ratio": 0.9998618327463437,
+    "mass_route": "the outer blade's STEP solid, adaptive integration, the design's print rule; the last ratio stands on the rotor's polar inertia of B3's record (two outer blades change)"
+   },
+   "every_cut_at_least_1.15_mm_high": true
+  },
+  "T2": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-tip4",
+   "step_sha256": "bae49b8658d05e06a1dc2f49da396882612a12ec2d8db4ae65a098b585009e92",
+   "valid_single_solid": true,
+   "faces": 92,
+   "cuts": 134,
+   "cuts_with_one_closed_section": 134,
+   "solid_ends_at_the_tip_radius": true,
+   "volume_by_the_fixed_order_integral_over_adaptive": 1.0024565628198197,
+   "leading_edge_swing_about_the_held_section_mm": null,
+   "leading_edge_off_at_the_stations_inboard_of_the_last_mm": 0.05767301563381144,
+   "turning_points_outboard_of_0.96_R": {
+    "leading_edge": 0,
+    "trailing_edge": 0,
+    "upper_surface": 0,
+    "what": "changes of direction of each curve along the span, on the cuts; steps under 0.002 mm not counted"
+   },
+   "leading_edge_runs_one_way": true,
+   "largest_step_back_of_the_leading_edge_mm": 0.0,
+   "stations_in_the_zone": 14,
+   "leading_edge_against_defined_mm": {
+    "at_the_stations": 0.05767301563381144,
+    "outboard_of_last_station": null,
+    "between_stations_inboard_of_the_last": 0.15599954842806163
+   },
+   "trailing_edge_against_defined_mm": {
+    "at_the_stations": 0.0015389952736413193,
+    "outboard_of_last_station": null,
+    "between_stations_inboard_of_the_last": 0.019197841683055827
+   },
+   "last_station_over_tip_radius": 1.0,
+   "against_B3": {
+    "edges_differ_by_0.02_mm_from_radius_over_tip_radius": 0.9514839491217445,
+    "affected_span_share_of_tip_radius": 0.04851605087825555,
+    "span_share_with_more_than_0.10_mm": 0.02201695941853417,
+    "zone_read_from_radius_over_tip_radius": 0.9,
+    "plan_area_of_the_zone_ratio": 0.951570574867917,
+    "outer_blade_volume_ratio": 0.9941501713148659,
+    "outer_mass_g": [
+     10.033435194726668,
+     9.974741317714122
+    ],
+    "outer_mass_difference_g": -0.058693877012546025,
+    "outer_centre_of_mass_from_pin_axis_ratio": 0.9855406807171566,
+    "outer_inertia_about_pin_axis_ratio": 0.9713914878587643,
+    "rotor_mass_difference_g": -0.11738775402509205,
+    "rotor_polar_inertia_ratio": 0.9974015466963742,
+    "mass_route": "the outer blade's STEP solid, adaptive integration, the design's print rule; the last ratio stands on the rotor's polar inertia of B3's record (two outer blades change)"
+   },
+   "every_cut_at_least_1.15_mm_high": true
+  },
+  "C1": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-tip4-fs100",
+   "step_sha256": "b9f3673206f272f7d84890ba1021f8574d9b658a780bc0e8dce8ee36c81ed817",
+   "valid_single_solid": true,
+   "faces": 107,
+   "cuts": 134,
+   "cuts_with_one_closed_section": 134,
+   "solid_ends_at_the_tip_radius": true,
+   "volume_by_the_fixed_order_integral_over_adaptive": 1.0023901568859983,
+   "leading_edge_swing_about_the_held_section_mm": null,
+   "leading_edge_off_at_the_stations_inboard_of_the_last_mm": 0.05767301563381144,
+   "turning_points_outboard_of_0.96_R": {
+    "leading_edge": 0,
+    "trailing_edge": 0,
+    "upper_surface": 0,
+    "what": "changes of direction of each curve along the span, on the cuts; steps under 0.002 mm not counted"
+   },
+   "leading_edge_runs_one_way": true,
+   "largest_step_back_of_the_leading_edge_mm": 0.0,
+   "stations_in_the_zone": 14,
+   "leading_edge_against_defined_mm": {
+    "at_the_stations": 0.05767301563381144,
+    "outboard_of_last_station": null,
+    "between_stations_inboard_of_the_last": 0.15599954842806163
+   },
+   "trailing_edge_against_defined_mm": {
+    "at_the_stations": 0.0015389952736413193,
+    "outboard_of_last_station": null,
+    "between_stations_inboard_of_the_last": 0.019197841683055827
+   },
+   "last_station_over_tip_radius": 1.0,
+   "against_B3": {
+    "edges_differ_by_0.02_mm_from_radius_over_tip_radius": 0.9514839491217445,
+    "affected_span_share_of_tip_radius": 0.04851605087825555,
+    "span_share_with_more_than_0.10_mm": 0.02201695941853417,
+    "zone_read_from_radius_over_tip_radius": 0.9,
+    "plan_area_of_the_zone_ratio": 0.951570574867917,
+    "outer_blade_volume_ratio": 0.9862616722906865,
+    "outer_mass_g": [
+     10.033435194726668,
+     9.895592573971353
+    ],
+    "outer_mass_difference_g": -0.13784262075531473,
+    "outer_centre_of_mass_from_pin_axis_ratio": 0.9840824259730807,
+    "outer_inertia_about_pin_axis_ratio": 0.9659993059614386,
+    "rotor_mass_difference_g": -0.27568524151062945,
+    "rotor_polar_inertia_ratio": 0.9951607023021527,
+    "mass_route": "the outer blade's STEP solid, adaptive integration, the design's print rule; the last ratio stands on the rotor's polar inertia of B3's record (two outer blades change)"
+   },
+   "every_cut_at_least_1.15_mm_high": true
+  }
+ },
+ "private": "section tables in millimetres and the figures: outputs/private/tip_fold_refinement_20261206/ (source-derived tip geometry)",
+ "limits": [
+  "a reading of CAD geometry on sampled cuts: not a certified maximum",
+  "no print, no measurement",
+  "no aerodynamic statement: the rotor route's stations end at 0.98 of the tip radius and the tip lies outside it"
+ ]
+}

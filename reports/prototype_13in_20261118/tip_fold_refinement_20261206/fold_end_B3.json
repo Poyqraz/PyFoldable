@@ -1,0 +1,89 @@
+{
+ "schema": "pyfoldable.prototype.fold_end/1",
+ "physical_qualification": false,
+ "key": "B3",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+ "bodies": "short joint, stubs of 30 and 40 mm",
+ "noise_floor_mm3": 1e-06,
+ "required_clearance_mm": 0.5,
+ "required_clearance_what": "smallest distance between the two blades' surfaces outside the knuckle (a normal distance, not a length along the fold's path)",
+ "plan_first_contact_of_the_uncut_corner_deg": 86.68576191255204,
+ "kernel_failures_deg": [],
+ "incidental_contact": {
+  "designed_deg": null,
+  "last_clear_deg": 86.697021484375,
+  "first_contact_deg": 86.69708251953125,
+  "common_volume_by_angle": [
+   {
+    "deg": 86.5,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.625,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.6875,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.6953125,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.6962890625,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.69677734375,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.697021484375,
+    "common_mm3": 0.0
+   },
+   {
+    "deg": 86.69708251953125,
+    "common_mm3": 1.8422596184301868e-06
+   },
+   {
+    "deg": 86.6971435546875,
+    "common_mm3": 1.8657671739518084e-06
+   },
+   {
+    "deg": 86.697265625,
+    "common_mm3": 1.913313372839643e-06
+   },
+   {
+    "deg": 86.69921875,
+    "common_mm3": 2.7727256357390063e-06
+   },
+   {
+    "deg": 86.703125,
+    "common_mm3": 5.081516729526163e-06
+   },
+   {
+    "deg": 86.71875,
+    "common_mm3": 2.358288916889791e-05
+   },
+   {
+    "deg": 86.75,
+    "common_mm3": 0.00011718202235055797
+   }
+  ]
+ },
+ "clearance_along_the_fold": {
+  "samples": 19,
+  "from_deg": 0.0,
+  "to": "0.05 deg before the contact of the joint without pad and facet",
+  "window_of_the_statement_below": "from 5 deg of fold to 5 deg before that contact; nearer the end the distance falls to the requirement and under it",
+  "smallest_between_5_deg_and_5_deg_before_the_end_is_at_least_the_requirement": true,
+  "distances_and_the_clearance_limited_angle": "owner-private record"
+ },
+ "limits": [
+  "rigid nominal solids of the short joint",
+  "no play and no print deviation (see the played-motion record)",
+  "sampled angles; bisection brackets are stated",
+  "a kernel failure counts as contact and is listed, never as clear"
+ ]
+}

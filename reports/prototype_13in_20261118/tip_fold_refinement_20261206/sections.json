@@ -1,0 +1,96 @@
+{
+ "schema": "pyfoldable.prototype.stop_sections/1",
+ "physical_qualification": false,
+ "base": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+ "bodies": "short joint, stubs of 30 and 40 mm",
+ "what": "plane cuts of the outer blade normal to its span line; lag: bending in the rotor plane, flap: out of it; moduli about each section's own centre",
+ "shell_section": "on a cylindrical shell 0.2 to 0.6 mm outside the wall radius",
+ "variants": {
+  "F90": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-fs90",
+   "stop_deg": 90.0,
+   "blade_cuts_outside_the_knuckle": {
+    "what": "plane cuts that lie wholly outside the knuckle's wall circle (from half a millimetre beyond the wall radius along the span)",
+    "any_changed": false,
+    "smallest_ratio_to_B3_at_the_same_cut": {
+     "area": null,
+     "lag_modulus": null,
+     "flap_modulus": null
+    }
+   },
+   "cuts_through_the_knuckle": {
+    "any_changed": true,
+    "smallest_ratio_to_B3_at_the_same_cut": {
+     "area": 0.9376193242023627,
+     "lag_modulus": 0.8771828602929171,
+     "flap_modulus": 0.7119905262821838
+    },
+    "note": "a plane through the knuckle cuts tongue and shoulder corner apart: not a beam's section; the load path there is the shell section below"
+   },
+   "removed_outer_mm3": 4.041105067080025,
+   "removed_inner_mm3": 2.5186697219032794,
+   "outer_shell_section_left": 0.9797039707483901,
+   "inner_shell_section_left": 0.9972779671791809,
+   "bite_arc_deg": 3.3142380874479613
+  },
+  "F95": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-fs95",
+   "stop_deg": 95.0,
+   "blade_cuts_outside_the_knuckle": {
+    "what": "plane cuts that lie wholly outside the knuckle's wall circle (from half a millimetre beyond the wall radius along the span)",
+    "any_changed": false,
+    "smallest_ratio_to_B3_at_the_same_cut": {
+     "area": null,
+     "lag_modulus": null,
+     "flap_modulus": null
+    }
+   },
+   "cuts_through_the_knuckle": {
+    "any_changed": true,
+    "smallest_ratio_to_B3_at_the_same_cut": {
+     "area": 0.8510941990180859,
+     "lag_modulus": 0.7376464594315201,
+     "flap_modulus": 0.5148712203352586
+    },
+    "note": "a plane through the knuckle cuts tongue and shoulder corner apart: not a beam's section; the load path there is the shell section below"
+   },
+   "removed_outer_mm3": 20.818505839102727,
+   "removed_inner_mm3": 2.518678993317735,
+   "outer_shell_section_left": 0.9208521324500248,
+   "inner_shell_section_left": 0.9972779671793329,
+   "bite_arc_deg": 8.314238087447961
+  },
+  "F100": {
+   "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-fs100",
+   "stop_deg": 100.0,
+   "blade_cuts_outside_the_knuckle": {
+    "what": "plane cuts that lie wholly outside the knuckle's wall circle (from half a millimetre beyond the wall radius along the span)",
+    "any_changed": false,
+    "smallest_ratio_to_B3_at_the_same_cut": {
+     "area": null,
+     "lag_modulus": null,
+     "flap_modulus": null
+    }
+   },
+   "cuts_through_the_knuckle": {
+    "any_changed": true,
+    "smallest_ratio_to_B3_at_the_same_cut": {
+     "area": 0.7183592050183621,
+     "lag_modulus": 0.5924613390368553,
+     "flap_modulus": 0.304782069465659
+    },
+    "note": "a plane through the knuckle cuts tongue and shoulder corner apart: not a beam's section; the load path there is the shell section below"
+   },
+   "removed_outer_mm3": 63.835113716000706,
+   "removed_inner_mm3": 2.5186705039268418,
+   "outer_shell_section_left": 0.848326243809299,
+   "inner_shell_section_left": 0.9972779671791908,
+   "bite_arc_deg": 13.314238087447961
+  }
+ },
+ "limits": [
+  "geometry of nominal solids: no stress, no notch factor, no strength statement",
+  "the couple across the pin and the contact pressures are not in a section",
+  "beam ratios are given for cuts outside the knuckle's cylinder only"
+ ]
+}

@@ -34,9 +34,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--key", required=True)
+ap.add_argument("--record", default="fold_dynamics_20261205", help="the record folder that holds the key (a later record reuses this tool)")
+ap.add_argument("--fold-deg", type=float, help="the designed fold end, when the design record does not hold it yet; the clear angle is still searched below it")
 ap.add_argument("--keep-parts", action="store_true")
 ap.add_argument("--leave-open", action="store_true")
 ap.add_argument("--motion", action="store_true")
+ap.add_argument("--no-motion", action="store_true", help="a build without the Motion Analysis studies")
 ap.add_argument("--motion-seconds", type=float)
 ap.add_argument("--playback")
 ap.add_argument("--shaft-scale", type=float, default=1.0)
@@ -44,9 +47,9 @@ ap.add_argument("--note", default="")
 args = ap.parse_args()
 
 REPO = Path(__file__).resolve().parents[4]
-SRC = REPO / "outputs" / "private" / "fold_dynamics_20261205" / args.key
-HUB_JSON = REPO / "reports" / "prototype_13in_20261118" / "fold_dynamics_20261205" / f"hub_{args.key}.json"
-OUT = Path.home() / "Documents" / "PyFoldable_CAD" / "fold_dynamics_20261205" / args.key
+SRC = REPO / "outputs" / "private" / args.record / args.key
+HUB_JSON = REPO / "reports" / "prototype_13in_20261118" / args.record / f"hub_{args.key}.json"
+OUT = Path.home() / "Documents" / "PyFoldable_CAD" / args.record / args.key
 IMG, FRAMES, STEPIN, PLAY, MOTION = OUT / "goruntuler", OUT / "kareler", OUT / "girdi_step", OUT / "oynatma_kareleri", OUT / "motion"
 ASM_PATH, REPORT = OUT / "rotor.SLDASM", OUT / "sw_report.json"
 N_FRAMES, SHOT = 30, (1920, 1200)
@@ -129,8 +132,8 @@ pl, hwd = design["placement"], design["placement"]["hardware"]
 P, E1, E2, N = (np.array(pl[k], float) for k in ("pin_point_P", "e1_chord", "e2_span", "n_pin_axis"))
 SIGN, T = float(pl["fold_sign"]), float(pl["knuckle_thickness_mm"])
 assert abs(N @ E1) < 1e-9 and np.allclose(np.cross(N, E1), E2, atol=1e-9), "placement frame is not e1 x e2 = n"
-FOLD_DEG = (design.get("nominal_fold") or {}).get("clear_to_deg")
-report["fold_end"] = {"deg": FOLD_DEG or 86.0, "source": "alternative_full.json nominal_fold.clear_to_deg" if FOLD_DEG else
+FOLD_DEG = args.fold_deg or (design.get("nominal_fold") or {}).get("clear_to_deg")
+report["fold_end"] = {"deg": FOLD_DEG or 86.0, "source": "--fold-deg" if args.fold_deg else "alternative_full.json nominal_fold.clear_to_deg" if FOLD_DEG else
                       "fallback 86.0: nominal_fold.clear_to_deg was missing from alternative_full.json when this ran"}
 FOLD_DEG = float(FOLD_DEG or 86.0)
 SLEEVE_L = T + hwd["sleeve"]["length_over_knuckle_mm"]["nominal"]
@@ -774,7 +777,8 @@ def verify_fold_end():
         if not hits:
             break
     else:
-        raise RuntimeError(f"no clear folded angle within 2 deg below {FOLD_DEG}: {tried}")
+        report["fold_end"]["interference_of_the_outer_blades_by_angle"] = tried            # the table is what there is to report then
+        raise RuntimeError(f"no clear folded angle within 2 deg below {FOLD_DEG}: see fold_end in the report")
     for m in FOLD_MATES:
         set_dim(m, 0.0)
     rebuild()
@@ -1546,7 +1550,10 @@ def build():
     step("kinematic sequence", kinematic_sequence)
     step("STEP export", exports)
     step("save before the motion study", save_assembly)
-    step("SOLIDWORKS Motion Analysis", motion_analysis)
+    if args.no_motion:
+        report["failed_or_skipped"].append({"step": "SOLIDWORKS Motion Analysis", "reason": "skipped on request (--no-motion)"})
+    else:
+        step("SOLIDWORKS Motion Analysis", motion_analysis)
     step("save, close, reopen", reopen_check)
     finalize()
 

@@ -1,0 +1,302 @@
+{
+ "schema": "pyfoldable.prototype.tip_fold_comparison/1",
+ "physical_qualification": false,
+ "columns": {
+  "B3": "baseline (issued record)",
+  "T1": "tip: numerical correction",
+  "T2": "tip: printable finish",
+  "F100": "fold stop at 100 deg",
+  "C1": "T2 + F100 (selected)"
+ },
+ "rows": [
+  {
+   "quantity": "leading edge runs one way to the tip",
+   "B3": "no",
+   "T1": "yes",
+   "T2": "yes",
+   "F100": "no",
+   "C1": "yes",
+   "note": "a reversal is the hook"
+  },
+  {
+   "quantity": "largest step back of the leading edge [mm]",
+   "B3": "0.137",
+   "T1": "0.000",
+   "T2": "0.000",
+   "F100": "0.137",
+   "C1": "0.000",
+   "note": ""
+  },
+  {
+   "quantity": "leading edge off the defined section at the planform's stations [mm]",
+   "B3": "0.300",
+   "T1": "0.058",
+   "T2": "0.058",
+   "F100": "0.300",
+   "C1": "0.058",
+   "note": ""
+  },
+  {
+   "quantity": "leading edge off the held section outboard of the last station [mm]",
+   "B3": "0.771",
+   "T1": "0.012",
+   "T2": "no held section",
+   "F100": "0.771",
+   "C1": "no held section",
+   "note": "B3 and T1 hold the 0.98 R section to the tip; T2 and C1 follow the table to the tip radius"
+  },
+  {
+   "quantity": "span whose edges differ from B3 by more than 0.10 mm [share of R]",
+   "B3": "0 (B3's tip)",
+   "T1": "0.0213",
+   "T2": "0.0220",
+   "F100": "0 (B3's tip)",
+   "C1": "0.0220",
+   "note": ""
+  },
+  {
+   "quantity": "plan area of the outer 10 % of R / B3",
+   "B3": "1 (reference)",
+   "T1": "0.9985",
+   "T2": "0.9516",
+   "F100": "1 (reference)",
+   "C1": "0.9516",
+   "note": ""
+  },
+  {
+   "quantity": "outer blade mass - B3 [g]",
+   "B3": "0 (reference)",
+   "T1": "-0.003",
+   "T2": "-0.059",
+   "F100": "not evaluated",
+   "C1": "-0.138",
+   "note": "F100's outer blade was not exported: its difference is the bite's volume below at the print density"
+  },
+  {
+   "quantity": "outer blade centre of mass from the pin axis / B3",
+   "B3": "1 (reference)",
+   "T1": "0.9992",
+   "T2": "0.9855",
+   "F100": "not evaluated",
+   "C1": "0.9841",
+   "note": ""
+  },
+  {
+   "quantity": "outer blade inertia about the pin axis / B3",
+   "B3": "1 (reference)",
+   "T1": "0.9984",
+   "T2": "0.9714",
+   "F100": "not evaluated",
+   "C1": "0.9660",
+   "note": ""
+  },
+  {
+   "quantity": "rotor polar inertia / B3",
+   "B3": "1 (reference)",
+   "T1": "0.9999",
+   "T2": "0.9974",
+   "F100": "not evaluated",
+   "C1": "0.9952",
+   "note": ""
+  },
+  {
+   "quantity": "fold end on the nominal solids [deg]",
+   "B3": "86.70",
+   "T1": "86.70",
+   "T2": "86.70",
+   "F100": "100.00",
+   "C1": "100.00",
+   "note": "T1 and T2 carry B3's joint (B3's values in every joint row); F100 carries B3's tip (B3's values in every tip row)"
+  },
+  {
+   "quantity": "what ends the fold",
+   "B3": "first contact of the two fold-side corners (no stop)",
+   "T1": "first contact of the two fold-side corners (no stop)",
+   "T2": "first contact of the two fold-side corners (no stop)",
+   "F100": "designed stop: pad on facet",
+   "C1": "designed stop: pad on facet",
+   "note": ""
+  },
+  {
+   "quantity": "fold gained over B3's first contact [deg]",
+   "B3": "0.00",
+   "T1": "0.00",
+   "T2": "0.00",
+   "F100": "13.30",
+   "C1": "13.30",
+   "note": ""
+  },
+  {
+   "quantity": "anything else touching before the stop",
+   "B3": "no stop",
+   "T1": "no stop",
+   "T2": "no stop",
+   "F100": "no",
+   "C1": "no",
+   "note": "the joint built without pad and facet touches later than the stop; that angle is in the private record"
+  },
+  {
+   "quantity": "assumed clearance elsewhere at the fold end [mm]",
+   "B3": "0 (contact)",
+   "T1": "0 (contact)",
+   "T2": "0 (contact)",
+   "F100": "0.5 normal distance (designed)",
+   "C1": "0.5 normal distance (designed)",
+   "note": ""
+  },
+  {
+   "quantity": "removed from the outer blade [mm3]",
+   "B3": "0",
+   "T1": "0",
+   "T2": "0",
+   "F100": "63.8",
+   "C1": "63.8",
+   "note": "the bite; C1 carries F100's joint"
+  },
+  {
+   "quantity": "removed from the inner blade [mm3]",
+   "B3": "0",
+   "T1": "0",
+   "T2": "0",
+   "F100": "2.52",
+   "C1": "2.52",
+   "note": "the facet"
+  },
+  {
+   "quantity": "outer blade's section on the shell outside the wall radius / B3",
+   "B3": "1",
+   "T1": "1",
+   "T2": "1",
+   "F100": "0.848",
+   "C1": "0.848",
+   "note": "the load path into the knuckle (a cylindrical cut)"
+  },
+  {
+   "quantity": "plane cuts through the bitten corner, smallest / B3: area, in-plane modulus, out-of-plane modulus",
+   "B3": "1, 1, 1",
+   "T1": "1, 1, 1",
+   "T2": "1, 1, 1",
+   "F100": "0.718, 0.592, 0.305",
+   "C1": "0.718, 0.592, 0.305",
+   "note": "the smallest affected sections; a plane there cuts tongue and corner apart, so they are not a beam's sections, but they are what the bite takes most of"
+  },
+  {
+   "quantity": "inner blade's section on that shell / B3",
+   "B3": "1",
+   "T1": "1",
+   "T2": "1",
+   "F100": "0.997",
+   "C1": "0.997",
+   "note": ""
+  },
+  {
+   "quantity": "plane cuts wholly outside the knuckle's wall circle changed by the bite",
+   "B3": "no",
+   "T1": "no",
+   "T2": "no",
+   "F100": "no",
+   "C1": "no",
+   "note": ""
+  },
+  {
+   "quantity": "opening torque at the fold end / B3 (reference speed)",
+   "B3": "1",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "0.929",
+   "note": "cycle model, representative cases only"
+  },
+  {
+   "quantity": "work of the opening torque over the fold / B3",
+   "B3": "1",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "1.177",
+   "note": ""
+  },
+  {
+   "quantity": "largest opening-impact energy / B3 over the cases run",
+   "B3": "1",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "1.445",
+   "note": "the deployed stop takes it; impact stress unresolved"
+  },
+  {
+   "quantity": "opens and seats in every case run",
+   "B3": "yes",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "yes",
+   "note": ""
+  },
+  {
+   "quantity": "packed length x width x height [mm], both blades folded",
+   "B3": "532.0 x 178.9 x 36.1 (at 87 deg)",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "532.0 x 178.4 x 36.6 (at 100 deg)",
+   "note": "a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip"
+  },
+  {
+   "quantity": "the same bodies (C1's) at 87 deg [mm]",
+   "B3": "not evaluated",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "532.0 x 177.8 x 35.3 (at 87 deg)",
+   "note": "what the angle alone changes: against the row above"
+  },
+  {
+   "quantity": "smallest plan box area / the same bodies at 87 deg",
+   "B3": "reference",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "1.005",
+   "note": ""
+  },
+  {
+   "quantity": "outer blade after SolidWorks re-export: volume ratio, leading edge one way",
+   "B3": "not evaluated",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "1.000001, yes",
+   "note": ""
+  },
+  {
+   "quantity": "aerodynamic effect of the tip",
+   "B3": "reference",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "not evaluated",
+   "note": "the rotor route's stations end at 0.98 R; the changed region lies outside it"
+  },
+  {
+   "quantity": "structural evidence",
+   "B3": "no counted contact solution",
+   "T1": "geometric candidate: no solution",
+   "T2": "geometric candidate: no solution",
+   "F100": "geometric candidate: no solution",
+   "C1": "geometric candidate: no solution",
+   "note": "the load-balance gate of the contact model is not repaired; nothing was solved for this record"
+  }
+ ],
+ "sources": [
+  "tip_check.json",
+  "sections.json",
+  "dynamics_C1.json",
+  "envelope_C1.json",
+  "reimport_C1.json",
+  "fold_end_B3.json",
+  "fold_end_F100.json",
+  "fold_end_C1.json"
+ ]
+}
