@@ -1051,6 +1051,28 @@ C1 and every issued kit stay as they are.
 - **Specimen.** `clevis.specimen(..., tongue_flat="far_side", clevis_flat="far_side")` puts pad and facet on their own
   assembled parts (no gauge). Turkish operator note and blank form are in `specimen/`.
 
+## Study for the next joint revision: a lower pivot and the slot's fit (2026-12-09)
+
+Record: `reports/prototype_13in_20261118/joint_revision_study_20261209/` (`README.md`, `KARAR.md` in Turkish, `REVIEW.md`,
+`slot_fit.json`). A study, not a design: `ClevisSpec` is unchanged, S95R and every issued kit keep their identity, nothing
+was built, printed, purchased or measured.
+
+- **Pivot.** Concepts compared on catalogue sizes read on their sources. Recommended for the next specimen: T4C
+  (`clevis_kit.PIVOT_HARDWARE["T4C"]`, a proposal): the sleeve as a threaded spacer of the same diameter with a washer and an
+  extra-low head on each face and no nut, washer and head 1.9 mm over each face instead of 2.5 and 3.7, on S95R's unchanged
+  bores and seats.
+  A flush pivot was not found: with catalogue parts it costs the cheek's bearing length or section thickness. Open: two
+  short threads, no flow case.
+- **Slot.** `tools/slot_fit.py` reads the generator's sections against the three-layer stack. Thickness limits the fit, not
+  placement: no shift, lean, cone or lap radius closes the suction side, and the skin steps down by the thinnest cheek plus
+  the clearance wherever the stack ends. Recommended bounded lever for the next increment (not built): the layer leaned
+  about 3 deg about the span axis, trailing side toward the suction side. It is a geometric proxy; the one earlier flow
+  case it can be read against says the pressure side is not where the lift loss sits, and the lean gives up fixed cheek on
+  the trailing suction side.
+- **Carried, not solved:** the tongue hole's contact peak and mesh convergence; they are the first item of the next
+  increment's list in the record.
+
+
 ## Next full-size prototype: from the measurements to the print
 
 1. **Coupon (F1S kit, Ø4.0–4.4 mm).** Rate the holes and pick the smallest running fit. E's coupon may also be

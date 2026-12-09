@@ -82,6 +82,30 @@ PIVOT_HARDWARE = {
             "pin": {"diameter_mm": 8.0, "head_diameter_mm": 12.0, "head_height_mm": 1.6, "material": "steel", "note": "a turned part: no standard pin has this head"},
             "ring": {"outer_diameter_mm": 12.0, "thickness_mm": 0.7, "groove_diameter_mm": 6.0, "note": "retaining washer for shafts in a 6 mm groove (DIN 6799 size 6: groove width 0.74 as a supplier lists it; outside diameter and thickness not confirmed)"},
             "retention": "the ring's seat in its groove and its opening are a connection of their own: not modelled, not assessed"},
+    # a proposal of the joint revision study of 2026-12-09 (not an issued pivot): the sleeve as a threaded spacer of the same outside
+    # diameter, a washer on each end held by its own short low-head screw. The printed bores and seats are S5C's; no nut. Sizes read
+    # on the sources named (2026-12-09); nothing purchased or measured
+    "T4C": {"name": "T4C", "kind": "threaded spacer, two screws, two washers", "status": "catalogue sizes read on sources; nothing purchased or measured; a study proposal",
+            "seat_radius_mm": 7.0,
+            "sleeve": {"outer_diameter_mm": 8.0, "bore_mm": 4.0, "thread": "M4", "length_mm": 6.0, "length_over_knuckle_mm": {"nominal": 0.15, "largest": 0.35}, "material": "steel",
+                       "shim": "DIN 988 4 x 8 rings (0.1 to 0.5 mm) between a spacer end and its washer bring a 6.0 mm spacer to the knuckle plus the play",
+                       "source": "https://www.mwcomponents.com/shop/m1103-4007-s (RAF M1103-4007-S: round, outside 8 mm, M4 through thread, length 6 mm, steel; "
+                                 "the length tolerance was not read)",
+                       "note": "the spacer is the pin, and shorter than the knuckle with its play: the shims are part of the stack, not an option. bore_mm is the "
+                               "thread's nominal diameter: ``pivot_float`` reads it as a bore, so its screw-in-sleeve play and its sleeve_end fields describe a "
+                               "thread, where a screw centres on the flanks (a bound, not a fit)"},
+            "washer": {"outer_diameter_mm": 12.0, "bore_mm": 4.3, "thickness_mm": 1.0,
+                       "source": "https://www.schrauben-lexikon.de/norm/ISO_7093.asp (ISO 7093 M4: 4.3 x 12 x 1, nominal sizes only)"},
+            "screw": {"thread": "M4", "head_diameter_mm": 8.0, "head_height_mm": 0.9, "length_mm": 4.0, "drive": "cross recess No. 2",
+                      "major_diameter_mm": {"nominal": 4.0, "min": 3.838},
+                      "source": "https://www.nbk1560.com/en/products/specialscrew/nedzicom/spacesaving/SEC-TBZ/ (NBK SEC-TBZ M4: head 8 x 0.9, lengths from 4 mm; the "
+                                "columns were read on the product table and the maker's comparison article, the dimension drawing was not opened)",
+                      "note": "one from each face: 3.0 mm in the thread, less the shims on the shimmed side (2.75 to 2.55 mm, 0.64 to 0.75 d), so the two ends stay "
+                              "0.25 to 0.45 mm apart in a 6 mm spacer; the thread's smallest major diameter (6g, 3.838) is from memory of ISO 965, not read on a source"},
+            "retention": "each washer is clamped on its end of the spacer by its own screw (metal on metal); the printed faces are not clamped while spacer and shims "
+                         "are longer than the knuckle; what is left open is that two short threads of about 0.7 d each stay tight (thread lock), and their strength",
+            "interface": "two washers, each clamped on its end of the threaded spacer by its own screw: one body with the pin in the model, as the clamped stack is; "
+                         "the solid pin stands for the spacer (bending stiffness about 94 % of it at the thread's nominal diameter; the screws are ignored)"},
 }
 
 
@@ -106,7 +130,9 @@ def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm:
         z0, z1 = -0.5 * T, 0.5 * T + play                            # the sleeve's two ends: the washers lie on them
         return {"sleeve": cyl(0.5 * hw["sleeve"]["outer_diameter_mm"], z0, z1), "washer_head": cyl(rw, z0 - tw, z0), "washer_nut": cyl(rw, z1, z1 + tw),
                 "screw_head": cyl(0.5 * hw["screw"]["head_diameter_mm"], z0 - tw - hw["screw"]["head_height_mm"], z0 - tw),
-                "nut": cyl(hw["nut"]["across_flats_mm"] / math.sqrt(3.0), z1 + tw, z1 + tw + hw["nut"]["height_mm"])}       # across corners
+                # across corners; a stack without a nut carries a second screw head there
+                **({"nut": cyl(hw["nut"]["across_flats_mm"] / math.sqrt(3.0), z1 + tw, z1 + tw + hw["nut"]["height_mm"])} if "nut" in hw else
+                   {"screw_head_far": cyl(0.5 * hw["screw"]["head_diameter_mm"], z1 + tw, z1 + tw + hw["screw"]["head_height_mm"])})}
     play = 0.15 if play_mm is None else play_mm
     hh, tr = hw["pin"]["head_height_mm"], hw["ring"]["thickness_mm"]
     return {"pin": cyl(0.5 * hw["pin"]["diameter_mm"], -0.5 * T, 0.5 * T + play + tr + 1.0), "head": cyl(0.5 * hw["pin"]["head_diameter_mm"], -0.5 * T - hh, -0.5 * T),
@@ -123,8 +149,8 @@ def pivot_retention(name: str) -> dict:
         return {"hardware": name, "head": {"diameter_mm": w["outer_diameter_mm"], "height_mm": w["thickness_mm"]},
                 "clip": {"outer_diameter_mm": w["outer_diameter_mm"], "thickness_mm": w["thickness_mm"]}, "axial_gap_mm": play["nominal"],
                 "axial_gap_max_mm": play["largest"], "pin_end_mm": 1.2,
-                "interface": "two washers clamped on the sleeve's ends by the screw: one body with the pin in the model, as the clamped stack is; "
-                             "the solid pin stands for sleeve and screw (bending stiffness of the sleeve alone: about 84 % of it; the screw is ignored)"}
+                "interface": hw.get("interface", "two washers clamped on the sleeve's ends by the screw: one body with the pin in the model, as the clamped stack is; "
+                                                 "the solid pin stands for sleeve and screw (bending stiffness of the sleeve alone: about 84 % of it; the screw is ignored)")}
     return {"hardware": name, "head": {"diameter_mm": hw["pin"]["head_diameter_mm"], "height_mm": hw["pin"]["head_height_mm"]},
             "clip": {"outer_diameter_mm": hw["ring"]["outer_diameter_mm"], "thickness_mm": hw["ring"]["thickness_mm"]}, "axial_gap_mm": 0.15,
             "axial_gap_max_mm": 0.35, "pin_end_mm": 1.0,

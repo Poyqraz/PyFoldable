@@ -1,0 +1,873 @@
+{
+ "kind": "pyfoldable.prototype.slot_fit_study/1",
+ "physical_qualification": false,
+ "design": "S95R",
+ "date": "2026-12-09",
+ "method": "the generator's thickened sections read in the hinge frame on a 0.25 mm plan grid inside the lap circle; analytic stack rule, no solids, no flow, no fold check (every variant is a surface of revolution about the pin or a change of the section)",
+ "cheek_kept_from_mm": 0.8,
+ "zones": "quadrants about the pin: aft is the trailing side, outboard the tip side",
+ "shares_are_of": "each zone's own plan area on the base design's lap circle",
+ "recesses_are_in_units_of": "the base design's whole recess volume outboard of the split, both sides together",
+ "limits": [
+  "a geometric proxy: no flow case backs any variant",
+  "inboard of the split only the fixed cheeks are counted",
+  "the band's pointwise rule stands in for the generator's three-station polygon"
+ ],
+ "variants": [
+  {
+   "key": "base",
+   "what": "the candidate as issued",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "window": {
+    "suction_cheek": 0.673,
+    "pressure_cheek": 0.93,
+    "both_cheeks": 0.673,
+    "three_layers_could_fit": 0.721,
+    "through": 0.003
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.42,
+    "pressure_cheek": 0.682,
+    "both_cheeks": 0.42,
+    "three_layers_could_fit": 0.364,
+    "through": 0.012,
+    "recess_suction": 0.202,
+    "recess_pressure": 0.732
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.433,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.433,
+    "three_layers_could_fit": 0.516,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.843,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.843,
+    "three_layers_could_fit": 0.946,
+    "through": 0.0,
+    "recess_suction": 0.066,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.922,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.922,
+    "three_layers_could_fit": 0.973,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.268,
+    "recess_pressure": 0.732
+   }
+  },
+  {
+   "key": "whatif_fill04",
+   "what": "calibration: cheeks kept from 0.4 mm instead of 0.8 (the earlier record's flow what-if: not distinguishable from the base in lift or drag)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "flow": "solved in joint_continuity_20261208 without hardware: not distinguishable",
+   "window": {
+    "suction_cheek": 0.673,
+    "pressure_cheek": 0.992,
+    "both_cheeks": 0.673,
+    "three_layers_could_fit": 0.798,
+    "through": 0.0
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.42,
+    "pressure_cheek": 0.962,
+    "both_cheeks": 0.42,
+    "three_layers_could_fit": 0.547,
+    "through": 0.0,
+    "recess_suction": 0.179,
+    "recess_pressure": 0.062
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.433,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.433,
+    "three_layers_could_fit": 0.632,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.843,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.843,
+    "three_layers_could_fit": 0.968,
+    "through": 0.0,
+    "recess_suction": 0.066,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.922,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.922,
+    "three_layers_could_fit": 0.983,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.245,
+    "recess_pressure": 0.062
+   }
+  },
+  {
+   "key": "shift04",
+   "what": "the slot 0.4 mm toward the pressure side in the same knuckle (cheeks 2.2 and 1.4)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "cheek_bearing_ratio": {
+    "suction": 1.2222222222222223,
+    "pressure": 0.7777777777777777
+   },
+   "window": {
+    "suction_cheek": 0.725,
+    "pressure_cheek": 0.867,
+    "both_cheeks": 0.721,
+    "three_layers_could_fit": 0.721,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.494,
+    "pressure_cheek": 0.483,
+    "both_cheeks": 0.474,
+    "three_layers_could_fit": 0.364,
+    "through": 0.009,
+    "recess_suction": 0.244,
+    "recess_pressure": 0.81
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.523,
+    "pressure_cheek": 0.917,
+    "both_cheeks": 0.523,
+    "three_layers_could_fit": 0.516,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.881,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.881,
+    "three_layers_could_fit": 0.946,
+    "through": 0.0,
+    "recess_suction": 0.052,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.94,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.94,
+    "three_layers_could_fit": 0.973,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.296,
+    "recess_pressure": 0.81
+   }
+  },
+  {
+   "key": "offset04",
+   "what": "the whole stack 0.4 mm toward the pressure side, the section thickened to hold it (equal cheeks)",
+   "section_thickness_at_the_pin_ratio": 1.105676978013142,
+   "window": {
+    "suction_cheek": 0.755,
+    "pressure_cheek": 0.896,
+    "both_cheeks": 0.755,
+    "three_layers_could_fit": 0.76,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.566,
+    "pressure_cheek": 0.586,
+    "both_cheeks": 0.565,
+    "three_layers_could_fit": 0.476,
+    "through": 0.009,
+    "recess_suction": 0.152,
+    "recess_pressure": 0.701
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.545,
+    "pressure_cheek": 0.946,
+    "both_cheeks": 0.545,
+    "three_layers_could_fit": 0.556,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.905,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.905,
+    "three_layers_could_fit": 0.959,
+    "through": 0.0,
+    "recess_suction": 0.04,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.948,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.948,
+    "three_layers_could_fit": 0.978,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.192,
+    "recess_pressure": 0.702
+   }
+  },
+  {
+   "key": "lean2",
+   "what": "the layer leaned 2 deg about the span axis, trailing side toward the pressure side",
+   "section_thickness_at_the_pin_ratio": 1.0006159493549793,
+   "lean_deg": 2.0,
+   "window": {
+    "suction_cheek": 0.681,
+    "pressure_cheek": 0.848,
+    "both_cheeks": 0.681,
+    "three_layers_could_fit": 0.72,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.51,
+    "pressure_cheek": 0.512,
+    "both_cheeks": 0.51,
+    "three_layers_could_fit": 0.363,
+    "through": 0.001,
+    "recess_suction": 0.167,
+    "recess_pressure": 0.628
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.515,
+    "pressure_cheek": 0.817,
+    "both_cheeks": 0.515,
+    "three_layers_could_fit": 0.514,
+    "through": 0.008
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.769,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.769,
+    "three_layers_could_fit": 0.947,
+    "through": 0.0,
+    "recess_suction": 0.09,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.878,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.878,
+    "three_layers_could_fit": 0.974,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.257,
+    "recess_pressure": 0.628
+   }
+  },
+  {
+   "key": "lean4",
+   "what": "the same, 4 deg",
+   "section_thickness_at_the_pin_ratio": 1.0000216170605536,
+   "lean_deg": 4.0,
+   "window": {
+    "suction_cheek": 0.655,
+    "pressure_cheek": 0.782,
+    "both_cheeks": 0.648,
+    "three_layers_could_fit": 0.719,
+    "through": 0.001
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.478,
+    "pressure_cheek": 0.449,
+    "both_cheeks": 0.449,
+    "three_layers_could_fit": 0.361,
+    "through": 0.0,
+    "recess_suction": 0.49,
+    "recess_pressure": 0.23
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.596,
+    "pressure_cheek": 0.605,
+    "both_cheeks": 0.596,
+    "three_layers_could_fit": 0.512,
+    "through": 0.003
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.683,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.683,
+    "three_layers_could_fit": 0.949,
+    "through": 0.0,
+    "recess_suction": 0.114,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.819,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.819,
+    "three_layers_could_fit": 0.975,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.604,
+    "recess_pressure": 0.23
+   }
+  },
+  {
+   "key": "lean_minus2",
+   "what": "leaned 2 deg the other way (trailing side toward the suction side)",
+   "section_thickness_at_the_pin_ratio": 0.9981637929998403,
+   "lean_deg": -2.0,
+   "window": {
+    "suction_cheek": 0.665,
+    "pressure_cheek": 0.994,
+    "both_cheeks": 0.665,
+    "three_layers_could_fit": 0.722,
+    "through": 0.001
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.345,
+    "pressure_cheek": 0.983,
+    "both_cheeks": 0.345,
+    "three_layers_could_fit": 0.366,
+    "through": 0.0,
+    "recess_suction": 0.173,
+    "recess_pressure": 0.048
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.368,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.368,
+    "three_layers_could_fit": 0.518,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.901,
+    "pressure_cheek": 0.995,
+    "both_cheeks": 0.901,
+    "three_layers_could_fit": 0.944,
+    "through": 0.002,
+    "recess_suction": 0.05,
+    "recess_pressure": 0.011
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.955,
+    "pressure_cheek": 0.997,
+    "both_cheeks": 0.955,
+    "three_layers_could_fit": 0.972,
+    "through": 0.001
+   },
+   "outboard_half": {
+    "recess_suction": 0.223,
+    "recess_pressure": 0.059
+   }
+  },
+  {
+   "key": "lean_minus3",
+   "what": "the same, 3 deg",
+   "section_thickness_at_the_pin_ratio": 0.9967922506356205,
+   "lean_deg": -3.0,
+   "window": {
+    "suction_cheek": 0.661,
+    "pressure_cheek": 0.994,
+    "both_cheeks": 0.661,
+    "three_layers_could_fit": 0.722,
+    "through": 0.0
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.315,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.315,
+    "three_layers_could_fit": 0.366,
+    "through": 0.0,
+    "recess_suction": 0.166,
+    "recess_pressure": 0.0
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.338,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.338,
+    "three_layers_could_fit": 0.519,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.925,
+    "pressure_cheek": 0.986,
+    "both_cheeks": 0.925,
+    "three_layers_could_fit": 0.944,
+    "through": 0.0,
+    "recess_suction": 0.038,
+    "recess_pressure": 0.034
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.967,
+    "pressure_cheek": 0.99,
+    "both_cheeks": 0.967,
+    "three_layers_could_fit": 0.972,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.204,
+    "recess_pressure": 0.034
+   }
+  },
+  {
+   "key": "lean_minus4",
+   "what": "the same, 4 deg",
+   "section_thickness_at_the_pin_ratio": 0.9951184753179632,
+   "lean_deg": -4.0,
+   "window": {
+    "suction_cheek": 0.659,
+    "pressure_cheek": 0.986,
+    "both_cheeks": 0.659,
+    "three_layers_could_fit": 0.723,
+    "through": 0.0
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.291,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.291,
+    "three_layers_could_fit": 0.367,
+    "through": 0.0,
+    "recess_suction": 0.155,
+    "recess_pressure": 0.0
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.316,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.316,
+    "three_layers_could_fit": 0.519,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.945,
+    "pressure_cheek": 0.969,
+    "both_cheeks": 0.945,
+    "three_layers_could_fit": 0.943,
+    "through": 0.0,
+    "recess_suction": 0.031,
+    "recess_pressure": 0.063
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.977,
+    "pressure_cheek": 0.979,
+    "both_cheeks": 0.977,
+    "three_layers_could_fit": 0.972,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.186,
+    "recess_pressure": 0.063
+   }
+  },
+  {
+   "key": "dish",
+   "what": "the layer a shallow cone about the pin, 1.5 deg toward the pressure side",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "window": {
+    "suction_cheek": 0.749,
+    "pressure_cheek": 0.819,
+    "both_cheeks": 0.713,
+    "three_layers_could_fit": 0.721,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.525,
+    "pressure_cheek": 0.396,
+    "both_cheeks": 0.382,
+    "three_layers_could_fit": 0.364,
+    "through": 0.006,
+    "recess_suction": 0.246,
+    "recess_pressure": 0.624
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.55,
+    "pressure_cheek": 0.822,
+    "both_cheeks": 0.55,
+    "three_layers_could_fit": 0.516,
+    "through": 0.002
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.906,
+    "pressure_cheek": 0.979,
+    "both_cheeks": 0.889,
+    "three_layers_could_fit": 0.946,
+    "through": 0.001,
+    "recess_suction": 0.045,
+    "recess_pressure": 0.037
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.952,
+    "pressure_cheek": 0.998,
+    "both_cheeks": 0.952,
+    "three_layers_could_fit": 0.973,
+    "through": 0.001
+   },
+   "outboard_half": {
+    "recess_suction": 0.29,
+    "recess_pressure": 0.661
+   }
+  },
+  {
+   "key": "gap020",
+   "what": "axial clearance 0.20 mm instead of 0.25 each side (cheeks 1.85)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "axial_gap_mm": 0.2,
+   "window": {
+    "suction_cheek": 0.679,
+    "pressure_cheek": 0.938,
+    "both_cheeks": 0.679,
+    "three_layers_could_fit": 0.731,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.431,
+    "pressure_cheek": 0.716,
+    "both_cheeks": 0.431,
+    "three_layers_could_fit": 0.381,
+    "through": 0.008,
+    "recess_suction": 0.165,
+    "recess_pressure": 0.627
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.445,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.445,
+    "three_layers_could_fit": 0.534,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.846,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.846,
+    "three_layers_could_fit": 0.948,
+    "through": 0.0,
+    "recess_suction": 0.056,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.924,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.924,
+    "three_layers_could_fit": 0.975,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.221,
+    "recess_pressure": 0.627
+   }
+  },
+  {
+   "key": "tongue16",
+   "what": "tongue 1.6 mm, cheeks 2.0 (the same knuckle)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "tongue_area_ratio": 0.8,
+   "tongue_bending_ratio": 0.6400000000000001,
+   "cheek_bearing_ratio": 1.1111111111111112,
+   "window": {
+    "suction_cheek": 0.699,
+    "pressure_cheek": 0.958,
+    "both_cheeks": 0.699,
+    "three_layers_could_fit": 0.754,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.462,
+    "pressure_cheek": 0.806,
+    "both_cheeks": 0.462,
+    "three_layers_could_fit": 0.425,
+    "through": 0.008,
+    "recess_suction": 0.186,
+    "recess_pressure": 0.478
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.48,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.48,
+    "three_layers_could_fit": 0.579,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.854,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.854,
+    "three_layers_could_fit": 0.955,
+    "through": 0.0,
+    "recess_suction": 0.065,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.931,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.931,
+    "three_layers_could_fit": 0.979,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.251,
+    "recess_pressure": 0.478
+   }
+  },
+  {
+   "key": "rim12",
+   "what": "tongue 2.0 mm inside the tab's radius thinning to 1.2 mm at the lap radius all round, slot faces conical",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "tongue_area_ratio_at_the_rim": 0.6,
+   "tongue_bending_ratio_at_the_rim": 0.36,
+   "window": {
+    "suction_cheek": 0.697,
+    "pressure_cheek": 0.964,
+    "both_cheeks": 0.697,
+    "three_layers_could_fit": 0.751,
+    "through": 0.0
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.462,
+    "pressure_cheek": 0.837,
+    "both_cheeks": 0.462,
+    "three_layers_could_fit": 0.432,
+    "through": 0.002,
+    "recess_suction": 0.169,
+    "recess_pressure": 0.443
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.46,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.46,
+    "three_layers_could_fit": 0.553,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.866,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.866,
+    "three_layers_could_fit": 0.961,
+    "through": 0.0,
+    "recess_suction": 0.059,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.933,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.933,
+    "three_layers_could_fit": 0.98,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.228,
+    "recess_pressure": 0.443
+   }
+  },
+  {
+   "key": "sector12",
+   "what": "the same taper only in the trailing outboard sector (slot faces follow from 35 to 85 deg; the tail and the fold-side neck keep 2.0 mm)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "tongue_area_ratio_at_the_rim_in_the_sector": 0.6,
+   "window": {
+    "suction_cheek": 0.682,
+    "pressure_cheek": 0.962,
+    "both_cheeks": 0.682,
+    "three_layers_could_fit": 0.743,
+    "through": 0.001
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.462,
+    "pressure_cheek": 0.825,
+    "both_cheeks": 0.462,
+    "three_layers_could_fit": 0.425,
+    "through": 0.003,
+    "recess_suction": 0.175,
+    "recess_pressure": 0.48
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.433,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.433,
+    "three_layers_could_fit": 0.55,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.843,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.843,
+    "three_layers_could_fit": 0.946,
+    "through": 0.0,
+    "recess_suction": 0.066,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.922,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.922,
+    "three_layers_could_fit": 0.973,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.241,
+    "recess_pressure": 0.48
+   }
+  },
+  {
+   "key": "lap85",
+   "what": "lap radius 85 % of the issued one",
+   "section_thickness_at_the_pin_ratio": 0.9976337363272367,
+   "lap_radius_ratio": 0.85,
+   "window": {
+    "suction_cheek": 0.745,
+    "pressure_cheek": 0.949,
+    "both_cheeks": 0.745,
+    "three_layers_could_fit": 0.706,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.519,
+    "pressure_cheek": 0.765,
+    "both_cheeks": 0.519,
+    "three_layers_could_fit": 0.314,
+    "through": 0.009,
+    "recess_suction": 0.168,
+    "recess_pressure": 0.564
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.557,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.557,
+    "three_layers_could_fit": 0.51,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.891,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.891,
+    "three_layers_could_fit": 0.933,
+    "through": 0.0,
+    "recess_suction": 0.048,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.95,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.95,
+    "three_layers_could_fit": 0.973,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.216,
+    "recess_pressure": 0.564
+   }
+  },
+  {
+   "key": "fade15",
+   "what": "the thickening held to 85 % of the chord (fade over the last 15 % instead of 25 %)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "fade_share": 0.15,
+   "window": {
+    "suction_cheek": 0.673,
+    "pressure_cheek": 0.952,
+    "both_cheeks": 0.673,
+    "three_layers_could_fit": 0.724,
+    "through": 0.002
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.42,
+    "pressure_cheek": 0.781,
+    "both_cheeks": 0.42,
+    "three_layers_could_fit": 0.366,
+    "through": 0.01,
+    "recess_suction": 0.218,
+    "recess_pressure": 0.532
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.433,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.433,
+    "three_layers_could_fit": 0.523,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.843,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.843,
+    "three_layers_could_fit": 0.946,
+    "through": 0.0,
+    "recess_suction": 0.066,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.922,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.922,
+    "three_layers_could_fit": 0.973,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.284,
+    "recess_pressure": 0.532
+   }
+  },
+  {
+   "key": "rim_cheek12",
+   "what": "rim_cheek_mm 1.2 instead of 0.8 (an existing field: the section thicker toward the outboard rim)",
+   "section_thickness_at_the_pin_ratio": 1.0,
+   "window": {
+    "suction_cheek": 0.684,
+    "pressure_cheek": 0.943,
+    "both_cheeks": 0.684,
+    "three_layers_could_fit": 0.736,
+    "through": 0.003
+   },
+   "aft_outboard": {
+    "suction_cheek": 0.454,
+    "pressure_cheek": 0.742,
+    "both_cheeks": 0.454,
+    "three_layers_could_fit": 0.423,
+    "through": 0.012,
+    "recess_suction": 0.181,
+    "recess_pressure": 0.61
+   },
+   "aft_inboard": {
+    "suction_cheek": 0.433,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.433,
+    "three_layers_could_fit": 0.516,
+    "through": 0.0
+   },
+   "fore_outboard": {
+    "suction_cheek": 0.857,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.857,
+    "three_layers_could_fit": 0.951,
+    "through": 0.0,
+    "recess_suction": 0.058,
+    "recess_pressure": 0.0
+   },
+   "fore_inboard": {
+    "suction_cheek": 0.922,
+    "pressure_cheek": 1.0,
+    "both_cheeks": 0.922,
+    "three_layers_could_fit": 0.973,
+    "through": 0.0
+   },
+   "outboard_half": {
+    "recess_suction": 0.24,
+    "recess_pressure": 0.61
+   }
+  }
+ ],
+ "suction_step_at_a_cheeks_edge_mm": 0.65,
+ "placement_search": {
+  "searched": "lean -4 to 4 deg, shift -0.4 to 0.4 mm, cone -1 to 1 deg (90 placements of the issued stack in the issued section)",
+  "least_suction_recess": 0.165,
+  "least_pressure_recess": 0.0,
+  "base_suction_recess": 0.268,
+  "base_pressure_recess": 0.732,
+  "at_least_suction_recess": {
+   "lean_deg": -4.0,
+   "slot_shift_mm": -0.4,
+   "cone_deg": 0.0,
+   "pressure_recess": 0.139338570353436
+  }
+ },
+ "free_fold_by_the_travel_law_deg": {
+  "issued_lap_radius": 84.3,
+  "lap_radius_85_percent": 58.8,
+  "lap_radius_70_percent": 0.0,
+  "what": "the fold two full-thickness blades allow outside the wall circle, before any bite; the folded stop's bite is bounded to a corner"
+ }
+}
