@@ -93,8 +93,9 @@ herkese açık özet: `solidworks_B3.json`.
 - **Katlanma ucu:** SolidWorks dış kanat ile iç kanat arasında 87,0°'de 0,010 mm³, 86,9°'de 0,004 mm³, 86,8°'de
   0,0004 mm³ girişim buluyor, 86,7°'de bulmuyor. `Katli` bu yüzden 86,7°'dedir. Üreticinin ikiye bölme araması ilk teması
   86,70°'de verir: iki bağımsız yol aynı yeri gösteriyor. Mafsalda tasarlanmış bir katlı-uç durdurucusu yoktur.
-- **Zarf (SolidWorks uç noktaları):** açık 71,6 × 660,4 × 37,0 mm; iki kanat katlı 178,9 × 532,0 × 37,0 mm; tek kanat
-  katlı 135,2 × 596,2 × 37,0 mm.
+- **Zarf (SolidWorks uç noktaları):** açık, iki kanat katlı ve tek kanat katlı zarf ölçüleri özel mühendislik
+  paketindedir (2026-12-08'den beri): katlı boy, mafsalın duvar yarıçapı üzerinden kaynak kanadın kordunu geri verir.
+  Açık rotorun boyu rotor çapıdır (660,4 mm).
 - **Hareket çalışması (SOLIDWORKS Motion Analysis, lisanslı):** mil hızı 1 s'de 1750 d/dk'ya, 1 s bekleme, 3 s'de sıfıra;
   kanatlar 60°'den bırakılır; pim sürtünmesiz, stop teması için değerler bildirilmiş varsayımlardır (ölçülmüş değil).
   İki kanat 0,06 s'de açık stopa varır, hızda stopta kalır, yavaşlamada mil yaklaşık 163 d/dk'ya düştüğünde 5°'yi geçer

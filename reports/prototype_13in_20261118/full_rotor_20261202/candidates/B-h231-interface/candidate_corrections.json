@@ -673,7 +673,7 @@
   },
   {
    "finding": "surface benefit",
-   "what": "0.57 mm yüzey sapması %12 kalınlıktaki şablon kesitle bulunmuştu. Kaynak kanat %8 kalınlıktadır; aynı boyda ve aynı mafsal konumunda sapma 0.7–3.5 mm aralığındadır.",
+   "what": "0.57 mm yüzey sapması %12 kalınlıktaki şablon kesitle bulunmuştu. Kaynak kanat %8 kalınlıktadır; aynı boyda ve aynı mafsal konumunda sapma kaynak kanada göre yeniden hesaplanmıştır; değerleri özel kayıttadır (düğüm kalınlığının yanında kaynak kanadın kendi kalınlığını geri verir).",
    "earlier_record": {
     "smooth_deviation_mm": 0.5746196581546766,
     "max_thickness_ratio": 0.14226225504863171,

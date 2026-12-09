@@ -1,13 +1,14 @@
 """README.md and figures of this record, from ``candidates/*/fe_summary.json``, the private run files (paths only for the
 stress-path figures) and the play records of ``real_profile_20261202``.
 
-    ./venv/bin/python reports/prototype_13in_20261118/rotor_loads_20261203/tools/write_report.py
+    ./venv/bin/python reports/prototype_13in_20261118/rotor_loads_20261203/tools/write_report.py [--figures]
 
 Every number is read from a summary; the authored texts are ``INTRO.md`` and ``DECISION.md`` beside this record. A run
 that is not counted is listed with its reason. Physical qualification is false.
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
@@ -161,8 +162,10 @@ w("## 5. Stop-tail root: geometry, local mesh study, fillet alternatives")
 w("")
 w("The tongue is a disc about the pin (the tab) with the stop tail on a sector of ±22°. Where a flank of the tail leaves the tab circle the")
 w("two meet at a right angle with no radius: a re-entrant corner of 270° in the plane of the tongue, through its whole thickness. The second")
-w("model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outline, the probe regions and the fillet alternatives;")
-w("`fig_root_paths.png` the in-plane principal stress along the fixed path across the tail root for every solved level.")
+w("model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outline and the as-built probe points in units of the lap radius;")
+w("`fig_root_paths.png` the in-plane principal stress along the fixed path across the tail root for every solved level, against the share of")
+w("the path. Neither figure carries a length of the joint: the tab and lap radii and the root width scale with the source blade's chord at")
+w("the hinge and are in the private record, as are the places of the peaks below.")
 w("")
 for n, s in S.items():
     ms = {k: v for k, v in s["mesh_studies"].items() if isinstance(v, dict) and "levels" in v and len([x for x in v["values"] if x is not None]) >= 2
@@ -179,10 +182,11 @@ for n, s in S.items():
           [[k, ", ".join(f(x, 2) for x in v["values"]), ", ".join(f(x, 2) for x in v["sizes_mm"]), "n/a" if v["last_step_percent"] is None else f"{v['last_step_percent']:+.1f} %",
             "**" + v["verdict"] + "**", v["why"]] for k, v in ms.items()])
     pr = [(mark(lab), runs[n][lab]["probes"]) for lab in lv if lab in runs[n] and runs[n][lab].get("probes")]
+    PRIVATE_PLACE = "withheld" in s                    # a source-derived specimen: the peak's place lies on the tab circle and is not published
     table(["Level", "Probe", "Nodes / elements in the region", "Elements across the tongue thickness", "Elements per fillet radius", "Lowest element quality",
-           "In-plane tension peak [MPa] at x, y, z [mm]"],
+           "In-plane tension peak [MPa]" + ("" if PRIVATE_PLACE else " at x, y, z [mm]")],
           [[lab, k, f"{v['nodes']} / {v['elements']}", f(v.get("elements_across_thickness"), 1), f(v.get("elements_per_radius"), 1), f(v.get("quality_min"), 2),
-            f"{f(v['s_in_plane_max'], 2)} at {', '.join(f(x, 2) for x in v['at_of_in_plane_max_mm'])}"] for lab, p in pr for k, v in p.items()])
+            f(v["s_in_plane_max"], 2) + ("" if PRIVATE_PLACE else f" at {', '.join(f(x, 2) for x in v['at_of_in_plane_max_mm'])}")] for lab, p in pr for k, v in p.items()])
 
 w("## 6. Folding with play")
 w("")
@@ -206,49 +210,53 @@ w("both folds; this is a geometric argument, not a played check of the variants.
 w("")
 w((HERE / "DECISION.md").read_text(encoding="utf-8").strip() if (HERE / "DECISION.md").exists() else "(decision text missing)")
 w("")
-(HERE / "README.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-print("README lines", len(out), "specimens", list(S))
+if "--figures" not in sys.argv:
+    (HERE / "README.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("README lines", len(out), "specimens", list(S))
 
 # ---- figures
+# Both are drawn without a length of the joint: the tab and lap radii, the tail's reach and the root width scale with the source blade's
+# chord at the hinge (private). The plan is in units of the lap radius; the public pin hole is marked, not drawn, because a hole of known
+# diameter drawn to scale would give the lap radius back. ``--figures`` writes the two figures and leaves README.md alone.
 import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 fig, ax = plt.subplots(figsize=(7.5, 7.0))
-for n, col in ((ORDER[0], "k"), (ORDER[1], "tab:blue"), (ORDER[2], "tab:red")):
-    if n not in S:
-        continue
-    pr = S[n]["probes"]
-    ax.plot([p["at_mm"][0] for p in pr], [p["at_mm"][1] for p in pr], "o", color=col, ms=5, label=f"probe points: {ROLE[n]}")
-    for p in pr:
-        ax.add_patch(plt.Circle(p["at_mm"][:2], p["radius_mm"], fill=False, ls=":", color=col, lw=0.8))
-geo = json.loads(next((REPO / "outputs/private/source/candidates" / ORDER[0]).glob("fe_*/fe_geometry.json")).read_text(encoding="utf-8")) \
-    if (REPO / "outputs/private/source/candidates" / ORDER[0]).exists() else None
-if geo:
-    R, Rt, reach, dl, rh = geo["tab_radius_mm"], geo["lap_radius_mm"], geo["tail_reach_mm"], geo["tail_half_angle_deg"], 0.5 * geo["hole_diameter_mm"]
+fe = next(iter((REPO / "outputs/private/source/candidates" / ORDER[0]).glob("fe_*/fe_geometry.json")), None)       # private: absent on a public checkout
+if fe:
+    geo, rc = json.loads(fe.read_text(encoding="utf-8")), json.loads((fe.parent / "rotor_case.json").read_text(encoding="utf-8"))
+    R, Rt, reach, dl = geo["tab_radius_mm"], geo["lap_radius_mm"], geo["tail_reach_mm"], geo["tail_half_angle_deg"]
+    r_tab, r_tail = R / Rt, (Rt + reach) / Rt
     t = np.radians(np.linspace(270 + dl, 270 - dl + 360, 200))
-    ax.plot(R * np.cos(t), R * np.sin(t), "k-", lw=1.2)
+    ax.plot(r_tab * np.cos(t), r_tab * np.sin(t), "k-", lw=1.2)
     a = np.radians(np.linspace(270 - dl, 270 + dl, 30))
-    ax.plot((Rt + reach) * np.cos(a), (Rt + reach) * np.sin(a), "k-", lw=1.2)
+    ax.plot(r_tail * np.cos(a), r_tail * np.sin(a), "k-", lw=1.2)
     for sg in (-1, 1):
         aa = math.radians(270 + sg * dl)
-        ax.plot([R * math.cos(aa), (Rt + reach) * math.cos(aa)], [R * math.sin(aa), (Rt + reach) * math.sin(aa)], "k-", lw=1.2)
+        ax.plot([r_tab * math.cos(aa), r_tail * math.cos(aa)], [r_tab * math.sin(aa), r_tail * math.sin(aa)], "k-", lw=1.2)
     tt = np.linspace(0, 2 * np.pi, 80)
-    ax.plot(rh * np.cos(tt), rh * np.sin(tt), "k-", lw=1.0)
-    ax.plot(Rt * np.cos(tt), Rt * np.sin(tt), color="0.7", lw=0.8, ls="--")
-    ax.annotate(f"tab radius {R:.2f}", (R * 0.7, R * 0.7), fontsize=8)
-    ax.annotate(f"lap radius {Rt:.2f} (slot disc)", (-Rt * 0.72, Rt * 0.72), fontsize=8, color="0.4")
-    ax.annotate(f"tail: ±{dl:g}° about 270°, to radius {Rt + reach:.2f}\nroot width {2 * R * math.sin(math.radians(dl)):.2f}, tongue {geo['tongue_mm']:g} thick", (2, -30), fontsize=8)
-    ax.annotate(f"pin hole Ø{geo['hole_diameter_mm']:g}", (rh + 0.5, 1), fontsize=8)
+    ax.plot(np.cos(tt), np.sin(tt), color="0.7", lw=0.8, ls="--")
+    ax.plot([0.0], [0.0], "k+", ms=9)
+    pr = [q for q in rc.get("probes", []) if q.get("body") == "tongue"]
+    ax.plot([q["at_mm"][0] / Rt for q in pr], [q["at_mm"][1] / Rt for q in pr], "o", color="k", ms=5, label=f"probe points: {ROLE[ORDER[0]]}")
+    ax.annotate("tab circle", (r_tab * 0.72, r_tab * 0.72), fontsize=8)
+    ax.annotate("lap circle (slot disc) = 1", (-0.72, 0.74), fontsize=8, color="0.4")
+    ax.annotate(f"tail: ±{dl:g}° about 270°\ntongue {geo['tongue_mm']:g} mm thick", (0.06, -0.86), fontsize=8)
+    ax.annotate(f"pin axis (hole Ø{geo['hole_diameter_mm']:g} mm, not drawn to scale)", (0.03, 0.03), fontsize=8)
+    ax.legend(fontsize=7, loc="upper right")
+else:
+    ax.set_title("not drawn: the private joint geometry is not on this machine", fontsize=9)
 ax.set_aspect("equal")
-ax.set_xlabel("x, chord toward the trailing edge [mm]")
-ax.set_ylabel("y, span outboard [mm]")
-ax.set_title("Tongue outline in the hinge plane (inboard of the split), probe regions\nforward Ø8 candidate; design model, not a print", fontsize=9)
-ax.legend(fontsize=7, loc="upper right")
+ax.set_xlabel("x / lap radius (chord toward the trailing edge)")
+ax.set_ylabel("y / lap radius (span outboard)")
+ax.set_title("Tongue outline in the hinge plane (inboard of the split) in units of the lap radius, probe points\n"
+             "forward Ø8 candidate; the fillet variants' probes sit at the middle of their fillets; design model, not a print", fontsize=9)
 ax.grid(alpha=0.3)
 fig.tight_layout()
-fig.savefig(HERE / "fig_tongue_plan.png", dpi=110)
+if fe:                                                             # never replace the committed figure by an empty one
+    fig.savefig(HERE / "fig_tongue_plan.png", dpi=110)
 plt.close(fig)
 
 fig, axes = plt.subplots(1, 3, figsize=(15, 4.6), sharey=True)
@@ -265,11 +273,12 @@ for ax, n in zip(axes, ORDER[:3]):
         if p.get("path"):
             # corner nodes only: the solver reports no averaged stress at mid-side nodes (they read zero). The path is a sample of at
             # most 160 nodes, so the region's peak is drawn as well (cross at the start of the path)
-            pts = [(a_, b_) for a_, b_ in zip(p["path"]["s_mm"], p["path"]["s_in_plane_mpa"]) if abs(b_) > 1e-9]
+            along = p["path"].get("s_over_length") or [x / (max(p["path"]["s_mm"]) or 1.0) for x in p["path"]["s_mm"]]
+            pts = [(a_, b_) for a_, b_ in zip(along, p["path"]["s_in_plane_mpa"]) if abs(b_) > 1e-9]
             line, = ax.plot([q[0] for q in pts], [q[1] for q in pts], ".", ms=3, label=f"{lab} (edge {p['edge_mean_mm']:.2f} mm, peak {p['s_in_plane_max']:.1f} MPa)")
             ax.plot([0.0], [p["s_in_plane_max"]], "x", ms=7, color=line.get_color())
     ax.set_title(ROLE[n], fontsize=9)
-    ax.set_xlabel("distance along the path across the tail root [mm]")
+    ax.set_xlabel("place on the path across the tail root [share of the sampled path]")
     ax.legend(fontsize=7)
     ax.grid(alpha=0.3)
 axes[0].set_ylabel("largest principal stress in the layer plane [MPa]")

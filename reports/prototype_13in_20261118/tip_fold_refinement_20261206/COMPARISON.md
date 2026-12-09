@@ -29,9 +29,9 @@
 | work of the opening torque over the fold / B3 | 1 | not evaluated | not evaluated | not evaluated | 1.177 |  |
 | largest opening-impact energy / B3 over the cases run | 1 | not evaluated | not evaluated | not evaluated | 1.445 | the deployed stop takes it; impact stress unresolved |
 | opens and seats in every case run | yes | not evaluated | not evaluated | not evaluated | yes |  |
-| packed length x width x height [mm], both blades folded | 532.0 x 178.9 x 36.1 (at 87 deg) | not evaluated | not evaluated | not evaluated | 532.0 x 178.4 x 36.6 (at 100 deg) | a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip |
-| the same bodies (C1's) at 87 deg [mm] | not evaluated | not evaluated | not evaluated | not evaluated | 532.0 x 177.8 x 35.3 (at 87 deg) | what the angle alone changes: against the row above |
-| smallest plan box area / the same bodies at 87 deg | reference | not evaluated | not evaluated | not evaluated | 1.005 |  |
+| packed size, C1 at 100 deg against B3 at 87 deg [%]: length, width, height | reference | not evaluated | not evaluated | not evaluated | +0.00, -0.26, +1.24 | a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip. Sizes in millimetres are in the private package |
+| the same bodies (C1's) at 100 deg against 87 deg [%]: length, width, height | not evaluated | not evaluated | not evaluated | not evaluated | +0.00, +0.36, +3.77 | what the angle alone changes: against the row above |
+| smallest plan box area, the same bodies at 100 deg against 87 deg [%] | reference | not evaluated | not evaluated | not evaluated | +0.52 |  |
 | outer blade after SolidWorks re-export: volume ratio, leading edge one way | not evaluated | not evaluated | not evaluated | not evaluated | 1.000001, yes |  |
 | aerodynamic effect of the tip | reference | not evaluated | not evaluated | not evaluated | not evaluated | the rotor route's stations end at 0.98 R; the changed region lies outside it |
 | structural evidence | no counted contact solution | geometric candidate: no solution | geometric candidate: no solution | geometric candidate: no solution | geometric candidate: no solution | the load-balance gate of the contact model is not repaired; nothing was solved for this record |

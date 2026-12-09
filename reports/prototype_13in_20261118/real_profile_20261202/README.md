@@ -145,39 +145,44 @@ Nondominated candidates inside every bound with a fold of at least 60° and a se
 by thickness ratio; the full table is `families_source.json`). Surface deviation is measured against the **printable source blade of the same
 size**, not against the template.
 
-| D [mm] | Candidate | h/R | Fold [°] | Seating / friction lever | Thickness ratio | Surface deviation [mm] | Hand utilisation (metal pin) | Couple: pin path / face path | Folded length / D | Centrifugal force [N] |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 330.2 | SA-h91-p6-t20-c14-back40-r73 | 0.55 | 69 | 2.2 | 21 % | 2.0 | 0.54 | 0.54 / 1.86 | 0.71 | 90 |
-| 330.2 | SA-h83-p6-t20-c14-back40-r73 | 0.50 | 69 | 2.2 | 21 % | 2.0 | 0.63 | 0.63 / 2.00 | 0.68 | 104 |
-| 330.2 | SA-h99-p6-t20-c14-back40-r73 | 0.60 | 70 | 2.2 | 22 % | 2.1 | 0.44 | 0.44 / 1.56 | 0.74 | 76 |
-| 330.2 | SA-h107-p6-t20-c14-back40-r73 | 0.65 | 70 | 2.1 | 23 % | 2.0 | 0.34 | 0.34 / 1.23 | 0.77 | 62 |
-| 330.2 | SA-h91-p6-t20-c18-back40-r73 | 0.55 | 69 | 2.2 | 24 % | 2.5 | 0.40 | 0.40 / 1.16 | 0.71 | 90 |
-| 412.7 | SC-h165-L41-p6-t20-c14-back40-r73 | 0.80 | 71 | 2.1 | 25 % | 1.9 | 0.14 | 0.14 / 0.48 | 0.89 | 29 |
-| 440.3 | SC-h165-L55-p6-t20-c14-back40-r73 | 0.75 | 70 | 2.5 | 21 % | 1.7 | 0.23 | 0.23 / 0.78 | 0.85 | 42 |
-| 440.3 | SC-h165-L55-p6-t20-c18-back40-r73 | 0.75 | 70 | 2.5 | 24 % | 2.2 | 0.18 | 0.17 / 0.46 | 0.85 | 42 |
-| 440.3 | SC-h165-L55-p8-t20-c12-fwd60-r68 | 0.75 | 60 | 3.1 | 25 % | 2.3 | 0.20 | 0.20 / 0.37 | 0.87 | 42 |
-| 440.3 | SC-h165-L55-p8-t20-c12-fwd60-r73 | 0.75 | 72 | 3.1 | 25 % | 2.3 | 0.20 | 0.20 / 0.36 | 0.85 | 42 |
-| 440.3 | SC-h165-L55-p6-t20-c14-fwd55-r68 | 0.75 | 75 | 2.4 | 25 % | 2.3 | 0.23 | 0.23 / 0.37 | 0.84 | 42 |
-| 471.7 | SC-h165-L71-p8-t20-c12-back40-r73 | 0.70 | 70 | 2.0 | 16 % | 1.4 | 0.32 | 0.32 / 1.60 | 0.81 | 59 |
-| 471.7 | SC-h165-L71-p6-t20-c14-back40-r73 | 0.70 | 70 | 2.7 | 17 % | 1.6 | 0.36 | 0.36 / 1.16 | 0.81 | 59 |
-| 471.7 | SC-h165-L71-p8-t20-c14-back40-r73 | 0.70 | 70 | 2.0 | 18 % | 1.6 | 0.27 | 0.27 / 1.16 | 0.81 | 59 |
-| 471.7 | SC-h165-L71-p8-t24-c14-back40-r73 | 0.70 | 70 | 2.0 | 19 % | 1.8 | 0.26 | 0.26 / 1.15 | 0.81 | 59 |
-| 471.7 | SC-h165-L71-p8-t20-c18-back40-r73 | 0.70 | 70 | 2.0 | 20 % | 2.0 | 0.20 | 0.20 / 0.69 | 0.81 | 59 |
-| 508.0 | SC-h165-L89-p8-t20-c12-back40-r73 | 0.65 | 69 | 2.3 | 14 % | 1.3 | 0.49 | 0.49 / 2.21 | 0.77 | 80 |
-| 508.0 | SC-h165-L89-p8-t20-c14-back40-r73 | 0.65 | 69 | 2.3 | 15 % | 1.5 | 0.41 | 0.41 / 1.62 | 0.77 | 80 |
-| 508.0 | SC-h165-L89-p6-t20-c14-back40-r73 | 0.65 | 69 | 3.0 | 15 % | 1.5 | 0.54 | 0.54 / 1.62 | 0.77 | 80 |
-| 508.0 | SC-h165-L89-p8-t24-c14-back40-r73 | 0.65 | 69 | 2.3 | 16 % | 1.7 | 0.38 | 0.38 / 1.60 | 0.77 | 80 |
-| 508.0 | SC-h165-L89-p8-t20-c18-back40-r73 | 0.65 | 69 | 2.3 | 17 % | 1.9 | 0.30 | 0.30 / 0.97 | 0.77 | 80 |
-| 600.4 | SC-h165-L135-p8-t24-c14-back40-r73 | 0.55 | 68 | 2.6 | 13 % | 1.4 | 0.79 | 0.79 / 2.69 | 0.72 | 135 |
-| 600.4 | SC-h165-L135-p8-t20-c14-back40-r73 | 0.55 | 68 | 2.6 | 13 % | 1.2 | 0.84 | 0.84 / 2.70 | 0.72 | 135 |
-| 600.4 | SC-h165-L135-p8-t20-c18-back40-r73 | 0.55 | 68 | 2.6 | 14 % | 1.6 | 0.61 | 0.61 / 1.69 | 0.72 | 135 |
-| 600.4 | SC-h165-L135-p6-t20-c18-back40-r73 | 0.55 | 68 | 3.5 | 14 % | 1.6 | 0.82 | 0.82 / 1.69 | 0.72 | 135 |
-| 600.4 | SC-h165-L135-p6-t24-c18-back40-r73 | 0.55 | 68 | 3.5 | 15 % | 1.8 | 0.78 | 0.78 / 1.68 | 0.72 | 135 |
-| 660.4 | SB-h215-p8-t20-c12-back40-r73 | 0.65 | 69 | 2.7 | 11 % | 0.8 | 0.72 | 0.72 / 2.94 | 0.78 | 101 |
-| 660.4 | SB-h198-p8-t20-c12-back40-r73 | 0.60 | 68 | 2.8 | 11 % | 0.8 | 0.95 | 0.95 / 3.56 | 0.75 | 125 |
-| 660.4 | SB-h231-p8-t20-c14-back40-r73 | 0.70 | 69 | 2.6 | 12 % | 1.0 | 0.43 | 0.43 / 1.66 | 0.81 | 79 |
-| 660.4 | SB-h231-p8-t20-c12-back40-r73 | 0.70 | 69 | 2.6 | 12 % | 0.8 | 0.52 | 0.52 / 2.31 | 0.81 | 79 |
-| 660.4 | SB-h215-p8-t24-c14-back40-r73 | 0.65 | 69 | 2.7 | 12 % | 1.2 | 0.57 | 0.57 / 2.12 | 0.78 | 101 |
+| D [mm] | Candidate | h/R | Fold [°] | Seating / friction lever | Hand utilisation (metal pin) | Couple: pin path / face path | Centrifugal force [N] |
+|---|---|---|---|---|---|---|---|
+| 330.2 | SA-h91-p6-t20-c14-back40-r73 | 0.55 | 69 | 2.2 | 0.54 | 0.54 / 1.86 | 90 |
+| 330.2 | SA-h83-p6-t20-c14-back40-r73 | 0.50 | 69 | 2.2 | 0.63 | 0.63 / 2.00 | 104 |
+| 330.2 | SA-h99-p6-t20-c14-back40-r73 | 0.60 | 70 | 2.2 | 0.44 | 0.44 / 1.56 | 76 |
+| 330.2 | SA-h107-p6-t20-c14-back40-r73 | 0.65 | 70 | 2.1 | 0.34 | 0.34 / 1.23 | 62 |
+| 330.2 | SA-h91-p6-t20-c18-back40-r73 | 0.55 | 69 | 2.2 | 0.40 | 0.40 / 1.16 | 90 |
+| 412.7 | SC-h165-L41-p6-t20-c14-back40-r73 | 0.80 | 71 | 2.1 | 0.14 | 0.14 / 0.48 | 29 |
+| 440.3 | SC-h165-L55-p6-t20-c14-back40-r73 | 0.75 | 70 | 2.5 | 0.23 | 0.23 / 0.78 | 42 |
+| 440.3 | SC-h165-L55-p6-t20-c18-back40-r73 | 0.75 | 70 | 2.5 | 0.18 | 0.17 / 0.46 | 42 |
+| 440.3 | SC-h165-L55-p8-t20-c12-fwd60-r68 | 0.75 | 60 | 3.1 | 0.20 | 0.20 / 0.37 | 42 |
+| 440.3 | SC-h165-L55-p8-t20-c12-fwd60-r73 | 0.75 | 72 | 3.1 | 0.20 | 0.20 / 0.36 | 42 |
+| 440.3 | SC-h165-L55-p6-t20-c14-fwd55-r68 | 0.75 | 75 | 2.4 | 0.23 | 0.23 / 0.37 | 42 |
+| 471.7 | SC-h165-L71-p8-t20-c12-back40-r73 | 0.70 | 70 | 2.0 | 0.32 | 0.32 / 1.60 | 59 |
+| 471.7 | SC-h165-L71-p6-t20-c14-back40-r73 | 0.70 | 70 | 2.7 | 0.36 | 0.36 / 1.16 | 59 |
+| 471.7 | SC-h165-L71-p8-t20-c14-back40-r73 | 0.70 | 70 | 2.0 | 0.27 | 0.27 / 1.16 | 59 |
+| 471.7 | SC-h165-L71-p8-t24-c14-back40-r73 | 0.70 | 70 | 2.0 | 0.26 | 0.26 / 1.15 | 59 |
+| 471.7 | SC-h165-L71-p8-t20-c18-back40-r73 | 0.70 | 70 | 2.0 | 0.20 | 0.20 / 0.69 | 59 |
+| 508.0 | SC-h165-L89-p8-t20-c12-back40-r73 | 0.65 | 69 | 2.3 | 0.49 | 0.49 / 2.21 | 80 |
+| 508.0 | SC-h165-L89-p8-t20-c14-back40-r73 | 0.65 | 69 | 2.3 | 0.41 | 0.41 / 1.62 | 80 |
+| 508.0 | SC-h165-L89-p6-t20-c14-back40-r73 | 0.65 | 69 | 3.0 | 0.54 | 0.54 / 1.62 | 80 |
+| 508.0 | SC-h165-L89-p8-t24-c14-back40-r73 | 0.65 | 69 | 2.3 | 0.38 | 0.38 / 1.60 | 80 |
+| 508.0 | SC-h165-L89-p8-t20-c18-back40-r73 | 0.65 | 69 | 2.3 | 0.30 | 0.30 / 0.97 | 80 |
+| 600.4 | SC-h165-L135-p8-t24-c14-back40-r73 | 0.55 | 68 | 2.6 | 0.79 | 0.79 / 2.69 | 135 |
+| 600.4 | SC-h165-L135-p8-t20-c14-back40-r73 | 0.55 | 68 | 2.6 | 0.84 | 0.84 / 2.70 | 135 |
+| 600.4 | SC-h165-L135-p8-t20-c18-back40-r73 | 0.55 | 68 | 2.6 | 0.61 | 0.61 / 1.69 | 135 |
+| 600.4 | SC-h165-L135-p6-t20-c18-back40-r73 | 0.55 | 68 | 3.5 | 0.82 | 0.82 / 1.69 | 135 |
+| 600.4 | SC-h165-L135-p6-t24-c18-back40-r73 | 0.55 | 68 | 3.5 | 0.78 | 0.78 / 1.68 | 135 |
+| 660.4 | SB-h215-p8-t20-c12-back40-r73 | 0.65 | 69 | 2.7 | 0.72 | 0.72 / 2.94 | 101 |
+| 660.4 | SB-h198-p8-t20-c12-back40-r73 | 0.60 | 68 | 2.8 | 0.95 | 0.95 / 3.56 | 125 |
+| 660.4 | SB-h231-p8-t20-c14-back40-r73 | 0.70 | 69 | 2.6 | 0.43 | 0.43 / 1.66 | 79 |
+| 660.4 | SB-h231-p8-t20-c12-back40-r73 | 0.70 | 69 | 2.6 | 0.52 | 0.52 / 2.31 | 79 |
+| 660.4 | SB-h215-p8-t24-c14-back40-r73 | 0.65 | 69 | 2.7 | 0.57 | 0.57 / 2.12 | 101 |
+
+The folded length over the diameter, the thickness ratio and the surface deviation were columns of this table until 2026-12-08. They are
+private now: the folded length gives the source blade's chord at the hinge back, and beside the published knuckle thickness the thickness
+ratio is that chord and the deviation is the blade's own thickness. The rows are still in the order of their thickness ratio, and the folded
+length and the thickness ratio remain criteria the nondominated set was formed on.
 
 Both couple paths, per size, among the candidates inside every bound (the bound itself admits the lower path). A utilisation of 0.5 here is a
 load factor of 2 on a hand row, which the aerodynamic load and the contact solution then use up (sections 5 and 7):
@@ -209,9 +214,9 @@ check in `clevis.build`). No mass, load, fold or strength number is given for it
 | Candidate | Blade | D [mm] | h [mm] | Rotor [g] | Outer blade [g] | Polar inertia [kg·m²] | Parent at 7.41 N, 8 m/s | Candidate | Allowance (knuckle span without thrust, Cd 1) | Surface deviation [mm] | Thickness ratio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `B-h231-interface` | NACA2412 project template (regression branch) | 660.4 | 231.1 | 298.6 | 16.44 | 5.89e-03 | template study (earlier record) | none (control) | none | 0.57 | 14 % |
-| `SB-h231-p6-t20-c18-back40-r73` | source-derived printable blade | 660.4 | 231.1 | 210.4 | 9.55 | 3.56e-03 | 1802 rpm, 88.7 W, 0.470 N·m | 1764 rpm, 88.1 W, 0.477 N·m | 2097 rpm, 245.5 W, 1.118 N·m | 1.47 | 14 % |
-| `SB-h231-p8-t20-c18-fwd55-r73` | source-derived printable blade | 660.4 | 231.1 | 221.8 | 9.85 | 4.12e-03 | 1802 rpm, 88.7 W, 0.470 N·m | 1751 rpm, 87.7 W, 0.478 N·m | 2097 rpm, 245.5 W, 1.118 N·m | 2.32 | 17 % |
-| `SC-h165-L71-p6-t20-c18-back40-r73` | source-derived printable blade | 471.7 | 165.1 | 83.6 | 4.52 | 8.35e-04 | 3013 rpm, 95.1 W, 0.301 N·m | not covered | 3636 rpm, 293.7 W, 0.771 N·m | 2.02 | 20 % |
+| `SB-h231-p6-t20-c18-back40-r73` | source-derived printable blade | 660.4 | 231.1 | 210.4 | 9.55 | 3.56e-03 | 1802 rpm, 88.7 W, 0.470 N·m | 1764 rpm, 88.1 W, 0.477 N·m | 2097 rpm, 245.5 W, 1.118 N·m | private | private |
+| `SB-h231-p8-t20-c18-fwd55-r73` | source-derived printable blade | 660.4 | 231.1 | 221.8 | 9.85 | 4.12e-03 | 1802 rpm, 88.7 W, 0.470 N·m | 1751 rpm, 87.7 W, 0.478 N·m | 2097 rpm, 245.5 W, 1.118 N·m | private | private |
+| `SC-h165-L71-p6-t20-c18-back40-r73` | source-derived printable blade | 471.7 | 165.1 | 83.6 | 4.52 | 8.35e-04 | 3013 rpm, 95.1 W, 0.301 N·m | not covered | 3636 rpm, 293.7 W, 0.771 N·m | private | private |
 
 **Mass uncertainty of the reconstruction.** The file's own section areas over the outer blade's span are 1.09 (`SB-h231-p6-t20-c18-back40-r73`), 1.09 (`SB-h231-p8-t20-c18-fwd55-r73`), 1.07 (`SC-h165-L71-p6-t20-c18-back40-r73`) times the printable model's. Where that ratio is above 1 the real blade would be heavier, and the centrifugal force, the seating moment and
 the hinge couple below larger by about that factor. It is not applied to any number here.
@@ -280,9 +285,9 @@ faces (twice the axial gap over the smallest width of the tongue's footprint). R
 | Candidate | Nominal free fold | Stop engages | Unresolved poses | Hub, opposite blade, opposite pin and clip | Rocked or shifted between the cheeks: clear to | With the loosest printed pin's in-plane float (alone and, where followed, combined with a face state): no contact up to | Folded envelope (solids) |
 |---|---|---|---|---|---|---|---|
 | `B-h231-interface` | 96.00° (law 94.8°) | yes | none | all out of reach | 95.00° (w+1 rx+0 ry+0) | 15.00° (in-plane 225) | 536 × 170 × 46 mm; length 81 % of D |
-| `SB-h231-p6-t20-c18-back40-r73` | 78.25° (law 69.0°) | yes | none | all out of reach | 76.25° (w-1 rx+0 ry+0) | 75.25° (in-plane 315, w-1) | 532 × 200 × 34 mm; length 81 % of D |
-| `SB-h231-p8-t20-c18-fwd55-r73` | 87.00° (law 84.3°) | yes | none | all out of reach | 87.00° (w+1 rx+0 ry+0) | 87.00° (in-plane 180) | 532 × 179 × 36 mm; length 81 % of D |
-| `SC-h165-L71-p6-t20-c18-back40-r73` | 76.75° (law 69.6°) | yes | none | all out of reach | 73.75° (w-1 rx+0 ry+0) | 75.75° (in-plane 315) | 380 × 143 × 24 mm; length 81 % of D |
+| `SB-h231-p6-t20-c18-back40-r73` | 78.25° (law 69.0°) | yes | none | all out of reach | 76.25° (w-1 rx+0 ry+0) | 75.25° (in-plane 315, w-1) | private (a source-derived rotor's folded size gives the chord at the hinge back) |
+| `SB-h231-p8-t20-c18-fwd55-r73` | 87.00° (law 84.3°) | yes | none | all out of reach | 87.00° (w+1 rx+0 ry+0) | 87.00° (in-plane 180) | private (a source-derived rotor's folded size gives the chord at the hinge back) |
+| `SC-h165-L71-p6-t20-c18-back40-r73` | 76.75° (law 69.6°) | yes | none | all out of reach | 73.75° (w-1 rx+0 ry+0) | 75.75° (in-plane 315) | private (a source-derived rotor's folded size gives the chord at the hinge back) |
 
 The two play columns are **sampled poses, not a proof**: nine face-bounded states (axial float, rocking about each axis, the two all-sign
 corners) and the in-plane float in eight directions, at angles 15° apart with the last degrees at 1°. For the two source-derived 660 mm
@@ -524,9 +529,9 @@ the contact column is the candidate's own specimen at the stated load point: the
 | Option | D [mm] | Nominal free fold, solids | Folded envelope | Rotor [g] | Speed, power, torque | Hand rows with aero: joint with a metal pin; couple pin path / face path; printed pin | Root, across layers | Contact solution: highest utilisation with safety factor (metal pin; printed pin) | Surface deviation, thickness ratio |
 |---|---|---|---|---|---|---|---|---|---|
 | `B-h231-interface` | 660.4 | 96.00° | 536 × 170 × 46 mm | 298.6 | template parent, earlier record | 0.79; couple 0.57 / 0.15; printed pin 1.79 | n/a | 1.34 (combined_mu005, across layer tension at cheek hole); printed Ø4.7 pin 1.60 | 0.57 mm, 14 % |
-| `SB-h231-p6-t20-c18-back40-r73` | 660.4 | 78.25° | 532 × 200 × 34 mm | 210.4 | 1764 rpm, 88.1 W, 0.477 N·m (candidate) | 1.06; couple 0.46 / 1.06; printed pin 1.06 | 0.51 | 0.90 (combined, across layer tension at stop wall); printed Ø5.7 pin 0.91 for the printed bodies, no verdict on the pin itself | 1.47 mm, 14 % |
-| `SB-h231-p8-t20-c18-fwd55-r73` | 660.4 | 87.00° | 532 × 179 × 36 mm | 221.8 | 1751 rpm, 87.7 W, 0.478 N·m (candidate) | 0.46; couple 0.35 / 0.46; printed pin 0.43 | 0.53 | 0.82 (combined_finer, in plane tension at tail root); printed Ø7.7 pin 0.75 for the printed bodies, no verdict on the pin itself | 2.32 mm, 17 % |
-| `SC-h165-L71-p6-t20-c18-back40-r73` | 471.7 | 76.75° | 380 × 143 × 24 mm | 83.6 | 3013 rpm, 95.1 W, 0.301 N·m (parent (candidate sections not covered)) | 0.92; couple 0.36 / 0.92; printed pin 0.81 | 0.95 | no contact solution | 2.02 mm, 20 % |
+| `SB-h231-p6-t20-c18-back40-r73` | 660.4 | 78.25° | private (a source-derived rotor's folded size gives the chord at the hinge back) | 210.4 | 1764 rpm, 88.1 W, 0.477 N·m (candidate) | 1.06; couple 0.46 / 1.06; printed pin 1.06 | 0.51 | 0.90 (combined, across layer tension at stop wall); printed Ø5.7 pin 0.91 for the printed bodies, no verdict on the pin itself | private |
+| `SB-h231-p8-t20-c18-fwd55-r73` | 660.4 | 87.00° | private (a source-derived rotor's folded size gives the chord at the hinge back) | 221.8 | 1751 rpm, 87.7 W, 0.478 N·m (candidate) | 0.46; couple 0.35 / 0.46; printed pin 0.43 | 0.53 | 0.82 (combined_finer, in plane tension at tail root); printed Ø7.7 pin 0.75 for the printed bodies, no verdict on the pin itself | private |
+| `SC-h165-L71-p6-t20-c18-back40-r73` | 471.7 | 76.75° | private (a source-derived rotor's folded size gives the chord at the hinge back) | 83.6 | 3013 rpm, 95.1 W, 0.301 N·m (parent (candidate sections not covered)) | 0.92; couple 0.36 / 0.92; printed pin 0.81 | 0.95 | no contact solution | private |
 | `SA-h99-p8-t20-c14-back40-r73` | 330.2 | **not buildable as valid solids** |  |  |  |  |  |  | joint redesign for this size |
 
 

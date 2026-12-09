@@ -702,6 +702,53 @@ def public(c, res):
                                                    "thickness_mm", "lap_radius_mm", "tab_radius_mm", "tail_reach_mm", "tail_half_angle_deg", "fold", "skin")}
     if "sweep" in out:
         out["sweep"] = {k: v for k, v in out["sweep"].items() if k != "rows"}
+    return out if c["control"] else withhold(out)
+
+
+# Lengths that scale with the source blade's chord at the hinge, at any depth of a source-derived candidate's public record: the joint's
+# radii and levers, the spans of its zone and knuckle (the knuckle's outer end is the packed rotor's radius), a blade part's extent
+CHORD_SCALED = ("lap_radius_mm", "tab_radius_mm", "tail_reach_mm", "stop_contact_radius_mm", "stop_lever_mm", "tab_lever_mm", "zone_radius_mm",
+                "knuckle_span_mm", "from_radius_mm", "affected_span_mm", "longest_mm", "print_pose_size_mm",
+                # the folding blade's reach is its farthest point from the pin: with the published outer span, the outer part's chordwise
+                # extent. A margin, or a ratio of margin to reach, beside the published distance of the hub gives the reach back
+                "reach_mm", "margin_mm", "distance_from_pin_point_mm",
+                # the place of the bite's rounded root: a point on the lap circle
+                "apex_mm",
+                # the knuckle's thickness is published: its ratio to the chord is the chord, and the deviation each side is the source
+                # blade's own thickness at the pin
+                "max_thickness_ratio", "smooth_deviation_mm", "affected_span_fraction")
+ENVELOPES = ("folded_envelope_planform", "folded_envelope_solids")
+
+
+def drop_private(x):
+    """Every ``CHORD_SCALED`` key out of a public record, at any depth, in place (also used by the seat record's motion tool)."""
+    if isinstance(x, dict):
+        for k in [k for k in x if k in CHORD_SCALED]:
+            del x[k]
+        for v in x.values():
+            drop_private(v)
+    elif isinstance(x, list):
+        for v in x:
+            drop_private(v)
+    return x
+
+
+def withhold(out: dict) -> dict:
+    """The public record of a source-derived candidate without the packed envelope and the chord-scaled lengths (in place).
+
+    The packed length is twice the hinge radius plus the joint's wall radius, and the lap and wall radii are published fractions of
+    the chord (the ``r73`` of a name): each of these values gives the chord at the hinge back, and so does a ratio of the packed
+    length to the diameter. The private ``candidate_full.json`` keeps them. The same function made the committed records' public
+    form on 2026-12-08 (``joint_continuity_20261208/PRIVACY_AUDIT.md``)."""
+    drop_private(out)
+    for k in ENVELOPES:
+        if k in out:
+            out[k] = {x: out[k][x] for x in ("fold_deg", "deployed_diameter_mm") if x in out[k]}
+    out["note"] = out["note"].replace(", motion and envelope", " and motion. Not kept since 2026-12-08: see `withheld`")
+    out["withheld"] = {"keys": [f"{k}.*" for k in ENVELOPES] + [f"{k} (at any depth)" for k in CHORD_SCALED],
+                       "reason": "the packed envelope, the joint's radii and levers and a blade part's extent scale with the source blade's chord at the hinge "
+                                 "and give it back (packed length = twice hinge radius plus wall radius; lap and wall radius are published fractions of the chord)",
+                       "full_record": "candidate_full.json in the owner's private engineering package (not committed)"}
     return out
 
 

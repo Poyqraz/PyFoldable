@@ -35,55 +35,48 @@
   "bodies": "the blade's own inner body; full blades, hub to tip"
  },
  "rotor_reach": {
-  "reach_mm": 102.7,
   "reach_from": "bounding-box corners (upper bound: a face could not be tessellated)",
   "play_allowance_mm": 1.5,
   "tilt_bound_deg": 0.601,
   "pin_diameter_mm": 8.0,
   "bodies": {
    "hub": {
-    "distance_from_pin_point_mm": 201.3,
-    "out_of_reach": true,
-    "margin_mm": 97.1
+    "out_of_reach": true
    },
    "opposite inner blade": {
-    "distance_from_pin_point_mm": 259.7,
-    "out_of_reach": true,
-    "margin_mm": 155.4
+    "out_of_reach": true
    },
    "opposite sleeve": {
-    "distance_from_pin_point_mm": 458.4,
-    "out_of_reach": true,
-    "margin_mm": 354.2
+    "out_of_reach": true
    },
    "opposite washer_head": {
-    "distance_from_pin_point_mm": 456.3,
-    "out_of_reach": true,
-    "margin_mm": 352.1
+    "out_of_reach": true
    },
    "opposite washer_nut": {
-    "distance_from_pin_point_mm": 456.8,
-    "out_of_reach": true,
-    "margin_mm": 352.6
+    "out_of_reach": true
    },
    "opposite screw_head": {
-    "distance_from_pin_point_mm": 457.4,
-    "out_of_reach": true,
-    "margin_mm": 353.2
+    "out_of_reach": true
    },
    "opposite nut": {
-    "distance_from_pin_point_mm": 458.3,
-    "out_of_reach": true,
-    "margin_mm": 354.0
+    "out_of_reach": true
    },
    "opposite outer blade (any fold angle of either)": {
     "pin_points_apart_mm": 462.6,
-    "out_of_reach": true,
-    "margin_mm": 254.1
+    "out_of_reach": true
    }
   },
   "within_reach": [],
   "basis": "two-bladed rotor, rigid bodies: distances from the pin point, so valid for every fold angle, equal or unequal, of both blades within the stated play allowance; a geometric exclusion, not a solid sweep"
+ },
+ "withheld": {
+  "keys": [
+   "rotor_reach.reach_mm",
+   "rotor_reach.bodies.*.distance_from_pin_point_mm",
+   "rotor_reach.bodies.*.margin_mm"
+  ],
+  "reason": "the reach is the farthest point of the folding blade from its pin: with the published outer span it is the outer part's chordwise extent, and a margin beside the published place of the hub gives the reach back. The out-of-reach flags are kept",
+  "full_record": "motion_full.json in the owner's private engineering package (not committed)"
  },
  "short_specimen_sweep": {
   "short_joint": {

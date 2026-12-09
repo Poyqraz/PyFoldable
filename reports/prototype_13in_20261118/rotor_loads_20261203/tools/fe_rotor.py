@@ -361,7 +361,17 @@ def run_case(fe: Path, work: Path, geo: dict, rc: dict, spec: dict, case: dict, 
         for b_ in m["load_nodes"]:
             eid += 1
             extra.extend(["TYPE,96", "MAT,8", "SECNUM,2", f"EN,{eid},{NL},{int(b_)}"])
-        chain(NL, XL, 92, "pilot")
+        if spec.get("hold_at_patch"):
+            # Path control only (the hold is released in load step 3 and carries nothing at the end). Held at the load node, about half
+            # way along the stub, the stub end swings about it in load step 2 until the tongue's face touches a cheek at one point,
+            # which opens and closes from one iteration to the next (B3, 2026-12-08). Held at the coupled patch's centroid, on a stiff
+            # arm of the spider, as the linear coupling's pilot was, the face stays open until the release.
+            NH = node(X)
+            eid += 1
+            extra.extend(["TYPE,96", "MAT,8", "SECNUM,1", f"EN,{eid},{NL},{NH}"])
+            chain(NH, X, 92, "pilot")
+        else:
+            chain(NL, XL, 92, "pilot")
     else:
         NP = node(X)
         eid += 1
@@ -560,15 +570,8 @@ ALLSEL
             return files[-1].read_text(errors="ignore") if files else ""
         errs = [" ".join(e.split()) for e in re.findall(r"\*\*\* ERROR \*\*\*[^\n]*\n((?:.*\S.*\n){1,5})", text("file.err"))]
         done = re.findall(r"LOAD STEP\s+\d+\s+SUBSTEP\s+\d+\s+COMPLETED\.\s+CUM ITER =\s+\d+", text("_input_tmp_*.out"))
-        log = (text("file.err") + text("_input_tmp_*.out")).lower()
-        if isinstance(exc, RuntimeError) and "assembled load" in str(exc):
-            kind = "load check before the solve"
-        elif re.search(r"memory|license|licens|disk|i/o error|cannot open", log):
-            kind = "process or resource (memory, licence or file error in the solver log)"
-        elif re.search(r"not converge|did not converge|unconverged|minimum time step|time step size .* below|highly distorted|excessive distortion", log):
-            kind = "nonlinear convergence (the solver log reports it)"
-        else:
-            kind = "unclassified: the solver ended without a convergence, memory or licence message in its log"
+        # the solver's own convergence message first: it exits on an unconverged step (a lost connection here) and every log mentions memory
+        kind = rfe.failure_class(str(exc), text("file.err") + text("_input_tmp_*.out"))
         raise RuntimeError(f"{type(exc).__name__}: {' '.join(str(exc).split())[:300]} | failure class: {kind} | MAPDL errors: {' / '.join(errs[-3:]) or 'none logged'} | "
                            f"last completed: {' '.join(done[-1].split()) if done else 'no substep'}") from exc
     finally:
@@ -801,6 +804,7 @@ ALLSEL
             "checks": checks, "free_body": free_body, "load_travel": travel, "equilibrium": eq,
             "springs": {"weak_n_per_mm": k_w, "hold_load_point_n_per_mm": k1, "hold_tongue_and_pin_nodes_n_per_mm": k_h,
                         "pin_nodes_at_mm": [xyz[b - 1].tolist() for b in m["pin_nodes"]] if ret is None else None,
+                        "hold_load_point_at": "coupled patch centroid (stiff arm of the spider)" if spider and spec.get("hold_at_patch") else "load node",
                         "held_reactions_abs_sum_n": hold.tolist(), "step1_hold_share_of_load": float(np.linalg.norm(hold) / fmag),
                         "note": "what the fixed hold nodes carried at the end of load step 2 (full load, before the release)"},
             "solver_settings": {"analysis": "static, large displacement (NLGEOM,ON), dead load on the pilot", "predictor": "off",
@@ -872,7 +876,7 @@ def case_of(geo: dict, rc: dict, spec: dict) -> dict:
                          source=src, load_point=spec.get("point"))
 
 
-SOLVER_OPTIONS = ("contact_update", "ls2_substeps", "neqit", "unsym")     # command-line options of the same names (integers)
+SOLVER_OPTIONS = ("contact_update", "ls2_substeps", "neqit", "unsym", "hold_at_patch")     # command-line options of the same names (integers)
 
 
 def step_hashes(fe: Path, geo: dict) -> dict | None:
@@ -975,9 +979,10 @@ def main(fe, work=None, only="list", *opts):
     todo = [{**s, **{k: int(opt[k]) for k in SOLVER_OPTIONS if k in opt}} for s in todo]
     # runs with a solver setting are stored beside the others: k (contact stiffness updated at every iteration) and u (unsymmetric
     # Newton matrix) follow the coupling's own ending: <label>_k, <label>_xu, <label>_xku
-    tag = ("k" if opt.get("contact_update") == "2" else "") + ("u" if opt.get("unsym") == "1" else "")
+    tag = ("k" if opt.get("contact_update") == "2" else "") + ("u" if opt.get("unsym") == "1" else "") + ("p" if opt.get("hold_at_patch") == "1" else "")
     if tag:
-        words = {"k": "contact stiffness updated at every iteration", "u": "unsymmetric Newton matrix"}
+        words = {"k": "contact stiffness updated at every iteration", "u": "unsymmetric Newton matrix",
+                 "p": "hold of load steps 1 and 2 at the coupled patch's centroid instead of the load node"}
         todo = [{**s, "label": s["label"] + ("" if s.get("link") == "spider" else "_") + tag,
                  "note": s["note"] + "; " + ", ".join(words[c] for c in tag)} for s in todo]
     cache = {}

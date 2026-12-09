@@ -1,0 +1,9 @@
+FoamFile { format ascii; class volScalarField; object nut; }
+dimensions      [0 2 -1 0 0 0 0];
+internalField   uniform 0;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    "(inlet|outlet|top|bottom)" { type calculated; value uniform 0; }
+    bladeGroup { type nutUSpaldingWallFunction; value uniform 0; }     // continuous in y+: the wall cells are not all in the log layer
+}

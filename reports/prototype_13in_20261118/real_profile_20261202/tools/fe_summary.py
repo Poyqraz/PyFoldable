@@ -25,6 +25,12 @@ QUANTITIES = ("tab_along_load_mm", "pin_tongue_pressure_max_mpa", "pin_cheek_pre
 DEMANDS = ("in_plane_tension", "across_layer_tension", "interlayer_shear")
 
 
+WITHHELD = {"keys": ["runs[].governing.at_mm"],
+            "reason": "the place of a governing peak at the tail root or the stop wall lies on the joint's tab or wall circle, a chord-scaled radius: it gives "
+                      "the source blade's chord at the hinge back. A printed pin's peak on the pin axis is hardware and stays",
+            "full_record": "fe_cases.json and fe_geometry.json beside the private run files (not committed)"}
+
+
 def scrub(text: str) -> str:
     """A solver message without the machine's paths (they name a local user)."""
     import re
@@ -38,6 +44,7 @@ def change(a, b):
 def main(argv):
     c = cd.setup(argv)
     spec = c["spec"]
+    PLACE = ("at_mm",) if c["control"] else ()         # a source-derived joint: a peak at the tail root or the stop wall lies on its tab or wall circle
     root = c["pub"] if c["control"] else c["priv"]
     record = root / f"fe_{spec.name.lower()}" / "fe_cases.json"
     fe = json.loads(record.read_text(encoding="utf-8"))
@@ -101,7 +108,7 @@ def main(argv):
             row.update(residual_force_ratio=e["residual_force_ratio"], residual_moment_ratio=e["residual_moment_ratio"],
                        closed_contacts=sorted(k for k, x in r["contacts"].items() if (x["status_elements"]["sticking"] + x["status_elements"]["sliding"]) > 0),
                        quantities=v,
-                       governing=None if "governing" not in dem else {k: dem["governing"][k] for k in ("criterion", "mpa", "allowable_mpa", "ratio_to_allowable", "zone", "at_mm")},
+                       governing=None if "governing" not in dem else {k: dem["governing"][k] for k in ("criterion", "mpa", "allowable_mpa", "ratio_to_allowable", "zone") + PLACE},
                        utilisation_with_safety_factor=None if "governing" not in dem else sf * dem["governing"]["ratio_to_allowable"],
                        layer_axis=r.get("layer_axis"))
         table.append(row)
@@ -153,6 +160,8 @@ def main(argv):
                                     "moments are realised by tab forces, which adds shear at the pin (stated in each case's note)",
                                     "no measured material property; no fatigue, creep or temperature",
                                     "sharp re-entrant edges of the design model: a mesh-sensitive peak there is a geometry statement, not a strength"]}}
+    if not c["control"]:
+        doc["withheld"] = WITHHELD
     (c["pub"] / "fe_summary.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
     done = [r for r in table if r["converged"]]
     print(spec.name, "runs", len(table), "converged", len(done), "unresolved", doc["unresolved"]["runs"])

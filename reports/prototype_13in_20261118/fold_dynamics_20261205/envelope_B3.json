@@ -7,180 +7,90 @@
  "rows": [
   {
    "fold_deg": 0.0,
-   "box_xyz_mm": [
-    71.40812966393335,
-    660.4,
-    31.796029373089066
-   ],
-   "plan_box_smallest_area_mm": [
-    661.3152589673149,
-    62.64800924030459
-   ],
-   "plan_area_mm2": 41430.084454538766,
-   "radius_about_axis_mm": 330.6738620639679,
-   "box_volume_cm3": 1499.4348902546817,
    "beyond_first_contact": false,
-   "against_87deg": {
-    "length_mm": 128.38376637551994,
-    "width_mm": -107.49736193007675,
-    "plan_area_ratio": 0.577721207119427,
-    "radius_mm": 64.50673321294329
-   }
+   "length_unchanged_from_87deg": false,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": true
   },
   {
    "fold_deg": 60.0,
-   "box_xyz_mm": [
-    159.65949458086732,
-    579.6323638236628,
-    31.796029373089066
-   ],
-   "plan_box_smallest_area_mm": [
-    588.1948674112648,
-    121.98945365353536
-   ],
-   "plan_area_mm2": 71753.57051731387,
-   "radius_about_axis_mm": 298.5044967086221,
-   "box_volume_cm3": 2942.525709031999,
    "beyond_first_contact": false,
-   "against_87deg": {
-    "length_mm": 47.61613019918275,
-    "width_mm": -19.245997013142784,
-    "plan_area_ratio": 1.0005666153029085,
-    "radius_mm": 32.33736785759754
-   }
+   "length_unchanged_from_87deg": false,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": false
   },
   {
    "fold_deg": 80.0,
-   "box_xyz_mm": [
-    177.97218988449748,
-    532.01623362448,
-    35.19735326330225
-   ],
-   "plan_box_smallest_area_mm": [
-    530.5276917774167,
-    135.1054409612649
-   ],
-   "plan_area_mm2": 71677.17773974991,
-   "radius_about_axis_mm": 272.69646382641713,
-   "box_volume_cm3": 3332.6295102925537,
    "beyond_first_contact": false,
-   "against_87deg": {
-    "length_mm": 0.0,
-    "width_mm": -0.9333017095126195,
-    "plan_area_ratio": 0.9995013573327518,
-    "radius_mm": 6.529334975392544
-   }
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": false
   },
   {
    "fold_deg": 87.0,
-   "box_xyz_mm": [
-    178.9054915940101,
-    532.01623362448,
-    36.1345026164362
-   ],
-   "plan_box_smallest_area_mm": [
-    528.2955080345914,
-    135.74398377275492
-   ],
-   "plan_area_mm2": 71712.9368698669,
-   "radius_about_axis_mm": 266.1671288510246,
-   "box_volume_cm3": 3439.304572458755,
    "beyond_first_contact": true,
-   "against_87deg": {
-    "length_mm": 0.0,
-    "width_mm": 0.0,
-    "plan_area_ratio": 1.0,
-    "radius_mm": 0.0
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": false,
+   "against_87deg_percent": {
+    "length": 0.0,
+    "width": 0.0,
+    "height": 0.0,
+    "plan_area": 0.0
    }
   },
   {
    "fold_deg": 97.0,
-   "box_xyz_mm": [
-    179.22289393784644,
-    532.01623362448,
-    36.99173875667769
-   ],
-   "plan_box_smallest_area_mm": [
-    528.2955080345914,
-    135.7439837727539
-   ],
-   "plan_area_mm2": 71712.93686986635,
-   "radius_about_axis_mm": 266.1671288510246,
-   "box_volume_cm3": 3527.1433881180437,
    "beyond_first_contact": true,
-   "against_87deg": {
-    "length_mm": 0.0,
-    "width_mm": 0.3174023438363349,
-    "plan_area_ratio": 0.9999999999999923,
-    "radius_mm": 0.0
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": false,
+   "against_87deg_percent": {
+    "length": 0.0,
+    "width": 0.18,
+    "height": 2.37,
+    "plan_area": 0.0
    }
   },
   {
    "fold_deg": 107.0,
-   "box_xyz_mm": [
-    175.32004541078143,
-    532.01623362448,
-    37.314899610709524
-   ],
-   "plan_box_smallest_area_mm": [
-    528.2955080345914,
-    135.74398377274753
-   ],
-   "plan_area_mm2": 71712.93686986298,
-   "radius_about_axis_mm": 266.1671288510246,
-   "box_volume_cm3": 3480.476744921432,
    "beyond_first_contact": true,
-   "against_87deg": {
-    "length_mm": 0.0,
-    "width_mm": -3.585446183228669,
-    "plan_area_ratio": 0.9999999999999454,
-    "radius_mm": 0.0
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": false,
+   "against_87deg_percent": {
+    "length": 0.0,
+    "width": -2.0,
+    "height": 3.27,
+    "plan_area": 0.0
    }
   },
   {
    "fold_deg": 120.0,
-   "box_xyz_mm": [
-    161.56507273400527,
-    532.01623362448,
-    36.933253928076965
-   ],
-   "plan_box_smallest_area_mm": [
-    529.2935244922644,
-    131.1332693316649
-   ],
-   "plan_area_mm2": 69407.99030275029,
-   "radius_about_axis_mm": 266.1671288510246,
-   "box_volume_cm3": 3174.606760074728,
    "beyond_first_contact": true,
-   "against_87deg": {
-    "length_mm": 0.0,
-    "width_mm": -17.34041886000483,
-    "plan_area_ratio": 0.9678587062847634,
-    "radius_mm": 0.0
-   }
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": true
   },
   {
    "fold_deg": 140.0,
-   "box_xyz_mm": [
-    122.9576016525144,
-    534.4041799184769,
-    34.729824784034584
-   ],
-   "plan_box_smallest_area_mm": [
-    531.6309674430174,
-    108.39790830883886
-   ],
-   "plan_area_mm2": 57627.684863027505,
-   "radius_about_axis_mm": 267.9124959299651,
-   "box_volume_cm3": 2282.064011184702,
    "beyond_first_contact": true,
-   "against_87deg": {
-    "length_mm": 2.3879462939968334,
-    "width_mm": -55.9478899414957,
-    "plan_area_ratio": 0.8035884092656944,
-    "radius_mm": 1.7453670789404896
-   }
+   "length_unchanged_from_87deg": false,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": true
   }
  ],
- "note": "angles beyond the checked fold are what-ifs with overlapping bodies: they say what a relief could buy, not that the fold is possible"
+ "note": "angles beyond the checked fold are what-ifs with overlapping bodies: they say what a relief could buy, not that the fold is possible",
+ "withheld": {
+  "keys": [
+   "rows[].box_xyz_mm",
+   "rows[].plan_box_smallest_area_mm",
+   "rows[].plan_area_mm2",
+   "rows[].radius_about_axis_mm",
+   "rows[].box_volume_cm3",
+   "rows[].against_87deg (lengths in mm; every ratio for a fold outside 87 to 110 deg)"
+  ],
+  "reason": "extents of the open and packed rotor, and ratios from which they follow, give the source blade's chord at the joint back (packed length = twice hinge radius plus wall radius; the wall radius is a published fraction of the chord)",
+  "full_record": "envelope_B3_private.json in the owner's private engineering package (not committed)"
+ }
 }

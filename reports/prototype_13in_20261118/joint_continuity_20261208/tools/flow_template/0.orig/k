@@ -1,0 +1,10 @@
+FoamFile { format ascii; class volScalarField; object k; }
+#include "$FOAM_CASE/system/caseParameters"
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform $kInf;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    "(inlet|outlet|top|bottom)" { type inletOutlet; inletValue $internalField; value $internalField; }
+    bladeGroup { type kqRWallFunction; value $internalField; }
+}

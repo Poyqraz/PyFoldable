@@ -110,12 +110,7 @@
     "mpa": 10.04,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.251,
-    "zone": "cheek_hole",
-    "at_mm": [
-     4.1,
-     -0.0,
-     2.5
-    ]
+    "zone": "cheek_hole"
    },
    "utilisation_with_safety_factor": 0.502,
    "layer_axis": {
@@ -177,12 +172,7 @@
     "mpa": 13.206,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.33015,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     -0.33
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.6603,
    "layer_axis": {
@@ -243,12 +233,7 @@
     "mpa": 7.1134,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.17783500000000002,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     0.33
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.35567000000000004,
    "layer_axis": {
@@ -311,12 +296,7 @@
     "mpa": 12.487,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.312175,
-    "zone": "tongue_hole_side",
-    "at_mm": [
-     -4.08,
-     -0.44,
-     -1.0
-    ]
+    "zone": "tongue_hole_side"
    },
    "utilisation_with_safety_factor": 0.62435,
    "layer_axis": {
@@ -378,12 +358,7 @@
     "mpa": 13.773,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.344325,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     -0.33
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.68865,
    "layer_axis": {
@@ -445,12 +420,7 @@
     "mpa": 14.616,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.3654,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     -0.33
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.7308,
    "layer_axis": {
@@ -523,12 +493,7 @@
     "mpa": 14.948,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.37370000000000003,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     -0.33
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.7474000000000001,
    "layer_axis": {
@@ -590,12 +555,7 @@
     "mpa": 13.407,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.335175,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     -0.33
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.67035,
    "layer_axis": {
@@ -657,12 +617,7 @@
     "mpa": 16.496,
     "allowable_mpa": 40.0,
     "ratio_to_allowable": 0.4124,
-    "zone": "tail_root",
-    "at_mm": [
-     -6.47,
-     -16.02,
-     -0.5
-    ]
+    "zone": "tail_root"
    },
    "utilisation_with_safety_factor": 0.8248,
    "layer_axis": {
@@ -1501,5 +1456,12 @@
    "no measured material property; no fatigue, creep or temperature",
    "sharp re-entrant edges of the design model: a mesh-sensitive peak there is a geometry statement, not a strength"
   ]
+ },
+ "withheld": {
+  "keys": [
+   "runs[].governing.at_mm"
+  ],
+  "reason": "the place of a governing peak at the tail root or the stop wall lies on the joint's tab or wall circle, a chord-scaled radius: it gives the source blade's chord at the hinge back. A printed pin's peak on the pin axis is hardware and stays",
+  "full_record": "fe_cases.json and fe_geometry.json beside the private run files (not committed)"
  }
 }

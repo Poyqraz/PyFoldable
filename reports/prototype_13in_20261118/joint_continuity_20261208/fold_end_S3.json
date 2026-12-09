@@ -1,0 +1,108 @@
+{
+ "schema": "pyfoldable.prototype.fold_end/1",
+ "physical_qualification": false,
+ "key": "S3",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-tip4-fs100-cf8-tf8-fl",
+ "bodies": "short joint, stubs of 30 and 40 mm",
+ "noise_floor_mm3": 1e-06,
+ "required_clearance_mm": 0.5,
+ "required_clearance_what": "smallest distance between the two blades' surfaces outside the knuckle (a normal distance, not a length along the fold's path)",
+ "plan_first_contact_of_the_uncut_corner_deg": 86.68576191255204,
+ "kernel_failures_deg": [],
+ "deliberate_stop": {
+  "designed_deg": 100.0,
+  "last_clear_deg": 100.0,
+  "first_contact_deg": 100.00006103515625,
+  "common_volume_by_angle": [
+   {
+    "deg": 100.00006103515625,
+    "common_mm3": 0.0002191040478611482
+   },
+   {
+    "deg": 100.0001220703125,
+    "common_mm3": 0.00043820895421527406
+   },
+   {
+    "deg": 100.000244140625,
+    "common_mm3": 0.0008764466963649922
+   },
+   {
+    "deg": 100.00048828125,
+    "common_mm3": 0.0017530370669866953
+   },
+   {
+    "deg": 100.0009765625,
+    "common_mm3": 0.003506639688620589
+   },
+   {
+    "deg": 100.001953125,
+    "common_mm3": 0.00701557564275992
+   },
+   {
+    "deg": 100.00390625,
+    "common_mm3": 0.014040322282666398
+   },
+   {
+    "deg": 100.0078125,
+    "common_mm3": 0.02811731802316923
+   },
+   {
+    "deg": 100.015625,
+    "common_mm3": 0.05638100336662771
+   },
+   {
+    "deg": 100.03125,
+    "common_mm3": 0.11334500754901969
+   },
+   {
+    "deg": 100.0625,
+    "common_mm3": 0.22953261898994246
+   },
+   {
+    "deg": 100.125,
+    "common_mm3": 0.4685993445803934
+   },
+   {
+    "deg": 100.25,
+    "common_mm3": 0.9735546262664291
+   },
+   {
+    "deg": 100.5,
+    "common_mm3": 2.0879489909146405
+   }
+  ],
+  "contact_just_past_the_stop": {
+   "pieces": 1,
+   "common_mm3": [
+    1.185571715654843
+   ],
+   "what": "0.3 deg past the first contact: the number of separate contact pieces and their volumes. Where the piece lies (on the pad) is in the private record and in the SolidWorks probe"
+  }
+ },
+ "incidental_contact": {
+  "what": "the same joint built without pad and facet",
+  "later_than_the_stop": true,
+  "angle": "owner-private record (beside the clearance in millimetres it gives the joint's radius)"
+ },
+ "clearance_at_the_stop": {
+  "without_pad_and_facet_at_least_the_requirement": true,
+  "tolerance_mm": 0.02,
+  "note": "the bite's face is set off by the requirement in plan, so at the stop the distance equals the requirement by construction; it is read within the tolerance, and the measured value is in the private record"
+ },
+ "stop_before_the_clearance_limit": true,
+ "stop_before_the_clearance_limit_tolerance_deg": 0.05,
+ "clearance_along_the_fold": {
+  "samples": 19,
+  "from_deg": 0.0,
+  "to": "0.05 deg before the contact of the joint without pad and facet",
+  "window_of_the_statement_below": "from 5 deg of fold to 5 deg before that contact; nearer the end the distance falls to the requirement and under it",
+  "smallest_between_5_deg_and_5_deg_before_the_end_is_at_least_the_requirement": true,
+  "distances_and_the_clearance_limited_angle": "owner-private record"
+ },
+ "limits": [
+  "rigid nominal solids of the short joint",
+  "no play and no print deviation (see the played-motion record)",
+  "sampled angles; bisection brackets are stated",
+  "a kernel failure counts as contact and is listed, never as clear"
+ ]
+}

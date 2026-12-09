@@ -123,14 +123,14 @@ def screen(d, spec, dims, rpm):
     mat, sf = MATERIALS[d.print_model.material], d.operating.safety_factor
     reasons = [r for r in row["reasons"] if "kalınlık oranı" not in r and "tablanın köşegeninden" not in r]
     if row["max_thickness_ratio"] > THICKNESS_LIMIT:
-        reasons.append(f"mafsal bölgesinde kalınlık oranı %{100 * row['max_thickness_ratio']:.0f} (> %{100 * THICKNESS_LIMIT:.0f}: kesit polarları geçerli değil)")
+        reasons.append(f"mafsal bölgesinde kalınlık oranı sınırın (%{100 * THICKNESS_LIMIT:.0f}) üstünde: kesit polarları geçerli değil")      # the ratio itself is private
     if cheek < 3 * NOZZLE_MM - 1e-9 or tongue < 5 * NOZZLE_MM - 1e-9:
         reasons.append("yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)")
     bed = d.print_model.bed_mm[0]
     longest = max(row["inner_part_length_mm"], row["outer_part_length_mm"])
     fit = "eksen" if longest + 2 * BRIM_MM <= bed else "köşegen" if longest + 2 * BRIM_MM <= bed * math.sqrt(2.0) - 30.0 else None
     if fit is None:
-        reasons.append(f"kanat parçası ({longest:.0f} mm + etek) tablaya sığmıyor (köşegen dahil)")
+        reasons.append("kanat parçası etekle birlikte tablaya sığmıyor (köşegen dahil)")      # no length: a part's extent gives the chord at the hinge back
     row["print_fit"] = fit
     row["seating_ratio"] = row["seating_lever_mm"] / row["friction_lever_mm"]
     if rpm is not None and "cf_force_n" in row:
@@ -175,12 +175,27 @@ def screen(d, spec, dims, rpm):
 PUBLIC = {"candidate": None, "family": None, "length_origin": None, "stack": None, "variant": None, "fold": None, "pin_chord_fraction": 2,
           "lap_radius_over_chord": 2, "seating_ratio": 2, "diameter_mm": 1, "hinge_radius_mm": 1, "hinge_fraction": 2,
           "outer_span_mm": 1, "scale": 3, "rpm": 0, "travel_deg": 0, "seating_lever_mm": 1, "friction_lever_mm": 2, "outer_mass_g": 1,
-          "cf_force_n": 0, "knuckle_thickness_mm": 2, "max_thickness_ratio": 2, "smooth_deviation_mm": 1, "affected_span_fraction": 2,
+          "cf_force_n": 0, "knuckle_thickness_mm": 2, "thickness_order": None,
           "pin_diameter_mm": 1, "max_utilisation_metal_pin": 2, "max_utilisation_printed_pin": 2, "governing_metal_pin": None,
           "hinge_couple_nmm": 0, "couple_pin_path_utilisation": 2, "couple_face_path_utilisation": 2, "couple_path_upper_utilisation": 2,
-          "inner_part_length_mm": 0, "outer_part_length_mm": 0, "print_fit": None, "folded_length_mm": 0, "folded_width_mm": 0,
-          "folded_length_fraction": 2, "equal_thrust_power_w": 1, "equal_thrust_torque_nm": 3, "reasons": None, "reasons_load": None,
+          "print_fit": None, "equal_thrust_power_w": 1, "equal_thrust_torque_nm": 3, "reasons": None, "reasons_load": None,
           "nondominated": None, "identity": None}
+# not in the public table since 2026-12-08: the folded length is twice hinge radius plus wall radius and a part's length ends on the lap
+# radius, both published fractions of the chord at the hinge; rounding one row does not hide what three thousand rows give
+WITHHELD = ("inner_part_length_mm", "outer_part_length_mm", "folded_length_mm", "folded_width_mm", "folded_length_fraction",
+            # beside the published knuckle thickness the thickness ratio is the chord and the deviation each side is the source blade's own
+            # thickness at the pin; the thickened span scales with the chord. ``thickness_order`` keeps what the tables sort on
+            "max_thickness_ratio", "smooth_deviation_mm", "affected_span_fraction")
+
+
+def thickness_order(candidates):
+    """``thickness_order`` of every row that has a thickness ratio: its place among the rows of its rotor size, thinnest first (ties by
+    the metal-pin utilisation, both at the two decimals the public table used to carry). An order gives no ratio back."""
+    for D in {round(c["diameter_mm"], 1) for c in candidates}:
+        group = sorted((c for c in candidates if round(c["diameter_mm"], 1) == D and c.get("max_thickness_ratio") is not None),
+                       key=lambda c: (round(c["max_thickness_ratio"], 2), round(c.get("max_utilisation_metal_pin", float("inf")), 2)))
+        for i, c in enumerate(group):
+            c["thickness_order"] = i
 
 
 def public(row):
@@ -296,6 +311,7 @@ def main():
         group = [c for c in ok if round(c["tip_radius_mm"], 3) == R]
         for c in group:
             c["nondominated"] = not any(all(o[k] <= c[k] + 1e-12 for k in keys) and any(o[k] < c[k] - 1e-12 for k in keys) for o in group)
+    thickness_order(candidates)
 
     doc = {"schema": "pyfoldable.prototype.rotor_family_source_study/1", "physical_qualification": False,
            "scope": "nonfolding printable parent of each size (source-derived blade); joints screened from sections and laws at the "
@@ -320,7 +336,13 @@ def main():
            "targets": targets, "source_as_is_13in": asis_rows, "parents": parents, "candidates": candidates}
     (cm.PRIVATE / "families_source.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     pub = {**doc, "candidates": [public(c) for c in candidates],
-           "note": "station-level columns (chord, twist, thickness at the hinge) are left out and values are rounded: the full table is private"}
+           "note": "station-level columns (chord, twist, thickness at the hinge) are left out and values are rounded: the full table is private",
+           "withheld": {"keys": [f"candidates[].{k}" for k in WITHHELD] + ["the part length inside a print-fit reason", "the thickness ratio inside a reason"],
+                        "reason": "folded size and part lengths give the source blade's chord at the hinge back (folded length = twice hinge radius plus wall "
+                                  "radius; lap and wall radius are published fractions of the chord); beside the published knuckle thickness the thickness "
+                                  "ratio is the chord and the deviation each side is the blade's own thickness. `nondominated` was formed with the folded "
+                                  "length and the thickness ratio as before; `thickness_order` is the row's place by thickness ratio within its rotor size",
+                        "full_record": "families_source.json in the owner's private engineering package (not committed)"}}
     (cm.HERE / "families_source.json").write_text(json.dumps(pub, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
     kept = [c for c in candidates if not c["reasons"] and not c.get("reasons_load")]
     print("candidates", len(candidates), "inside every bound", len(kept), "nondominated", sum(bool(c["nondominated"]) for c in candidates))

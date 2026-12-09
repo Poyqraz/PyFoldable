@@ -1,0 +1,10 @@
+FoamFile { format ascii; class volScalarField; object omega; }
+#include "$FOAM_CASE/system/caseParameters"
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform $omegaInf;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    "(inlet|outlet|top|bottom)" { type inletOutlet; inletValue $internalField; value $internalField; }
+    bladeGroup { type omegaWallFunction; value $internalField; }
+}

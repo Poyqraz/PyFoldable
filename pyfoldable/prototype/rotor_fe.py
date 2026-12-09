@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 
 import numpy as np
 
@@ -71,6 +72,39 @@ def pilot_load(w, origin, pilot):
     """Force and moment to put on a pilot point so that the loading about ``origin`` is ``w``."""
     moved = about(w, origin, pilot)
     return moved[:3], moved[3:]
+
+
+def coupling_forces(arms, force, moment) -> np.ndarray:
+    """Nodal forces of a force-distributing coupling with equal weights: their sum is ``force`` and their moment about
+    the pilot, taken with ``arms`` (node minus pilot, the pilot at the nodes' centroid), is ``moment``.
+
+    Which arms are used is the point. A linear constraint (RBE3) keeps the arms of the undeformed model; once the
+    coupled patch has rotated by theta the forces then carry sum (u_i - mean u) x f_i more than the load has, about
+    J (theta x omega) with J = sum r r^T and omega the solution below. The contact runs of 2026-12-05 failed their balance
+    by exactly that (8 to 10 N.mm about the span axis at a 4 degree rotation). The arms of the displaced patch close it."""
+    r, f, m = np.asarray(arms, dtype=float), np.asarray(force, dtype=float), np.asarray(moment, dtype=float)
+    if np.abs(r.mean(axis=0)).max() > 1e-6 * max(float(np.abs(r).max()), 1.0):
+        raise ValueError("The arms are taken from the pilot at the centroid of the coupled nodes.")
+    inertia = np.einsum("ij,ij->", r, r) * np.eye(3) - r.T @ r
+    omega = np.linalg.lstsq(inertia, m, rcond=1e-9)[0]
+    out = f / len(r) + np.cross(omega, r)
+    if not np.allclose(np.cross(r, out).sum(axis=0), m, rtol=1e-6, atol=1e-9 * max(float(np.abs(m).max()), 1.0)):
+        raise ValueError("The coupled nodes cannot carry this moment (all on one line about which it turns).")
+    return out
+
+
+def failure_class(error: str, log: str) -> str:
+    """Why a run ended, from the exception text and the solver's own log. The solver exits when a load step does not
+    converge, which reaches the caller as a lost connection, and every log mentions memory: so its own convergence
+    message is looked for before anything is called a process or resource failure."""
+    low = log.lower()
+    if "assembled load" in error:
+        return "load check before the solve"
+    if re.search(r"not converge|did not converge|unconverged|minimum time step|time step size .* below|highly distorted|excessive distortion", low):
+        return "nonlinear convergence (the solver log reports it)"
+    if re.search(r"not enough memory|insufficient memory|memory allocation|out of memory|licens|disk (is )?full|i/o error|cannot open", low):
+        return "process or resource (memory, licence or file error in the solver log)"
+    return "unclassified: the solver ended without a convergence, memory or licence message in its log"
 
 
 def external_wrench(load: dict, frame: dict) -> dict:

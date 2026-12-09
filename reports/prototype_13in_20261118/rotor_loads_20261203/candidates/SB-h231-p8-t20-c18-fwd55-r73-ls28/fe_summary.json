@@ -253,22 +253,12 @@
   {
    "name": "tail_root_low",
    "body": "tongue",
-   "at_mm": [
-    -6.4707,
-    -16.015
-   ],
-   "radius_mm": 1.0,
-   "what": "corner where the stop tail's flank at 248 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other side"
+   "what": "corner where the stop tail's flank at 248 deg leaves the tab circle; the path crosses the tail root to the other side"
   },
   {
    "name": "tail_root_high",
    "body": "tongue",
-   "at_mm": [
-    6.4707,
-    -16.015
-   ],
-   "radius_mm": 1.0,
-   "what": "corner where the stop tail's flank at 292 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other side"
+   "what": "corner where the stop tail's flank at 292 deg leaves the tab circle; the path crosses the tail root to the other side"
   }
  ],
  "runs": [
@@ -619,39 +609,19 @@
    "demand": {
     "in_plane_tension": {
      "mpa": 14.977,
-     "zone": "tongue_hole_side",
-     "at_mm": [
-      -4.04,
-      -0.71,
-      -1.0
-     ]
+     "zone": "tongue_hole_side"
     },
     "across_layer_tension": {
      "mpa": 7.5461,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
+     "zone": "cheek_hole"
     },
     "across_layer_compression": {
      "mpa": -18.872,
-     "zone": "cheek_hole",
-     "at_mm": [
-      0.06,
-      -5.0,
-      -3.12
-     ]
+     "zone": "cheek_hole"
     },
     "interlayer_shear": {
      "mpa": 6.5145,
-     "zone": "cheek_hole",
-     "at_mm": [
-      -0.83,
-      4.01,
-      3.05
-     ]
+     "zone": "cheek_hole"
     }
    },
    "utilisation": {
@@ -661,11 +631,6 @@
       "mpa": 14.977,
       "zone": "tongue_hole_side",
       "label": "dil deliği yanı",
-      "at_mm": [
-       -4.04,
-       -0.71,
-       -1.0
-      ],
       "allowable_mpa": 40.0,
       "ratio_to_allowable": 0.37443,
       "utilisation_with_safety_factor": 0.74885
@@ -674,11 +639,6 @@
       "mpa": 7.5461,
       "zone": "cheek_hole",
       "label": "yanak deliği kenarı",
-      "at_mm": [
-       -1.52,
-       3.81,
-       -1.25
-      ],
       "allowable_mpa": 20.0,
       "ratio_to_allowable": 0.37731,
       "utilisation_with_safety_factor": 0.75461
@@ -689,11 +649,6 @@
      "mpa": 7.5461,
      "zone": "cheek_hole",
      "label": "yanak deliği kenarı",
-     "at_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ],
      "allowable_mpa": 20.0,
      "ratio_to_allowable": 0.37731,
      "utilisation_with_safety_factor": 0.75461
@@ -718,59 +673,12 @@
      "elements_per_radius": null,
      "quality_min": 0.42237,
      "edge_mean_mm": 1.2941,
-     "at_of_in_plane_max_mm": [
-      -6.471,
-      -16.015,
-      0.0
-     ],
      "path": {
       "direction": [
        1.0,
        -2.7452e-16
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       -0.0,
-       0.0,
-       0.0,
-       0.369,
-       0.63,
-       0.838,
-       2.266,
-       2.266,
-       2.266,
-       3.353,
-       3.353,
-       3.353,
-       3.841,
-       3.841,
-       3.921,
-       4.408,
-       4.488,
-       5.018,
-       5.098,
-       5.168,
-       5.708,
-       5.778,
-       6.44,
-       6.469,
-       6.511,
-       7.089,
-       7.131,
-       7.173,
-       7.731,
-       8.367,
-       8.372,
-       8.953,
-       8.959,
-       10.754,
-       10.754,
-       10.754,
-       12.065,
-       12.347
-      ],
       "z_mm": [
        -1.0,
        -0.5,
@@ -896,6 +804,48 @@
        0.0,
        0.0,
        0.0
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0299,
+       0.051,
+       0.0679,
+       0.1835,
+       0.1835,
+       0.1835,
+       0.2716,
+       0.2716,
+       0.2716,
+       0.3111,
+       0.3111,
+       0.3176,
+       0.357,
+       0.3635,
+       0.4064,
+       0.4129,
+       0.4186,
+       0.4623,
+       0.468,
+       0.5216,
+       0.5239,
+       0.5273,
+       0.5741,
+       0.5775,
+       0.581,
+       0.6261,
+       0.6777,
+       0.6781,
+       0.7251,
+       0.7256,
+       0.871,
+       0.871,
+       0.871,
+       0.9772,
+       1.0
       ]
      }
     },
@@ -910,61 +860,12 @@
      "elements_per_radius": null,
      "quality_min": 0.40275,
      "edge_mean_mm": 1.3081,
-     "at_of_in_plane_max_mm": [
-      6.471,
-      -16.015,
-      -1.0
-     ],
      "path": {
       "direction": [
        -1.0,
        2.7452e-16
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       -0.0,
-       -0.0,
-       -0.0,
-       0.594,
-       0.877,
-       2.188,
-       2.188,
-       2.188,
-       3.983,
-       3.988,
-       4.569,
-       4.575,
-       5.211,
-       5.769,
-       5.81,
-       5.852,
-       6.431,
-       6.473,
-       6.501,
-       7.163,
-       7.234,
-       7.773,
-       7.844,
-       7.923,
-       8.454,
-       8.533,
-       9.021,
-       9.101,
-       9.101,
-       9.588,
-       9.588,
-       9.588,
-       10.676,
-       10.676,
-       10.676,
-       12.103,
-       12.311,
-       12.573,
-       12.941,
-       12.941
-      ],
       "z_mm": [
        1.0,
        0.5,
@@ -1096,6 +997,50 @@
        0.0,
        13.153,
        0.0
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0459,
+       0.0678,
+       0.1691,
+       0.1691,
+       0.1691,
+       0.3078,
+       0.3082,
+       0.3531,
+       0.3535,
+       0.4027,
+       0.4458,
+       0.449,
+       0.4522,
+       0.4969,
+       0.5002,
+       0.5024,
+       0.5535,
+       0.559,
+       0.6006,
+       0.6061,
+       0.6122,
+       0.6533,
+       0.6594,
+       0.6971,
+       0.7033,
+       0.7033,
+       0.7409,
+       0.7409,
+       0.7409,
+       0.825,
+       0.825,
+       0.825,
+       0.9352,
+       0.9513,
+       0.9716,
+       1.0,
+       1.0
       ]
      }
     }
@@ -1123,5 +1068,19 @@
   "measured material values",
   "the clip's seat in its groove",
   "the couple of the retained stub's own body load along the stub"
- ]
+ ],
+ "withheld": {
+  "keys": [
+   "probes[].radius_mm",
+   "the tab radius quoted in probes[].what",
+   "runs[].probes.*.path.s_mm (kept as s_over_length)",
+   "at_mm (at any depth)",
+   "at_in_plane_mm (at any depth)",
+   "at_across_mm (at any depth)",
+   "at_of_in_plane_max_mm (at any depth)",
+   "pressure_centroid_mm (at any depth)"
+  ],
+  "reason": "places in the hinge frame (a probe on the tab circle, a peak at a corner or wall, a contact's pressure centroid) and the length of the path across the tail root are chord-scaled joint lengths: they give the source blade's chord at the hinge back",
+  "full_record": "fe_summary_full.json beside the private run files (not committed)"
+ }
 }

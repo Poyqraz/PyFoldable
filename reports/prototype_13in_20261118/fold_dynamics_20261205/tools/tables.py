@@ -148,9 +148,12 @@ def fold(key):
     e = load(f"envelope_{key}.json")
     if e:
         out += ["## Packed envelope by fold angle (both outer blades folded alike)", "", e["what"].capitalize() + ".", ""]
-        out += table(["Fold [°]", "Box x × y × z [mm]", "Smallest plan rectangle [mm]", "Plan area / at 87°", "Radius about the rotor axis [mm]", "Beyond first contact"],
-                     [[f"{r['fold_deg']:g}", " × ".join(f"{v:.1f}" for v in r["box_xyz_mm"]), " × ".join(f"{v:.1f}" for v in r["plan_box_smallest_area_mm"]),
-                       f(r["against_87deg"]["plan_area_ratio"], 3), f(r["radius_about_axis_mm"], 1), "yes" if r["beyond_first_contact"] else "no"] for r in e["rows"]])
+        yes, pc = lambda x: "yes" if x else "no", lambda r, k: f"{r['against_87deg_percent'][k]:+.2f}" if "against_87deg_percent" in r else "private"      # noqa: E731
+        out += table(["Fold [°]", "Length as at 87°", "Radius about the rotor axis as at 87°", "Plan area smaller than at 87°", "Length against 87° [%]", "Width against 87° [%]",
+                      "Height against 87° [%]", "Plan area against 87° [%]", "Beyond first contact"],
+                     [[f"{r['fold_deg']:g}", yes(r["length_unchanged_from_87deg"]), yes(r["radius_unchanged_from_87deg"]), yes(r["plan_area_smaller_than_at_87deg"]),
+                       pc(r, "length"), pc(r, "width"), pc(r, "height"), pc(r, "plan_area"), yes(r["beyond_first_contact"])] for r in e["rows"]])
+        out += ["Sizes in millimetres are withheld: " + e["withheld"]["reason"] + ". \"private\": " + e["withheld"]["full_record"] + ".", ""]
     return out
 
 

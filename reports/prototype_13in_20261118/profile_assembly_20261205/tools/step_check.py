@@ -47,12 +47,16 @@ def main(key: str):
         r = read(b3d, sw_dir / name)
         r |= {"expected_solids": sum(count.values()), "expected_volume_mm3": expected, "volume_difference_mm3": r["volume_mm3"] - expected,
               "ok": bool(r["solids"] == sum(count.values()) and r["valid"] and abs(r["volume_mm3"] - expected) < 1e-3 * expected)}
+        if name == "rotor_acik.step":                                  # the unit check the size gave, without the size: the open rotor is as long as its diameter
+            r["length_minus_rotor_diameter_mm"] = r["size_mm"][1] - c["d"].planform.diameter_mm
+        r["size_mm"] = "private: the extents of the open and packed rotor give the source blade's chord at the joint back"
         out["assemblies"][name] = r
     out["all_ok"] = all(r["ok"] for g in ("parts", "assemblies") for r in out[g].values())
     (alt.HERE / "step_reopen.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     for g in ("parts", "assemblies"):
         for n, r in out[g].items():
-            print(n, "ok" if r["ok"] else "NOT OK", r["solids"], "solids", f"{r['volume_mm3']:.1f} mm3 (difference {r['volume_difference_mm3']:+.2f})", r.get("size_difference_mm") or r["size_mm"])
+            print(n, "ok" if r["ok"] else "NOT OK", r["solids"], "solids", f"{r['volume_mm3']:.1f} mm3 (difference {r['volume_difference_mm3']:+.2f})",
+                  r.get("size_difference_mm") or r.get("length_minus_rotor_diameter_mm") or "")
 
 
 if __name__ == "__main__":

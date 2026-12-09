@@ -18,16 +18,18 @@ Common volume by fold angle (bisection; noise floor 1e-06 mm³): 86.0000° 0.00e
 
 Both outer blades folded by the same angle; extreme points on a tessellation (0.05 mm); placeholder hub.
 
-| Fold [°] | Box x × y × z [mm] | Smallest plan rectangle [mm] | Plan area / at 87° | Radius about the rotor axis [mm] | Beyond first contact |
-|---|---|---|---|---|---|
-| 0 | 71.4 × 660.4 × 31.8 | 661.3 × 62.6 | 0.578 | 330.7 | no |
-| 60 | 159.7 × 579.6 × 31.8 | 588.2 × 122.0 | 1.001 | 298.5 | no |
-| 80 | 178.0 × 532.0 × 35.2 | 530.5 × 135.1 | 1.000 | 272.7 | no |
-| 87 | 178.9 × 532.0 × 36.1 | 528.3 × 135.7 | 1.000 | 266.2 | yes |
-| 97 | 179.2 × 532.0 × 37.0 | 528.3 × 135.7 | 1.000 | 266.2 | yes |
-| 107 | 175.3 × 532.0 × 37.3 | 528.3 × 135.7 | 1.000 | 266.2 | yes |
-| 120 | 161.6 × 532.0 × 36.9 | 529.3 × 131.1 | 0.968 | 266.2 | yes |
-| 140 | 123.0 × 534.4 × 34.7 | 531.6 × 108.4 | 0.804 | 267.9 | yes |
+| Fold [°] | Length as at 87° | Radius about the rotor axis as at 87° | Plan area smaller than at 87° | Length against 87° [%] | Width against 87° [%] | Height against 87° [%] | Plan area against 87° [%] | Beyond first contact |
+|---|---|---|---|---|---|---|---|---|
+| 0 | no | no | yes | private | private | private | private | no |
+| 60 | no | no | no | private | private | private | private | no |
+| 80 | yes | no | no | private | private | private | private | no |
+| 87 | yes | yes | no | +0.00 | +0.00 | +0.00 | +0.00 | yes |
+| 97 | yes | yes | no | +0.00 | +0.18 | +2.37 | +0.00 | yes |
+| 107 | yes | yes | no | +0.00 | -2.00 | +3.27 | +0.00 | yes |
+| 120 | yes | yes | yes | private | private | private | private | yes |
+| 140 | no | no | yes | private | private | private | private | yes |
+
+Sizes in millimetres are withheld: extents of the open and packed rotor, and ratios from which they follow, give the source blade's chord at the joint back (packed length = twice hinge radius plus wall radius; the wall radius is a published fraction of the chord). "private": envelope_B3_private.json in the owner's private engineering package (not committed).
 
 ## Fold cycle
 

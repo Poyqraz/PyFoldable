@@ -149,8 +149,9 @@ def study(rows: dict, labels: list, quantity) -> dict:
 PAIRS = ("pin_tongue", "pin_cheek_pos", "pin_cheek_neg", "retain_head", "retain_clip", "stop")
 # label endings, longest first: beam-spider coupling (_x), then solver settings: contact stiffness updated at every iteration (k),
 # unsymmetric Newton matrix (u). A mesh series is made of one ending only, so its levels share coupling and solver settings
-_WORDS = {"x": "beam-spider coupling", "k": "contact stiffness updated every iteration", "u": "unsymmetric Newton matrix"}
-SERIES = ("_xku", "_xk", "_xu", "_ku", "_x", "_k", "_u", "")
+_WORDS = {"x": "beam-spider coupling", "k": "contact stiffness updated every iteration", "u": "unsymmetric Newton matrix",
+          "p": "hold of load steps 1 and 2 at the coupled patch"}
+SERIES = ("_xkup", "_xkp", "_xup", "_xku", "_xp", "_xk", "_xu", "_ku", "_x", "_k", "_u", "")
 SERIES_TEXT = {s: (" (" + ", ".join(_WORDS[c] for c in s[1:]) + ")" if s else "") for s in SERIES}
 
 
@@ -275,7 +276,11 @@ def main(argv):
                             "measured material values", "the clip's seat in its groove", "the couple of the retained stub's own body load along the stub"]}
     target = (REPO / opt["out"] if opt.get("out") else HERE / "candidates") / (name + (f"__{sub}" if sub else ""))
     target.mkdir(parents=True, exist_ok=True)
-    (target / "fe_summary.json").write_text(json.dumps(rfe_round(out), indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
+    out = rfe_round(out)
+    if REPO / "reports" not in fe.parents:               # a source-derived specimen: the full summary stays beside its private run files
+        (fe / "fe_summary_full.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
+        out = public(out)
+    (target / "fe_summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
     for k, r in rows.items():
         if r["usable"]:
             g = r["utilisation"]["governing"]
@@ -288,6 +293,44 @@ def main(argv):
     for k, v in studies.items():
         if v["verdict"] != "insufficient levels":
             print("mesh", k, [None if x is None else round(x, 3) for x in v["values"]], v["verdict"], v["why"])
+
+
+def public(out: dict) -> dict:
+    """The committed summary of a source-derived specimen, in place: probe names, bodies, stresses and verdicts, no place in the joint.
+
+    A tail-root probe sits on the tab circle and its path runs across the tail root; a peak at that corner, at the stop wall or a
+    contact's pressure centroid lies on the tab, lap or wall circle. Those places, the radius a probe's text quotes and the path's
+    length are chord-scaled joint lengths (tab radius, root width, contact radius): each gives the source blade's chord at the
+    hinge back. The path is kept as a fraction of its sampled length. The template control's summary is first-party and is not
+    passed through here."""
+    import re
+
+    def drop(x):
+        if isinstance(x, dict):
+            for k in [k for k in x if k in POSITIONS]:
+                del x[k]
+            for v in x.values():
+                drop(v)
+        elif isinstance(x, list):
+            for v in x:
+                drop(v)
+    out["probes"] = [{"name": p["name"], "body": p.get("body"), "what": re.sub(r" \(radius [\d.]+ mm\)", "", p.get("what") or "")} for p in out["probes"]]
+    drop(out)
+    for r in out["runs"]:
+        for p in (r.get("probes") or {}).values():
+            path = p.get("path") or {}
+            if path.get("s_mm"):
+                length = max(path["s_mm"]) or 1.0
+                path["s_over_length"] = [round(s / length, 4) + 0.0 for s in path.pop("s_mm")]
+    out["withheld"] = {"keys": ["probes[].radius_mm", "the tab radius quoted in probes[].what", "runs[].probes.*.path.s_mm (kept as s_over_length)"]
+                               + [f"{k} (at any depth)" for k in POSITIONS],
+                       "reason": "places in the hinge frame (a probe on the tab circle, a peak at a corner or wall, a contact's pressure centroid) and the "
+                                 "length of the path across the tail root are chord-scaled joint lengths: they give the source blade's chord at the hinge back",
+                       "full_record": "fe_summary_full.json beside the private run files (not committed)"}
+    return out
+
+
+POSITIONS = ("at_mm", "at_in_plane_mm", "at_across_mm", "at_of_in_plane_max_mm", "pressure_centroid_mm")
 
 
 def rfe_round(v, n=5):

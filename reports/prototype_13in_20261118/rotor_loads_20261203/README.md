@@ -231,8 +231,10 @@ shoulder instead of 9.5 mm. Governing utilisation with the safety factor 0.720 �
 
 The tongue is a disc about the pin (the tab) with the stop tail on a sector of ±22°. Where a flank of the tail leaves the tab circle the
 two meet at a right angle with no radius: a re-entrant corner of 270° in the plane of the tongue, through its whole thickness. The second
-model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outline, the probe regions and the fillet alternatives;
-`fig_root_paths.png` the in-plane principal stress along the fixed path across the tail root for every solved level.
+model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outline and the as-built probe points in units of the lap radius;
+`fig_root_paths.png` the in-plane principal stress along the fixed path across the tail root for every solved level, against the share of
+the path. Neither figure carries a length of the joint: the tab and lap radii and the root width scale with the source blade's chord at
+the hinge and are in the private record, as are the places of the peaks below.
 
 **`SB-h231-p8-t20-c18-fwd55-r73`** (forward Ø8, sharp tail root (as built)): levels rotor, rotor_rootlow_300, rotor_rootlow_150, rotor_rootlow_75.
 
@@ -245,16 +247,16 @@ model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outli
 | rootlow: stop.force_n | 7.36, 7.76, 7.32, 7.57 | 1.17, 0.39, 0.20, 0.10 | +3.4 % | **converged** | last step +3.4 % after -5.7 % |
 | rootlow: strain_energy_nmm | 8.38, 8.38, 8.39, 8.65 | 1.17, 0.39, 0.20, 0.10 | +3.0 % | **not converged** | the steps are growing (+0.1 %, then +3.0 %) |
 
-| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] at x, y, z [mm] |
+| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] |
 |---|---|---|---|---|---|---|
-| rotor | tail_root_low | 75 / 73 | 1.7 | n/a | 0.33 | 10.95 at -6.47, -16.02, -1.00 |
-| rotor | tail_root_high | 70 / 65 | 1.7 | n/a | 0.38 | 0.73 at 6.47, -16.02, -1.00 |
-| rotor_rootlow_300 | tail_root_low | 1358 / 994 | 5.2 | n/a | 0.49 | 22.47 at -6.47, -16.02, -0.71 |
-| rotor_rootlow_300 | tail_root_high | 56 / 51 | 1.6 | n/a | 0.44 | 0.26 at 6.47, -16.02, -1.00 |
-| rotor_rootlow_150 | tail_root_low | 8724 / 6590 | 10.0 | n/a | 0.44 | 31.64 at -6.47, -16.02, -0.86 |
-| rotor_rootlow_150 | tail_root_high | 63 / 64 | 1.7 | n/a | 0.40 | 0.62 at 6.47, -16.02, -1.00 |
-| rotor_rootlow_75 | tail_root_low | 62102 / 46993 | 19.8 | n/a | 0.34 | 42.69 at -6.47, -16.02, -0.85 |
-| rotor_rootlow_75 | tail_root_high | 55 / 56 | 1.6 | n/a | 0.38 | 0.41 at 6.47, -16.02, -1.00 |
+| rotor | tail_root_low | 75 / 73 | 1.7 | n/a | 0.33 | 10.95 |
+| rotor | tail_root_high | 70 / 65 | 1.7 | n/a | 0.38 | 0.73 |
+| rotor_rootlow_300 | tail_root_low | 1358 / 994 | 5.2 | n/a | 0.49 | 22.47 |
+| rotor_rootlow_300 | tail_root_high | 56 / 51 | 1.6 | n/a | 0.44 | 0.26 |
+| rotor_rootlow_150 | tail_root_low | 8724 / 6590 | 10.0 | n/a | 0.44 | 31.64 |
+| rotor_rootlow_150 | tail_root_high | 63 / 64 | 1.7 | n/a | 0.40 | 0.62 |
+| rotor_rootlow_75 | tail_root_low | 62102 / 46993 | 19.8 | n/a | 0.34 | 42.69 |
+| rotor_rootlow_75 | tail_root_high | 55 / 56 | 1.6 | n/a | 0.38 | 0.41 |
 
 **`SB-h231-p8-t20-c18-fwd55-r73-rf2`** (forward Ø8, 2 mm tail-root fillet): levels rotor, rotor_rootlow_500, rotor_rootlow_250 (**not counted**), rotor_rootlow_125, rotor_rootlow_500_x, rotor_rootlow_250_x, rotor_rootlow_125_x.
 
@@ -273,22 +275,22 @@ model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outli
 | rootlow (beam-spider coupling) (starting at rotor_rootlow_500_x: rotor_x not counted): stop.force_n | 7.50, 7.60, 7.44 | 0.56, 0.31, 0.17 | -2.1 % | **not converged** | the steps are growing (+1.4 %, then -2.1 %) |
 | rootlow (beam-spider coupling) (starting at rotor_rootlow_500_x: rotor_x not counted): strain_energy_nmm | 8.13, 8.05, 8.06 | 0.56, 0.31, 0.17 | +0.1 % | **converged** | last step +0.1 % after -0.9 % |
 
-| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] at x, y, z [mm] |
+| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] |
 |---|---|---|---|---|---|---|
-| rotor | tail_root_low | 542 / 345 | 2.2 | 2.2 | 0.02 | 9.55 at -7.06, -16.69, -1.00 |
-| rotor | tail_root_high | 556 / 355 | 2.2 | 2.2 | 0.02 | 1.68 at 7.41, -15.86, -1.00 |
-| rotor_rootlow_500 | tail_root_low | 1559 / 1038 | 3.6 | 3.6 | 0.04 | 9.43 at -7.06, -16.69, -1.00 |
-| rotor_rootlow_500 | tail_root_high | 557 / 359 | 2.2 | 2.2 | 0.02 | 1.65 at 7.41, -15.86, -1.00 |
-| rotor_rootlow_250 (**not counted**) | tail_root_low | 7968 / 5512 | 6.5 | 6.5 | 0.07 | 9.59 at -7.06, -16.69, -1.00 |
-| rotor_rootlow_250 (**not counted**) | tail_root_high | 536 / 327 | 2.2 | 2.2 | 0.02 | 1.65 at 7.41, -15.86, -1.00 |
-| rotor_rootlow_125 | tail_root_low | 46313 / 33828 | 12.1 | 12.1 | 0.06 | 9.70 at -7.06, -16.69, -1.00 |
-| rotor_rootlow_125 | tail_root_high | 532 / 341 | 2.2 | 2.2 | 0.02 | 1.57 at 7.53, -15.71, -1.00 |
-| rotor_rootlow_500_x | tail_root_low | 1559 / 1038 | 3.6 | 3.6 | 0.04 | 9.38 at -7.06, -16.69, -1.00 |
-| rotor_rootlow_500_x | tail_root_high | 557 / 359 | 2.2 | 2.2 | 0.02 | 1.53 at 7.41, -15.86, -1.00 |
-| rotor_rootlow_250_x | tail_root_low | 7968 / 5512 | 6.5 | 6.5 | 0.07 | 9.53 at -7.06, -16.69, -1.00 |
-| rotor_rootlow_250_x | tail_root_high | 536 / 327 | 2.2 | 2.2 | 0.02 | 1.53 at 7.41, -15.86, -1.00 |
-| rotor_rootlow_125_x | tail_root_low | 46313 / 33828 | 12.1 | 12.1 | 0.06 | 9.58 at -7.06, -16.69, -1.00 |
-| rotor_rootlow_125_x | tail_root_high | 532 / 341 | 2.2 | 2.2 | 0.02 | 1.53 at 7.53, -15.71, -1.00 |
+| rotor | tail_root_low | 542 / 345 | 2.2 | 2.2 | 0.02 | 9.55 |
+| rotor | tail_root_high | 556 / 355 | 2.2 | 2.2 | 0.02 | 1.68 |
+| rotor_rootlow_500 | tail_root_low | 1559 / 1038 | 3.6 | 3.6 | 0.04 | 9.43 |
+| rotor_rootlow_500 | tail_root_high | 557 / 359 | 2.2 | 2.2 | 0.02 | 1.65 |
+| rotor_rootlow_250 (**not counted**) | tail_root_low | 7968 / 5512 | 6.5 | 6.5 | 0.07 | 9.59 |
+| rotor_rootlow_250 (**not counted**) | tail_root_high | 536 / 327 | 2.2 | 2.2 | 0.02 | 1.65 |
+| rotor_rootlow_125 | tail_root_low | 46313 / 33828 | 12.1 | 12.1 | 0.06 | 9.70 |
+| rotor_rootlow_125 | tail_root_high | 532 / 341 | 2.2 | 2.2 | 0.02 | 1.57 |
+| rotor_rootlow_500_x | tail_root_low | 1559 / 1038 | 3.6 | 3.6 | 0.04 | 9.38 |
+| rotor_rootlow_500_x | tail_root_high | 557 / 359 | 2.2 | 2.2 | 0.02 | 1.53 |
+| rotor_rootlow_250_x | tail_root_low | 7968 / 5512 | 6.5 | 6.5 | 0.07 | 9.53 |
+| rotor_rootlow_250_x | tail_root_high | 536 / 327 | 2.2 | 2.2 | 0.02 | 1.53 |
+| rotor_rootlow_125_x | tail_root_low | 46313 / 33828 | 12.1 | 12.1 | 0.06 | 9.58 |
+| rotor_rootlow_125_x | tail_root_high | 532 / 341 | 2.2 | 2.2 | 0.02 | 1.53 |
 
 **`SB-h231-p8-t20-c18-fwd55-r73-rf4`** (forward Ø8, 4 mm tail-root fillet): levels rotor, rotor_rootlow_500, rotor_rootlow_250.
 
@@ -301,14 +303,14 @@ model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outli
 | rootlow: stop.force_n | 7.54, 7.56, 7.70 | 1.17, 0.59, 0.32 | +1.9 % | **not converged** | the steps are growing (+0.2 %, then +1.9 %) |
 | rootlow: strain_energy_nmm | 8.52, 8.29, 8.44 | 1.17, 0.59, 0.32 | +1.7 % | **converged** | last step +1.7 % after -2.7 % |
 
-| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] at x, y, z [mm] |
+| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] |
 |---|---|---|---|---|---|---|
-| rotor | tail_root_low | 793 / 502 | 1.7 | 3.4 | 0.03 | 7.10 at -7.63, -17.00, -1.00 |
-| rotor | tail_root_high | 821 / 503 | 1.8 | 3.5 | 0.03 | 1.81 at 8.16, -15.73, -1.00 |
-| rotor_rootlow_500 | tail_root_low | 4782 / 3159 | 3.4 | 6.8 | 0.06 | 7.01 at -7.63, -17.00, -1.00 |
-| rotor_rootlow_500 | tail_root_high | 796 / 491 | 1.7 | 3.4 | 0.03 | 1.79 at 8.16, -15.73, -1.00 |
-| rotor_rootlow_250 | tail_root_low | 26030 / 18088 | 6.2 | 12.4 | 0.06 | 7.25 at -7.63, -17.00, -1.00 |
-| rotor_rootlow_250 | tail_root_high | 806 / 491 | 1.7 | 3.5 | 0.03 | 1.74 at 8.16, -15.73, -1.00 |
+| rotor | tail_root_low | 793 / 502 | 1.7 | 3.4 | 0.03 | 7.10 |
+| rotor | tail_root_high | 821 / 503 | 1.8 | 3.5 | 0.03 | 1.81 |
+| rotor_rootlow_500 | tail_root_low | 4782 / 3159 | 3.4 | 6.8 | 0.06 | 7.01 |
+| rotor_rootlow_500 | tail_root_high | 796 / 491 | 1.7 | 3.4 | 0.03 | 1.79 |
+| rotor_rootlow_250 | tail_root_low | 26030 / 18088 | 6.2 | 12.4 | 0.06 | 7.25 |
+| rotor_rootlow_250 | tail_root_high | 806 / 491 | 1.7 | 3.5 | 0.03 | 1.74 |
 
 **`SB-h231-p6-t20-c18-back40-r73`** (backward Ø6 (comparator), sharp tail root): levels rotor, rotor_wall_300, rotor_wall_150.
 
@@ -321,17 +323,17 @@ model's governing peak sat on that corner. `fig_tongue_plan.png` shows the outli
 | wall: stop.force_n | 6.83, 6.88, 6.80 | 0.62, 0.34, 0.19 | -1.1 % | **not converged** | the steps are growing (+0.8 %, then -1.1 %) |
 | wall: strain_energy_nmm | 9.22, 9.23, 9.23 | 0.62, 0.34, 0.19 | +0.0 % | **converged** | last step +0.0 % after +0.0 % |
 
-| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] at x, y, z [mm] |
+| Level | Probe | Nodes / elements in the region | Elements across the tongue thickness | Elements per fillet radius | Lowest element quality | In-plane tension peak [MPa] |
 |---|---|---|---|---|---|---|
-| rotor | tail_root_low | 65 / 53 | 1.7 | n/a | 0.38 | 1.33 at -7.27, -15.67, 0.01 |
-| rotor | tail_root_high | 71 / 60 | 1.7 | n/a | 0.40 | 10.72 at 6.47, -16.02, -1.00 |
-| rotor | stop_wall_corner | 131 / 104 | n/a | n/a | 0.21 | 13.87 at 11.98, -33.02, 1.25 |
-| rotor_wall_300 | tail_root_low | 65 / 53 | 1.7 | n/a | 0.38 | 1.34 at -7.27, -15.67, 0.01 |
-| rotor_wall_300 | tail_root_high | 71 / 60 | 1.7 | n/a | 0.40 | 10.76 at 6.47, -16.02, -1.00 |
-| rotor_wall_300 | stop_wall_corner | 640 / 387 | n/a | n/a | 0.33 | 17.20 at 11.98, -33.02, 1.47 |
-| rotor_wall_150 | tail_root_low | 65 / 53 | 1.7 | n/a | 0.38 | 1.33 at -7.27, -15.67, 0.01 |
-| rotor_wall_150 | tail_root_high | 71 / 60 | 1.7 | n/a | 0.40 | 10.70 at 6.47, -16.02, -1.00 |
-| rotor_wall_150 | stop_wall_corner | 3067 / 2022 | n/a | n/a | 0.37 | 19.93 at 11.98, -33.02, 1.25 |
+| rotor | tail_root_low | 65 / 53 | 1.7 | n/a | 0.38 | 1.33 |
+| rotor | tail_root_high | 71 / 60 | 1.7 | n/a | 0.40 | 10.72 |
+| rotor | stop_wall_corner | 131 / 104 | n/a | n/a | 0.21 | 13.87 |
+| rotor_wall_300 | tail_root_low | 65 / 53 | 1.7 | n/a | 0.38 | 1.34 |
+| rotor_wall_300 | tail_root_high | 71 / 60 | 1.7 | n/a | 0.40 | 10.76 |
+| rotor_wall_300 | stop_wall_corner | 640 / 387 | n/a | n/a | 0.33 | 17.20 |
+| rotor_wall_150 | tail_root_low | 65 / 53 | 1.7 | n/a | 0.38 | 1.33 |
+| rotor_wall_150 | tail_root_high | 71 / 60 | 1.7 | n/a | 0.40 | 10.70 |
+| rotor_wall_150 | stop_wall_corner | 3067 / 2022 | n/a | n/a | 0.37 | 19.93 |
 
 ## 6. Folding with play
 
@@ -370,7 +372,8 @@ assessed. Every number is in the tables above or in `candidates/*/fe_summary.jso
    passes the exploratory limit on the way, while the strain energy moves by 3.3 % at most (8.38 to 8.65 N·mm) and the stop
    force scatters by a few percent without a trend (7.3 to 7.8 N). That is a geometric singularity, not a resolved stress and not a lack of mesh;
    refining further would only raise it. It is not an overloaded section either: the tail root's nominal bending stress
-   under that stop force is about 2.6 MPa (a hand value: 7.5 N on a 19 mm lever over a 2.0 × 12.9 mm section).
+   under that stop force is about 2.6 MPa (a hand value: 7.5 N on its lever over the root's section, 2.0 mm thick; the
+   lever and the root width are chord-scaled lengths and are in the private record).
 3. *A radius bounds it.* With a 2 mm fillet the same region carries 9.4 to 9.7 MPa and with a 4 mm fillet 7.0 to 7.3 MPa
    over the local sizes that were solved (down to 0.17 mm at 2 mm and 0.32 mm at 4 mm). At 2 mm the series with the
    beam-spider coupling, 9.38, 9.53 and 9.58 MPa at 0.56, 0.31 and 0.17 mm, is converged by the declared rule (+1.6 %, then

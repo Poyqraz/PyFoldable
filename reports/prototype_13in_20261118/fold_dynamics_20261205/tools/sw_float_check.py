@@ -23,6 +23,7 @@ ap.add_argument("--record", required=True)
 ap.add_argument("--key", required=True)
 ap.add_argument("--float-mm", type=float, default=0.19)
 ap.add_argument("--angles", type=float, nargs="+", default=[95.0, 99.0])
+ap.add_argument("--report", help="where to write the result instead of sw_float_check.json in the build's folder (a baseline run of another build)")
 args = ap.parse_args()
 
 REPO = Path(__file__).resolve().parents[4]
@@ -75,7 +76,13 @@ out = {"key": args.key, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "float_mm
 def interference():
     mgr = asm.InterferenceDetectionManager
     mgr.TreatCoincidenceAsInterference = False
-    hits = [(sorted(c.Name2 for c in (val(it.Components) or [])), it.Volume * 1e9) for it in (val(mgr.GetInterferences) or [])]
+    hits = []
+    for it in (val(mgr.GetInterferences) or []):
+        box = np.array(val(val(it.GetInterferenceBody).GetBodyBox)) * 1e3
+        c = (box[:3] + box[3:]) / 2 - P                        # where the piece is, seen from the pin point (private: joint dimensions)
+        hits.append((sorted(k.Name2 for k in (val(it.Components) or [])), it.Volume * 1e9,
+                     {"distance_from_the_pin_axis_mm": float(np.linalg.norm(c - (c @ N) * N)), "along_the_pin_axis_from_P_mm": float(c @ N),
+                      "toward_the_hub_mm": float(c @ hub), "across_mm": float(c @ np.cross(N, hub)), "largest_extent_mm": float((box[3:] - box[:3]).max())}))
     val(mgr.Done)
     return hits
 
@@ -88,10 +95,10 @@ def case(deg, label, R, t):
     took = float(max(np.abs(np.array(a[:9]).reshape(3, 3).T - R).max(), np.abs(np.array(a[9:12]) * 1000.0 - t).max()))
     hits = interference()
     pair = sorted([name["dis_kanat_1"], name["ic_kanat_kok_1"]])
-    with_inner = [v for names, v in hits if names == pair]
+    with_inner = [v for names, v, _ in hits if names == pair]
     out["cases"].append({"fold_deg": deg, "shift": label, "pose_set_error": took, "outer_blade_1_against_its_inner_blade": bool(with_inner),
-                         "pieces": len(with_inner), "volume_mm3": sum(with_inner),
-                         "other_pairs_with_outer_blade_1": [{"components": n, "volume_mm3": v} for n, v in hits if name["dis_kanat_1"] in n and n != pair]})
+                         "pieces": len(with_inner), "volume_mm3": sum(with_inner), "where": [w for names, _, w in hits if names == pair],
+                         "other_pairs_with_outer_blade_1": [{"components": n, "volume_mm3": v} for n, v, _ in hits if name["dis_kanat_1"] in n and n != pair]})
     print(out["cases"][-1], flush=True)
 
 
@@ -117,4 +124,4 @@ finally:
     sw.CloseDoc(asm.GetTitle)                                  # without saving
 after = sorted(d.GetPathName or d.GetTitle for d in (val(sw.GetDocuments) or []))
 out["nothing_saved_or_left_open"] = before == after
-(OUT / "sw_float_check.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+(Path(args.report) if args.report else OUT / "sw_float_check.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")

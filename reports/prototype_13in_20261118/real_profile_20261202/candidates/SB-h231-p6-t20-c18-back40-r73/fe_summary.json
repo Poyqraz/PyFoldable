@@ -110,12 +110,7 @@
     "mpa": 5.4233,
     "allowable_mpa": 20.0,
     "ratio_to_allowable": 0.271165,
-    "zone": "stop_wall",
-    "at_mm": [
-     11.98,
-     -33.02,
-     1.25
-    ]
+    "zone": "stop_wall"
    },
    "utilisation_with_safety_factor": 0.54233,
    "layer_axis": {
@@ -176,12 +171,7 @@
     "mpa": 5.5796,
     "allowable_mpa": 20.0,
     "ratio_to_allowable": 0.27898,
-    "zone": "stop_wall",
-    "at_mm": [
-     11.98,
-     -33.02,
-     1.25
-    ]
+    "zone": "stop_wall"
    },
    "utilisation_with_safety_factor": 0.55796,
    "layer_axis": {
@@ -244,12 +234,7 @@
     "mpa": 8.9603,
     "allowable_mpa": 20.0,
     "ratio_to_allowable": 0.448015,
-    "zone": "stop_wall",
-    "at_mm": [
-     11.98,
-     -33.02,
-     1.25
-    ]
+    "zone": "stop_wall"
    },
    "utilisation_with_safety_factor": 0.89603,
    "layer_axis": {
@@ -312,12 +297,7 @@
     "mpa": 8.8911,
     "allowable_mpa": 20.0,
     "ratio_to_allowable": 0.444555,
-    "zone": "stop_wall",
-    "at_mm": [
-     11.98,
-     -33.02,
-     1.25
-    ]
+    "zone": "stop_wall"
    },
    "utilisation_with_safety_factor": 0.88911,
    "layer_axis": {
@@ -390,12 +370,7 @@
     "mpa": 9.0865,
     "allowable_mpa": 20.0,
     "ratio_to_allowable": 0.454325,
-    "zone": "stop_wall",
-    "at_mm": [
-     11.98,
-     -33.02,
-     1.25
-    ]
+    "zone": "stop_wall"
    },
    "utilisation_with_safety_factor": 0.90865,
    "layer_axis": {
@@ -457,12 +432,7 @@
     "mpa": 8.287,
     "allowable_mpa": 20.0,
     "ratio_to_allowable": 0.41435000000000005,
-    "zone": "stop_wall",
-    "at_mm": [
-     11.98,
-     -33.02,
-     1.68
-    ]
+    "zone": "stop_wall"
    },
    "utilisation_with_safety_factor": 0.8287000000000001,
    "layer_axis": {
@@ -1117,5 +1087,12 @@
    "no measured material property; no fatigue, creep or temperature",
    "sharp re-entrant edges of the design model: a mesh-sensitive peak there is a geometry statement, not a strength"
   ]
+ },
+ "withheld": {
+  "keys": [
+   "runs[].governing.at_mm"
+  ],
+  "reason": "the place of a governing peak at the tail root or the stop wall lies on the joint's tab or wall circle, a chord-scaled radius: it gives the source blade's chord at the hinge back. A printed pin's peak on the pin axis is hardware and stays",
+  "full_record": "fe_cases.json and fe_geometry.json beside the private run files (not committed)"
  }
 }

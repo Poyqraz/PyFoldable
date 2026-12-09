@@ -235,30 +235,30 @@
    "note": ""
   },
   {
-   "quantity": "packed length x width x height [mm], both blades folded",
-   "B3": "532.0 x 178.9 x 36.1 (at 87 deg)",
-   "T1": "not evaluated",
-   "T2": "not evaluated",
-   "F100": "not evaluated",
-   "C1": "532.0 x 178.4 x 36.6 (at 100 deg)",
-   "note": "a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip"
-  },
-  {
-   "quantity": "the same bodies (C1's) at 87 deg [mm]",
-   "B3": "not evaluated",
-   "T1": "not evaluated",
-   "T2": "not evaluated",
-   "F100": "not evaluated",
-   "C1": "532.0 x 177.8 x 35.3 (at 87 deg)",
-   "note": "what the angle alone changes: against the row above"
-  },
-  {
-   "quantity": "smallest plan box area / the same bodies at 87 deg",
+   "quantity": "packed size, C1 at 100 deg against B3 at 87 deg [%]: length, width, height",
    "B3": "reference",
    "T1": "not evaluated",
    "T2": "not evaluated",
    "F100": "not evaluated",
-   "C1": "1.005",
+   "C1": "+0.00, -0.26, +1.24",
+   "note": "a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip. Sizes in millimetres are in the private package"
+  },
+  {
+   "quantity": "the same bodies (C1's) at 100 deg against 87 deg [%]: length, width, height",
+   "B3": "not evaluated",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "+0.00, +0.36, +3.77",
+   "note": "what the angle alone changes: against the row above"
+  },
+  {
+   "quantity": "smallest plan box area, the same bodies at 100 deg against 87 deg [%]",
+   "B3": "reference",
+   "T1": "not evaluated",
+   "T2": "not evaluated",
+   "F100": "not evaluated",
+   "C1": "+0.52",
    "note": ""
   },
   {

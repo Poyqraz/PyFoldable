@@ -94,9 +94,9 @@ def main():
         rows.append([k, "; ".join(f"{p['speed_m_s']:g} m/s, {p['thrust_n']:.2f} N: {p['over_parent']['rpm']:.3f} / {p['over_parent']['power_w']:.3f}" for p in pts
                                   if (p["speed_m_s"], round(p["thrust_n"], 2)) in common) or "not computed",
                      f"{100 * hw['plus_w']['supported_share']:.0f} % / {100 * hw['minus_w']['supported_share']:.0f} %", f(hw["plus_w"]["mean_cheek_thinnest_wedge_mm"]),
-                     f(alts[k]["rotor"]["polar_inertia_kg_m2"], 4), " × ".join(f(x, 1) for x in alts[k]["motion"]["envelope_mm"]["folded_xyz"])])
+                     f(alts[k]["rotor"]["polar_inertia_kg_m2"], 4), " / ".join(f"{x:+.2f}" for x in alts[k]["against_R0"]["folded_envelope_percent"])])
     out += table(["Design", "Equal thrust against the nonfolding parent: speed ratio / power ratio (strip model)", "12 mm washer ring supported, +w / −w", "Thinnest cheek under the ring [mm]",
-                  "Polar inertia [kg·m²]", "Folded envelope x × y × z [mm]"], rows)
+                  "Polar inertia [kg·m²]", "Folded envelope against R0, x / y / z [%] (sizes: private package)"], rows)
     out += ["Load point: the reference candidate's own equal-thrust speed (1751 rpm) with its stored aerodynamic resultant; each alternative's mass and its place are its own, so its "
             "centrifugal load is recomputed. Hand rows are the plain-section rows of `clevis.strength` (metal pin). The aerodynamic rows are each design's own zone sections through "
             "the pinned XFOIL route and the strip model at equal thrust: slot openings, gaps, hardware and three-dimensional flow between thick and thin sections are not modelled, "
@@ -117,9 +117,10 @@ def main():
                 "generator.", "", f"**Imported geometry, said plainly.** {sw['imported_geometry']}.", "",
                 f"**Placement.** {sw['placement_method']} Configurations: {', '.join('`' + c + '`' for c in sw['configurations'])} (open; both blades folded 87°; one blade folded; angle mates "
                 "suppressed so a blade can be dragged; exploded hardware). The second blade is the first turned 180° about the rotor axis, not a mirror image.", ""]
-        rows = [[c, f(v["rotor_mass_g"], 2), ", ".join(f(x, 2) for x in v["rotor_centre_of_mass_mm"]), " / ".join(f(x, 2) for x in v["blade_half_mass_g"]), " × ".join(f(x, 1) for x in v["envelope_mm"]["size"]),
+        rows = [[c, f(v["rotor_mass_g"], 2), ", ".join(f(x, 2) for x in v["rotor_centre_of_mass_mm"]), " / ".join(f(x, 2) for x in v["blade_half_mass_g"]),
                  "; ".join(f"{' ↔ '.join(i['components'])}: {i['volume_mm3']:.4f} mm³" for i in v["interference"]["detected"]) or "none"] for c, v in sw["checks"].items()]
-        out += table(["Configuration", "Rotor mass [g]", "Centre of mass [mm]", "Blade halves [g]", "Envelope x × y × z [mm]", "Interference found by SolidWorks (coincidence not counted)"], rows)
+        out += table(["Configuration", "Rotor mass [g]", "Centre of mass [mm]", "Blade halves [g]", "Interference found by SolidWorks (coincidence not counted)"], rows)
+        out += ["The envelope SolidWorks reads in each configuration is in the private package: the open and packed extents give the source blade's chord at the joint back.", ""]
         fc = sw["fold_check"]["configurations"]
         out += [f"Fold direction read back from SolidWorks against the rotation by fold sign × angle about the pin axis: largest translation error "
                 f"{max(max(v.get('translation_error_mm', [0])) for v in fc.values() if isinstance(v.get('translation_error_mm'), list)):.1e} mm, rotation error 0° in every configuration; "
@@ -132,7 +133,8 @@ def main():
     if st:
         out += ["**Neutral files reopened** (OCC kernel; lengths in millimetres, so a wrong unit would miss by a factor of a thousand): " + "; ".join(
             f"`{n}` {r['solids']} solid{'s' if r['solids'] != 1 else ''}, {r['volume_mm3']:.1f} mm³ ({r['volume_difference_mm3']:+.2f} against the record), "
-            + (f"extents within {max(abs(x) for x in r['size_difference_mm']):.3f} mm of the record, " if "size_difference_mm" in r else f"{' × '.join(f(x, 2) for x in r['size_mm'])} mm, ")
+            + (f"extents within {max(abs(x) for x in r['size_difference_mm']):.3f} mm of the record, " if "size_difference_mm" in r else
+               f"length within {abs(r['length_minus_rotor_diameter_mm']):.3f} mm of the rotor diameter, " if "length_minus_rotor_diameter_mm" in r else "extents in the private package, ")
             + f"{'ok' if r['ok'] else 'NOT OK'}" for g in ("parts", "assemblies") for n, r in st[g].items()) + ".", ""]
     if ins:
         o, fo = ins["poses"]["open"], ins["poses"]["folded 87 deg"]

@@ -17,6 +17,8 @@ import alt  # noqa: E402
 
 HERE, PRIVATE = alt.HERE, alt.PRIVATE
 POINT = "candidate's own speed"
+# the packed length is twice hinge radius plus wall radius, and the wall radius is a published fraction of the source blade's chord
+ENVELOPE_PRIVATE = "private: the extents of the open and packed rotor give the source blade's chord at the joint back (alternative_full.json, private package)"
 
 
 def load(path: Path):
@@ -81,14 +83,17 @@ def main():
            "matched_conditions": "one parent blade, one rotor size, one pin place and lap radius, one pivot, the reference candidate's speed and aerodynamic "
                                  "resultant for the loads (mass and its place are each alternative's own), one strip model and polar route, one fold check. The contact model "
                                  "could be run for none of the alternatives (licence server down on 2026-12-05): the reference's stored solutions are the only ones",
+           "withheld": {"keys": ["alternatives.*.motion.envelope_mm.open_xyz", "alternatives.*.motion.envelope_mm.folded_xyz"], "reason": ENVELOPE_PRIVATE,
+                        "instead": "alternatives.*.against_R0.folded_envelope_percent: the folded box against the reference's, in per cent (x, y, z)"},
            "alternatives": {}}
-    ref = None
+    ref = env0 = None
     for key in alt.ALTERNATIVES:
         c = alt.context(key)
         a = load(c["out"] / "alternative_full.json")
         if a is None:
             out["alternatives"][key] = {"name": c["spec"].name, "status": "not built"}
             continue
+        env = a.get("envelope_mm") or {}
         p = prof["summary"][key] if prof else {}
         pub = ((load(HERE / "profile_summary.json") or {}).get("alternatives") or {}).get(key) or {}
         ld = a["loads"][POINT]
@@ -111,16 +116,18 @@ def main():
                                                for side in ("plus_w", "minus_w")} for el, v in a["seat_support"].items()}},
             "motion": {"nominal_fold": a.get("nominal_fold"), "short_joint": a.get("short_joint_sweep"),
                        "rotor_reach_within": (a.get("rotor_reach") or {}).get("within_reach"), "design_travel_deg": a["placement"]["design_travel_deg"],
-                       "envelope_mm": a.get("envelope_mm")},
+                       "envelope_mm": {k: (ENVELOPE_PRIVATE if isinstance(v, list) else v) for k, v in env.items()} or None},
             "rotor": {"rotor_g": a["mass"]["rotor_g"], "outer_g": a["mass"]["outer_g"], "inner_g": a["mass"]["inner_g"], "blade_half_g": a["mass"]["blade_half_g"],
                       "rotor_cg_mm": a["mass"]["rotor_cg_mm"], "polar_inertia_kg_m2": a["mass"]["rotor_polar_inertia_kg_m2"],
                       "at_load_point": {k: ld[k] for k in ("rpm", "cf_force_n", "pin_force_inplane_n", "pin_axial_force_n", "pin_couple_nmm", "seating_moment_nmm",
                                                            "seated", "stop_force_n")},
                       "aero": aero_row(key, c)},
         }
-        ref = ref or row
+        if ref is None:
+            ref, env0 = row, env                                   # the reference's own box, or none: never another design's
         row["against_R0"] = {"rotor_g": row["rotor"]["rotor_g"] - ref["rotor"]["rotor_g"], "outer_g": row["rotor"]["outer_g"] - ref["rotor"]["outer_g"],
-                             "pin_force_ratio": row["rotor"]["at_load_point"]["pin_force_inplane_n"] / ref["rotor"]["at_load_point"]["pin_force_inplane_n"]}
+                             "pin_force_ratio": row["rotor"]["at_load_point"]["pin_force_inplane_n"] / ref["rotor"]["at_load_point"]["pin_force_inplane_n"],
+                             "folded_envelope_percent": [round(100.0 * (x / y - 1.0), 2) + 0.0 for x, y in zip(env["folded_xyz"], env0["folded_xyz"])] if env and env0 else None}
         out["alternatives"][key] = rnd(row, 4)
     (HERE / "alternatives.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     for key, r in out["alternatives"].items():

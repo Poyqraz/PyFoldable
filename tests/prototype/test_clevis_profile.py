@@ -248,6 +248,43 @@ def test_a_far_side_tongue_flat_keeps_the_real_fold_side_edge_and_the_gauge_give
         clevis.specimen(d, spec, tongue_flat="top")
 
 
+def test_a_far_side_flat_on_both_parts_keeps_the_pad_and_its_facet_and_the_specimen_folds_to_the_stop(spec):
+    """With the tongue's flat at the far edge the clevis's own flat still took the nose that carries the stop's facet: the two
+    faces of the folded-position stop were never on the two assembled parts. With both flats at the far edge they are."""
+    b3d = pytest.importorskip("build123d")
+    d = clevis.reference_design(ROOT)
+    stop_deg = float(round(clevis.fold_plan(d, spec)["first_contact_deg"])) + 9.0
+    stop = replace(spec, name="CT4-stop", fold_stop_deg=stop_deg)
+    gauge = clevis.specimen(d, stop, tongue_flat="far_side")
+    both = clevis.specimen(d, stop, tongue_flat="far_side", clevis_flat="far_side")
+    common = lambda sp, deg: clevis.volume(clevis._bool("&", sp["inner"], clevis.outer_at(sp, stop.fold * deg)))   # noqa: E731
+    assert common(gauge, stop_deg + 0.4) == pytest.approx(0.0, abs=1e-6)                           # the facet lies on the gauge: the two parts pass the stop
+    assert common(both, stop_deg - 0.3) == pytest.approx(0.0, abs=1e-6) and common(both, stop_deg + 0.4) > 1e-3   # now the pad lands on it
+    assert common(both, 0.0) == pytest.approx(0.0, abs=1e-6)
+    # the clevis part loses only what lies beyond its far flat; its fold-side edge is the joint's own, and no gauge is made
+    m, back = both["meta"], both["meta"]["location"].inverse()
+    far = m["clevis_edge_u_mm"]
+    whole = clevis.build(d, stop, stub_mm=clevis.SPECIMEN_STUB_MM)
+    lost = clevis._bool("-", whole["inner"], both["inner"])
+    assert spec.fold > 0 and far > 0 and clevis.volume(lost) > 0.5 and (back * b3d.Compound(clevis._w(lost))).bounding_box().min.X > far - 0.05
+    assert (back * both["inner"]).bounding_box().min.X < m["edge_u_mm"] - 0.5
+    assert both.get("edge_gauge") is None and gauge["edge_gauge"] is not None
+    assert (m["clevis_flat"], m["tongue_flat"], gauge["meta"]["clevis_flat"]) == ("far_side", "far_side", "fold_side")
+    assert clevis.volume(both["outer"]) == pytest.approx(clevis.volume(gauge["outer"]), rel=1e-9)   # the tongue part is the far-side one
+    assert far - 0.5 * spec.hole_diameter_mm >= spec.hole_diameter_mm                               # the cut stays a hole diameter clear of the bore
+    # both parts stand on their far flats: the same bed normal, and the clevis's flat is what lies on the bed
+    axes = clevis.print_layer_axes(stop, tongue_flat="far_side", clevis_flat="far_side")
+    assert axes["clevis"]["bed_normal_hinge"] == axes["tongue"]["bed_normal_hinge"] == [-x for x in clevis.print_layer_axes(stop)["clevis"]["bed_normal_hinge"]]
+    printed, _ = clevis.print_oriented(both)
+    on_bed = [f for f in printed.faces() if f.bounding_box().max.Z < 1e-3]
+    assert printed.bounding_box().min.Z == pytest.approx(0.0, abs=1e-6) and sum(f.area for f in on_bed) > 0.5 * clevis.CLAMP_MM * spec.thickness_mm
+    for bad in (dict(clevis_flat="far_side"), dict(tongue_flat="far_side", clevis_flat="top")):   # only together with the tongue's
+        with pytest.raises(ValueError):
+            clevis.specimen(d, stop, **bad)
+    with pytest.raises(ValueError):
+        clevis.print_layer_axes(stop, clevis_flat="far_side")
+
+
 def test_the_fold_stop_fields_keep_every_identity_and_are_bounded(spec):
     d = clevis.reference_design(ROOT)
     assert (spec.fold_stop_deg, spec.fold_stop_pad_mm, spec.tip_loft) == (0.0, 2.5, "grid")
@@ -261,6 +298,42 @@ def test_the_fold_stop_fields_keep_every_identity_and_are_bounded(spec):
                 dict(fold_stop_deg=95.0, fold_stop_pad_mm=0.5),                                  # a pad is at least 1 mm long, or there is none
                 dict(fold_stop_deg=95.0, fold=-1, pin_x_mm=3.0), dict(tip_loft="smooth")):
         assert clevis.validate(d, replace(spec, **bad)), bad
+
+
+def test_the_bites_inboard_end_takes_a_root_radius_by_removal(spec):
+    """The bite's plane leaves the tongue's rim at a sharp inside corner through the tongue's layer, and the contact solutions put
+    the tongue's governing tension at that corner. ``fold_stop_root_mm`` rounds it by removal only: a cylinder along the pin
+    through the corner. Nothing is added, so the inner blade, the pad, its facet and the clearance at the stop stay as they are."""
+    b3d = pytest.importorskip("build123d")
+    d = clevis.reference_design(ROOT)
+    stop_deg = float(round(clevis.fold_plan(d, spec)["first_contact_deg"])) + 9.0
+    sharp = replace(spec, name="CT4-stop", fold_stop_deg=stop_deg)
+    rooted = replace(sharp, name="CT4-root", fold_stop_root_mm=1.0)
+    assert spec.fold_stop_root_mm == 0.0 and clevis.identity(d, replace(sharp, name="CT4-root")) != clevis.identity(d, rooted)
+    assert clevis.identity(d, replace(spec, fold_stop_root_mm=0.0)).startswith("3294b58688e6")       # off: the issued joint's identity
+    assert not clevis.validate(d, rooted)
+    for bad in (dict(fold_stop_root_mm=1.0), dict(fold_stop_deg=stop_deg, fold_stop_root_mm=0.3), dict(fold_stop_deg=stop_deg, fold_stop_root_mm=1.3),
+                dict(fold_stop_deg=stop_deg, fold_stop_root_mm=float("nan"))):
+        assert clevis.validate(d, replace(spec, **bad)), bad                                         # only with a stop; 0 or 0.5 to 1.2 mm
+    a, b = (clevis.build(d, s, stub_mm=clevis.SPECIMEN_STUB_MM) for s in (sharp, rooted))
+    assert a["meta"]["fold_stop"]["root"] is None
+    root = b["meta"]["fold_stop"]["root"]
+    u, v = root["apex_mm"]
+    assert root["radius_mm"] == 1.0 and math.hypot(u, v) == pytest.approx(spec.lap_radius_mm - 0.01, abs=0.02)      # on the tongue's rim
+    lo, hi = b["meta"]["fold_stop"]["sector_deg"]
+    assert lo < math.degrees(math.atan2(v, u)) % 360.0 < hi
+    disc, _, _ = clevis._local(b3d)
+    rod = lambda r: clevis._w(b3d.Pos(u, v, 0.0) * disc(r, -50.0, 50.0)).Moved(b["meta"]["location"].wrapped)     # noqa: E731
+    vol = lambda j, r, op="&": clevis.volume(clevis._bool(op, j["outer"], rod(r)))                                   # noqa: E731
+    assert vol(a, 0.95) > 0.5                                             # as issued the corner is full of material on three sides
+    assert vol(b, 0.95) == pytest.approx(0.0, abs=1e-6)                   # rounded: none within the radius of the corner's line
+    assert vol(b, 1.05, "-") == pytest.approx(vol(a, 1.05, "-"), abs=0.01)                          # and nothing else changed
+    lost = clevis.volume(a["outer"]) - clevis.volume(b["outer"])
+    assert 0.5 < lost < math.pi * 1.0 ** 2 * spec.thickness_mm    # only removed, and less than the whole cylinder through the knuckle
+    assert clevis.volume(b["inner"]) == pytest.approx(clevis.volume(a["inner"]), abs=1e-6)
+    common = lambda j, deg: clevis.volume(clevis._bool("&", j["inner"], clevis.outer_at(j, j["spec"].fold * deg)))   # noqa: E731
+    assert common(b, stop_deg - 0.3) == pytest.approx(0.0, abs=1e-6)      # the stop is the same stop: free before it,
+    assert common(b, stop_deg + 0.4) == pytest.approx(common(a, stop_deg + 0.4), rel=1e-6) and common(b, stop_deg + 0.4) > 1e-3   # the pad on its facet after
 
 
 def test_the_fold_stop_is_a_bounded_bite_with_a_pad_that_meets_a_facet_at_the_stop_angle(spec):
@@ -324,3 +397,196 @@ def test_the_fold_stop_is_a_bounded_bite_with_a_pad_that_meets_a_facet_at_the_st
         clevis.FOLD_STOP_MAX_REACH_MM = limit
     with pytest.raises(ValueError):                                                               # a stop inside the joint's own travel has nothing to cut
         clevis.build(d, replace(spec, name="CT4-early", fold_stop_deg=float(round(t0)) - 3.0), stub_mm=clevis.SPECIMEN_STUB_MM)
+
+
+def test_the_fill_fields_keep_every_identity_and_are_bounded(spec):
+    d = clevis.reference_design(ROOT)
+    assert (spec.cheek_fill_mm, spec.tongue_fill_mm) == (0.0, 0.0)
+    assert clevis.identity(d, spec).startswith("3294b58688e6")                                   # the issued CT4 joint
+    ids = {clevis.identity(d, x) for x in (spec, replace(spec, cheek_fill_mm=0.8), replace(spec, cheek_fill_mm=1.2), replace(spec, tongue_fill_mm=0.8),
+                                             replace(spec, cheek_fill_mm=0.8, tongue_fill_mm=0.8))}
+    assert len(ids) == 5
+    assert spec.tongue_fill_flush is False and clevis.identity(d, replace(spec, tongue_fill_mm=0.8, tongue_fill_flush=True)) not in ids
+    assert not clevis.validate(d, replace(spec, cheek_fill_mm=0.8, tongue_fill_mm=0.8))
+    assert not clevis.validate(d, replace(spec, tongue_fill_mm=0.8, tongue_fill_flush=True))
+    assert clevis.validate(d, replace(spec, tongue_fill_flush=True))                               # only with a tongue fill
+    for bad in (dict(cheek_fill_mm=0.3), dict(cheek_fill_mm=2.1), dict(cheek_fill_mm=-0.1), dict(tongue_fill_mm=0.3), dict(tongue_fill_mm=2.1),
+                dict(cheek_fill_mm=0.8, skin="plates"), dict(tongue_fill_mm=0.8, skin="plates")):
+        assert clevis.validate(d, replace(spec, **bad)), bad
+
+
+def test_a_fill_region_is_read_on_the_sections_and_runs_past_an_edge_it_comes_close_to(spec):
+    """The outline of a fill is a polygon with planar walls, like the cheek band, not the kernel's cut of the loft: a wall that
+    follows the nose's skin made the whole inner blade an invalid solid (the short joint built, the full blade did not)."""
+    d = clevis.reference_design(ROOT)
+    fr = clevis.frame(d, spec)
+    scale_of, _ = clevis.zone_scale(d, spec, fr)
+    Rw, slot = spec.wall_radius_mm, 0.5 * spec.tongue_mm + spec.axial_gap_mm
+    area = lambda p: 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(p, p[1:] + p[:1]))   # noqa: E731
+    mid = clevis.fill_regions(d, spec, fr, scale_of, 0.0, 0.0, -(Rw + 1.0), Rw)                   # the mid-plane: every section holds it, edge to edge
+    assert len(mid) == 1 and area(mid[0]) > 0.0                                                    # one polygon, counter-clockwise like the band
+    vs = sorted({v for _, v in mid[0]})
+    assert vs[0] == pytest.approx(-(Rw + 1.0)) and vs[-1] == pytest.approx(Rw) and max(np.diff(vs)) <= clevis.FILL_STATION_MM + 1e-9
+    us = [u for u, _ in mid[0]]
+    assert min(us) < -fr["to_le_mm"] and max(us) > fr["to_te_mm"] - 1.0                             # both ends reach an edge: carried past it
+    thin = clevis.fill_regions(d, spec, fr, scale_of, -(slot + 0.8), -(slot + 0.8), -(Rw + 1.0), Rw)
+    assert thin and all(area(p) > 0.0 for p in thin) and sum(map(area, thin)) < area(mid[0])       # a cheek's own region is a part of it
+    assert clevis.fill_regions(d, spec, fr, scale_of, -50.0, -50.0, -(Rw + 1.0), Rw) == []          # no section holds a height outside the blade
+
+
+def test_a_fill_region_never_bridges_two_stretches(spec, monkeypatch):
+    """A station's longest stretch can lie on the other side of the chord from the one before it: joining the two by a straight
+    line would keep a fill over the gap between them, where the section does not hold it."""
+    d = clevis.reference_design(ROOT)
+
+    def section(_d, radius, _chord, _scale):                           # a lens 40 wide; its upper skin is high over one half only
+        v = radius - spec.hinge_radius_mm
+        u = np.linspace(20.0, -20.0, 81)
+        high = (u < -2.0) if v < 1.0 else (u > 2.0)                    # the stretch jumps to the other half between two stations
+        up = np.where(high, 3.0, 0.5)
+        return np.concatenate([np.column_stack([u, np.full_like(u, radius), up]), np.column_stack([u[::-1], np.full_like(u, radius), np.full_like(u, -3.0)])])
+    monkeypatch.setattr(clevis, "scaled_section", section)
+    fr = {"P": np.array([0.0, spec.hinge_radius_mm, 0.0]), "e1": np.array([1.0, 0.0, 0.0]), "n": np.array([0.0, 0.0, 1.0])}
+    polys = clevis.fill_regions(d, spec, fr, lambda r: 1.0, -1.0, 2.0, -6.0, 6.0)
+    assert len(polys) == 2                                             # one per side, none across
+    left, right = sorted(polys, key=lambda p: min(u for u, _ in p))
+    assert max(u for u, _ in left) < -1.0 and max(v for _, v in left) < 1.0 and min(u for u, _ in right) > 1.0 and min(v for _, v in right) > 1.0
+
+
+def test_a_sweep_free_region_holds_only_points_that_never_pass_a_cheek():
+    """A fill that is raised to the skin turns with the outer blade: it may stand only where its whole arc about the pin clears
+    every cheek. The region is read on a polar grid; here it is checked point by point against the same polygons."""
+    cheek = [[(-12.0, -20.0), (6.0, -20.0), (6.0, 20.0), (-12.0, 20.0)]]                       # a band around the pin, its far edge at u = 6
+    gap, travel, r_out = clevis.FILL_SWEEP_GAP_MM, 100.0, 30.0
+    regions = clevis.sweep_free_regions(cheek, 1, travel, r_out)
+    assert regions and all(0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(p, p[1:] + p[:1])) > 0.0 for p in regions)   # counter-clockwise
+    rng = np.random.default_rng(3)
+    r, a = rng.uniform(1.0, r_out - 0.6, 4000), rng.uniform(0.0, 2.0 * math.pi, 4000)
+    x, y = r * np.cos(a), r * np.sin(a)
+    free = clevis._in_polygons(x, y, regions)
+    assert 50 < free.sum() < 3900                                                            # some points are free, most are not
+    worst = np.zeros(len(r), dtype=bool)                                                     # does the point ever enter the cheek on its arc
+    for th in np.radians(np.arange(0.0, travel + 0.01, 0.25)):
+        worst |= clevis._in_polygons(r * np.cos(a + th), r * np.sin(a + th), cheek)
+    assert not (free & worst).any()                                                          # no free point passes through the cheek
+    # and the gap holds: a free point's arc stays outside the cheek grown by nine tenths of the gap (the grid's own step is the rest)
+    grown = [[(-12.0 - 0.9 * gap, -20.0 - 0.9 * gap), (6.0 + 0.9 * gap, -20.0 - 0.9 * gap), (6.0 + 0.9 * gap, 20.0 + 0.9 * gap), (-12.0 - 0.9 * gap, 20.0 + 0.9 * gap)]]
+    close = np.zeros(len(r), dtype=bool)
+    for th in np.radians(np.arange(0.0, travel + 0.01, 0.25)):
+        close |= clevis._in_polygons(r * np.cos(a + th), r * np.sin(a + th), grown)
+    assert not (free & close).any()
+    # the fold's sense matters: turned the other way the same points are not the free ones
+    other = clevis._in_polygons(x, y, clevis.sweep_free_regions(cheek, -1, travel, r_out))
+    assert (free != other).any()
+    assert clevis.sweep_free_regions([[(-40.0, -40.0), (40.0, -40.0), (40.0, 40.0), (-40.0, 40.0)]], 1, travel, r_out) == []   # a cheek over everything: nothing
+
+
+def test_each_cheek_is_kept_where_its_own_thickness_suffices_and_the_tongue_fills_the_slot_where_a_cheek_is_missing(spec):
+    """Inside the wall circle the issued joint keeps a cheek only where *both* cheeks are thick enough; beside that band the
+    blade is open through its thickness. cheek_fill keeps each cheek where it alone is thick enough: fixed material outside
+    the slot. tongue_fill fills the tongue's layer there: material that turns with the outer blade inside the slot."""
+    b3d = pytest.importorskip("build123d")
+    d = clevis.reference_design(ROOT)
+    base = clevis.build(d, spec, stub_mm=clevis.SPECIMEN_STUB_MM)
+    cheeks = clevis.build(d, replace(spec, name="CT4-cf", cheek_fill_mm=0.8), stub_mm=clevis.SPECIMEN_STUB_MM)
+    both = clevis.build(d, replace(spec, name="CT4-cf-tf", cheek_fill_mm=0.8, tongue_fill_mm=0.8), stub_mm=clevis.SPECIMEN_STUB_MM)
+    vol = clevis.volume
+    disc, box, _ = clevis._local(b3d)
+    g = lambda shape: clevis._w(shape).Moved(base["meta"]["location"].wrapped)                    # noqa: E731
+    slot = 0.5 * spec.tongue_mm + spec.axial_gap_mm
+    Rw, Rt = spec.wall_radius_mm, spec.lap_radius_mm
+    # cheek fill: the inner body only gains, the outer one is the issued one, and what is gained lies outside the slot, inside the wall circle
+    more = clevis._bool("-", cheeks["inner"], base["inner"])
+    assert vol(more) > 20.0 and vol(clevis._bool("-", base["inner"], cheeks["inner"])) == pytest.approx(0.0, abs=0.02)
+    assert vol(cheeks["outer"]) == pytest.approx(vol(base["outer"]), abs=0.01)
+    assert vol(clevis._bool("&", more, g(disc(400.0, -slot, slot)))) == pytest.approx(0.0, abs=0.02)        # nothing in the slot's layer
+    assert vol(clevis._bool("&", more, g(disc(Rw, -50.0, 50.0)))) == pytest.approx(vol(more), abs=0.05)     # all of it inside the wall circle
+    # and it is thick: just under 0.8 mm beyond the slot's faces the gain still has the plan area it has at them (but for the
+    # rim along a blade edge that a fill reaching the edge keeps: the section's own corner, a fraction of a millimetre wide)
+    area = lambda w0: sum(vol(clevis._bool("&", more, g(disc(400.0, *sorted((sg * w0, sg * (w0 + 0.01))))))) for sg in (1.0, -1.0)) / 0.01   # noqa: E731
+    assert area(slot + 0.78) > 0.90 * area(slot + 0.01) > 20.0
+    assert {k: both["meta"]["fill"][k] for k in ("cheek_fill_mm", "tongue_fill_mm")} == {"cheek_fill_mm": 0.8, "tongue_fill_mm": 0.8} and base["meta"]["fill"] is None
+    assert cheeks["meta"]["fill"]["tongue_arms"] == 0 and both["meta"]["fill"]["kept_to_an_edge_within_mm"] == clevis.FILL_EDGE_MM
+    assert len(b3d.Compound(clevis._w(both["outer"])).solids()) == len(b3d.Compound(clevis._w(both["inner"])).solids()) == 1    # every piece of a fill is joined
+    # tongue fill: the outer body gains inside the tongue's layer, inboard of the split, inside the lap radius; the inner body is the cheek-filled one
+    lobe = clevis._bool("-", both["outer"], cheeks["outer"])
+    assert vol(lobe) > 10.0 and vol(clevis._bool("-", cheeks["outer"], both["outer"])) == pytest.approx(0.0, abs=0.02)
+    assert vol(both["inner"]) == pytest.approx(vol(cheeks["inner"]), abs=0.01)
+    layer = g(clevis._bool("&", disc(Rt + 0.01, -0.5 * spec.tongue_mm - 0.001, 0.5 * spec.tongue_mm + 0.001), box(-400.0, 400.0, -400.0, 0.0, -400.0, 400.0)))
+    assert vol(clevis._bool("&", lobe, layer)) == pytest.approx(vol(lobe), abs=0.05)
+    # the fold is as free as before: no common volume on the way, centred and with the pin's float, and the same travel
+    common = lambda j, deg, v=None: vol(clevis._bool("&", j["inner"], clevis.outer_at(j, j["spec"].fold * deg) if v is None                    # noqa: E731
+                                                     else clevis.outer_at(j, j["spec"].fold * deg).translate(tuple(float(x) for x in v))))
+    t0 = clevis.fold_plan(d, spec)["first_contact_deg"]
+    fr = both["meta"]["frame"]
+    e1, e2 = (np.array(fr[k], dtype=float) for k in ("e1", "e2"))
+    for deg in (0.25 * t0, 0.5 * t0, 0.75 * t0, t0 - 1.5):
+        assert common(both, deg) == pytest.approx(0.0, abs=1e-6), deg
+        for k in range(0, 8, 2):
+            assert common(both, deg, 0.19 * (math.cos(0.25 * math.pi * k) * e1 + math.sin(0.25 * math.pi * k) * e2)) == pytest.approx(0.0, abs=1e-6), (deg, k)
+    # nor does the play that the faces allow find it: rocked about either axis to nine tenths of the axial gap at the tail's end (the
+    # tongue's farthest point between the cheeks: at the wall radius' angle the issued tail already meets its pocket's roof), and
+    # moved along the pin by nine tenths of the gap. The fills end inside the radii the tongue's layer already had
+    rock = 0.9 * math.degrees(spec.axial_gap_mm / (Rt + spec.tail_reach_mm))
+    # a quarter of a degree off the open stop, as the played check does: seated on it, a rigid tilt turns the tail's flank into
+    # the wall it rests on (two coincident faces), with or without a fill
+    for deg in (0.25, 0.5 * t0):
+        for pose in (dict(tilt=(rock, 0.0)), dict(tilt=(-rock, 0.0)), dict(tilt=(0.0, rock)), dict(tilt=(0.0, -rock)),
+                     dict(shift_w_mm=0.9 * spec.axial_gap_mm), dict(shift_w_mm=-0.9 * spec.axial_gap_mm)):
+            moved = clevis.outer_at(both, spec.fold * deg, shape=clevis.outer_played(both, **pose))
+            assert vol(clevis._bool("&", both["inner"], moved)) == pytest.approx(0.0, abs=1e-6), (deg, pose)
+    assert common(both, t0 + 1.5) > 1e-3 and common(base, t0 + 1.5) > 1e-3                           # and it ends where the issued one does
+    assert common(both, 0.0) == pytest.approx(0.0, abs=1e-6)                                         # deployed: on the stop, not in it
+
+
+
+def test_a_flush_tongue_fill_takes_the_pockets_ring_and_reaches_the_skin_without_meeting_a_cheek_on_the_way(spec):
+    """With the plain tongue fill a recess stays over it wherever a cheek is missing: the fill ends at the tongue's own face. Flush,
+    it also fills the pocket's ring beside the tail and stands up to the skin where no cheek lies over its path."""
+    b3d = pytest.importorskip("build123d")
+    d = clevis.reference_design(ROOT)
+    plain = clevis.build(d, replace(spec, name="CT4-cf-tf", cheek_fill_mm=0.8, tongue_fill_mm=0.8), stub_mm=clevis.SPECIMEN_STUB_MM)
+    flush = clevis.build(d, replace(spec, name="CT4-cf-tf-fl", cheek_fill_mm=0.8, tongue_fill_mm=0.8, tongue_fill_flush=True), stub_mm=clevis.SPECIMEN_STUB_MM)
+    vol = clevis.volume
+    disc, box, _ = clevis._local(b3d)
+    g = lambda shape: clevis._w(shape).Moved(plain["meta"]["location"].wrapped)                   # noqa: E731
+    Rt, tt = spec.lap_radius_mm, spec.tongue_mm
+    more = clevis._bool("-", flush["outer"], plain["outer"])
+    assert vol(more) > 1.0 and vol(clevis._bool("-", plain["outer"], flush["outer"])) == pytest.approx(0.0, abs=0.02)   # the outer body only gains
+    assert vol(flush["inner"]) == pytest.approx(vol(plain["inner"]), abs=0.01)                    # the inner body is the same one
+    assert flush["meta"]["fill"]["tongue_fill_flush"] is True and plain["meta"]["fill"]["tongue_fill_flush"] is False
+    assert len(b3d.Compound(clevis._w(flush["outer"])).solids()) == 1
+    # what is gained lies inboard of the split, and it is outside the plain fill's own room: beyond the lap radius (the ring) or
+    # outside the tongue's layer (raised to a skin)
+    inboard = g(box(-400.0, 400.0, -400.0, 0.0, -400.0, 400.0))
+    assert vol(clevis._bool("&", more, inboard)) == pytest.approx(vol(more), abs=0.05)
+    room = g(disc(Rt, -0.5 * tt, 0.5 * tt))
+    assert vol(clevis._bool("-", more, room)) > 0.9 * vol(more)
+    assert vol(clevis._bool("&", more, g(disc(Rt + spec.tail_reach_mm + 0.01, -50.0, 50.0)))) == pytest.approx(vol(more), abs=0.05)   # nothing past the tail's radius
+    # and the fold is as free as with the plain fill: centred, with the pin's float, rocked and moved along the pin; the same travel
+    t0 = clevis.fold_plan(d, spec)["first_contact_deg"]
+    fr = flush["meta"]["frame"]
+    e1, e2 = (np.array(fr[k], dtype=float) for k in ("e1", "e2"))
+    hit = lambda moved: vol(clevis._bool("&", flush["inner"], moved))                             # noqa: E731
+    rock = 0.9 * math.degrees(spec.axial_gap_mm / (Rt + spec.tail_reach_mm))
+    for deg in (0.25, 0.25 * t0, 0.5 * t0, 0.75 * t0, t0 - 1.5):
+        turned = clevis.outer_at(flush, spec.fold * deg)
+        assert hit(turned) == pytest.approx(0.0, abs=1e-6), deg
+        for k in range(0, 8, 2) if deg > 1.0 else ():              # a quarter of a degree off the open stop the float pushes the tail into it
+            v = 0.19 * (math.cos(0.25 * math.pi * k) * e1 + math.sin(0.25 * math.pi * k) * e2)
+            assert hit(turned.translate(tuple(float(x) for x in v))) == pytest.approx(0.0, abs=1e-6), (deg, k)
+        for pose in (dict(tilt=(rock, 0.0)), dict(tilt=(-rock, 0.0)), dict(tilt=(0.0, rock)), dict(tilt=(0.0, -rock)),
+                     dict(shift_w_mm=0.9 * spec.axial_gap_mm), dict(shift_w_mm=-0.9 * spec.axial_gap_mm)):
+            assert hit(clevis.outer_at(flush, spec.fold * deg, shape=clevis.outer_played(flush, **pose))) == pytest.approx(0.0, abs=1e-6), (deg, pose)
+    assert hit(clevis.outer_at(flush, spec.fold * (t0 + 1.5))) > 1e-3 and vol(clevis._bool("&", plain["inner"], clevis.outer_at(plain, spec.fold * (t0 + 1.5)))) > 1e-3
+
+
+def test_the_whole_blade_builds_with_both_fills(spec):
+    """The short joint built and the whole inner blade did not: the first fill was cut by prisms over the loft's own section, whose
+    wall followed the nose's skin. The outline is now read on the sections (planar walls); the rotor's bodies are valid solids."""
+    pytest.importorskip("build123d")
+    d = clevis.reference_design(ROOT)
+    base = clevis.build(d, spec)
+    both = clevis.build(d, replace(spec, name="CT4-cf-tf-fl", cheek_fill_mm=0.8, tongue_fill_mm=0.8, tongue_fill_flush=True))
+    assert both["inner"].is_valid and both["outer"].is_valid                       # build() itself refuses an invalid solid
+    assert clevis.volume(both["inner"]) > clevis.volume(base["inner"]) + 20.0 and clevis.volume(both["outer"]) > clevis.volume(base["outer"]) + 10.0

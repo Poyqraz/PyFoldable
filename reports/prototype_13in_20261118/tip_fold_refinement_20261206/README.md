@@ -6,7 +6,8 @@ joint `97581ea68d7a`, record `fold_dynamics_20261205`) and every issued kit stay
 two places and nowhere else: the outer blade's tip, and the corner where the fold ends. The selected combination is
 **C1** (`...-fl8-tip4-fs100`). It is a **geometric candidate**: no strength statement is made for it.
 
-Source-derived geometry (section tables, tip plots in millimetres, the joint's radii and anything that gives them, blade
+Source-derived geometry (section tables, tip plots in millimetres, the joint's radii and anything that gives them,
+which since 2026-12-08 includes the packed rotor's sizes, blade
 STEP and SolidWorks files, slicer projects) is owner-private and not in the repository. Public files carry angles,
 ratios, volumes, masses, designer-set values and hashes.
 
@@ -296,19 +297,24 @@ STEP file itself still carries the seams.
 
 Both outer blades folded by the same angle, extreme points of C1's bodies (`envelope_C1.json`; placeholder hub):
 
-| Fold | Length x width x height [mm] | Smallest plan box / at 87 deg |
+| Fold | Length, width, height against the same bodies at 87 deg [%] | Smallest plan box against 87 deg [%] |
 |---|---|---|
-| 87 deg (B3's end, same bodies) | 532.0 x 177.8 x 35.3 | 1 |
-| 90 deg | 532.0 x 178.6 x 35.6 | 1.005 |
-| 95 deg | 532.0 x 179.2 x 36.2 | 1.005 |
-| **100 deg (C1's stop)** | **532.0 x 178.4 x 36.6** | **1.005** |
-| 105 deg (hypothetical: beyond C1's travel) | 532.0 x 176.2 x 36.8 | 1.005 |
-| 110 deg (hypothetical) | 532.0 x 172.5 x 36.9 | 1.005 |
-| 120 deg (hypothetical) | 532.0 x 160.8 x 36.7 | 0.968 |
+| 87 deg (B3's end, same bodies) | reference | reference |
+| 90 deg | 0.00, +0.45, +1.11 | +0.52 |
+| 95 deg | 0.00, +0.79, +2.65 | +0.53 |
+| **100 deg (C1's stop)** | **0.00, +0.36, +3.77** | **+0.52** |
+| 105 deg (hypothetical: beyond C1's travel) | 0.00, -0.91, +4.48 | +0.53 |
+| 110 deg (hypothetical) | 0.00, -3.00, +4.77 | +0.52 |
+| 120 deg (hypothetical) | length unchanged; width and height private | smaller |
 
 **The packed rotor does not get smaller.** The inner blades and the hub set the length; from 87 to
-100 deg the width changes by +0.6 mm and the height by +1.3 mm. The 13 deg are travel, as asked for, not volume. Rows
+100 deg the width changes by +0.36 % and the height by +3.77 %. The 13 deg are travel, as asked for, not volume. Rows
 beyond 100 deg are geometric what-ifs with overlapping bodies and say nothing about a possible fold.
+
+The sizes in millimetres (and the radius about the rotor axis, review item 2a) are in the private engineering package
+since 2026-12-08: the packed length is twice the hinge radius plus the joint's wall radius, and the wall radius is a
+published fraction of the source blade's chord. Earlier commits of this branch still hold them
+([privacy audit](../joint_continuity_20261208/PRIVACY_AUDIT.md)).
 
 ## 6. What the longer fold does to the fold cycle
 

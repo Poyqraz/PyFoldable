@@ -77,7 +77,7 @@ sınırını aşıyor.
 | Katlı uçta açılma momenti (referans devir) | 2182 N·mm | 2026 N·mm (0,93) |
 | Açık durdurmaya çarpma enerjisi (1 s hızlanma) | 25,4 mJ | 36,7 mJ (1,44 kat) |
 | Mil açısal itkisi (en büyük) | 1 | 1,17–1,19 kat |
-| Katlı boyut (uzunluk × genişlik × yükseklik) | 532,0 × 178,9 × 36,1 mm (87°) | 532,0 × 178,4 × 36,6 mm (100°; aynı gövdeler 87°'de 177,8 × 35,3) |
+| Katlı boyut (uzunluk, genişlik, yükseklik), B3'ün 87°'deki boyutuna göre | referans | 100°'de: uzunluk aynı, genişlik −%0,26, yükseklik +%1,24 (aynı gövdeler 87°'den 100°'ye: +%0,36 ve +%3,77). Milimetre değerleri özel mühendislik paketindedir (katlı boy kaynak kanadın kordunu geri verir) |
 
 - **Paket küçülmüyor.** Uzunluğu iç kanatlar ve göbek belirliyor; 13° yalnızca hareket açısı.
 - **Açılma daha sert.** Kanat 13° daha uzun yoldan açıldığı için açık durdurmaya daha geç, daha yüksek devirde ve

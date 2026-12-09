@@ -1,0 +1,1349 @@
+{
+ "kind": "pyfoldable.prototype.joint_continuity_fe/1",
+ "physical_qualification": false,
+ "what": "contact solutions of the short joint specimens (far-side layout) under each design's own rotor load case; exploratory allowables, nothing measured",
+ "safety_factor": 2.0,
+ "contract": {
+  "required_checks": [
+   "intended_vs_applied",
+   "applied_vs_reacted",
+   "contact_force_sign"
+  ],
+  "tolerance": {
+   "relative": 0.01,
+   "abs_force_n": 0.02,
+   "abs_moment_nmm": 0.5
+  },
+  "equilibrium_tolerance": {
+   "relative": 0.02,
+   "abs_force_n": 0.05,
+   "abs_moment_nmm": 1.0
+  },
+  "support_share": 0.02,
+  "free_body_limit": 0.02,
+  "changed_in_this_lane": "nothing: no tolerance, check or governing zone was altered"
+ },
+ "cause_and_repair": [
+  "The earlier runs missed the balance of applied against reacted moment because their linear force-distributing coupling keeps the lever arms of the undeformed model while the coupled stub end rotates: the nodal forces then carry a couple about the span axis that the load does not have, so the check was right to refuse them (the remainder after that term is under one thousandth of the limit).",
+  "The repair is the beam-spider coupling, which follows the rotation, with the path hold of load steps 1 and 2 put at the coupled patch instead of the load node (held there the stub end swung until one contact point opened and closed in a fixed cycle); the hold is released before the end and carries nothing in the result."
+ ],
+ "limits": [
+  "the peaks are not mesh-converged: one local level on the bite end, at most two levels anywhere, and the bite-end peak rises with refinement",
+  "the tongue hole's wall is a contact peak that also rises with refinement (B3's two levels)",
+  "a utilisation is a ratio to an exploratory allowable, not a margin and not a failure prediction",
+  "not assessed: compression across the layers, shear on the layer plane, creep, fatigue, temperature, impact at either stop, measured material values",
+  "the specimen is the short joint, clamped inboard, with the outer blade's resultant on a rigid coupling of the stub end"
+ ],
+ "keys": {
+  "B3": {
+   "what": "the joint of the record before (no folded-position stop)",
+   "specimen_sha256": "552b1e4e30372110460a0b0529332fa6a775be0d76282b91393087dae881fd24",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor",
+     "level": "base mesh",
+     "coupling": "linear (RBE3)",
+     "counted": false,
+     "reasons": [
+      "applied vs reacted: My about the origin",
+      "applied vs reacted: My about the second point"
+     ],
+     "physical_sha256": "3d002b57b53cc929bcb70f2a2ae85c45c911512507d7cb4cfc5ed56d70a5e294",
+     "mesh_sha256": "880b86e682b26b784918379672bcd966510fe75c4796b0eeede212d28329fd33",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": false,
+       "failed": [
+        "My"
+       ],
+       "largest_error_share_of_limit": 1.0909
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0123,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.207,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00017,
+       "pin": 0.00018,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.156,
+       "with_safety_factor": 0.312
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.086,
+       "with_safety_factor": 0.172
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.487,
+       "with_safety_factor": 0.974
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.383,
+       "with_safety_factor": 0.766
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.364,
+       "with_safety_factor": 0.728
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.185,
+       "with_safety_factor": 0.371
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.258,
+       "with_safety_factor": 0.516
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 0.974,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": true
+    },
+    {
+     "label": "rotor_contact_600",
+     "level": "contact regions refined",
+     "coupling": "linear (RBE3)",
+     "counted": false,
+     "reasons": [
+      "applied vs reacted: My about the origin",
+      "applied vs reacted: My about the second point"
+     ],
+     "physical_sha256": "3d002b57b53cc929bcb70f2a2ae85c45c911512507d7cb4cfc5ed56d70a5e294",
+     "mesh_sha256": "9154de1b873a80f88c123690ee368ad07b54d984d1ae9ca3166b73bce54aef84",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": false,
+       "failed": [
+        "My"
+       ],
+       "largest_error_share_of_limit": 1.3556
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0122,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00063,
+       "pin": 0.00048,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.16,
+       "with_safety_factor": 0.32
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.101,
+       "with_safety_factor": 0.202
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.561,
+       "with_safety_factor": 1.122
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.382,
+       "with_safety_factor": 0.764
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.36,
+       "with_safety_factor": 0.721
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.183,
+       "with_safety_factor": 0.367
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.258,
+       "with_safety_factor": 0.515
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 1.122,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    },
+    {
+     "label": "rotor_x",
+     "level": "base mesh",
+     "coupling": "beam spider",
+     "counted": false,
+     "reasons": [
+      "did not converge: RuntimeError: MapdlExitedError: Error: MAPDL server connection terminated unexpectedly while running: <path> call"
+     ],
+     "physical_sha256": "74fc2b664aba1ccd50abb0175a49d0240f3a5fdc173f170e5845b20d665dd98d",
+     "mesh_sha256": "247a2d871a03404ca5ae3907d04cba477c426943addba1ab48357454cd35d69e",
+     "solved": false
+    },
+    {
+     "label": "rotor_contact_600_x",
+     "level": "contact regions refined",
+     "coupling": "beam spider",
+     "counted": false,
+     "reasons": [
+      "did not converge: RuntimeError: MapdlExitedError: Error: MAPDL server connection terminated unexpectedly while running: <path> call"
+     ],
+     "physical_sha256": "74fc2b664aba1ccd50abb0175a49d0240f3a5fdc173f170e5845b20d665dd98d",
+     "mesh_sha256": "a3181b2335ef0bbe5c073b20d7e91e248b97ab5c4274e2d537a966346d05b569",
+     "solved": false
+    },
+    {
+     "label": "rotor_xk",
+     "level": "base mesh",
+     "coupling": "beam spider, contact update",
+     "counted": false,
+     "reasons": [
+      "did not converge: RuntimeError: MapdlExitedError: Error: MAPDL server connection terminated unexpectedly while running: <path> call"
+     ],
+     "physical_sha256": "74fc2b664aba1ccd50abb0175a49d0240f3a5fdc173f170e5845b20d665dd98d",
+     "mesh_sha256": "8ece47b9a9b1fd74b85400e45d418dde9fb3f199fa7f6add2ead3fb495f7b03c",
+     "solved": false
+    },
+    {
+     "label": "rotor_xp",
+     "level": "base mesh",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "74fc2b664aba1ccd50abb0175a49d0240f3a5fdc173f170e5845b20d665dd98d",
+     "mesh_sha256": "a30373bb14c1d3a30e20b8a00fd4ebcc34f3c6c17d572f13b4c6e472402ad709",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0117,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00031,
+       "pin": 6e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.139,
+       "with_safety_factor": 0.277
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.074,
+       "with_safety_factor": 0.148
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.502,
+       "with_safety_factor": 1.005
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.375,
+       "with_safety_factor": 0.751
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.361,
+       "with_safety_factor": 0.721
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.189,
+       "with_safety_factor": 0.378
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.255,
+       "with_safety_factor": 0.511
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 1.005,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    },
+    {
+     "label": "rotor_contact_600_xp",
+     "level": "contact regions refined",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "74fc2b664aba1ccd50abb0175a49d0240f3a5fdc173f170e5845b20d665dd98d",
+     "mesh_sha256": "40bba85fdbecf4375aae819a7fad2322bc5b45c6d196d219a45d2177d5f5ef89",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0115,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00049,
+       "pin": 0.00014,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.142,
+       "with_safety_factor": 0.284
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.086,
+       "with_safety_factor": 0.172
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.583,
+       "with_safety_factor": 1.166
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.374,
+       "with_safety_factor": 0.748
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.358,
+       "with_safety_factor": 0.717
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.189,
+       "with_safety_factor": 0.377
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.256,
+       "with_safety_factor": 0.513
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 1.166,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    }
+   ],
+   "base_to_local_level_percent": null
+  },
+  "T2": {
+   "what": "corrected tip on B3's joint: the baseline, no stop",
+   "specimen_sha256": "1a8589e217b23f73fcaba5a95ed60a1ac30d3c95a2296b9218ef66f0f3d19eb3",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor_xp",
+     "level": "base mesh",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "ed685c67343abc358593d6f026938369a43470f074ddcba18f1e3a60e7001479",
+     "mesh_sha256": "0caf97d94c9c290f2caf7b9fcfd854672eed8d918ffa400f5b19bb7a5e80c695",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0118,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.205,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00016,
+       "pin": 3e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.138,
+       "with_safety_factor": 0.276
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.074,
+       "with_safety_factor": 0.147
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.499,
+       "with_safety_factor": 0.999
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.373,
+       "with_safety_factor": 0.746
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.359,
+       "with_safety_factor": 0.717
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.188,
+       "with_safety_factor": 0.375
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.254,
+       "with_safety_factor": 0.507
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 0.999,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": true
+    },
+    {
+     "label": "rotor_bite_600_xp",
+     "level": "bite-end region refined (the local level)",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "ed685c67343abc358593d6f026938369a43470f074ddcba18f1e3a60e7001479",
+     "mesh_sha256": "ebbd483fa778e95bd29b1ac8492609497f8ea942250cc92541c9f7e212db4a2f",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0015,
+       "moment": 0.0114,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.0002,
+       "pin": 4e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.175,
+       "with_safety_factor": 0.35
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.125,
+       "with_safety_factor": 0.251
+      },
+      "bite_root_read_on": "the fixed bite-end region (the same region for every key)",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.508,
+       "with_safety_factor": 1.017
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.372,
+       "with_safety_factor": 0.744
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.358,
+       "with_safety_factor": 0.716
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.188,
+       "with_safety_factor": 0.375
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.249,
+       "with_safety_factor": 0.498
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 1.017,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    }
+   ],
+   "base_to_local_level_percent": {
+    "bite_root_in_plane_tension": 26.8,
+    "bite_root_across_layer_tension": 68.9,
+    "tongue_hole_across_layer_tension": 1.8
+   }
+  },
+  "T95": {
+   "what": "folded-position stop at 95 deg",
+   "specimen_sha256": "cf55f4d832b5a8d3a6d17832b10d985cda5c5c42b9f6b8f9a5c95811928dbbdd",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor_xp",
+     "level": "base mesh",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "963d8f9168905840a495cb467c728e2f1a17c848ab6f01ac5ed5b5f6cecefdbd",
+     "mesh_sha256": "c6cfd060592687db163caed4fca2ac12f890ab51474890b6bfaf6c9f71435be4",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0119,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00015,
+       "pin": 6e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.408,
+       "with_safety_factor": 0.817
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.286,
+       "with_safety_factor": 0.572
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.515,
+       "with_safety_factor": 1.031
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.373,
+       "with_safety_factor": 0.746
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.358,
+       "with_safety_factor": 0.716
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.185,
+       "with_safety_factor": 0.369
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.249,
+       "with_safety_factor": 0.498
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 1.031,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    },
+    {
+     "label": "rotor_bite_600_xp",
+     "level": "bite-end region refined (the local level)",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "963d8f9168905840a495cb467c728e2f1a17c848ab6f01ac5ed5b5f6cecefdbd",
+     "mesh_sha256": "43fc9a2d487c78dbf3c8f9297850cd9c9421cd09090ac54ec15cb5186c6fa793",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0003
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0121,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.205,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 2e-05,
+       "pin": 1e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.513,
+       "with_safety_factor": 1.026
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.365,
+       "with_safety_factor": 0.73
+      },
+      "bite_root_read_on": "the fixed bite-end region (the same region for every key)",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.472,
+       "with_safety_factor": 0.944
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.375,
+       "with_safety_factor": 0.751
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.359,
+       "with_safety_factor": 0.717
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.184,
+       "with_safety_factor": 0.369
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.249,
+       "with_safety_factor": 0.498
+      },
+      "governing": {
+       "criterion": "in_plane_tension",
+       "zone": "tongue_shoulder",
+       "with_safety_factor": 1.026,
+       "contact_zone": false
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    }
+   ],
+   "base_to_local_level_percent": {
+    "bite_root_in_plane_tension": 25.7,
+    "bite_root_across_layer_tension": 27.6,
+    "tongue_hole_across_layer_tension": -8.3
+   }
+  },
+  "C1": {
+   "what": "folded-position stop at 100 deg",
+   "specimen_sha256": "ce88f27f02b13e13177e9b9068a96bfb31807c600ef312a62d9cca3db8736737",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor_xp",
+     "level": "base mesh",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "ad1ac2eb2005f9bdeb66416b740bd604ab98c393fe78a299113391d404d839f7",
+     "mesh_sha256": "9d1e533a1a8c4bebf5834cced251896c107e0fcad517f81b343423dc30a220c6",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0125,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00011,
+       "pin": 4e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.546,
+       "with_safety_factor": 1.092
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.417,
+       "with_safety_factor": 0.834
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.496,
+       "with_safety_factor": 0.991
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.372,
+       "with_safety_factor": 0.745
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.357,
+       "with_safety_factor": 0.714
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.188,
+       "with_safety_factor": 0.375
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.245,
+       "with_safety_factor": 0.49
+      },
+      "governing": {
+       "criterion": "in_plane_tension",
+       "zone": "tongue_shoulder",
+       "with_safety_factor": 1.092,
+       "contact_zone": false
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    },
+    {
+     "label": "rotor_bite_600_xp",
+     "level": "bite-end region refined (the local level)",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "ad1ac2eb2005f9bdeb66416b740bd604ab98c393fe78a299113391d404d839f7",
+     "mesh_sha256": "fbdfdde8b389fed658dae74d633cbdd80f16f548dbe60a2b02bdd935da87cad6",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0122,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.205,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 6e-05,
+       "pin": 2e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.654,
+       "with_safety_factor": 1.308
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.542,
+       "with_safety_factor": 1.085
+      },
+      "bite_root_read_on": "the fixed bite-end region (the same region for every key)",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.491,
+       "with_safety_factor": 0.983
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.373,
+       "with_safety_factor": 0.747
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.357,
+       "with_safety_factor": 0.713
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.187,
+       "with_safety_factor": 0.373
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.246,
+       "with_safety_factor": 0.493
+      },
+      "governing": {
+       "criterion": "in_plane_tension",
+       "zone": "tongue_shoulder",
+       "with_safety_factor": 1.308,
+       "contact_zone": false
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    }
+   ],
+   "base_to_local_level_percent": {
+    "bite_root_in_plane_tension": 19.8,
+    "bite_root_across_layer_tension": 30.0,
+    "tongue_hole_across_layer_tension": -1.0
+   }
+  },
+  "T95R": {
+   "what": "T95 with the bite's inboard end rounded",
+   "specimen_sha256": "73a5553ab6a995c2d7cc3f0a32ca49d7a0503067adbb229b23f9cea81d5ad436",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor_bite_600_xp",
+     "level": "bite-end region refined (the local level)",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "75de14bf0f56065bc2d7464a41f381bce1aaa8905b435bd11ff1243ec338853e",
+     "mesh_sha256": "6e82a0823d0fb63beb15615bc2d5bb4fe46b78d7202e50db1943956859c4391d",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.012,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 0.00013,
+       "pin": 4e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.436,
+       "with_safety_factor": 0.871
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.227,
+       "with_safety_factor": 0.455
+      },
+      "bite_root_read_on": "the fixed bite-end region (the same region for every key)",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.497,
+       "with_safety_factor": 0.994
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.373,
+       "with_safety_factor": 0.747
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.357,
+       "with_safety_factor": 0.715
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.184,
+       "with_safety_factor": 0.369
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.253,
+       "with_safety_factor": 0.505
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 0.994,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": true
+    }
+   ],
+   "base_to_local_level_percent": null
+  },
+  "C1R": {
+   "what": "C1 with the bite's inboard end rounded",
+   "specimen_sha256": "82bc11c7f4df45c0b784e09d097ad44943b66e54a5f914a5eb0b4ad7e3b5cc0d",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor_xp",
+     "level": "base mesh",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "0fa088acf8a618a62182752dfb7554ea9e99fa1f2e2b60a959ff8284f6695959",
+     "mesh_sha256": "e6c8162117627301ca891e4989fb64d1d21ab71afa90d5b6e874dea99991ec87",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0126,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.205,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 3e-05,
+       "pin": 2e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.47,
+       "with_safety_factor": 0.94
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.205,
+       "with_safety_factor": 0.41
+      },
+      "bite_root_read_on": "the tongue's shoulder zone, which holds the bite end",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.495,
+       "with_safety_factor": 0.99
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.372,
+       "with_safety_factor": 0.744
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.356,
+       "with_safety_factor": 0.711
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.187,
+       "with_safety_factor": 0.374
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.244,
+       "with_safety_factor": 0.488
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 0.99,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": true
+    },
+    {
+     "label": "rotor_bite_600_xp",
+     "level": "bite-end region refined (the local level)",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "0fa088acf8a618a62182752dfb7554ea9e99fa1f2e2b60a959ff8284f6695959",
+     "mesh_sha256": "92edebf7c4f255f20ae10b611a2e8c220a59a7c4eb8f50f7f7088bda37244686",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0002
+      },
+      "weak_support_share": {
+       "force": 0.0016,
+       "moment": 0.0126,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.206,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 4e-05,
+       "pin": 3e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.517,
+       "with_safety_factor": 1.034
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.263,
+       "with_safety_factor": 0.527
+      },
+      "bite_root_read_on": "the fixed bite-end region (the same region for every key)",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.495,
+       "with_safety_factor": 0.991
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.373,
+       "with_safety_factor": 0.747
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.357,
+       "with_safety_factor": 0.713
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.187,
+       "with_safety_factor": 0.374
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.246,
+       "with_safety_factor": 0.491
+      },
+      "governing": {
+       "criterion": "in_plane_tension",
+       "zone": "tongue_shoulder",
+       "with_safety_factor": 1.034,
+       "contact_zone": false
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    }
+   ],
+   "base_to_local_level_percent": {
+    "bite_root_in_plane_tension": 10.0,
+    "bite_root_across_layer_tension": 28.3,
+    "tongue_hole_across_layer_tension": 0.0
+   }
+  },
+  "S95R": {
+   "what": "T95R with the cheek fill and the raised tongue fill: the design candidate",
+   "specimen_sha256": "f93d5705a9ed0f96a6257dfa8cae6b287f8468d1bf37eb5d1e9720fdd53d2fda",
+   "print_axes": "layers stack along the chord axis in both printed bodies (edge-flat poses)",
+   "runs": [
+    {
+     "label": "rotor_bite_600_xp",
+     "level": "bite-end region refined (the local level)",
+     "coupling": "beam spider, path hold at the coupled patch",
+     "counted": true,
+     "reasons": [],
+     "physical_sha256": "deab5bbb98f042fd1fbe283913009f0295d3ed73b780fda532fc450fdfa34b40",
+     "mesh_sha256": "f3ed448e15a76b5759f773ed0974abce18395db707ed8b543bceeae7bccd6f9f",
+     "solved": true,
+     "acceptance": {
+      "solver_converged_by_load_step": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "intended_vs_applied": {
+       "ok": true,
+       "largest_error_share_of_limit": 0.0
+      },
+      "applied_vs_reacted": {
+       "ok": true,
+       "failed": [],
+       "largest_error_share_of_limit": 0.0003
+      },
+      "weak_support_share": {
+       "force": 0.0015,
+       "moment": 0.0118,
+       "limit": 0.02,
+       "ok": true
+      },
+      "path_hold_share_before_release": 0.204,
+      "path_hold_share_at_the_end": 0.0,
+      "free_body_residual": {
+       "tongue": 6e-05,
+       "pin": 6e-05,
+       "limit": 0.02,
+       "ok": true
+      }
+     },
+     "utilisation": {
+      "bite_root_in_plane_tension": {
+       "ratio_to_allowable": 0.446,
+       "with_safety_factor": 0.892
+      },
+      "bite_root_across_layer_tension": {
+       "ratio_to_allowable": 0.27,
+       "with_safety_factor": 0.54
+      },
+      "bite_root_read_on": "the fixed bite-end region (the same region for every key)",
+      "tongue_hole_across_layer_tension": {
+       "ratio_to_allowable": 0.501,
+       "with_safety_factor": 1.002
+      },
+      "tongue_hole_in_plane_tension": {
+       "ratio_to_allowable": 0.389,
+       "with_safety_factor": 0.778
+      },
+      "cheek_holes_across_layer_tension": {
+       "ratio_to_allowable": 0.369,
+       "with_safety_factor": 0.739
+      },
+      "deployed_stop_wall_in_plane_tension": {
+       "ratio_to_allowable": 0.147,
+       "with_safety_factor": 0.294
+      },
+      "stop_tail_root_in_plane_tension": {
+       "ratio_to_allowable": 0.223,
+       "with_safety_factor": 0.447
+      },
+      "governing": {
+       "criterion": "across_layer_tension",
+       "zone": "tongue_hole",
+       "with_safety_factor": 1.002,
+       "contact_zone": true
+      }
+     },
+     "under_the_line_with_safety_factor": false
+    }
+   ],
+   "base_to_local_level_percent": null,
+   "new_surfaces": {
+    "against": "T95R",
+    "read": "nodal peaks on and next to exterior surface the reference does not have, at the local level; these regions keep the far-field mesh size",
+    "tongue_part_fill": {
+     "in_plane_tension": {
+      "ratio_to_allowable": 0.096,
+      "with_safety_factor": 0.192
+     },
+     "across_layer_tension": {
+      "ratio_to_allowable": 0.073,
+      "with_safety_factor": 0.147
+     },
+     "ratio_to_reference_in_plane": 0.96,
+     "ratio_to_reference_across_layers": 1.32
+    },
+    "clevis_part_fill": {
+     "in_plane_tension": {
+      "ratio_to_allowable": 0.18,
+      "with_safety_factor": 0.36
+     },
+     "across_layer_tension": {
+      "ratio_to_allowable": 0.103,
+      "with_safety_factor": 0.206
+     },
+     "ratio_to_reference_in_plane": 0.74,
+     "ratio_to_reference_across_layers": 0.61
+    },
+    "enters_the_governing_set": false
+   }
+  }
+ },
+ "exploratory_allowables": {
+  "in_plane_mpa": 40.0,
+  "interlayer_mpa": 20.0
+ },
+ "local_level_table": {
+  "columns": "utilisation with the safety factor at the bite-end local level; T2 has no bite and is read on the same region",
+  "rows": {
+   "T2": {
+    "in_plane_at_bite_root": 0.35,
+    "across_layers_at_bite_root": 0.251,
+    "tongue_hole_across_layers": 1.017,
+    "accepted": true,
+    "bite_root_under_the_line": true,
+    "governing_under_the_line": false
+   },
+   "T95": {
+    "in_plane_at_bite_root": 1.026,
+    "across_layers_at_bite_root": 0.73,
+    "tongue_hole_across_layers": 0.944,
+    "accepted": true,
+    "bite_root_under_the_line": false,
+    "governing_under_the_line": false
+   },
+   "C1": {
+    "in_plane_at_bite_root": 1.308,
+    "across_layers_at_bite_root": 1.085,
+    "tongue_hole_across_layers": 0.983,
+    "accepted": true,
+    "bite_root_under_the_line": false,
+    "governing_under_the_line": false
+   },
+   "T95R": {
+    "in_plane_at_bite_root": 0.871,
+    "across_layers_at_bite_root": 0.455,
+    "tongue_hole_across_layers": 0.994,
+    "accepted": true,
+    "bite_root_under_the_line": true,
+    "governing_under_the_line": true
+   },
+   "C1R": {
+    "in_plane_at_bite_root": 1.034,
+    "across_layers_at_bite_root": 0.527,
+    "tongue_hole_across_layers": 0.991,
+    "accepted": true,
+    "bite_root_under_the_line": false,
+    "governing_under_the_line": false
+   },
+   "S95R": {
+    "in_plane_at_bite_root": 0.892,
+    "across_layers_at_bite_root": 0.54,
+    "tongue_hole_across_layers": 1.002,
+    "accepted": true,
+    "bite_root_under_the_line": true,
+    "governing_under_the_line": false
+   }
+  }
+ }
+}

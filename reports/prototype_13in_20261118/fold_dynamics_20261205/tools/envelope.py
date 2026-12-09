@@ -5,7 +5,8 @@
 Both outer blades are turned about their pin axes by the same angle and the extreme points of every body are read on
 a fine tessellation (the kernel's own boxes of spline skins are loose). Angles beyond the design's first contact are
 geometric what-ifs: the bodies are allowed to overlap there, because the question is what the envelope WOULD be if a
-relief let the blade go that far. Writes ``envelope_<KEY>.json`` (rotor extents only, as earlier records publish).
+relief let the blade go that far. Writes ``outputs/private/<record>/envelope_<KEY>_private.json`` (every extent) and
+``envelope_<KEY>.json`` here: the public form of ``public()``, without any extent of the open or packed rotor.
 """
 import json
 import sys
@@ -18,7 +19,36 @@ import rev  # noqa: E402
 from pyfoldable.prototype import cad  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
+PRIVATE = HERE.parents[2] / "outputs/private/fold_dynamics_20261205"
 ANGLES = (0.0, 60.0, 80.0, 87.0, 97.0, 107.0, 120.0, 140.0)
+NEAR_DEG = (87.0, 110.0)                   # packed states near the fold end: only between these are changes published in per cent
+WITHHELD = ("rows[].box_xyz_mm", "rows[].plan_box_smallest_area_mm", "rows[].plan_area_mm2", "rows[].radius_about_axis_mm", "rows[].box_volume_cm3",
+            "rows[].against_87deg (lengths in mm; every ratio for a fold outside 87 to 110 deg)")
+
+
+def public(out: dict) -> dict:
+    """The committed form of the record: no extent of the open or packed rotor (owner's instruction of 2026-12-08).
+
+    The packed length is twice the hinge radius plus the joint's wall radius, and the wall radius is a published fraction of the
+    source blade's chord: a packed length, a radius about the axis or a blade part's extent gives that chord back. So does a ratio
+    to the open rotor (its length is the published diameter) or to a far what-if fold (its width follows from the published outer
+    span). Kept: what changes at which angle, and changes in per cent between packed states near the fold end, where neither
+    state's size follows from a published value."""
+    ref = next(r for r in out["rows"] if r["fold_deg"] == 87.0)
+    rows = []
+    for r in out["rows"]:
+        a = r["against_87deg"]
+        row = {"fold_deg": r["fold_deg"], "beyond_first_contact": r["beyond_first_contact"],
+               "length_unchanged_from_87deg": bool(abs(a["length_mm"]) < 0.05), "radius_unchanged_from_87deg": bool(abs(a["radius_mm"]) < 0.05),      # 0.05 mm: the tessellation
+               "plan_area_smaller_than_at_87deg": bool(a["plan_area_ratio"] < 0.995)}
+        if NEAR_DEG[0] <= r["fold_deg"] <= NEAR_DEG[1]:
+            row["against_87deg_percent"] = {name: round(100.0 * (r["box_xyz_mm"][i] / ref["box_xyz_mm"][i] - 1.0), 2) + 0.0 for name, i in (("length", 1), ("width", 0), ("height", 2))}
+            row["against_87deg_percent"]["plan_area"] = round(100.0 * (a["plan_area_ratio"] - 1.0), 2) + 0.0        # + 0.0: no "-0.0"
+        rows.append(row)
+    return {**{k: out[k] for k in ("schema", "physical_qualification", "key", "design", "what")}, "rows": rows, "note": out["note"],
+            "withheld": {"keys": list(WITHHELD), "reason": "extents of the open and packed rotor, and ratios from which they follow, give the source blade's chord at the joint "
+                                                             "back (packed length = twice hinge radius plus wall radius; the wall radius is a published fraction of the chord)",
+                         "full_record": f"envelope_{out['key']}_private.json in the owner's private engineering package (not committed)"}}
 
 
 def main(key: str):
@@ -55,7 +85,9 @@ def main(key: str):
     out = {"schema": "pyfoldable.prototype.packed_envelope/1", "physical_qualification": False, "key": key, "design": rec["name"],
            "what": "both outer blades folded by the same angle; extreme points on a tessellation (0.05 mm); placeholder hub", "rows": rows,
            "note": "angles beyond the checked fold are what-ifs with overlapping bodies: they say what a relief could buy, not that the fold is possible"}
-    (HERE / f"envelope_{key}.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    (PRIVATE / f"envelope_{key}_private.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (HERE / f"envelope_{key}.json").write_text(json.dumps(public(out), indent=1) + "\n", encoding="utf-8", newline="\n")
     for r in rows:
         print(f"{r['fold_deg']:5.0f} deg  box {r['box_xyz_mm'][0]:6.1f} x {r['box_xyz_mm'][1]:6.1f} x {r['box_xyz_mm'][2]:5.1f}  plan {r['plan_box_smallest_area_mm'][0]:6.1f} x {r['plan_box_smallest_area_mm'][1]:6.1f}"
               f"  radius {r['radius_about_axis_mm']:6.1f}  vs 87: length {r['against_87deg']['length_mm']:+6.1f} width {r['against_87deg']['width_mm']:+6.1f} area x{r['against_87deg']['plan_area_ratio']:.3f}")

@@ -5,11 +5,14 @@
 Reads ``tip_check.json``, ``fold_end_<KEY>.json``, ``sections.json``, ``dynamics_C1.json``, ``envelope_C1.json`` and
 ``reimport_C1.json`` beside this folder and writes ``COMPARISON.md`` and ``comparison.json``. Nothing is computed here but
 differences and ratios of what those files hold; a value a file does not hold is written "not evaluated". No kernel.
+The packed size of C1 against B3 needs both designs' extents: those are read from the private envelope records
+(``outputs/private/<record>/envelope_<KEY>_private.json``) and only their change in per cent is written.
 """
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
+PRIVATE = HERE.parents[2] / "outputs/private"
 NE = "not evaluated"
 COLUMNS = ("B3", "T1", "T2", "F100", "C1")
 WHAT = {"B3": "baseline (issued record)", "T1": "tip: numerical correction", "T2": "tip: printable finish", "F100": "fold stop at 100 deg", "C1": "T2 + F100 (selected)"}
@@ -81,15 +84,20 @@ def main():
         row("largest opening-impact energy / B3 over the cases run", {"B3": "1", "C1": f(worst)}, "the deployed stop takes it; impact stress unresolved")
         row("opens and seats in every case run", {"B3": f(all(c["deployed_and_seated"][0] for c in cmp_)), "C1": f(all(c["deployed_and_seated"][1] for c in cmp_))})
     if env:
-        by = {x["fold_deg"]: x for x in env["rows"]}
-        old = json.loads((HERE.parent / "fold_dynamics_20261205" / "envelope_B3.json").read_text(encoding="utf-8"))
-        a, b, own = next(x for x in old["rows"] if x["fold_deg"] == 87.0), by.get(100.0), by.get(87.0)
-        box = lambda x, deg: "{:.1f} x {:.1f} x {:.1f} (at {:g} deg)".format(x["box_xyz_mm"][1], x["box_xyz_mm"][0], x["box_xyz_mm"][2], deg)      # noqa: E731
-        if b and own:
-            row("packed length x width x height [mm], both blades folded", {"B3": box(a, 87.0), "C1": box(b, 100.0)},
-                "a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip")
-            row("the same bodies (C1's) at 87 deg [mm]", {"C1": box(own, 87.0)}, "what the angle alone changes: against the row above")
-            row("smallest plan box area / the same bodies at 87 deg", {"B3": "reference", "C1": f(b["plan_area_mm2"] / own["plan_area_mm2"])})
+        # sizes in mm stay in the private records (they give the source blade's chord at the joint back): changes in per cent only
+        b = {x["fold_deg"]: x for x in env["rows"]}.get(100.0, {}).get("against_87deg_percent")
+        full = [PRIVATE / "tip_fold_refinement_20261206/envelope_C1_private.json", PRIVATE / "fold_dynamics_20261205/envelope_B3_private.json"]
+        at = lambda p, deg: next(x for x in json.loads(p.read_text(encoding="utf-8"))["rows"] if x["fold_deg"] == deg)["box_xyz_mm"]      # noqa: E731
+        pc = lambda v: ", ".join(f"{x:+.2f}" for x in v)                                 # noqa: E731
+        if b:
+            row("packed size, C1 at 100 deg against B3 at 87 deg [%]: length, width, height",
+                {"B3": "reference", "C1": pc(100.0 * (at(full[0], 100.0)[i] / at(full[1], 87.0)[i] - 1.0) for i in (1, 0, 2)) if all(p.exists() for p in full)
+                 else "not evaluated here (the private records are not on this machine)"},
+                "a separate outcome from the angle gained: the inner blades set the length. B3's row is the earlier record's; the two also differ by the tip. "
+                "Sizes in millimetres are in the private package")
+            row("the same bodies (C1's) at 100 deg against 87 deg [%]: length, width, height", {"C1": pc(b[k] for k in ("length", "width", "height"))},
+                "what the angle alone changes: against the row above")
+            row("smallest plan box area, the same bodies at 100 deg against 87 deg [%]", {"B3": "reference", "C1": pc([b["plan_area"]])})
     if back:
         p = back["pairs"].get("dis_kanat.step", {})
         row("outer blade after SolidWorks re-export: volume ratio, leading edge one way", {"C1": f"{f(p.get('volume_ratio'), 6)}, {f((p.get('tip') or {}).get('re_exported_leading_edge_runs_one_way'))}"})

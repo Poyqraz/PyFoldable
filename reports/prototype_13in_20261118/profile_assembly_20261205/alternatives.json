@@ -4,6 +4,14 @@
  "pivot": "S5",
  "load_point": "candidate's own speed",
  "matched_conditions": "one parent blade, one rotor size, one pin place and lap radius, one pivot, the reference candidate's speed and aerodynamic resultant for the loads (mass and its place are each alternative's own), one strip model and polar route, one fold check. The contact model could be run for none of the alternatives (licence server down on 2026-12-05): the reference's stored solutions are the only ones",
+ "withheld": {
+  "keys": [
+   "alternatives.*.motion.envelope_mm.open_xyz",
+   "alternatives.*.motion.envelope_mm.folded_xyz"
+  ],
+  "reason": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (alternative_full.json, private package)",
+  "instead": "alternatives.*.against_R0.folded_envelope_percent: the folded box against the reference's, in per cent (x, y, z)"
+ },
  "alternatives": {
   "R0": {
    "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13",
@@ -862,11 +870,7 @@
     "rotor_reach_within": [],
     "design_travel_deg": 84.2585,
     "envelope_mm": {
-     "folded_xyz": [
-      178.9056,
-      532.0482,
-      36.135
-     ],
+     "folded_xyz": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (alternative_full.json, private package)",
      "folded_at_deg": 87.0,
      "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
      "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
@@ -975,7 +979,12 @@
    "against_R0": {
     "rotor_g": 0.0,
     "outer_g": 0.0,
-    "pin_force_ratio": 1.0
+    "pin_force_ratio": 1.0,
+    "folded_envelope_percent": [
+     0.0,
+     0.0,
+     0.0
+    ]
    }
   },
   "A1": {
@@ -1103,11 +1112,7 @@
     "rotor_reach_within": [],
     "design_travel_deg": 84.2585,
     "envelope_mm": {
-     "folded_xyz": [
-      178.9056,
-      532.0479,
-      36.135
-     ],
+     "folded_xyz": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (alternative_full.json, private package)",
      "folded_at_deg": 87.0,
      "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
      "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
@@ -1222,7 +1227,12 @@
    "against_R0": {
     "rotor_g": 3.0715,
     "outer_g": 0.2699,
-    "pin_force_ratio": 1.03
+    "pin_force_ratio": 1.03,
+    "folded_envelope_percent": [
+     0.0,
+     0.0,
+     0.0
+    ]
    }
   },
   "A2": {
@@ -1323,11 +1333,7 @@
     "rotor_reach_within": [],
     "design_travel_deg": 84.2585,
     "envelope_mm": {
-     "folded_xyz": [
-      178.9056,
-      532.0479,
-      36.135
-     ],
+     "folded_xyz": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (alternative_full.json, private package)",
      "folded_at_deg": 87.0,
      "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
      "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
@@ -1442,7 +1448,12 @@
    "against_R0": {
     "rotor_g": -4.3655,
     "outer_g": 0.2361,
-    "pin_force_ratio": 1.0266
+    "pin_force_ratio": 1.0266,
+    "folded_envelope_percent": [
+     0.0,
+     0.0,
+     0.0
+    ]
    }
   },
   "A3": {
@@ -1543,11 +1554,7 @@
     "rotor_reach_within": [],
     "design_travel_deg": 84.2585,
     "envelope_mm": {
-     "folded_xyz": [
-      178.9056,
-      532.083,
-      36.135
-     ],
+     "folded_xyz": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (alternative_full.json, private package)",
      "folded_at_deg": 87.0,
      "note": "axis-aligned boxes in the rotor frame: x chordwise, y along the blades, z along the rotor axis; both blades at the end of the checked fold",
      "open_xyz_removed": "the stored open box left the inner blades out (tool defect, fixed 2026-12-05); the open envelope is read in SolidWorks for the selected design"
@@ -1662,7 +1669,12 @@
    "against_R0": {
     "rotor_g": 5.6725,
     "outer_g": 2.1879,
-    "pin_force_ratio": 1.211
+    "pin_force_ratio": 1.211,
+    "folded_envelope_percent": [
+     0.0,
+     0.01,
+     0.0
+    ]
    }
   }
  }

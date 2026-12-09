@@ -6,8 +6,8 @@ record. `physical_qualification` is false throughout.** A1 (joint `cbc37af2a650`
 (`SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8`, joint `97581ea68d7a`).
 
 Source-derived geometry (station tables, section plots, absolute thickness scales, blade STEP and SolidWorks files, the
-specimen package) is owner-private and not in the repository. Public files here carry ratios to the reference,
-designer-set values, masses, loads and hashes.
+specimen package, and since 2026-12-08 the open and packed extents of the rotor) is owner-private and not in the
+repository. Public files here carry ratios to the reference, designer-set values, masses, loads and hashes.
 
 | File | What it holds |
 |---|---|
@@ -98,21 +98,26 @@ the section has become thick enough to reach the cheek layer. Cutting the corner
 0.35°. Ten more degrees of fold need about 19° of the shoulder arc cut away at the outer blade's root, on its
 leading-edge side.
 
-**Is more fold useful?** Not for the packed envelope. With both outer blades folded alike the packed length is 532 mm
-from 80° on (it is set by the inner blades and knuckles) and the radius about the rotor axis is 266 mm at 87° and
-stays there:
+**Is more fold useful?** Not for the packed envelope. With both outer blades folded alike the packed length is the
+same from 80° to 120° (it is set by the inner blades and knuckles) and the radius about the rotor axis is the same
+from 87° to 120°. Against the same bodies at 87° (`envelope_B3.json`):
 
-| Fold | Box x × y × z [mm] | Plan area / at 87° |
-|---|---|---|
-| 87° | 178.9 × 532.0 × 36.1 | 1.000 |
-| 97° | 179.2 × 532.0 × 37.0 | 1.000 |
-| 107° | 175.3 × 532.0 × 37.3 | 1.000 |
-| 120° | 161.6 × 532.0 × 36.9 | 0.968 |
-| 140° | 123.0 × 534.4 × 34.7 | 0.804 |
+| Fold | Length | Width | Height | Plan area |
+|---|---|---|---|---|
+| 97° | unchanged | +0.18 % | +2.37 % | unchanged |
+| 107° | unchanged | −2.00 % | +3.27 % | unchanged |
+| 120° | unchanged | private | private | smaller |
+| 140° | changed | private | private | smaller |
 
-+10° and +20° change the width by +0.3 and −3.6 mm and the length by nothing. Only folds of 120° and more shrink the
++10° and +20° change the width by +0.2 and −2.0 % and the length by nothing. Only folds of 120° and more shrink the
 plan area, and those need the outer blade to pass through the inner one. Against the surface and strength priorities the
 travel stays at the present fold end.
+
+The sizes themselves (length, width, height, radius about the axis, and every ratio to the open rotor or to a far
+what-if fold) are in the private engineering package since 2026-12-08: the packed length is twice the hinge radius
+plus the joint's wall radius, and the wall radius is a published fraction of the source blade's chord, so a packed
+size gives that chord back. Earlier commits of this branch still hold them
+([privacy audit](../joint_continuity_20261208/PRIVACY_AUDIT.md)).
 
 **Fold with play** (`tools/played.py`, `candidates/<B3>/motion.json`; the seat record's motion tool on B3's joint with
 the S5C pivot). 81 combined play poses (axial float, rocking about both axes, their corners, each alone and with the
@@ -121,7 +126,7 @@ failed Boolean counted as a pass. Every pose is clear at every sampled angle fro
 with part of the float given up (by the bisection the nominal solids already touch at 86.70°); no pose binds on the
 way. The tongue stays at least 1.8 mm from a washer in every pose and stack position. Both blades and asymmetric
 sequences: a folding outer blade with its play cannot reach the hub, the other blade or the other blade's hardware
-(margins of 100 mm and more), so the two blades' fold sequences do not interact; that is a reach bound, not a swept
+(every body out of reach; the reach and its margins are private), so the two blades' fold sequences do not interact; that is a reach bound, not a swept
 solid of both blades together. Tool access to the screw head and the nut is free open and folded. The run was made
 with the generator as it stood before the review's fixes (validation, documentation and the specimen's guard; the
 joint's own construction is unchanged), and its record names that file's hash. Rigid nominal solids at sampled
@@ -185,7 +190,7 @@ free. Reopened with no rebuild error.
   86.7°, which is where the folded configurations stand. It agrees with the bisection (86.70°) by another route.
 - Rotor 270.2 g (hub, blades and hardware as modelled), centre of mass on the axis, inertia about the shaft
   4.86 × 10⁻³ kg·m² open and 4.58 × 10⁻³ folded; one blade folded shifts the centre of mass by 1.4 mm (380 g·mm, the
-  cycle model's 381). Envelope open 71.6 × 660.4 × 37.0 mm, folded 178.9 × 532.0 × 37.0 mm.
+  cycle model's 381). The envelope SolidWorks reads, open and folded, is in the private package (section 4 says why).
 - **Motion Analysis is licensed and was run**: 1750 rpm in 1 s, 1 s hold, 3 s rundown, blades released at 60°, a
   frictionless pin and declared (not measured) contact values at the stop. Both blades reach the open stop at 0.06 s,
   stay on it at speed, pass 5° of fold when the hub has slowed to about 163 rpm and are folded at 86.7° at 4.98 s.

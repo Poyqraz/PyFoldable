@@ -481,13 +481,6 @@
     "id": "T0",
     "pose": "edge_u_pos",
     "layer_axis_hinge_frame": "+u",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop flank, working (bearing band)": "5.92 of 5.92",
-     "tail root fillet, working-flank side": "4.52 of 5.37",
-     "tail root fillet, other side": "0.00 of 5.32",
-     "face +w (slides in the slot)": "7.24 of 1867.68",
-     "face -w (slides in the slot)": "20.73 of 2237.21"
-    },
     "bore_crown": "span 2.25, air 8.5 of 8.5 mm2",
     "bore_seams_on_the_+v_half_and_-v_half": [
      0,
@@ -505,19 +498,19 @@
     "time_s_total": 2491.8,
     "filament_g": 10.11,
     "support_filament_mm": 352.101,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop flank, working (bearing band)": 100.0,
+     "tail root fillet, working-flank side": 84.17,
+     "tail root fillet, other side": 0.0,
+     "face +w (slides in the slot)": 0.39,
+     "face -w (slides in the slot)": 0.93
+    }
    },
    {
     "id": "T1ba",
     "pose": "edge_u_neg",
     "layer_axis_hinge_frame": "-u",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop flank, working (bearing band)": "0.03 of 5.92",
-     "tail root fillet, working-flank side": "0.00 of 5.37",
-     "tail root fillet, other side": "4.22 of 5.32",
-     "face +w (slides in the slot)": "4.24 of 1867.68",
-     "face -w (slides in the slot)": "22.72 of 2237.21"
-    },
     "bore_crown": "span 1.15, air 8.5 of 8.6 mm2",
     "bore_seams_on_the_+v_half_and_-v_half": [
      0,
@@ -535,19 +528,19 @@
     "time_s_total": 2644.7,
     "filament_g": 10.47,
     "support_filament_mm": 408.22,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop flank, working (bearing band)": 0.51,
+     "tail root fillet, working-flank side": 0.0,
+     "tail root fillet, other side": 79.32,
+     "face +w (slides in the slot)": 0.23,
+     "face -w (slides in the slot)": 1.02
+    }
    },
    {
     "id": "T1",
     "pose": "edge_u_neg",
     "layer_axis_hinge_frame": "-u",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop flank, working (bearing band)": "0.03 of 5.92",
-     "tail root fillet, working-flank side": "0.00 of 5.37",
-     "tail root fillet, other side": "4.23 of 5.32",
-     "face +w (slides in the slot)": "4.24 of 1867.68",
-     "face -w (slides in the slot)": "22.72 of 2237.21"
-    },
     "bore_crown": "span 1.15, air 8.5 of 8.6 mm2",
     "bore_seams_on_the_+v_half_and_-v_half": [
      0,
@@ -565,19 +558,19 @@
     "time_s_total": 2602.9,
     "filament_g": 10.26,
     "support_filament_mm": 408.22,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop flank, working (bearing band)": 0.51,
+     "tail root fillet, working-flank side": 0.0,
+     "tail root fillet, other side": 79.51,
+     "face +w (slides in the slot)": 0.23,
+     "face -w (slides in the slot)": 1.02
+    }
    },
    {
     "id": "T2n",
     "pose": "flat_w_neg",
     "layer_axis_hinge_frame": "-w",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop flank, working (bearing band)": "0.88 of 5.92",
-     "tail root fillet, working-flank side": "0.69 of 5.37",
-     "tail root fillet, other side": "0.77 of 5.32",
-     "face +w (slides in the slot)": "1867.68 of 1867.68",
-     "face -w (slides in the slot)": "20.89 of 2237.21"
-    },
     "bore_crown": "axis vertical: no crown",
     "bore_seams_on_the_+v_half_and_-v_half": [
      10,
@@ -595,19 +588,19 @@
     "time_s_total": 2428.7,
     "filament_g": 11.09,
     "support_filament_mm": 624.662,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop flank, working (bearing band)": 14.86,
+     "tail root fillet, working-flank side": 12.85,
+     "tail root fillet, other side": 14.47,
+     "face +w (slides in the slot)": 100.0,
+     "face -w (slides in the slot)": 0.93
+    }
    },
    {
     "id": "T2p",
     "pose": "flat_w_pos",
     "layer_axis_hinge_frame": "+w",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop flank, working (bearing band)": "0.64 of 5.92",
-     "tail root fillet, working-flank side": "0.58 of 5.37",
-     "tail root fillet, other side": "0.47 of 5.32",
-     "face +w (slides in the slot)": "0.06 of 1867.68",
-     "face -w (slides in the slot)": "2237.21 of 2237.21"
-    },
     "bore_crown": "axis vertical: no crown",
     "bore_seams_on_the_+v_half_and_-v_half": [
      10,
@@ -625,7 +618,14 @@
     "time_s_total": 2762.5,
     "filament_g": 12.62,
     "support_filament_mm": 1147.868,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop flank, working (bearing band)": 10.81,
+     "tail root fillet, working-flank side": 10.8,
+     "tail root fillet, other side": 8.83,
+     "face +w (slides in the slot)": 0.0,
+     "face -w (slides in the slot)": 100.0
+    }
    }
   ],
   "clevis": [
@@ -633,13 +633,6 @@
     "id": "C0",
     "pose": "edge_u_pos",
     "layer_axis_hinge_frame": "+u",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop wall": "0.00 of 8.26",
-     "seat ring +w": "1.14 of 79.22",
-     "seat ring -w": "1.29 of 78.74",
-     "slot face +w": "11.87 of 1971.11",
-     "slot face -w": "9.90 of 1986.09"
-    },
     "loop_seams_on_the_seat_rings": [
      0,
      0
@@ -658,8 +651,6 @@
       0
      ]
     ],
-    "brim_path_between_the_slot_faces_mm": 55.445,
-    "support_path_between_the_slot_faces_mm": 0.0,
     "first_layer_model_bead_area_mm2": 424.895,
     "first_layer_support_bead_area_mm2": 284.255,
     "slot_width_as_sliced_mm_median_p1_p99": [
@@ -670,19 +661,21 @@
     "time_s_total": 3604.7,
     "filament_g": 25.53,
     "support_filament_mm": 88.374,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop wall": 0.0,
+     "seat ring +w": 1.44,
+     "seat ring -w": 1.64,
+     "slot face +w": 0.6,
+     "slot face -w": 0.5
+    },
+    "support_between_the_slot_faces": false,
+    "brim_between_the_slot_faces": true
    },
    {
     "id": "C0b0",
     "pose": "edge_u_pos",
     "layer_axis_hinge_frame": "+u",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop wall": "0.00 of 8.26",
-     "seat ring +w": "1.13 of 79.22",
-     "seat ring -w": "1.23 of 78.74",
-     "slot face +w": "11.87 of 1971.11",
-     "slot face -w": "9.84 of 1986.09"
-    },
     "loop_seams_on_the_seat_rings": [
      0,
      0
@@ -701,8 +694,6 @@
       0
      ]
     ],
-    "brim_path_between_the_slot_faces_mm": 0.0,
-    "support_path_between_the_slot_faces_mm": 0.0,
     "first_layer_model_bead_area_mm2": 424.978,
     "first_layer_support_bead_area_mm2": 284.285,
     "slot_width_as_sliced_mm_median_p1_p99": [
@@ -713,19 +704,21 @@
     "time_s_total": 3582.7,
     "filament_g": 25.42,
     "support_filament_mm": 88.374,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop wall": 0.0,
+     "seat ring +w": 1.43,
+     "seat ring -w": 1.56,
+     "slot face +w": 0.6,
+     "slot face -w": 0.5
+    },
+    "support_between_the_slot_faces": false,
+    "brim_between_the_slot_faces": false
    },
    {
     "id": "C1",
     "pose": "edge_u_neg",
     "layer_axis_hinge_frame": "-u",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop wall": "7.91 of 8.26",
-     "seat ring +w": "1.05 of 79.22",
-     "seat ring -w": "1.16 of 78.74",
-     "slot face +w": "18.14 of 1971.11",
-     "slot face -w": "14.33 of 1986.09"
-    },
     "loop_seams_on_the_seat_rings": [
      0,
      0
@@ -744,8 +737,6 @@
       0
      ]
     ],
-    "brim_path_between_the_slot_faces_mm": 0.0,
-    "support_path_between_the_slot_faces_mm": 40.147,
     "first_layer_model_bead_area_mm2": 0.91,
     "first_layer_support_bead_area_mm2": 834.185,
     "slot_width_as_sliced_mm_median_p1_p99": [
@@ -756,19 +747,21 @@
     "time_s_total": 3997.6,
     "filament_g": 27.07,
     "support_filament_mm": 610.133,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop wall": 95.76,
+     "seat ring +w": 1.33,
+     "seat ring -w": 1.47,
+     "slot face +w": 0.92,
+     "slot face -w": 0.72
+    },
+    "support_between_the_slot_faces": true,
+    "brim_between_the_slot_faces": false
    },
    {
     "id": "C2p",
     "pose": "flat_w_pos",
     "layer_axis_hinge_frame": "+w",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop wall": "0.00 of 8.26",
-     "seat ring +w": "0.03 of 79.22",
-     "seat ring -w": "78.74 of 78.74",
-     "slot face +w": "1968.65 of 1971.11",
-     "slot face -w": "0.07 of 1986.09"
-    },
     "loop_seams_on_the_seat_rings": [
      5,
      5
@@ -787,8 +780,6 @@
       9
      ]
     ],
-    "brim_path_between_the_slot_faces_mm": 0.0,
-    "support_path_between_the_slot_faces_mm": 2130.071,
     "first_layer_model_bead_area_mm2": 1.24,
     "first_layer_support_bead_area_mm2": 5102.183,
     "slot_width_as_sliced_mm_median_p1_p99": [
@@ -799,19 +790,21 @@
     "time_s_total": 5454.0,
     "filament_g": 30.31,
     "support_filament_mm": 1783.475,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop wall": 0.0,
+     "seat ring +w": 0.04,
+     "seat ring -w": 100.0,
+     "slot face +w": 99.88,
+     "slot face -w": 0.0
+    },
+    "support_between_the_slot_faces": true,
+    "brim_between_the_slot_faces": false
    },
    {
     "id": "C2n",
     "pose": "flat_w_neg",
     "layer_axis_hinge_frame": "-w",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop wall": "0.00 of 8.26",
-     "seat ring +w": "79.22 of 79.22",
-     "seat ring -w": "0.04 of 78.74",
-     "slot face +w": "4.22 of 1971.11",
-     "slot face -w": "1982.77 of 1986.09"
-    },
     "loop_seams_on_the_seat_rings": [
      4,
      2
@@ -830,8 +823,6 @@
       1
      ]
     ],
-    "brim_path_between_the_slot_faces_mm": 0.0,
-    "support_path_between_the_slot_faces_mm": 2153.388,
     "first_layer_model_bead_area_mm2": 35.308,
     "first_layer_support_bead_area_mm2": 4284.69,
     "slot_width_as_sliced_mm_median_p1_p99": [
@@ -842,7 +833,16 @@
     "time_s_total": 5151.1,
     "filament_g": 29.14,
     "support_filament_mm": 1303.901,
-    "warning": "Unsupported overhangs were detected.\nModel \"catal_flat_w_neg.stl\" has 1 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object."
+    "warning": "Unsupported overhangs were detected.\nModel \"catal_flat_w_neg.stl\" has 1 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop wall": 0.0,
+     "seat ring +w": 100.0,
+     "seat ring -w": 0.05,
+     "slot face +w": 0.21,
+     "slot face -w": 99.83
+    },
+    "support_between_the_slot_faces": true,
+    "brim_between_the_slot_faces": false
    }
   ]
  },
@@ -853,42 +853,42 @@
      "brim_type": "outer_only (reference)"
     },
     "brim_path_mm": 991.431,
-    "brim_path_between_the_slot_faces_mm": 55.445
+    "brim_between_the_slot_faces": true
    },
    "C0b0": {
     "brim_type_or_gap": {
      "brim_type": "no_brim"
     },
     "brim_path_mm": 0.0,
-    "brim_path_between_the_slot_faces_mm": 0.0
+    "brim_between_the_slot_faces": false
    },
    "C0bi": {
     "brim_type_or_gap": {
      "brim_type": "inner_only"
     },
     "brim_path_mm": 0.0,
-    "brim_path_between_the_slot_faces_mm": 0.0
+    "brim_between_the_slot_faces": false
    },
    "C0be": {
     "brim_type_or_gap": {
      "brim_type": "brim_ears"
     },
     "brim_path_mm": 0.0,
-    "brim_path_between_the_slot_faces_mm": 0.0
+    "brim_between_the_slot_faces": false
    },
    "C0ba": {
     "brim_type_or_gap": {
      "brim_type": "auto_brim"
     },
     "brim_path_mm": 0.0,
-    "brim_path_between_the_slot_faces_mm": 0.0
+    "brim_between_the_slot_faces": false
    },
    "C0bg": {
     "brim_type_or_gap": {
      "brim_object_gap": "0.5"
     },
     "brim_path_mm": 981.306,
-    "brim_path_between_the_slot_faces_mm": 28.404
+    "brim_between_the_slot_faces": true
    }
   },
   "brim_rule_tongue": {
@@ -1072,12 +1072,12 @@
    "project": "A1_T1ba_dil_edge_u_neg.3mf",
    "rationale": "turned about v the working stop flank and the fillet on its side face up and are built on their own layers, both sliding faces stay vertical walls and the layers still stack along the chord. The price: this edge has no flat; the first layer holds little model bead, and the flank and fillet of the other side now face the bed",
    "numbers_against_the_reference": [
-    "stop flank, working (bearing band): 5.92 of 5.92 mm2 not on its own layers or the bed in the reference pose, 0.03 of 5.92 mm2 here",
-    "tail root fillet, working-flank side: 4.52 of 5.37 mm2 not on its own layers or the bed in the reference pose, 0.00 of 5.37 mm2 here",
-    "tail root fillet, other side: 0.00 of 5.32 mm2 not on its own layers or the bed in the reference pose, 4.22 of 5.32 mm2 here",
-    "face +w (slides in the slot): 7.24 of 1867.68 mm2 not on its own layers or the bed in the reference pose, 4.24 of 1867.68 mm2 here",
-    "face -w (slides in the slot): 20.73 of 2237.21 mm2 not on its own layers or the bed in the reference pose, 22.72 of 2237.21 mm2 here",
-    "bore: span 2.25, air 8.5 of 8.5 mm2 in the reference pose, span 1.15, air 8.5 of 8.6 mm2 here; loop seams on the -v half (the half the pin is pressed against when the blade is pulled outboard) 39 -> 39",
+    "stop flank, working (bearing band): 100 % not on its own layers or the bed in the reference pose, 0.51 % here",
+    "tail root fillet, working-flank side: 84.17 % not on its own layers or the bed in the reference pose, 0 % here",
+    "tail root fillet, other side: 0 % not on its own layers or the bed in the reference pose, 79.32 % here",
+    "face +w (slides in the slot): 0.39 % not on its own layers or the bed in the reference pose, 0.23 % here",
+    "face -w (slides in the slot): 0.93 % not on its own layers or the bed in the reference pose, 1.02 % here",
+    "bore: span 2.25, air 100 % in the reference pose, span 1.15, air 98.84 % here; loop seams on the -v half (the half the pin is pressed against when the blade is pulled outboard) 39 -> 39",
     "thickness between the sliding faces as sliced, median (p1 to p99), nominal 2.0: 2.05 (2.05 to 2.05) mm in the reference pose, 2.05 (2.05 to 2.05) mm here",
     "first layer: 50.2 mm2 of model bead and 579 mm2 of support in the reference pose, 4.9 mm2 and 732 mm2 here; part height over the smaller side of the first-layer footprint 3.30 -> 4.05",
     "layer axis +u -> -u"
@@ -1112,31 +1112,18 @@
      "+u",
      "-u"
     ],
-    "layers_printed_of_layer_slots": [
-     [
-      215,
-      218
-     ],
-     [
-      218,
-      218
-     ]
-    ],
     "supported_plan_area_under_the_blade_stub_mm2": [
      16.478,
      29.383
+    ],
+    "layers_printed_share_of_the_layer_slots_percent": [
+     98.62,
+     100.0
     ]
    },
    "alternative": {
     "candidate": "T2n",
     "layer_axis_hinge_frame": "-w",
-    "not_on_own_layers_or_bed_mm2_of_area": {
-     "stop flank, working (bearing band)": "0.88 of 5.92",
-     "tail root fillet, working-flank side": "0.69 of 5.37",
-     "tail root fillet, other side": "0.77 of 5.32",
-     "face +w (slides in the slot)": "1867.68 of 1867.68",
-     "face -w (slides in the slot)": "20.89 of 2237.21"
-    },
     "bore_crown": "axis vertical: no crown",
     "bore_seams_on_the_+v_half_and_-v_half": [
      10,
@@ -1154,7 +1141,14 @@
     "time_s_total": 2428.7,
     "filament_g": 11.09,
     "support_filament_mm": 624.662,
-    "warning": "none"
+    "warning": "none",
+    "not_on_own_layers_or_bed_percent_of_area": {
+     "stop flank, working (bearing band)": 14.86,
+     "tail root fillet, working-flank side": 12.85,
+     "tail root fillet, other side": 14.47,
+     "face +w (slides in the slot)": 100.0,
+     "face -w (slides in the slot)": 0.93
+    }
    }
   },
   "clevis": {
@@ -1189,10 +1183,10 @@
    "project": "A1_C0b0_catal_edge_u_pos.3mf",
    "rationale": "the reference pose keeps the stop wall, the seat rings with cove and skirt and both slot faces on their own layers; turned about v the stop wall faces the bed, lying flat puts a slot face and a seat ring on support and support inside the slot (table). Only the brim rule changes",
    "numbers_against_the_reference": [
-    "brim between the slot faces: 55.4 mm with the outer brim of the reference, 0.0 mm here",
+    "brim between the slot faces: yes with the outer brim of the reference, none here",
     "the slot at the bed is a notch of the first layer's outer contour, not a hole (share of slot mid-plane samples connected to the outside in the first layer: 1.00): an 'outer' brim runs into it, an 'inner' brim has nothing to follow",
     "slot width as sliced, median (p1 to p99), nominal 2.5: 2.45 (2.40 to 2.50) mm in the reference, 2.45 (2.40 to 2.50) mm here",
-    "stop wall 0.00 of 8.26 mm2, seat rings 1.13 of 79.22 / 1.23 of 78.74 mm2, slot faces 11.87 of 1971.11 / 9.84 of 1986.09 mm2 not on their own layers or the bed"
+    "stop wall 0 %, seat rings 1.43 % / 1.56 %, slot faces 0.6 % / 0.5 % not on their own layers or the bed"
    ],
    "cost": {
     "against": "C0",
@@ -1224,15 +1218,9 @@
      "+u",
      "+u"
     ],
-    "layers_printed_of_layer_slots": [
-     [
-      256,
-      257
-     ],
-     [
-      256,
-      257
-     ]
+    "layers_printed_share_of_the_layer_slots_percent": [
+     99.61,
+     99.61
     ]
    }
   },
@@ -1244,9 +1232,7 @@
     "value": 0.507,
     "unit": "% of the surface area",
     "limit": "<= 5",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 0.03,
-    "surface_area_mm2": 5.92
+    "pass": true
    },
    {
     "part": "tongue",
@@ -1255,9 +1241,7 @@
     "value": 0.0,
     "unit": "% of the surface area",
     "limit": "<= 5",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 0,
-    "surface_area_mm2": 5.37
+    "pass": true
    },
    {
     "part": "tongue",
@@ -1266,9 +1250,7 @@
     "value": 79.323,
     "unit": "% of the surface area",
     "limit": "<= 5",
-    "pass": false,
-    "area_not_on_own_layers_or_bed_mm2": 4.22,
-    "surface_area_mm2": 5.32
+    "pass": false
    },
    {
     "part": "tongue",
@@ -1277,9 +1259,7 @@
     "value": 0.227,
     "unit": "% of the surface area",
     "limit": "<= 2",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 4.24,
-    "surface_area_mm2": 1867.679
+    "pass": true
    },
    {
     "part": "tongue",
@@ -1288,9 +1268,7 @@
     "value": 1.016,
     "unit": "% of the surface area",
     "limit": "<= 2",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 22.72,
-    "surface_area_mm2": 2237.209
+    "pass": true
    },
    {
     "part": "tongue",
@@ -1377,9 +1355,7 @@
     "value": 0.0,
     "unit": "% of the surface area",
     "limit": "<= 5",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 0,
-    "surface_area_mm2": 8.26
+    "pass": true
    },
    {
     "part": "clevis",
@@ -1399,9 +1375,7 @@
     "value": 1.426,
     "unit": "% of the surface area",
     "limit": "<= 2",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 1.13,
-    "surface_area_mm2": 79.22
+    "pass": true
    },
    {
     "part": "clevis",
@@ -1419,9 +1393,7 @@
     "value": 0.602,
     "unit": "% of the surface area",
     "limit": "<= 2",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 11.87,
-    "surface_area_mm2": 1971.111
+    "pass": true
    },
    {
     "part": "clevis",
@@ -1449,9 +1421,7 @@
     "value": 1.562,
     "unit": "% of the surface area",
     "limit": "<= 2",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 1.23,
-    "surface_area_mm2": 78.74
+    "pass": true
    },
    {
     "part": "clevis",
@@ -1469,9 +1439,7 @@
     "value": 0.495,
     "unit": "% of the surface area",
     "limit": "<= 2",
-    "pass": true,
-    "area_not_on_own_layers_or_bed_mm2": 9.84,
-    "surface_area_mm2": 1986.091
+    "pass": true
    },
    {
     "part": "clevis",
@@ -1835,5 +1803,17 @@
   "T2ni",
   "T2ns",
   "T2p"
- ]
+ ],
+ "withheld": {
+  "keys": [
+   "not_on_own_layers_or_bed_mm2_of_area (kept as not_on_own_layers_or_bed_percent_of_area)",
+   "layers_printed_of_layer_slots (kept as layers_printed_share_of_the_layer_slots_percent)",
+   "support_path_between_the_slot_faces_mm (kept as support_between_the_slot_faces)",
+   "brim_path_between_the_slot_faces_mm (kept as brim_between_the_slot_faces)",
+   "surface_area_mm2 and area_not_on_own_layers_or_bed_mm2 of a check (its share is its value)",
+   "areas and the brim length inside numbers_against_the_reference"
+  ],
+  "reason": "a layer count beside the layer height is the specimen's height, and the areas of the slot, tongue and stop faces and the path between the slot faces are sizes of chord-scaled faces of the joint: each gives the source blade's chord at the hinge back",
+  "full_record": "pose_comparison.json in the private package (not committed)"
+ }
 }

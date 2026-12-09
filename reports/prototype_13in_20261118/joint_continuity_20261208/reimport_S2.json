@@ -1,0 +1,56 @@
+{
+ "schema": "pyfoldable.prototype.step_reimport/1",
+ "physical_qualification": false,
+ "key": "S2",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8-tip4-fs100-cf8-tf8",
+ "what": "the generator's STEP export against the STEP that SolidWorks 2023 wrote from the native part it had made of it (AP214)",
+ "pairs": {
+  "dis_kanat.step": {
+   "sha256": {
+    "dis_kanat.step": "60e5f252f991bc2c79ce3ded796f496e824ced1495e9e0a161068db2df03ae44",
+    "dis_kanat_sw.step": "181f6af975f789e5704b36792fc0ba4f2720e544409349bba82ef650b8355f24"
+   },
+   "valid_single_solid": {
+    "dis_kanat.step": true,
+    "dis_kanat_sw.step": true
+   },
+   "faces": {
+    "dis_kanat.step": 147,
+    "dis_kanat_sw.step": 148
+   },
+   "volume_ratio": 1.0000010614563075,
+   "volume_difference_mm3": 0.00889787414962484,
+   "in_one_body_only_mm3": 0.0,
+   "largest_bounding_box_difference_mm": 4.457238134136787e-08,
+   "tip": {
+    "cuts": 134,
+    "largest_leading_edge_difference_mm": 0.00016915451904431222,
+    "largest_trailing_edge_difference_mm": 4.014566457044566e-13,
+    "largest_step_back_of_the_re_exported_leading_edge_mm": 0.0,
+    "re_exported_leading_edge_runs_one_way": true
+   }
+  },
+  "ic_kanat_kok.step": {
+   "sha256": {
+    "ic_kanat_kok.step": "97a305896ec67b7969362fe18954642edcd06bba7870016e03e294aeb4ae173f",
+    "ic_kanat_kok_sw.step": "59d6f6fb59f314eea13d24b637d238607a2b2ab8ae702746ea699e20b21a7960"
+   },
+   "valid_single_solid": {
+    "ic_kanat_kok.step": true,
+    "ic_kanat_kok_sw.step": true
+   },
+   "faces": {
+    "ic_kanat_kok.step": 136,
+    "ic_kanat_kok_sw.step": 142
+   },
+   "volume_ratio": 1.0000013383740105,
+   "volume_difference_mm3": 0.07383142292383127,
+   "in_one_body_only_mm3": 0.0,
+   "largest_bounding_box_difference_mm": 5.684341886080802e-14
+  }
+ },
+ "limits": [
+  "two CAD files compared: no print and no measurement",
+  "sampled cuts 0.25 mm apart over the outer 10 % of the tip radius"
+ ]
+}

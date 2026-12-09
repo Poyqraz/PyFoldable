@@ -72,8 +72,9 @@ unsurlarla kurulmuştur. İçe aktarılan parçaların kütlesi "kütleyi geçer
   göbeğin tasarımında vardır: kanat kökü göbeğin 1,5 mm içine girer; gerçek göbek–kanat bağlantısı tasarlanmamıştır.
   Katlı konumda dış kanat ile iç kanat arasında kanat başına 0,005 mm³ (katlanmanın denetlenen ucu: temas eşiğinin
   altında bir dokunma). Donanım hiçbir yapılandırmada hiçbir parçayla girişmez.
-- **Zarf (SolidWorks uç noktaları):** açık 71,6 × 660,4 × 31,8 mm; iki kanat katlı 178,9 × 532,0 × 36,1 mm; tek kanat
-  katlı 135,2 × 596,2 × 36,1 mm.
+- **Zarf (SolidWorks uç noktaları):** açık, iki kanat katlı ve tek kanat katlı zarf ölçüleri özel mühendislik
+  paketindedir (2026-12-08'den beri): katlı boy, mafsalın duvar yarıçapı üzerinden kaynak kanadın kordunu geri verir.
+  Açık rotorun boyu rotor çapıdır (660,4 mm).
 - **İki kanat ve farklı katlanma sıraları:** bir dış kanadın pim çevresinde süpürdüğü bölge (boşluklar dahil) öbür
   kanada, göbeğe ve öbür kanadın donanımına ulaşmaz; bu yüzden kanatların hangi sırayla ve hangi açıda katlandığı
   birbirini etkilemez. Bu bir erişim hesabıdır, iki kanadın birlikte tarandığı bir katı tarama değildir.

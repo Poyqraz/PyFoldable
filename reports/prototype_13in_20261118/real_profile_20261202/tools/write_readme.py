@@ -17,6 +17,7 @@ insp = json.loads((HERE / "process_reference_ct4/toolpath_inspection.json").read
 reopen = json.loads((HERE / "process_reference_ct4/reopen_check.json").read_text(encoding="utf-8"))
 L = []
 w = L.append
+PRIVATE_SIZE = "private (a source-derived rotor's folded size gives the chord at the hinge back)"        # the control's is first-party and shown
 
 
 def is_control(n):
@@ -183,12 +184,17 @@ w("")
 rows = []
 for D in sorted({round(c["diameter_mm"], 1) for c in inside}):
     g = sorted((c for c in inside if round(c["diameter_mm"], 1) == D and c.get("nondominated") and c["travel_deg"] >= 60 and c.get("seating_ratio", 0) >= 2),
-               key=lambda c: (c["max_thickness_ratio"], c["max_utilisation_metal_pin"]))[:5]
+               key=lambda c: c["thickness_order"])[:5]                  # the order by thickness ratio is public, the ratio is not
     for c in g:
-        rows.append([f(D), c["candidate"], f(c["hinge_fraction"], 2), f(c["travel_deg"], 0), f(c["seating_ratio"], 1), f"{100 * c['max_thickness_ratio']:.0f} %", f(c["smooth_deviation_mm"], 1),
-                     f(c["max_utilisation_metal_pin"], 2), f"{f(c.get('couple_pin_path_utilisation'), 2)} / {f(c.get('couple_face_path_utilisation'), 2)}", f(c.get("folded_length_fraction"), 2), f(c["cf_force_n"], 0)])
-table(["D [mm]", "Candidate", "h/R", "Fold [°]", "Seating / friction lever", "Thickness ratio", "Surface deviation [mm]", "Hand utilisation (metal pin)",
-       "Couple: pin path / face path", "Folded length / D", "Centrifugal force [N]"], rows)
+        rows.append([f(D), c["candidate"], f(c["hinge_fraction"], 2), f(c["travel_deg"], 0), f(c["seating_ratio"], 1),
+                     f(c["max_utilisation_metal_pin"], 2), f"{f(c.get('couple_pin_path_utilisation'), 2)} / {f(c.get('couple_face_path_utilisation'), 2)}", f(c["cf_force_n"], 0)])
+table(["D [mm]", "Candidate", "h/R", "Fold [°]", "Seating / friction lever", "Hand utilisation (metal pin)",
+       "Couple: pin path / face path", "Centrifugal force [N]"], rows)
+w("The folded length over the diameter, the thickness ratio and the surface deviation were columns of this table until 2026-12-08. They are")
+w("private now: the folded length gives the source blade's chord at the hinge back, and beside the published knuckle thickness the thickness")
+w("ratio is that chord and the deviation is the blade's own thickness. The rows are still in the order of their thickness ratio, and the folded")
+w("length and the thickness ratio remain criteria the nondominated set was formed on.")
+w("")
 rows = []
 for D in sorted({round(c["diameter_mm"], 1) for c in inside}):
     g = [c for c in inside if round(c["diameter_mm"], 1) == D]
@@ -222,7 +228,8 @@ for n, c in cands.items():
     m, su, dm = c["mass"], c.get("surface", {}), c["dimensions"]
     rows.append([f"`{n}`", c["identity"]["basis"], f(dm["diameter_mm"]), f(dm["hinge_radius_mm"]), f(m["rotor_g"]), f(m["outer_g"], 2), f"{m['rotor_polar_inertia_kg_m2']:.2e}",
                  pt(p["parent"]) if p else "template study (earlier record)", pt(p["candidate"]) if p else "none (control)", pt(p.get("bound")) if p else "none",
-                 f(su.get("smooth_deviation_mm"), 2), f"{100 * su['max_thickness_ratio']:.0f} %" if su.get("max_thickness_ratio") else "n/a"])
+                 *((f(su.get("smooth_deviation_mm"), 2), f"{100 * su['max_thickness_ratio']:.0f} %") if su.get("max_thickness_ratio") else
+                   ("private", "private") if su else ("n/a", "n/a"))])
 table(["Candidate", "Blade", "D [mm]", "h [mm]", "Rotor [g]", "Outer blade [g]", "Polar inertia [kg·m²]", f"Parent at {tgt[k]['thrust_n']:.2f} N, {tgt[k]['speed_m_s']:.0f} m/s",
        "Candidate", "Allowance (knuckle span without thrust, Cd 1)", "Surface deviation [mm]", "Thickness ratio"], rows)
 ms = {n: c["mass_sensitivity"] for n, c in cands.items() if c.get("mass_sensitivity")}
@@ -308,7 +315,8 @@ for n, c in cands.items():
     rows.append([f"`{n}`", f"{f(sw['clear_to_deg'], 2)}° (law {f(sw['law_travel_deg'], 1)}°)", "yes" if sw["stop_engages"] else "NO", str(sw["failed_poses_deg"] or "none"),
                  "all out of reach" if rr and not rr["within_reach"] else "within reach: " + ", ".join(rr["within_reach"]) if rr else "n/a",
                  none if tr is None else low(face), none if tr is None else low(inpl),
-                 f"{f(env['length_mm'], 0)} × {f(env['width_mm'], 0)} × {f(env['height_mm'], 0)} mm; length {100 * env['length_over_deployed']:.0f} % of D" if env else "n/a"])
+                 "n/a" if not env else PRIVATE_SIZE if "length_mm" not in env else
+                 f"{f(env['length_mm'], 0)} × {f(env['width_mm'], 0)} × {f(env['height_mm'], 0)} mm; length {100 * env['length_over_deployed']:.0f} % of D"])
 table(["Candidate", "Nominal free fold", "Stop engages", "Unresolved poses", "Hub, opposite blade, opposite pin and clip", "Rocked or shifted between the cheeks: clear to",
        "With the loosest printed pin's in-plane float (alone and, where followed, combined with a face state): no contact up to",
        "Folded envelope (solids)"], rows)
@@ -439,14 +447,15 @@ for n, c in {**cands, **failed}.items():
     tr =(c.get("play") or {}).get("played_travel")
     rows.append([f"`{n}`", f(dm["diameter_mm"]),
                  f"{f(sw.get('clear_to_deg'), 2)}°",
-                 f"{f(env['length_mm'], 0)} × {f(env['width_mm'], 0)} × {f(env['height_mm'], 0)} mm" if env else "n/a", f(c["mass"]["rotor_g"]),
+                 "n/a" if not env else PRIVATE_SIZE if "length_mm" not in env else f"{f(env['length_mm'], 0)} × {f(env['width_mm'], 0)} × {f(env['height_mm'], 0)} mm",
+                 f(c["mass"]["rotor_g"]),
                  f"{pt(op)} ({who})" if op else who,
                  f"{f(g['metal_pin_joint']['utilisation'], 2)}; couple {' / '.join(f(cp[x]['utilisation'], 2) for x in ('bearing_cheeks', 'cheek_root')) if cp else 'n/a'}; printed pin {f(g['printed_pin']['utilisation'], 2)}",
                  f(root, 2) if root is not None else "n/a",
                  f"{f(worst['utilisation_with_safety_factor'], 2)} ({worst['label']}, {worst['governing']['criterion'].replace('_', ' ')} at {worst['governing']['zone'].replace('_', ' ')})"
                  + ("; printed pin not solved" if not pla else f"; printed Ø{pla['pin']['diameter_mm']:g} pin {f(pla['utilisation_with_safety_factor'], 2)}"
                     + (" for the printed bodies, no verdict on the pin itself" if pla.get("printed_pin") else "")) if worst else "no contact solution",
-                 f"{f(su.get('smooth_deviation_mm'), 2)} mm, {100 * su['max_thickness_ratio']:.0f} %" if su.get("max_thickness_ratio") else "n/a"])
+                 f"{f(su.get('smooth_deviation_mm'), 2)} mm, {100 * su['max_thickness_ratio']:.0f} %" if su.get("max_thickness_ratio") else "private" if su else "n/a"])
 table(["Option", "D [mm]", "Nominal free fold, solids", "Folded envelope", "Rotor [g]", "Speed, power, torque", "Hand rows with aero: joint with a metal pin; couple pin path / face path; printed pin",
        "Root, across layers", "Contact solution: highest utilisation with safety factor (metal pin; printed pin)", "Surface deviation, thickness ratio"], rows)
 w("")

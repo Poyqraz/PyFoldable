@@ -4,9 +4,10 @@
 
 Reads ``outputs/private/fold_dynamics_20261205/solidworks_<KEY>/sw_report.json`` (the copy of the report written beside
 the native files) and writes ``assembly/solidworks_<KEY>.json``: application and licence, parts with masses, the
-relationships, configurations, the fold end SolidWorks finds, interference per configuration, rotor mass properties and
-envelope, Motion Analysis facts, set-up and what its runs gave, the replays, the reopen check and file names with size
-and SHA-256. Left out: bounds, centres of mass and placements of the blade parts (source-derived geometry).
+relationships, configurations, the fold end SolidWorks finds, interference per configuration, rotor mass properties,
+Motion Analysis facts, set-up and what its runs gave, the replays, the reopen check and file names with size
+and SHA-256. Left out: bounds, centres of mass and placements of the blade parts (source-derived geometry), and the
+rotor's open and packed extents (``ENVELOPE_PRIVATE`` says why).
 """
 import json
 import sys
@@ -15,6 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 PRIVATE = HERE.parents[2] / "outputs/private/fold_dynamics_20261205"
 IMPORTED = ("gobek_alt", "gobek_ust", "ic_kanat_kok", "dis_kanat")
+# the packed length is twice hinge radius plus wall radius, and the wall radius is a published fraction of the source blade's chord
+ENVELOPE_PRIVATE = "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)"
 
 
 def main(key: str):
@@ -29,7 +32,7 @@ def main(key: str):
                        "rotor_inertia_about_shaft_axis_kg_m2": rot["inertia_about_shaft_axis_kg_m2"],
                        "rotor_mass_summed_from_parts_g": c["rotor_summed_from_parts"]["mass_g"],
                        "blade_mass_g": [c[f"blade_{i}_solidworks_selection"]["mass_g"] for i in (1, 2)],
-                       "envelope_mm": {k: c["bounding_box_mm"][k] for k in ("size", "method") if k in c["bounding_box_mm"]}}
+                       "envelope_mm": {"size": ENVELOPE_PRIVATE, **{k: c["bounding_box_mm"][k] for k in ("method",) if k in c["bounding_box_mm"]}}}
     ob, ma = r["outer_blade_inertia_about_pin_axis"], r.get("motion_analysis") or {}
     extra = PRIVATE / f"solidworks_{key}" / "sw_extra_views.json"               # written by sw_extra_views.py when it was run
     probe = (json.loads(extra.read_text(encoding="utf-8")).get("joint") or {}).get(key) if extra.exists() else None
@@ -54,7 +57,7 @@ def main(key: str):
            "fold_end": {"deg": r["fold_end"]["deg"], "used": r["fold_end"]["used"],
                         "interference_of_the_outer_blades_by_angle": [{"deg": x["deg"], "outer_blade_interference_mm3": x["outer_blade_interference_mm3"], "pairs": len(x["pairs"])}
                                                                        for x in r["fold_end"]["interference_of_the_outer_blades_by_angle"]]},
-           "checks": checks, "interference_settings": r["interference_settings"],
+           "checks": checks, "withheld": {"keys": ["checks.*.envelope_mm.size"], "reason": ENVELOPE_PRIVATE}, "interference_settings": r["interference_settings"],
            "interference_by_configuration": {k: {x: v[x] for x in ("count", "total_volume_mm3", "pose") if x in v} for k, v in (r.get("interference_by_configuration") or {}).items()},
            "fold_end_probe": None if not probe else {
                "what": "the outer blade turned past the folded angle in memory (nothing saved): what interferes first. Touching without overlap is not "

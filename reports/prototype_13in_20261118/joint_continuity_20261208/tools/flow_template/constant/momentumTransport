@@ -1,0 +1,4 @@
+FoamFile { format ascii; class dictionary; object momentumTransport; }
+#include "$FOAM_CASE/system/caseParameters"
+simulationType $simulationType;
+RAS { model $rasModel; turbulence on; printCoeffs on; }

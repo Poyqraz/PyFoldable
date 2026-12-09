@@ -1,0 +1,17 @@
+FoamFile { format ascii; class dictionary; object bladeSample; }
+// run.sh sample: the face values of the last written time on every blade surface, one row per face
+type            surfaces;
+libs            ("libsampling.so");
+writeControl    writeTime;
+surfaceFormat   raw;
+interpolationScheme cell;
+fields          (p wallShearStress);
+surfaces
+(
+    blade
+    {
+        type        patch;
+        patches     (bladeGroup);
+        interpolate false;
+    }
+);

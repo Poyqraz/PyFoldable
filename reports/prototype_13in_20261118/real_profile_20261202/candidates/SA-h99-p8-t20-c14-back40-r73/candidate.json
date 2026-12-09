@@ -1,7 +1,7 @@
 {
  "kind": "pyfoldable.prototype.real_profile_candidate/1",
  "physical_qualification": false,
- "note": "rounded. For a source-derived blade the full record is private; left out here: chord, twist and section thickness, the zone's section list, section stresses from which an area follows. Kept: masses, centres of mass, loads, utilisations, the knuckle's own dimensions, motion and envelope",
+ "note": "rounded. For a source-derived blade the full record is private; left out here: chord, twist and section thickness, the zone's section list, section stresses from which an area follows. Kept: masses, centres of mass, loads, utilisations, the knuckle's own dimensions and motion. Not kept since 2026-12-08: see `withheld`",
  "aero": {
   "scope": "parent: the nonfolding printable source blade of this size. candidate: the same blade with the joint zone's own thickened sections (their own polars at their own Reynolds and Mach numbers). bound: an allowance, see its basis.",
   "not_modelled": [
@@ -17,10 +17,6 @@
    0.98
   ],
   "root_cutout": "inboard of the span's start the blade gives no thrust and no torque in this model (sections outside the polars)",
-  "zone_radius_mm": [
-   62.148,
-   128.532
-  ],
   "zone_polar_families": [
    {
     "complete_cells": 67,
@@ -138,10 +134,6 @@
      "torque_nm": 0.296,
      "added_drag_power_w": 55.982,
      "assumed_cd": 1.0,
-     "knuckle_span_mm": [
-      71.401,
-      119.466
-     ],
      "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
     },
     "hover_parent": {
@@ -234,10 +226,6 @@
      "torque_nm": 0.411,
      "added_drag_power_w": 91.961,
      "assumed_cd": 1.0,
-     "knuckle_span_mm": [
-      71.401,
-      119.466
-     ],
      "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
     },
     "hover_parent": {
@@ -358,5 +346,31 @@
   "status": "failed",
   "reason": "tongue (outer): the tab around the pin is missing (0.0 of 259.6 mm³ inboard of the split)",
   "reading": "the solids of this joint could not be built as valid bodies; no mass, load, fold or strength number is given for it (the screening rows from sections remain)"
+ },
+ "withheld": {
+  "keys": [
+   "folded_envelope_planform.*",
+   "folded_envelope_solids.*",
+   "lap_radius_mm (at any depth)",
+   "tab_radius_mm (at any depth)",
+   "tail_reach_mm (at any depth)",
+   "stop_contact_radius_mm (at any depth)",
+   "stop_lever_mm (at any depth)",
+   "tab_lever_mm (at any depth)",
+   "zone_radius_mm (at any depth)",
+   "knuckle_span_mm (at any depth)",
+   "from_radius_mm (at any depth)",
+   "affected_span_mm (at any depth)",
+   "longest_mm (at any depth)",
+   "print_pose_size_mm (at any depth)",
+   "reach_mm (at any depth)",
+   "margin_mm (at any depth)",
+   "distance_from_pin_point_mm (at any depth)",
+   "max_thickness_ratio (at any depth)",
+   "smooth_deviation_mm (at any depth)",
+   "affected_span_fraction (at any depth)"
+  ],
+  "reason": "the packed envelope, the joint's radii and levers and a blade part's extent scale with the source blade's chord at the hinge and give it back (packed length = twice hinge radius plus wall radius; lap and wall radius are published fractions of the chord)",
+  "full_record": "candidate_full.json in the owner's private engineering package (not committed)"
  }
 }

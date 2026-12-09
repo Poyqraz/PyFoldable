@@ -341,11 +341,7 @@
     83.72180566594307
    ],
    "envelope_mm": {
-    "size": [
-     71.5888,
-     660.4,
-     37.0091
-    ],
+    "size": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)",
     "method": "extreme points of every solid body (exact)"
    }
   },
@@ -369,11 +365,7 @@
     83.72180566594307
    ],
    "envelope_mm": {
-    "size": [
-     178.9237,
-     532.0486,
-     37.0091
-    ],
+    "size": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)",
     "method": "extreme points of every solid body (exact)"
    }
   },
@@ -397,14 +389,16 @@
     83.72180566594307
    ],
    "envelope_mm": {
-    "size": [
-     135.2462,
-     596.2243,
-     37.0091
-    ],
+    "size": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)",
     "method": "extreme points of every solid body (exact)"
    }
   }
+ },
+ "withheld": {
+  "keys": [
+   "checks.*.envelope_mm.size"
+  ],
+  "reason": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)"
  },
  "interference_settings": {
   "tool": "IInterferenceDetectionMgr on the whole assembly, all 24 components (Servis: without the five suppressed)",

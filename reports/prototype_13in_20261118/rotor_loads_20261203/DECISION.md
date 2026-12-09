@@ -21,7 +21,8 @@ assessed. Every number is in the tables above or in `candidates/*/fe_summary.jso
    passes the exploratory limit on the way, while the strain energy moves by 3.3 % at most (8.38 to 8.65 N·mm) and the stop
    force scatters by a few percent without a trend (7.3 to 7.8 N). That is a geometric singularity, not a resolved stress and not a lack of mesh;
    refining further would only raise it. It is not an overloaded section either: the tail root's nominal bending stress
-   under that stop force is about 2.6 MPa (a hand value: 7.5 N on a 19 mm lever over a 2.0 × 12.9 mm section).
+   under that stop force is about 2.6 MPa (a hand value: 7.5 N on its lever over the root's section, 2.0 mm thick; the
+   lever and the root width are chord-scaled lengths and are in the private record).
 3. *A radius bounds it.* With a 2 mm fillet the same region carries 9.4 to 9.7 MPa and with a 4 mm fillet 7.0 to 7.3 MPa
    over the local sizes that were solved (down to 0.17 mm at 2 mm and 0.32 mm at 4 mm). At 2 mm the series with the
    beam-spider coupling, 9.38, 9.53 and 9.58 MPa at 0.56, 0.31 and 0.17 mm, is converged by the declared rule (+1.6 %, then

@@ -71,12 +71,12 @@ Matched conditions: one parent blade, one rotor size, one pin place and lap radi
 | A2 | 2.0 / 1.4 / 5.3 | 0.25 | 1.50 / 1.15 | 0.72 (cheek root) | no contact solution | 230.2 / 10.09 | 88.2 / 7.39 / 269 | 87 / 88 |
 | A3 | 2.6 / 1.6 / 6.3 | 0.30 | 2.00 / 1.30 | 0.58 (cheek root) | no contact solution | 240.2 / 12.04 | 104.0 / 8.63 / 314 | 87 / 88 |
 
-| Design | Equal thrust against the nonfolding parent: speed ratio / power ratio (strip model) | 12 mm washer ring supported, +w / −w | Thinnest cheek under the ring [mm] | Polar inertia [kg·m²] | Folded envelope x × y × z [mm] |
+| Design | Equal thrust against the nonfolding parent: speed ratio / power ratio (strip model) | 12 mm washer ring supported, +w / −w | Thinnest cheek under the ring [mm] | Polar inertia [kg·m²] | Folded envelope against R0, x / y / z [%] (sizes: private package) |
 |---|---|---|---|---|---|
-| R0 | 8 m/s, 4.28 N: 0.973 / 1.011; 8 m/s, 7.41 N: 0.971 / 0.988; 10 m/s, 5.87 N: 0.968 / 0.979 | 100 % / 100 % | 1.80 | 0.0048 | 178.9 × 532.0 × 36.1 |
-| A1 | 8 m/s, 4.28 N: 0.970 / 1.010; 8 m/s, 7.41 N: 0.969 / 0.987; 10 m/s, 5.87 N: 0.965 / 0.975 | 100 % / 100 % | 1.80 | 0.0049 | 178.9 × 532.0 × 36.1 |
-| A2 | 8 m/s, 4.28 N: 0.974 / 1.011; 8 m/s, 7.41 N: 0.972 / 0.990; 10 m/s, 5.87 N: 0.968 / 0.977 | 100 % / 100 % | 1.39 | 0.0046 | 178.9 × 532.0 × 36.1 |
-| A3 | 8 m/s, 4.28 N: 0.968 / 1.009; 8 m/s, 7.41 N: 0.968 / 0.987; 10 m/s, 5.87 N: 0.963 / 0.975 | 100 % / 100 % | 1.58 | 0.0051 | 178.9 × 532.1 × 36.1 |
+| R0 | 8 m/s, 4.28 N: 0.973 / 1.011; 8 m/s, 7.41 N: 0.971 / 0.988; 10 m/s, 5.87 N: 0.968 / 0.979 | 100 % / 100 % | 1.80 | 0.0048 | +0.00 / +0.00 / +0.00 |
+| A1 | 8 m/s, 4.28 N: 0.970 / 1.010; 8 m/s, 7.41 N: 0.969 / 0.987; 10 m/s, 5.87 N: 0.965 / 0.975 | 100 % / 100 % | 1.80 | 0.0049 | +0.00 / +0.00 / +0.00 |
+| A2 | 8 m/s, 4.28 N: 0.974 / 1.011; 8 m/s, 7.41 N: 0.972 / 0.990; 10 m/s, 5.87 N: 0.968 / 0.977 | 100 % / 100 % | 1.39 | 0.0046 | +0.00 / +0.00 / +0.00 |
+| A3 | 8 m/s, 4.28 N: 0.968 / 1.009; 8 m/s, 7.41 N: 0.968 / 0.987; 10 m/s, 5.87 N: 0.963 / 0.975 | 100 % / 100 % | 1.58 | 0.0051 | +0.00 / +0.01 / +0.00 |
 
 Load point: the reference candidate's own equal-thrust speed (1751 rpm) with its stored aerodynamic resultant; each alternative's mass and its place are its own, so its centrifugal load is recomputed. Hand rows are the plain-section rows of `clevis.strength` (metal pin). The aerodynamic rows are each design's own zone sections through the pinned XFOIL route and the strip model at equal thrust: slot openings, gaps, hardware and three-dimensional flow between thick and thin sections are not modelled, so the four designs differ here by less than the model can resolve. The fold is the full blades against their own inner body at 1° steps (rigid, nominal, no play); the reach test finds no other body of the rotor within the folding blade's reach in any design. No weighted score is formed: the trade-off is in section 4.
 
@@ -205,15 +205,17 @@ or the rotor.
 
 **Placement.** hub, inner blades and all hardware: exact transforms from the placement data, then fixed. Outer blades: three mates each (Pim_ekseni: pin axes coincident; Pim_noktasi: points P coincident; Katlama_acisi: angle between the chord axes). Configurations: `Acik`, `Katli`, `Tek_katli`, `Serbest`, `Patlatilmis` (open; both blades folded 87°; one blade folded; angle mates suppressed so a blade can be dragged; exploded hardware). The second blade is the first turned 180° about the rotor axis, not a mirror image.
 
-| Configuration | Rotor mass [g] | Centre of mass [mm] | Blade halves [g] | Envelope x × y × z [mm] | Interference found by SolidWorks (coincidence not counted) |
-|---|---|---|---|---|---|
-| Acik | 237.53 | 0.00, 0.00, 4.88 | 76.99 / 76.99 | 71.6 × 660.4 × 31.8 | gobek-1 ↔ ic_kanat-2: 22.3684 mm³; gobek-1 ↔ ic_kanat-1: 22.3684 mm³ |
-| Katli | 237.53 | -0.00, 0.00, 5.44 | 76.99 / 76.99 | 178.9 × 532.0 × 36.1 | gobek-1 ↔ ic_kanat-2: 22.3684 mm³; gobek-1 ↔ ic_kanat-1: 22.3684 mm³; dis_kanat-2 ↔ ic_kanat-2: 0.0049 mm³; dis_kanat-1 ↔ ic_kanat-1: 0.0049 mm³ |
-| Tek_katli | 237.53 | -1.06, -1.24, 5.16 | 76.99 / 76.99 | 135.2 × 596.2 × 36.1 | gobek-1 ↔ ic_kanat-2: 22.3684 mm³; gobek-1 ↔ ic_kanat-1: 22.3684 mm³; dis_kanat-1 ↔ ic_kanat-1: 0.0049 mm³ |
+| Configuration | Rotor mass [g] | Centre of mass [mm] | Blade halves [g] | Interference found by SolidWorks (coincidence not counted) |
+|---|---|---|---|---|
+| Acik | 237.53 | 0.00, 0.00, 4.88 | 76.99 / 76.99 | gobek-1 ↔ ic_kanat-2: 22.3684 mm³; gobek-1 ↔ ic_kanat-1: 22.3684 mm³ |
+| Katli | 237.53 | -0.00, 0.00, 5.44 | 76.99 / 76.99 | gobek-1 ↔ ic_kanat-2: 22.3684 mm³; gobek-1 ↔ ic_kanat-1: 22.3684 mm³; dis_kanat-2 ↔ ic_kanat-2: 0.0049 mm³; dis_kanat-1 ↔ ic_kanat-1: 0.0049 mm³ |
+| Tek_katli | 237.53 | -1.06, -1.24, 5.16 | 76.99 / 76.99 | gobek-1 ↔ ic_kanat-2: 22.3684 mm³; gobek-1 ↔ ic_kanat-1: 22.3684 mm³; dis_kanat-1 ↔ ic_kanat-1: 0.0049 mm³ |
+
+The envelope SolidWorks reads in each configuration is in the private package: the open and packed extents give the source blade's chord at the joint back.
 
 Fold direction read back from SolidWorks against the rotation by fold sign × angle about the pin axis: largest translation error 1.1e-13 mm, rotation error 0° in every configuration; over the 31 frames of the motion sequence 1.2e-06 (degrees or mm). The motion sequence is each frame is a rebuilt mate solution at that fold angle (kinematics only: no dynamics, no contact). The hub overlap is in the nominal geometry: the blade root starts 1.5 mm inside the placeholder hub, and a real hub-to-blade connection is not designed. The overlap at 87° is the end of the checked fold (below the 0.01 mm³ threshold the repository's own sweep uses). Screw: ISO 7380 M5 x 12, 1.05 mm beyond the nut. Mass in the design model: 237.61 g (the pivot drawn as envelopes); SolidWorks with the hardware as modelled parts: 237.53 g. The two halves are one blade turned 180°, so the model has no imbalance; the real one is print and hardware scatter, to be weighed.
 
-**Neutral files reopened** (OCC kernel; lengths in millimetres, so a wrong unit would miss by a factor of a thousand): `ic_kanat.step` 1 solid, 48225.8 mm³ (-3.80 against the record), extents within 0.000 mm of the record, ok; `dis_kanat.step` 1 solid, 8174.9 mm³ (-0.00 against the record), extents within 0.000 mm of the record, ok; `gobek.step` 1 solid, 67387.2 mm³ (+0.00 against the record), extents within 0.000 mm of the record, ok; `rotor_acik.step` 15 solids, 181979.8 mm³ (-27.71 against the record), 71.59 × 660.40 × 31.81 mm, ok; `rotor_katli.step` 15 solids, 181979.8 mm³ (-27.71 against the record), 178.91 × 532.05 × 36.14 mm, ok.
+**Neutral files reopened** (OCC kernel; lengths in millimetres, so a wrong unit would miss by a factor of a thousand): `ic_kanat.step` 1 solid, 48225.8 mm³ (-3.80 against the record), extents within 0.000 mm of the record, ok; `dis_kanat.step` 1 solid, 8174.9 mm³ (-0.00 against the record), extents within 0.000 mm of the record, ok; `gobek.step` 1 solid, 67387.2 mm³ (+0.00 against the record), extents within 0.000 mm of the record, ok; `rotor_acik.step` 15 solids, 181979.8 mm³ (-27.71 against the record), length within 0.000 mm of the rotor diameter, ok; `rotor_katli.step` 15 solids, 181979.8 mm³ (-27.71 against the record), extents in the private package, ok.
 
 **Can it be put together.** The short joint (stubs of 12 and 15 mm), nominal solids, no pivot in the hole, moved outboard along the span (hinge frame v) in 19 steps from 0.25 to 45 mm. Open pose: overlap of up to 1.63 mm³ at the steps 0.25, 0.5, 1, 1.5, 2, 2.5, 3 mm (the stop tail rides onto its own wall), clear at 3.5 mm and  Folded pose: clear at every step. The blade therefore goes in and comes out folded. The numbered assembly and disassembly sequence, the parts list with provisional sizes and sources, and what each step was checked against are in [assembly/MONTAJ.md](assembly/MONTAJ.md) (Turkish).
 
@@ -278,8 +280,11 @@ Documents for the operator (Turkish): [specimen/BASLANGIC.md](specimen/BASLANGIC
   checked against it at twenty radii, not by a curvature measurement of the skin.
 - Published and private: absolute thickness scales, the reference's blend lengths, the thickened span, slopes and
   curvatures in millimetres and the blade parts' extents would give the source blade's chord or thickness at a
-  station back, so this record publishes ratios to the reference and joint dimensions only. The rotor's overall
-  envelope is published, as in the earlier records.
+  station back, so this record publishes ratios to the reference and joint dimensions only. The rotor's open and
+  packed envelope was published here until 2026-12-08 and is now private as well: the packed length is twice the
+  hinge radius plus the joint's wall radius, and the wall radius is a published fraction of the chord. The earlier
+  commits of this branch still hold those sizes
+  ([privacy audit](../joint_continuity_20261208/PRIVACY_AUDIT.md)).
 - Aerodynamics: strip model with each design's own zone-section polars at equal thrust. Slots, gaps, hardware, the
   recess beside the cheeks and three-dimensional flow are not modelled. The inner 30 % of the span is cut out of the
   model. The four designs differ by less than this model resolves.

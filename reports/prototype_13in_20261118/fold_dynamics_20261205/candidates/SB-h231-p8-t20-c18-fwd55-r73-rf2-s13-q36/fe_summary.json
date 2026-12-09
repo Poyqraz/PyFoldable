@@ -289,61 +289,31 @@
   {
    "name": "tail_root_low",
    "body": "tongue",
-   "at_mm": [
-    -7.1561,
-    -16.339
-   ],
-   "radius_mm": 2.0,
-   "what": "middle of the 2 mm fillet where the stop tail's flank at 248 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other side"
+   "what": "middle of the 2 mm fillet where the stop tail's flank at 248 deg leaves the tab circle; the path crosses the tail root to the other side"
   },
   {
    "name": "tail_root_high",
    "body": "tongue",
-   "at_mm": [
-    7.1561,
-    -16.339
-   ],
-   "radius_mm": 2.0,
-   "what": "middle of the 2 mm fillet where the stop tail's flank at 292 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other side"
+   "what": "middle of the 2 mm fillet where the stop tail's flank at 292 deg leaves the tab circle; the path crosses the tail root to the other side"
   },
   {
    "name": "cheek_hole_neg",
    "body": "clevis",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 6.3,
    "what": "the -z cheek around the pin hole out to 6.3 mm: hole wall, hole edges and the seat of the head"
   },
   {
    "name": "cheek_hole_pos",
    "body": "clevis",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 6.3,
    "what": "the +z cheek around the pin hole out to 6.3 mm: hole wall, hole edges and the seat of the retainer"
   },
   {
    "name": "tongue_hole",
    "body": "tongue",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 5.6,
    "what": "the tongue around the pin hole out to 5.6 mm"
   },
   {
    "name": "pin_body",
    "body": "pin",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 1000.0,
    "what": "the pin with its head and retainer: the steel side of the hole and seat contacts, meshed at 1.5 times the local size"
   }
  ],
@@ -592,12 +562,7 @@
       "area_mm2": 3.5387,
       "pressure_max_mpa": 19.433,
       "penetration_max_mm": 0.00097166
-     },
-     "pressure_centroid_mm": [
-      -0.27855,
-      -3.9445,
-      -0.40642
-     ]
+     }
     },
     "pin_cheek_pos": {
      "force_n": [
@@ -626,12 +591,7 @@
       "area_mm2": 0.60054,
       "pressure_max_mpa": 26.715,
       "penetration_max_mm": 0.0013357
-     },
-     "pressure_centroid_mm": [
-      0.43479,
-      3.9864,
-      2.7828
-     ]
+     }
     },
     "pin_cheek_neg": {
      "force_n": [
@@ -660,12 +620,7 @@
       "area_mm2": 3.7538,
       "pressure_max_mpa": 15.272,
       "penetration_max_mm": 0.00076361
-     },
-     "pressure_centroid_mm": [
-      0.71628,
-      3.9292,
-      -2.0635
-     ]
+     }
     },
     "face_pos": {
      "force_n": [
@@ -694,12 +649,7 @@
       "area_mm2": 46.597,
       "pressure_max_mpa": 0.30368,
       "penetration_max_mm": 1.5184e-05
-     },
-     "pressure_centroid_mm": [
-      -1.0058,
-      26.19,
-      1.0
-     ]
+     }
     },
     "face_neg": {
      "force_n": [
@@ -728,8 +678,7 @@
       "area_mm2": 1.5322,
       "pressure_max_mpa": 13.313,
       "penetration_max_mm": 0.00066567
-     },
-     "pressure_centroid_mm": null
+     }
     },
     "stop": {
      "force_n": [
@@ -758,12 +707,7 @@
       "area_mm2": 1.2298,
       "pressure_max_mpa": 3.9956,
       "penetration_max_mm": 0.00019978
-     },
-     "pressure_centroid_mm": [
-      -13.443,
-      -33.272,
-      -0.57076
-     ]
+     }
     },
     "edge": {
      "force_n": [
@@ -792,8 +736,7 @@
       "area_mm2": 3.7592,
       "pressure_max_mpa": 0.058709,
       "penetration_max_mm": 2.9354e-06
-     },
-     "pressure_centroid_mm": null
+     }
     },
     "retain_head": {
      "force_n": [
@@ -822,12 +765,7 @@
       "area_mm2": 0.98594,
       "pressure_max_mpa": 6.1356,
       "penetration_max_mm": 0.00030678
-     },
-     "pressure_centroid_mm": [
-      -3.3516,
-      -4.5253,
-      -3.1
-     ]
+     }
     },
     "retain_clip": {
      "force_n": [
@@ -856,8 +794,7 @@
       "area_mm2": 0.0,
       "pressure_max_mpa": 0.0,
       "penetration_max_mm": 0.0
-     },
-     "pressure_centroid_mm": null
+     }
     }
    },
    "seats": {
@@ -945,269 +882,79 @@
    "zones": {
     "tongue_hole": {
      "in_plane_mpa": 14.213,
-     "across_layers_mpa": 9.0235,
-     "at_in_plane_mm": [
-      -4.04,
-      -0.71,
-      -1.0
-     ],
-     "at_across_mm": [
-      2.37,
-      -3.34,
-      -0.45
-     ]
+     "across_layers_mpa": 9.0235
     },
     "tongue_hole_side": {
      "in_plane_mpa": 14.213,
-     "across_layers_mpa": 2.52,
-     "at_in_plane_mm": [
-      -4.04,
-      -0.71,
-      -1.0
-     ],
-     "at_across_mm": [
-      3.58,
-      -2.0,
-      -0.41
-     ]
+     "across_layers_mpa": 2.52
     },
     "tongue_net_hole_to_shoulder": {
      "in_plane_mpa": 7.4363,
-     "across_layers_mpa": 1.3924,
-     "at_in_plane_mm": [
-      -5.87,
-      1.44,
-      -1.0
-     ],
-     "at_across_mm": [
-      -17.27,
-      0.15,
-      1.0
-     ]
+     "across_layers_mpa": 1.3924
     },
     "tongue_shoulder": {
      "in_plane_mpa": 6.068,
-     "across_layers_mpa": 1.491,
-     "at_in_plane_mm": [
-      -18.07,
-      28.6,
-      -1.0
-     ],
-     "at_across_mm": [
-      -19.56,
-      29.17,
-      -1.0
-     ]
+     "across_layers_mpa": 1.491
     },
     "tail_root": {
      "in_plane_mpa": 9.961,
-     "across_layers_mpa": 4.8838,
-     "at_in_plane_mm": [
-      -7.04,
-      -16.88,
-      -1.0
-     ],
-     "at_across_mm": [
-      -7.94,
-      -15.35,
-      0.0
-     ]
+     "across_layers_mpa": 4.8838
     },
     "tail_at_wall": {
      "in_plane_mpa": 2.4874,
-     "across_layers_mpa": 1.0259,
-     "at_in_plane_mm": [
-      -13.07,
-      -32.36,
-      -0.27
-     ],
-     "at_across_mm": [
-      -12.92,
-      -31.98,
-      -1.0
-     ]
+     "across_layers_mpa": 1.0259
     },
     "tongue_part": {
      "in_plane_mpa": 14.213,
-     "across_layers_mpa": 9.0235,
-     "at_in_plane_mm": [
-      -4.04,
-      -0.71,
-      -1.0
-     ],
-     "at_across_mm": [
-      2.37,
-      -3.34,
-      -0.45
-     ]
+     "across_layers_mpa": 9.0235
     },
     "tongue_coupling_region": {
      "in_plane_mpa": 23.915,
-     "across_layers_mpa": 2.4352,
-     "at_in_plane_mm": [
-      16.02,
-      50.24,
-      -0.54
-     ],
-     "at_across_mm": [
-      14.93,
-      49.0,
-      -0.31
-     ]
+     "across_layers_mpa": 2.4352
     },
     "stop_wall": {
      "in_plane_mpa": 6.8903,
-     "across_layers_mpa": 5.194,
-     "at_in_plane_mm": [
-      10.23,
-      -36.87,
-      1.25
-     ],
-     "at_across_mm": [
-      10.29,
-      -36.85,
-      1.24
-     ]
+     "across_layers_mpa": 5.194
     },
     "clevis_part": {
      "in_plane_mpa": 11.248,
-     "across_layers_mpa": 7.2387,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
-     "at_across_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
+     "across_layers_mpa": 7.2387
     },
     "pin": {
      "in_plane_mpa": 9.7504,
-     "across_layers_mpa": 6.221,
-     "at_in_plane_mm": [
-      -2.49,
-      -3.13,
-      -3.1
-     ],
-     "at_across_mm": [
-      -2.49,
-      -3.13,
-      -3.1
-     ]
+     "across_layers_mpa": 6.221
     },
     "cheek_hole_pos": {
      "in_plane_mpa": 9.2184,
-     "across_layers_mpa": 2.0805,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      1.25
-     ],
-     "at_across_mm": [
-      -2.3,
-      3.39,
-      1.25
-     ]
+     "across_layers_mpa": 2.0805
     },
     "cheek_pos": {
      "in_plane_mpa": 5.4631,
-     "across_layers_mpa": 1.5719,
-     "at_in_plane_mm": [
-      8.26,
-      7.67,
-      1.25
-     ],
-     "at_across_mm": [
-      0.26,
-      6.24,
-      1.25
-     ]
+     "across_layers_mpa": 1.5719
     },
     "cheek_root_pos": {
      "in_plane_mpa": 3.3864,
-     "across_layers_mpa": 1.2095,
-     "at_in_plane_mm": [
-      7.77,
-      -32.88,
-      1.25
-     ],
-     "at_across_mm": [
-      -23.16,
-      -26.4,
-      1.25
-     ]
+     "across_layers_mpa": 1.2095
     },
     "cheek_root_outer_fibre_pos": {
      "in_plane_mpa": 0.4505,
-     "across_layers_mpa": 0.26935,
-     "at_in_plane_mm": [
-      1.46,
-      -37.92,
-      2.83
-     ],
-     "at_across_mm": [
-      -14.46,
-      -34.74,
-      4.31
-     ]
+     "across_layers_mpa": 0.26935
     },
     "cheek_hole_neg": {
      "in_plane_mpa": 11.248,
-     "across_layers_mpa": 7.2387,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
-     "at_across_mm": [
-      -1.52,
-      3.81,
-      -1.25
-     ]
+     "across_layers_mpa": 7.2387
     },
     "cheek_neg": {
      "in_plane_mpa": 4.9519,
-     "across_layers_mpa": 2.6887,
-     "at_in_plane_mm": [
-      6.14,
-      -0.67,
-      -1.25
-     ],
-     "at_across_mm": [
-      -6.03,
-      2.67,
-      -3.05
-     ]
+     "across_layers_mpa": 2.6887
     },
     "cheek_root_neg": {
      "in_plane_mpa": 9.0857,
-     "across_layers_mpa": 2.3439,
-     "at_in_plane_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ],
-     "at_across_mm": [
-      8.18,
-      -34.16,
-      -3.12
-     ]
+     "across_layers_mpa": 2.3439
     },
     "cheek_root_outer_fibre_neg": {
      "in_plane_mpa": 9.0857,
-     "across_layers_mpa": 2.3439,
-     "at_in_plane_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ],
-     "at_across_mm": [
-      8.18,
-      -34.16,
-      -3.12
-     ]
+     "across_layers_mpa": 2.3439
     }
    },
    "mesh_counts": {
@@ -1264,21 +1011,11 @@
     "in_plane_tension": {
      "mpa": 14.213,
      "zone": "tongue_hole",
-     "at_mm": [
-      -4.04,
-      -0.71,
-      -1.0
-     ],
      "contact_zone": true
     },
     "across_layer_tension": {
      "mpa": 9.0235,
      "zone": "tongue_hole",
-     "at_mm": [
-      2.37,
-      -3.34,
-      -0.45
-     ],
      "contact_zone": true
     }
    },
@@ -1287,11 +1024,6 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.213,
-      "at_mm": [
-       -4.04,
-       -0.71,
-       -1.0
-      ],
       "zone": "tongue_hole",
       "contact_zone": true,
       "allowable_mpa": 40.0,
@@ -1300,11 +1032,6 @@
      },
      "across_layer_tension": {
       "mpa": 9.0235,
-      "at_mm": [
-       2.37,
-       -3.34,
-       -0.45
-      ],
       "zone": "tongue_hole",
       "contact_zone": true,
       "allowable_mpa": 20.0,
@@ -1315,11 +1042,6 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 9.0235,
-     "at_mm": [
-      2.37,
-      -3.34,
-      -0.45
-     ],
      "zone": "tongue_hole",
      "contact_zone": true,
      "allowable_mpa": 20.0,
@@ -1371,130 +1093,12 @@
      "quality_min": 0.017474,
      "quality_mean": 0.45541,
      "edge_mean_mm": 0.92415,
-     "at_of_in_plane_max_mm": [
-      -7.041,
-      -16.875,
-      -1.0
-     ],
      "path": {
       "direction": [
        1.0,
        0.0
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.106,
-       0.106,
-       0.116,
-       0.116,
-       0.186,
-       0.192,
-       0.206,
-       0.227,
-       0.227,
-       0.254,
-       0.254,
-       0.322,
-       0.333,
-       0.343,
-       0.364,
-       0.411,
-       0.433,
-       0.454,
-       0.459,
-       0.459,
-       0.508,
-       0.508,
-       0.548,
-       0.611,
-       0.795,
-       0.795,
-       0.977,
-       1.308,
-       1.309,
-       1.309,
-       1.328,
-       1.933,
-       1.933,
-       1.933,
-       2.95,
-       2.984,
-       2.984,
-       3.56,
-       3.603,
-       3.603,
-       4.211,
-       4.253,
-       4.253,
-       9.046,
-       9.942,
-       9.942,
-       10.04,
-       10.593,
-       10.691,
-       10.691,
-       11.334,
-       11.334,
-       12.379,
-       12.379,
-       12.379,
-       13.003,
-       13.003,
-       13.003,
-       13.356,
-       13.379,
-       13.379,
-       13.651,
-       13.676,
-       13.729,
-       13.729,
-       13.753,
-       13.804,
-       13.804,
-       13.831,
-       13.836,
-       13.853,
-       13.853,
-       13.86,
-       13.878,
-       13.924,
-       13.948,
-       13.955,
-       13.967,
-       13.994,
-       14.017,
-       14.044,
-       14.044,
-       14.045,
-       14.048,
-       14.062,
-       14.072,
-       14.137,
-       14.151,
-       14.151,
-       14.165,
-       14.165,
-       14.179,
-       14.179,
-       14.196,
-       14.196,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.312
-      ],
       "z_mm": [
        -1.0,
        -0.5,
@@ -1833,6 +1437,119 @@
        0.0,
        0.0,
        0.887
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0074,
+       0.0074,
+       0.0081,
+       0.0081,
+       0.013,
+       0.0134,
+       0.0144,
+       0.0159,
+       0.0159,
+       0.0177,
+       0.0177,
+       0.0225,
+       0.0233,
+       0.024,
+       0.0254,
+       0.0287,
+       0.0303,
+       0.0317,
+       0.0321,
+       0.0321,
+       0.0355,
+       0.0355,
+       0.0383,
+       0.0427,
+       0.0555,
+       0.0555,
+       0.0683,
+       0.0914,
+       0.0915,
+       0.0915,
+       0.0928,
+       0.1351,
+       0.1351,
+       0.1351,
+       0.2061,
+       0.2085,
+       0.2085,
+       0.2487,
+       0.2517,
+       0.2517,
+       0.2942,
+       0.2972,
+       0.2972,
+       0.6321,
+       0.6947,
+       0.6947,
+       0.7015,
+       0.7401,
+       0.747,
+       0.747,
+       0.7919,
+       0.7919,
+       0.8649,
+       0.8649,
+       0.8649,
+       0.9085,
+       0.9085,
+       0.9085,
+       0.9332,
+       0.9348,
+       0.9348,
+       0.9538,
+       0.9556,
+       0.9593,
+       0.9593,
+       0.9609,
+       0.9645,
+       0.9645,
+       0.9664,
+       0.9667,
+       0.9679,
+       0.9679,
+       0.9684,
+       0.9697,
+       0.9729,
+       0.9746,
+       0.9751,
+       0.9759,
+       0.9778,
+       0.9794,
+       0.9813,
+       0.9813,
+       0.9813,
+       0.9816,
+       0.9825,
+       0.9832,
+       0.9878,
+       0.9888,
+       0.9888,
+       0.9897,
+       0.9897,
+       0.9907,
+       0.9907,
+       0.9919,
+       0.9919,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       1.0
       ]
      }
     },
@@ -1849,132 +1566,12 @@
      "quality_min": 0.017248,
      "quality_mean": 0.41192,
      "edge_mean_mm": 0.88765,
-     "at_of_in_plane_max_mm": [
-      7.413,
-      -15.855,
-      -1.0
-     ],
      "path": {
       "direction": [
        -1.0,
        -0.0
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       -0.0,
-       -0.0,
-       0.0,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.116,
-       0.116,
-       0.134,
-       0.134,
-       0.148,
-       0.148,
-       0.161,
-       0.161,
-       0.175,
-       0.241,
-       0.25,
-       0.264,
-       0.267,
-       0.268,
-       0.268,
-       0.295,
-       0.318,
-       0.346,
-       0.357,
-       0.365,
-       0.388,
-       0.435,
-       0.452,
-       0.459,
-       0.459,
-       0.476,
-       0.481,
-       0.508,
-       0.508,
-       0.559,
-       0.583,
-       0.583,
-       0.636,
-       0.661,
-       0.933,
-       0.933,
-       0.956,
-       1.309,
-       1.309,
-       1.309,
-       1.933,
-       1.933,
-       1.933,
-       2.978,
-       2.978,
-       3.622,
-       3.622,
-       3.719,
-       4.273,
-       4.37,
-       4.37,
-       5.267,
-       10.059,
-       10.059,
-       10.102,
-       10.71,
-       10.71,
-       10.753,
-       11.328,
-       11.328,
-       11.362,
-       12.379,
-       12.379,
-       12.379,
-       12.984,
-       13.003,
-       13.003,
-       13.004,
-       13.336,
-       13.517,
-       13.517,
-       13.702,
-       13.764,
-       13.804,
-       13.804,
-       13.853,
-       13.853,
-       13.859,
-       13.88,
-       13.901,
-       13.948,
-       13.969,
-       13.979,
-       13.99,
-       14.058,
-       14.058,
-       14.085,
-       14.085,
-       14.107,
-       14.121,
-       14.126,
-       14.196,
-       14.196,
-       14.206,
-       14.206,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.312,
-       14.312,
-       14.312
-      ],
       "z_mm": [
        1.0,
        0.5,
@@ -2319,6 +1916,121 @@
        6.083,
        0.0,
        9.221
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0081,
+       0.0081,
+       0.0094,
+       0.0094,
+       0.0103,
+       0.0103,
+       0.0112,
+       0.0112,
+       0.0122,
+       0.0168,
+       0.0175,
+       0.0184,
+       0.0187,
+       0.0187,
+       0.0187,
+       0.0206,
+       0.0222,
+       0.0242,
+       0.0249,
+       0.0255,
+       0.0271,
+       0.0304,
+       0.0316,
+       0.0321,
+       0.0321,
+       0.0333,
+       0.0336,
+       0.0355,
+       0.0355,
+       0.0391,
+       0.0407,
+       0.0407,
+       0.0444,
+       0.0462,
+       0.0652,
+       0.0652,
+       0.0668,
+       0.0915,
+       0.0915,
+       0.0915,
+       0.1351,
+       0.1351,
+       0.1351,
+       0.2081,
+       0.2081,
+       0.2531,
+       0.2531,
+       0.2599,
+       0.2986,
+       0.3053,
+       0.3053,
+       0.368,
+       0.7028,
+       0.7028,
+       0.7058,
+       0.7483,
+       0.7483,
+       0.7513,
+       0.7915,
+       0.7915,
+       0.7939,
+       0.8649,
+       0.8649,
+       0.8649,
+       0.9072,
+       0.9085,
+       0.9085,
+       0.9086,
+       0.9318,
+       0.9445,
+       0.9445,
+       0.9574,
+       0.9617,
+       0.9645,
+       0.9645,
+       0.9679,
+       0.9679,
+       0.9683,
+       0.9698,
+       0.9713,
+       0.9746,
+       0.976,
+       0.9767,
+       0.9775,
+       0.9823,
+       0.9823,
+       0.9841,
+       0.9841,
+       0.9857,
+       0.9867,
+       0.987,
+       0.9919,
+       0.9919,
+       0.9926,
+       0.9926,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       1.0,
+       1.0,
+       1.0
       ]
      }
     },
@@ -2335,11 +2047,6 @@
      "quality_min": 0.063772,
      "quality_mean": 0.70644,
      "edge_mean_mm": 1.035,
-     "at_of_in_plane_max_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
      "path": null
     },
     "cheek_hole_pos": {
@@ -2355,11 +2062,6 @@
      "quality_min": 0.088442,
      "quality_mean": 0.71302,
      "edge_mean_mm": 1.022,
-     "at_of_in_plane_max_mm": [
-      4.1,
-      0.0,
-      1.25
-     ],
      "path": null
     },
     "tongue_hole": {
@@ -2375,11 +2077,6 @@
      "quality_min": 0.25413,
      "quality_mean": 0.72461,
      "edge_mean_mm": 1.0038,
-     "at_of_in_plane_max_mm": [
-      -4.037,
-      -0.715,
-      -1.0
-     ],
      "path": null
     },
     "pin_body": {
@@ -2395,11 +2092,6 @@
      "quality_min": 0.36887,
      "quality_mean": 0.77364,
      "edge_mean_mm": 1.0363,
-     "at_of_in_plane_max_mm": [
-      -2.494,
-      -3.127,
-      -3.1
-     ],
      "path": null
     }
    }
@@ -2636,12 +2328,7 @@
       "area_mm2": 3.2484,
       "pressure_max_mpa": 21.466,
       "penetration_max_mm": 0.0010733
-     },
-     "pressure_centroid_mm": [
-      -0.26077,
-      -3.9567,
-      -0.41846
-     ]
+     }
     },
     "pin_cheek_pos": {
      "force_n": [
@@ -2670,12 +2357,7 @@
       "area_mm2": 0.69753,
       "pressure_max_mpa": 36.252,
       "penetration_max_mm": 0.0018126
-     },
-     "pressure_centroid_mm": [
-      0.42065,
-      3.988,
-      2.8612
-     ]
+     }
     },
     "pin_cheek_neg": {
      "force_n": [
@@ -2704,12 +2386,7 @@
       "area_mm2": 3.3853,
       "pressure_max_mpa": 15.781,
       "penetration_max_mm": 0.00078905
-     },
-     "pressure_centroid_mm": [
-      0.74179,
-      3.9353,
-      -2.05
-     ]
+     }
     },
     "face_pos": {
      "force_n": [
@@ -2738,12 +2415,7 @@
       "area_mm2": 51.847,
       "pressure_max_mpa": 0.12037,
       "penetration_max_mm": 6.0183e-06
-     },
-     "pressure_centroid_mm": [
-      -0.91425,
-      26.124,
-      1.0
-     ]
+     }
     },
     "face_neg": {
      "force_n": [
@@ -2772,8 +2444,7 @@
       "area_mm2": 1.0879,
       "pressure_max_mpa": 13.949,
       "penetration_max_mm": 0.00069747
-     },
-     "pressure_centroid_mm": null
+     }
     },
     "stop": {
      "force_n": [
@@ -2802,12 +2473,7 @@
       "area_mm2": 1.2298,
       "pressure_max_mpa": 3.9434,
       "penetration_max_mm": 0.00019717
-     },
-     "pressure_centroid_mm": [
-      -13.439,
-      -33.262,
-      -0.55577
-     ]
+     }
     },
     "edge": {
      "force_n": [
@@ -2836,8 +2502,7 @@
       "area_mm2": 3.7592,
       "pressure_max_mpa": 0.058759,
       "penetration_max_mm": 2.938e-06
-     },
-     "pressure_centroid_mm": null
+     }
     },
     "retain_head": {
      "force_n": [
@@ -2866,12 +2531,7 @@
       "area_mm2": 0.98594,
       "pressure_max_mpa": 4.9924,
       "penetration_max_mm": 0.00024962
-     },
-     "pressure_centroid_mm": [
-      -3.2126,
-      -4.6189,
-      -3.1
-     ]
+     }
     },
     "retain_clip": {
      "force_n": [
@@ -2900,8 +2560,7 @@
       "area_mm2": 0.0,
       "pressure_max_mpa": 0.0,
       "penetration_max_mm": 0.0
-     },
-     "pressure_centroid_mm": null
+     }
     }
    },
    "seats": {
@@ -2989,269 +2648,79 @@
    "zones": {
     "tongue_hole": {
      "in_plane_mpa": 14.261,
-     "across_layers_mpa": 10.517,
-     "at_in_plane_mm": [
-      -4.08,
-      -0.44,
-      -1.0
-     ],
-     "at_across_mm": [
-      1.92,
-      -3.62,
-      -0.49
-     ]
+     "across_layers_mpa": 10.517
     },
     "tongue_hole_side": {
      "in_plane_mpa": 14.261,
-     "across_layers_mpa": 3.8328,
-     "at_in_plane_mm": [
-      -4.08,
-      -0.44,
-      -1.0
-     ],
-     "at_across_mm": [
-      3.43,
-      -2.24,
-      -1.0
-     ]
+     "across_layers_mpa": 3.8328
     },
     "tongue_net_hole_to_shoulder": {
      "in_plane_mpa": 7.3986,
-     "across_layers_mpa": 1.4831,
-     "at_in_plane_mm": [
-      -6.31,
-      0.77,
-      -1.0
-     ],
-     "at_across_mm": [
-      -17.27,
-      0.15,
-      1.0
-     ]
+     "across_layers_mpa": 1.4831
     },
     "tongue_shoulder": {
      "in_plane_mpa": 6.1286,
-     "across_layers_mpa": 1.5059,
-     "at_in_plane_mm": [
-      -18.07,
-      28.6,
-      -1.0
-     ],
-     "at_across_mm": [
-      -19.56,
-      29.17,
-      -1.0
-     ]
+     "across_layers_mpa": 1.5059
     },
     "tail_root": {
      "in_plane_mpa": 9.9687,
-     "across_layers_mpa": 4.9577,
-     "at_in_plane_mm": [
-      -7.06,
-      -16.69,
-      -1.0
-     ],
-     "at_across_mm": [
-      -7.94,
-      -15.35,
-      0.0
-     ]
+     "across_layers_mpa": 4.9577
     },
     "tail_at_wall": {
      "in_plane_mpa": 2.4692,
-     "across_layers_mpa": 1.0232,
-     "at_in_plane_mm": [
-      -13.07,
-      -32.36,
-      -0.27
-     ],
-     "at_across_mm": [
-      -12.92,
-      -31.98,
-      -1.0
-     ]
+     "across_layers_mpa": 1.0232
     },
     "tongue_part": {
      "in_plane_mpa": 14.261,
-     "across_layers_mpa": 10.517,
-     "at_in_plane_mm": [
-      -4.08,
-      -0.44,
-      -1.0
-     ],
-     "at_across_mm": [
-      1.92,
-      -3.62,
-      -0.49
-     ]
+     "across_layers_mpa": 10.517
     },
     "tongue_coupling_region": {
      "in_plane_mpa": 25.345,
-     "across_layers_mpa": 3.1132,
-     "at_in_plane_mm": [
-      16.02,
-      50.24,
-      -0.54
-     ],
-     "at_across_mm": [
-      16.02,
-      50.24,
-      -0.54
-     ]
+     "across_layers_mpa": 3.1132
     },
     "stop_wall": {
      "in_plane_mpa": 6.8825,
-     "across_layers_mpa": 5.1892,
-     "at_in_plane_mm": [
-      10.23,
-      -36.87,
-      1.25
-     ],
-     "at_across_mm": [
-      10.29,
-      -36.85,
-      1.24
-     ]
+     "across_layers_mpa": 5.1892
     },
     "clevis_part": {
      "in_plane_mpa": 11.328,
-     "across_layers_mpa": 7.3589,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
-     "at_across_mm": [
-      -1.32,
-      3.88,
-      -1.25
-     ]
+     "across_layers_mpa": 7.3589
     },
     "pin": {
      "in_plane_mpa": 8.9014,
-     "across_layers_mpa": 5.6644,
-     "at_in_plane_mm": [
-      -2.49,
-      -3.13,
-      -3.1
-     ],
-     "at_across_mm": [
-      -2.49,
-      -3.13,
-      -3.1
-     ]
+     "across_layers_mpa": 5.6644
     },
     "cheek_hole_pos": {
      "in_plane_mpa": 9.1835,
-     "across_layers_mpa": 2.7292,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      1.25
-     ],
-     "at_across_mm": [
-      1.95,
-      3.61,
-      2.56
-     ]
+     "across_layers_mpa": 2.7292
     },
     "cheek_pos": {
      "in_plane_mpa": 5.4473,
-     "across_layers_mpa": 1.5824,
-     "at_in_plane_mm": [
-      8.26,
-      7.67,
-      1.25
-     ],
-     "at_across_mm": [
-      0.39,
-      6.04,
-      1.25
-     ]
+     "across_layers_mpa": 1.5824
     },
     "cheek_root_pos": {
      "in_plane_mpa": 3.3534,
-     "across_layers_mpa": 1.295,
-     "at_in_plane_mm": [
-      7.78,
-      -32.84,
-      1.25
-     ],
-     "at_across_mm": [
-      -23.16,
-      -26.4,
-      1.25
-     ]
+     "across_layers_mpa": 1.295
     },
     "cheek_root_outer_fibre_pos": {
      "in_plane_mpa": 0.43952,
-     "across_layers_mpa": 0.26697,
-     "at_in_plane_mm": [
-      1.46,
-      -37.92,
-      2.83
-     ],
-     "at_across_mm": [
-      -14.46,
-      -34.74,
-      4.31
-     ]
+     "across_layers_mpa": 0.26697
     },
     "cheek_hole_neg": {
      "in_plane_mpa": 11.328,
-     "across_layers_mpa": 7.3589,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
-     "at_across_mm": [
-      -1.32,
-      3.88,
-      -1.25
-     ]
+     "across_layers_mpa": 7.3589
     },
     "cheek_neg": {
      "in_plane_mpa": 5.1359,
-     "across_layers_mpa": 2.5718,
-     "at_in_plane_mm": [
-      5.95,
-      -1.17,
-      -1.25
-     ],
-     "at_across_mm": [
-      -6.34,
-      1.83,
-      -3.05
-     ]
+     "across_layers_mpa": 2.5718
     },
     "cheek_root_neg": {
      "in_plane_mpa": 9.3447,
-     "across_layers_mpa": 2.2591,
-     "at_in_plane_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ],
-     "at_across_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ]
+     "across_layers_mpa": 2.2591
     },
     "cheek_root_outer_fibre_neg": {
      "in_plane_mpa": 9.3447,
-     "across_layers_mpa": 2.2591,
-     "at_in_plane_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ],
-     "at_across_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ]
+     "across_layers_mpa": 2.2591
     }
    },
    "mesh_counts": {
@@ -3308,21 +2777,11 @@
     "in_plane_tension": {
      "mpa": 14.261,
      "zone": "tongue_hole",
-     "at_mm": [
-      -4.08,
-      -0.44,
-      -1.0
-     ],
      "contact_zone": true
     },
     "across_layer_tension": {
      "mpa": 10.517,
      "zone": "tongue_hole",
-     "at_mm": [
-      1.92,
-      -3.62,
-      -0.49
-     ],
      "contact_zone": true
     }
    },
@@ -3331,11 +2790,6 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.261,
-      "at_mm": [
-       -4.08,
-       -0.44,
-       -1.0
-      ],
       "zone": "tongue_hole",
       "contact_zone": true,
       "allowable_mpa": 40.0,
@@ -3344,11 +2798,6 @@
      },
      "across_layer_tension": {
       "mpa": 10.517,
-      "at_mm": [
-       1.92,
-       -3.62,
-       -0.49
-      ],
       "zone": "tongue_hole",
       "contact_zone": true,
       "allowable_mpa": 20.0,
@@ -3359,11 +2808,6 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 10.517,
-     "at_mm": [
-      1.92,
-      -3.62,
-      -0.49
-     ],
      "zone": "tongue_hole",
      "contact_zone": true,
      "allowable_mpa": 20.0,
@@ -3415,123 +2859,12 @@
      "quality_min": 0.01741,
      "quality_mean": 0.44299,
      "edge_mean_mm": 0.88405,
-     "at_of_in_plane_max_mm": [
-      -7.063,
-      -16.693,
-      -1.0
-     ],
      "path": {
       "direction": [
        1.0,
        0.0
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.116,
-       0.116,
-       0.152,
-       0.152,
-       0.166,
-       0.166,
-       0.187,
-       0.187,
-       0.194,
-       0.194,
-       0.215,
-       0.215,
-       0.283,
-       0.304,
-       0.332,
-       0.348,
-       0.367,
-       0.374,
-       0.383,
-       0.393,
-       0.434,
-       0.459,
-       0.459,
-       0.508,
-       0.508,
-       0.55,
-       0.57,
-       0.571,
-       0.589,
-       0.726,
-       0.726,
-       0.977,
-       1.309,
-       1.309,
-       1.933,
-       1.933,
-       1.933,
-       2.95,
-       2.984,
-       2.984,
-       3.56,
-       3.603,
-       3.603,
-       4.211,
-       4.253,
-       4.253,
-       9.046,
-       9.942,
-       9.942,
-       10.04,
-       10.593,
-       10.593,
-       10.691,
-       11.334,
-       11.334,
-       12.379,
-       12.379,
-       12.379,
-       13.003,
-       13.003,
-       13.303,
-       13.326,
-       13.356,
-       13.379,
-       13.614,
-       13.64,
-       13.652,
-       13.778,
-       13.8,
-       13.804,
-       13.804,
-       13.853,
-       13.853,
-       13.947,
-       13.948,
-       13.954,
-       14.014,
-       14.017,
-       14.103,
-       14.103,
-       14.106,
-       14.106,
-       14.13,
-       14.13,
-       14.133,
-       14.133,
-       14.196,
-       14.196,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.312
-      ],
       "z_mm": [
        -1.0,
        -0.5,
@@ -3849,6 +3182,112 @@
        0.0,
        0.0,
        0.875
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0081,
+       0.0081,
+       0.0106,
+       0.0106,
+       0.0116,
+       0.0116,
+       0.0131,
+       0.0131,
+       0.0136,
+       0.0136,
+       0.015,
+       0.015,
+       0.0198,
+       0.0212,
+       0.0232,
+       0.0243,
+       0.0256,
+       0.0261,
+       0.0268,
+       0.0275,
+       0.0303,
+       0.0321,
+       0.0321,
+       0.0355,
+       0.0355,
+       0.0384,
+       0.0398,
+       0.0399,
+       0.0412,
+       0.0507,
+       0.0507,
+       0.0683,
+       0.0915,
+       0.0915,
+       0.1351,
+       0.1351,
+       0.1351,
+       0.2061,
+       0.2085,
+       0.2085,
+       0.2487,
+       0.2517,
+       0.2517,
+       0.2942,
+       0.2972,
+       0.2972,
+       0.6321,
+       0.6947,
+       0.6947,
+       0.7015,
+       0.7401,
+       0.7401,
+       0.747,
+       0.7919,
+       0.7919,
+       0.8649,
+       0.8649,
+       0.8649,
+       0.9085,
+       0.9085,
+       0.9295,
+       0.9311,
+       0.9332,
+       0.9348,
+       0.9512,
+       0.953,
+       0.9539,
+       0.9627,
+       0.9642,
+       0.9645,
+       0.9645,
+       0.9679,
+       0.9679,
+       0.9745,
+       0.9746,
+       0.975,
+       0.9792,
+       0.9794,
+       0.9854,
+       0.9854,
+       0.9856,
+       0.9856,
+       0.9873,
+       0.9873,
+       0.9875,
+       0.9875,
+       0.9919,
+       0.9919,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       1.0
       ]
      }
     },
@@ -3865,125 +3304,12 @@
      "quality_min": 0.01725,
      "quality_mean": 0.43226,
      "edge_mean_mm": 0.91412,
-     "at_of_in_plane_max_mm": [
-      7.527,
-      -15.711,
-      -1.0
-     ],
      "path": {
       "direction": [
        -1.0,
        -0.0
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       -0.0,
-       -0.0,
-       0.0,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.116,
-       0.116,
-       0.179,
-       0.179,
-       0.182,
-       0.182,
-       0.207,
-       0.207,
-       0.21,
-       0.21,
-       0.296,
-       0.299,
-       0.358,
-       0.365,
-       0.366,
-       0.459,
-       0.459,
-       0.508,
-       0.508,
-       0.512,
-       0.534,
-       0.66,
-       0.673,
-       0.698,
-       0.933,
-       0.956,
-       0.987,
-       1.009,
-       1.309,
-       1.309,
-       1.933,
-       1.933,
-       1.933,
-       2.978,
-       2.978,
-       3.622,
-       3.719,
-       3.719,
-       4.273,
-       4.37,
-       4.37,
-       5.267,
-       10.059,
-       10.059,
-       10.102,
-       10.71,
-       10.71,
-       10.753,
-       11.328,
-       11.328,
-       11.362,
-       12.379,
-       12.379,
-       12.379,
-       13.003,
-       13.003,
-       13.336,
-       13.586,
-       13.586,
-       13.723,
-       13.742,
-       13.743,
-       13.763,
-       13.804,
-       13.804,
-       13.853,
-       13.853,
-       13.879,
-       13.919,
-       13.929,
-       13.938,
-       13.945,
-       13.964,
-       13.98,
-       14.009,
-       14.03,
-       14.098,
-       14.098,
-       14.119,
-       14.119,
-       14.125,
-       14.125,
-       14.146,
-       14.146,
-       14.16,
-       14.16,
-       14.196,
-       14.196,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.312,
-       14.312,
-       14.312
-      ],
       "z_mm": [
        1.0,
        0.5,
@@ -4307,6 +3633,114 @@
        6.18,
        0.0,
        9.299
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0081,
+       0.0081,
+       0.0125,
+       0.0125,
+       0.0127,
+       0.0127,
+       0.0145,
+       0.0145,
+       0.0147,
+       0.0147,
+       0.0207,
+       0.0209,
+       0.025,
+       0.0255,
+       0.0256,
+       0.0321,
+       0.0321,
+       0.0355,
+       0.0355,
+       0.0358,
+       0.0373,
+       0.0461,
+       0.047,
+       0.0488,
+       0.0652,
+       0.0668,
+       0.069,
+       0.0705,
+       0.0915,
+       0.0915,
+       0.1351,
+       0.1351,
+       0.1351,
+       0.2081,
+       0.2081,
+       0.2531,
+       0.2599,
+       0.2599,
+       0.2986,
+       0.3053,
+       0.3053,
+       0.368,
+       0.7028,
+       0.7028,
+       0.7058,
+       0.7483,
+       0.7483,
+       0.7513,
+       0.7915,
+       0.7915,
+       0.7939,
+       0.8649,
+       0.8649,
+       0.8649,
+       0.9085,
+       0.9085,
+       0.9318,
+       0.9493,
+       0.9493,
+       0.9588,
+       0.9602,
+       0.9602,
+       0.9616,
+       0.9645,
+       0.9645,
+       0.9679,
+       0.9679,
+       0.9697,
+       0.9725,
+       0.9732,
+       0.9739,
+       0.9744,
+       0.9757,
+       0.9768,
+       0.9788,
+       0.9803,
+       0.985,
+       0.985,
+       0.9865,
+       0.9865,
+       0.9869,
+       0.9869,
+       0.9884,
+       0.9884,
+       0.9894,
+       0.9894,
+       0.9919,
+       0.9919,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       1.0,
+       1.0,
+       1.0
       ]
      }
     },
@@ -4323,11 +3757,6 @@
      "quality_min": 0.073391,
      "quality_mean": 0.73128,
      "edge_mean_mm": 0.7659,
-     "at_of_in_plane_max_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
      "path": null
     },
     "cheek_hole_pos": {
@@ -4343,11 +3772,6 @@
      "quality_min": 0.16121,
      "quality_mean": 0.74569,
      "edge_mean_mm": 0.76769,
-     "at_of_in_plane_max_mm": [
-      4.1,
-      0.0,
-      1.25
-     ],
      "path": null
     },
     "tongue_hole": {
@@ -4363,11 +3787,6 @@
      "quality_min": 0.35823,
      "quality_mean": 0.76465,
      "edge_mean_mm": 0.75948,
-     "at_of_in_plane_max_mm": [
-      -4.076,
-      -0.441,
-      -1.0
-     ],
      "path": null
     },
     "pin_body": {
@@ -4383,11 +3802,6 @@
      "quality_min": 0.41101,
      "quality_mean": 0.77531,
      "edge_mean_mm": 1.032,
-     "at_of_in_plane_max_mm": [
-      -2.494,
-      -3.127,
-      -3.1
-     ],
      "path": null
     }
    }
@@ -4629,12 +4043,7 @@
       "area_mm2": 3.3308,
       "pressure_max_mpa": 24.016,
       "penetration_max_mm": 0.0012008
-     },
-     "pressure_centroid_mm": [
-      -0.24739,
-      -3.963,
-      -0.42824
-     ]
+     }
     },
     "pin_cheek_pos": {
      "force_n": [
@@ -4663,12 +4072,7 @@
       "area_mm2": 0.72115,
       "pressure_max_mpa": 39.372,
       "penetration_max_mm": 0.0019686
-     },
-     "pressure_centroid_mm": [
-      0.42254,
-      3.9933,
-      2.8953
-     ]
+     }
     },
     "pin_cheek_neg": {
      "force_n": [
@@ -4697,12 +4101,7 @@
       "area_mm2": 3.1235,
       "pressure_max_mpa": 16.213,
       "penetration_max_mm": 0.00081067
-     },
-     "pressure_centroid_mm": [
-      0.7646,
-      3.9355,
-      -2.0485
-     ]
+     }
     },
     "face_pos": {
      "force_n": [
@@ -4731,12 +4130,7 @@
       "area_mm2": 42.848,
       "pressure_max_mpa": 0.097608,
       "penetration_max_mm": 4.8804e-06
-     },
-     "pressure_centroid_mm": [
-      -0.59592,
-      25.97,
-      1.0
-     ]
+     }
     },
     "face_neg": {
      "force_n": [
@@ -4765,8 +4159,7 @@
       "area_mm2": 0.8935,
       "pressure_max_mpa": 14.607,
       "penetration_max_mm": 0.00073035
-     },
-     "pressure_centroid_mm": null
+     }
     },
     "stop": {
      "force_n": [
@@ -4795,12 +4188,7 @@
       "area_mm2": 1.2298,
       "pressure_max_mpa": 3.8442,
       "penetration_max_mm": 0.00019221
-     },
-     "pressure_centroid_mm": [
-      -13.433,
-      -33.248,
-      -0.53143
-     ]
+     }
     },
     "edge": {
      "force_n": [
@@ -4829,8 +4217,7 @@
       "area_mm2": 3.7592,
       "pressure_max_mpa": 0.060165,
       "penetration_max_mm": 3.0082e-06
-     },
-     "pressure_centroid_mm": null
+     }
     },
     "retain_head": {
      "force_n": [
@@ -4859,12 +4246,7 @@
       "area_mm2": 0.71483,
       "pressure_max_mpa": 5.9688,
       "penetration_max_mm": 0.00029844
-     },
-     "pressure_centroid_mm": [
-      -3.1116,
-      -4.7803,
-      -3.1
-     ]
+     }
     },
     "retain_clip": {
      "force_n": [
@@ -4893,8 +4275,7 @@
       "area_mm2": 0.0,
       "pressure_max_mpa": 0.0,
       "penetration_max_mm": 0.0
-     },
-     "pressure_centroid_mm": null
+     }
     }
    },
    "seats": {
@@ -4982,269 +4363,79 @@
    "zones": {
     "tongue_hole": {
      "in_plane_mpa": 14.182,
-     "across_layers_mpa": 11.97,
-     "at_in_plane_mm": [
-      -4.09,
-      -0.24,
-      -1.0
-     ],
-     "at_across_mm": [
-      2.18,
-      -3.47,
-      -0.66
-     ]
+     "across_layers_mpa": 11.97
     },
     "tongue_hole_side": {
      "in_plane_mpa": 14.182,
-     "across_layers_mpa": 4.2602,
-     "at_in_plane_mm": [
-      -4.09,
-      -0.24,
-      -1.0
-     ],
-     "at_across_mm": [
-      3.32,
-      -2.4,
-      -0.66
-     ]
+     "across_layers_mpa": 4.2602
     },
     "tongue_net_hole_to_shoulder": {
      "in_plane_mpa": 7.7572,
-     "across_layers_mpa": 1.463,
-     "at_in_plane_mm": [
-      -6.21,
-      0.15,
-      -1.0
-     ],
-     "at_across_mm": [
-      -17.27,
-      0.15,
-      1.0
-     ]
+     "across_layers_mpa": 1.463
     },
     "tongue_shoulder": {
      "in_plane_mpa": 6.1847,
-     "across_layers_mpa": 1.7049,
-     "at_in_plane_mm": [
-      -18.07,
-      28.6,
-      -1.0
-     ],
-     "at_across_mm": [
-      -19.56,
-      29.17,
-      -1.0
-     ]
+     "across_layers_mpa": 1.7049
     },
     "tail_root": {
      "in_plane_mpa": 9.9836,
-     "across_layers_mpa": 4.958,
-     "at_in_plane_mm": [
-      -7.04,
-      -16.88,
-      -1.0
-     ],
-     "at_across_mm": [
-      -7.94,
-      -15.35,
-      0.0
-     ]
+     "across_layers_mpa": 4.958
     },
     "tail_at_wall": {
      "in_plane_mpa": 2.4036,
-     "across_layers_mpa": 1.0346,
-     "at_in_plane_mm": [
-      -13.07,
-      -32.36,
-      -0.27
-     ],
-     "at_across_mm": [
-      -12.92,
-      -31.98,
-      -1.0
-     ]
+     "across_layers_mpa": 1.0346
     },
     "tongue_part": {
      "in_plane_mpa": 14.182,
-     "across_layers_mpa": 11.97,
-     "at_in_plane_mm": [
-      -4.09,
-      -0.24,
-      -1.0
-     ],
-     "at_across_mm": [
-      2.18,
-      -3.47,
-      -0.66
-     ]
+     "across_layers_mpa": 11.97
     },
     "tongue_coupling_region": {
      "in_plane_mpa": 30.22,
-     "across_layers_mpa": 3.4906,
-     "at_in_plane_mm": [
-      16.02,
-      50.24,
-      -0.54
-     ],
-     "at_across_mm": [
-      16.02,
-      50.24,
-      -0.54
-     ]
+     "across_layers_mpa": 3.4906
     },
     "stop_wall": {
      "in_plane_mpa": 6.8853,
-     "across_layers_mpa": 5.19,
-     "at_in_plane_mm": [
-      10.23,
-      -36.87,
-      1.25
-     ],
-     "at_across_mm": [
-      10.23,
-      -36.87,
-      1.25
-     ]
+     "across_layers_mpa": 5.19
     },
     "clevis_part": {
      "in_plane_mpa": 11.317,
-     "across_layers_mpa": 8.0716,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
-     "at_across_mm": [
-      -1.27,
-      3.9,
-      -1.59
-     ]
+     "across_layers_mpa": 8.0716
     },
     "pin": {
      "in_plane_mpa": 10.492,
-     "across_layers_mpa": 7.2684,
-     "at_in_plane_mm": [
-      -2.33,
-      -3.74,
-      -3.1
-     ],
-     "at_across_mm": [
-      -2.0,
-      -3.46,
-      -3.1
-     ]
+     "across_layers_mpa": 7.2684
     },
     "cheek_hole_pos": {
      "in_plane_mpa": 9.1915,
-     "across_layers_mpa": 4.0748,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      1.25
-     ],
-     "at_across_mm": [
-      1.78,
-      3.69,
-      2.71
-     ]
+     "across_layers_mpa": 4.0748
     },
     "cheek_pos": {
      "in_plane_mpa": 5.4414,
-     "across_layers_mpa": 1.5967,
-     "at_in_plane_mm": [
-      8.26,
-      7.67,
-      1.25
-     ],
-     "at_across_mm": [
-      0.5,
-      6.07,
-      1.25
-     ]
+     "across_layers_mpa": 1.5967
     },
     "cheek_root_pos": {
      "in_plane_mpa": 3.3644,
-     "across_layers_mpa": 1.1902,
-     "at_in_plane_mm": [
-      7.78,
-      -32.84,
-      1.25
-     ],
-     "at_across_mm": [
-      -23.16,
-      -26.4,
-      1.25
-     ]
+     "across_layers_mpa": 1.1902
     },
     "cheek_root_outer_fibre_pos": {
      "in_plane_mpa": 0.41922,
-     "across_layers_mpa": 0.26548,
-     "at_in_plane_mm": [
-      1.46,
-      -37.92,
-      2.83
-     ],
-     "at_across_mm": [
-      -14.46,
-      -34.74,
-      4.31
-     ]
+     "across_layers_mpa": 0.26548
     },
     "cheek_hole_neg": {
      "in_plane_mpa": 11.317,
-     "across_layers_mpa": 8.0716,
-     "at_in_plane_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
-     "at_across_mm": [
-      -1.27,
-      3.9,
-      -1.59
-     ]
+     "across_layers_mpa": 8.0716
     },
     "cheek_neg": {
      "in_plane_mpa": 5.1857,
-     "across_layers_mpa": 2.6569,
-     "at_in_plane_mm": [
-      6.02,
-      -0.29,
-      -1.25
-     ],
-     "at_across_mm": [
-      -6.34,
-      1.83,
-      -3.05
-     ]
+     "across_layers_mpa": 2.6569
     },
     "cheek_root_neg": {
      "in_plane_mpa": 9.2224,
-     "across_layers_mpa": 2.3861,
-     "at_in_plane_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ],
-     "at_across_mm": [
-      8.18,
-      -34.16,
-      -3.12
-     ]
+     "across_layers_mpa": 2.3861
     },
     "cheek_root_outer_fibre_neg": {
      "in_plane_mpa": 9.2224,
-     "across_layers_mpa": 2.3861,
-     "at_in_plane_mm": [
-      8.18,
-      -34.0,
-      -3.12
-     ],
-     "at_across_mm": [
-      8.18,
-      -34.16,
-      -3.12
-     ]
+     "across_layers_mpa": 2.3861
     }
    },
    "mesh_counts": {
@@ -5301,21 +4492,11 @@
     "in_plane_tension": {
      "mpa": 14.182,
      "zone": "tongue_hole",
-     "at_mm": [
-      -4.09,
-      -0.24,
-      -1.0
-     ],
      "contact_zone": true
     },
     "across_layer_tension": {
      "mpa": 11.97,
      "zone": "tongue_hole",
-     "at_mm": [
-      2.18,
-      -3.47,
-      -0.66
-     ],
      "contact_zone": true
     }
    },
@@ -5324,11 +4505,6 @@
     "criteria": {
      "in_plane_tension": {
       "mpa": 14.182,
-      "at_mm": [
-       -4.09,
-       -0.24,
-       -1.0
-      ],
       "zone": "tongue_hole",
       "contact_zone": true,
       "allowable_mpa": 40.0,
@@ -5337,11 +4513,6 @@
      },
      "across_layer_tension": {
       "mpa": 11.97,
-      "at_mm": [
-       2.18,
-       -3.47,
-       -0.66
-      ],
       "zone": "tongue_hole",
       "contact_zone": true,
       "allowable_mpa": 20.0,
@@ -5352,11 +4523,6 @@
     "governing": {
      "criterion": "across_layer_tension",
      "mpa": 11.97,
-     "at_mm": [
-      2.18,
-      -3.47,
-      -0.66
-     ],
      "zone": "tongue_hole",
      "contact_zone": true,
      "allowable_mpa": 20.0,
@@ -5408,126 +4574,12 @@
      "quality_min": 0.017488,
      "quality_mean": 0.44501,
      "edge_mean_mm": 0.91904,
-     "at_of_in_plane_max_mm": [
-      -7.041,
-      -16.875,
-      -1.0
-     ],
      "path": {
       "direction": [
        1.0,
        0.0
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.034,
-       0.096,
-       0.116,
-       0.124,
-       0.13,
-       0.142,
-       0.142,
-       0.16,
-       0.16,
-       0.177,
-       0.177,
-       0.192,
-       0.205,
-       0.205,
-       0.21,
-       0.21,
-       0.224,
-       0.224,
-       0.256,
-       0.294,
-       0.306,
-       0.354,
-       0.37,
-       0.421,
-       0.439,
-       0.459,
-       0.508,
-       0.508,
-       0.553,
-       0.554,
-       0.571,
-       0.736,
-       0.736,
-       0.977,
-       1.309,
-       1.309,
-       1.933,
-       1.933,
-       1.933,
-       2.95,
-       2.984,
-       2.984,
-       3.56,
-       3.603,
-       3.603,
-       4.211,
-       4.253,
-       4.253,
-       9.046,
-       9.942,
-       9.942,
-       10.04,
-       10.593,
-       10.593,
-       10.691,
-       11.334,
-       11.334,
-       12.379,
-       12.379,
-       12.379,
-       13.003,
-       13.003,
-       13.308,
-       13.331,
-       13.356,
-       13.379,
-       13.717,
-       13.726,
-       13.726,
-       13.804,
-       13.804,
-       13.825,
-       13.83,
-       13.853,
-       13.853,
-       13.921,
-       13.923,
-       13.942,
-       13.952,
-       14.034,
-       14.041,
-       14.041,
-       14.057,
-       14.069,
-       14.069,
-       14.146,
-       14.146,
-       14.173,
-       14.173,
-       14.196,
-       14.196,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.312
-      ],
       "z_mm": [
        -1.0,
        -0.5,
@@ -5854,6 +4906,115 @@
        0.0,
        0.0,
        0.888
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0024,
+       0.0067,
+       0.0081,
+       0.0087,
+       0.0091,
+       0.0099,
+       0.0099,
+       0.0112,
+       0.0112,
+       0.0124,
+       0.0124,
+       0.0134,
+       0.0143,
+       0.0143,
+       0.0147,
+       0.0147,
+       0.0157,
+       0.0157,
+       0.0179,
+       0.0205,
+       0.0214,
+       0.0247,
+       0.0259,
+       0.0294,
+       0.0307,
+       0.0321,
+       0.0355,
+       0.0355,
+       0.0386,
+       0.0387,
+       0.0399,
+       0.0514,
+       0.0514,
+       0.0683,
+       0.0915,
+       0.0915,
+       0.1351,
+       0.1351,
+       0.1351,
+       0.2061,
+       0.2085,
+       0.2085,
+       0.2487,
+       0.2517,
+       0.2517,
+       0.2942,
+       0.2972,
+       0.2972,
+       0.6321,
+       0.6947,
+       0.6947,
+       0.7015,
+       0.7401,
+       0.7401,
+       0.747,
+       0.7919,
+       0.7919,
+       0.8649,
+       0.8649,
+       0.8649,
+       0.9085,
+       0.9085,
+       0.9298,
+       0.9315,
+       0.9332,
+       0.9348,
+       0.9584,
+       0.9591,
+       0.9591,
+       0.9645,
+       0.9645,
+       0.966,
+       0.9663,
+       0.9679,
+       0.9679,
+       0.9727,
+       0.9728,
+       0.9741,
+       0.9748,
+       0.9806,
+       0.9811,
+       0.9811,
+       0.9822,
+       0.983,
+       0.983,
+       0.9884,
+       0.9884,
+       0.9903,
+       0.9903,
+       0.9919,
+       0.9919,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       1.0
       ]
      }
     },
@@ -5870,128 +5031,12 @@
      "quality_min": 0.017418,
      "quality_mean": 0.43368,
      "edge_mean_mm": 0.91054,
-     "at_of_in_plane_max_mm": [
-      7.413,
-      -15.855,
-      -1.0
-     ],
      "path": {
       "direction": [
        -1.0,
        -0.0
       ],
       "band_mm": 0.15,
-      "s_mm": [
-       -0.0,
-       -0.0,
-       -0.0,
-       -0.0,
-       0.0,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.027,
-       0.116,
-       0.116,
-       0.139,
-       0.139,
-       0.167,
-       0.167,
-       0.243,
-       0.243,
-       0.256,
-       0.271,
-       0.271,
-       0.279,
-       0.36,
-       0.37,
-       0.389,
-       0.391,
-       0.459,
-       0.459,
-       0.482,
-       0.487,
-       0.508,
-       0.508,
-       0.586,
-       0.586,
-       0.595,
-       0.933,
-       0.956,
-       0.982,
-       1.004,
-       1.309,
-       1.309,
-       1.933,
-       1.933,
-       1.933,
-       2.978,
-       2.978,
-       3.622,
-       3.719,
-       3.719,
-       4.273,
-       4.37,
-       4.37,
-       5.267,
-       10.059,
-       10.059,
-       10.102,
-       10.71,
-       10.71,
-       10.753,
-       11.328,
-       11.328,
-       11.362,
-       12.379,
-       12.379,
-       12.379,
-       13.003,
-       13.003,
-       13.336,
-       13.576,
-       13.576,
-       13.741,
-       13.759,
-       13.759,
-       13.804,
-       13.804,
-       13.853,
-       13.873,
-       13.892,
-       13.942,
-       13.958,
-       14.006,
-       14.019,
-       14.056,
-       14.089,
-       14.089,
-       14.102,
-       14.102,
-       14.108,
-       14.108,
-       14.12,
-       14.135,
-       14.135,
-       14.152,
-       14.152,
-       14.17,
-       14.17,
-       14.183,
-       14.189,
-       14.196,
-       14.216,
-       14.279,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.285,
-       14.312,
-       14.312,
-       14.312
-      ],
       "z_mm": [
        1.0,
        0.5,
@@ -6324,6 +5369,117 @@
        6.141,
        0.0,
        9.112
+      ],
+      "s_over_length": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0019,
+       0.0081,
+       0.0081,
+       0.0097,
+       0.0097,
+       0.0117,
+       0.0117,
+       0.017,
+       0.017,
+       0.0179,
+       0.0189,
+       0.0189,
+       0.0195,
+       0.0252,
+       0.0259,
+       0.0272,
+       0.0273,
+       0.0321,
+       0.0321,
+       0.0337,
+       0.034,
+       0.0355,
+       0.0355,
+       0.0409,
+       0.0409,
+       0.0416,
+       0.0652,
+       0.0668,
+       0.0686,
+       0.0702,
+       0.0915,
+       0.0915,
+       0.1351,
+       0.1351,
+       0.1351,
+       0.2081,
+       0.2081,
+       0.2531,
+       0.2599,
+       0.2599,
+       0.2986,
+       0.3053,
+       0.3053,
+       0.368,
+       0.7028,
+       0.7028,
+       0.7058,
+       0.7483,
+       0.7483,
+       0.7513,
+       0.7915,
+       0.7915,
+       0.7939,
+       0.8649,
+       0.8649,
+       0.8649,
+       0.9085,
+       0.9085,
+       0.9318,
+       0.9486,
+       0.9486,
+       0.9601,
+       0.9614,
+       0.9614,
+       0.9645,
+       0.9645,
+       0.9679,
+       0.9693,
+       0.9707,
+       0.9741,
+       0.9753,
+       0.9786,
+       0.9795,
+       0.9821,
+       0.9844,
+       0.9844,
+       0.9853,
+       0.9853,
+       0.9857,
+       0.9857,
+       0.9866,
+       0.9876,
+       0.9876,
+       0.9888,
+       0.9888,
+       0.9901,
+       0.9901,
+       0.991,
+       0.9914,
+       0.9919,
+       0.9933,
+       0.9977,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       0.9981,
+       1.0,
+       1.0,
+       1.0
       ]
      }
     },
@@ -6340,11 +5496,6 @@
      "quality_min": 0.16135,
      "quality_mean": 0.79197,
      "edge_mean_mm": 0.52678,
-     "at_of_in_plane_max_mm": [
-      4.1,
-      0.0,
-      -1.25
-     ],
      "path": null
     },
     "cheek_hole_pos": {
@@ -6360,11 +5511,6 @@
      "quality_min": 0.28831,
      "quality_mean": 0.79255,
      "edge_mean_mm": 0.52828,
-     "at_of_in_plane_max_mm": [
-      4.1,
-      0.0,
-      1.25
-     ],
      "path": null
     },
     "tongue_hole": {
@@ -6380,11 +5526,6 @@
      "quality_min": 0.43479,
      "quality_mean": 0.78631,
      "edge_mean_mm": 0.53308,
-     "at_of_in_plane_max_mm": [
-      -4.093,
-      -0.245,
-      -1.0
-     ],
      "path": null
     },
     "pin_body": {
@@ -6400,11 +5541,6 @@
      "quality_min": 0.27172,
      "quality_mean": 0.77607,
      "edge_mean_mm": 0.75333,
-     "at_of_in_plane_max_mm": [
-      -2.327,
-      -3.743,
-      -3.1
-     ],
      "path": null
     }
    }
@@ -7492,5 +6628,19 @@
   "measured material values",
   "the clip's seat in its groove",
   "the couple of the retained stub's own body load along the stub"
- ]
+ ],
+ "withheld": {
+  "keys": [
+   "probes[].radius_mm",
+   "the tab radius quoted in probes[].what",
+   "runs[].probes.*.path.s_mm (kept as s_over_length)",
+   "at_mm (at any depth)",
+   "at_in_plane_mm (at any depth)",
+   "at_across_mm (at any depth)",
+   "at_of_in_plane_max_mm (at any depth)",
+   "pressure_centroid_mm (at any depth)"
+  ],
+  "reason": "places in the hinge frame (a probe on the tab circle, a peak at a corner or wall, a contact's pressure centroid) and the length of the path across the tail root are chord-scaled joint lengths: they give the source blade's chord at the hinge back",
+  "full_record": "fe_summary_full.json beside the private run files (not committed)"
+ }
 }

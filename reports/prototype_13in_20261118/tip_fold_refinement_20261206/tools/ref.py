@@ -100,7 +100,12 @@ def played(argv):
     if a["tip_chord_mm"] is not None:
         setup = m.setup
         m.setup = lambda args: (lambda c: {**c, "d": tip_design(c["d"], a["tip_chord_mm"])})(setup(args))
+    if PLAYED_HOOK is not None:              # a later record's own sampling (it sets this before calling ``main``)
+        PLAYED_HOOK(m)
     m.main(argv[1:])
+
+
+PLAYED_HOOK = None
 
 
 def main(argv):

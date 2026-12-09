@@ -289,61 +289,31 @@
   {
    "name": "tail_root_low",
    "body": "tongue",
-   "at_mm": [
-    -7.1561,
-    -16.339
-   ],
-   "radius_mm": 2.0,
-   "what": "middle of the 2 mm fillet where the stop tail's flank at 248 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other side"
+   "what": "middle of the 2 mm fillet where the stop tail's flank at 248 deg leaves the tab circle; the path crosses the tail root to the other side"
   },
   {
    "name": "tail_root_high",
    "body": "tongue",
-   "at_mm": [
-    7.1561,
-    -16.339
-   ],
-   "radius_mm": 2.0,
-   "what": "middle of the 2 mm fillet where the stop tail's flank at 292 deg leaves the tab circle (radius 17.27 mm); the path crosses the tail root to the other side"
+   "what": "middle of the 2 mm fillet where the stop tail's flank at 292 deg leaves the tab circle; the path crosses the tail root to the other side"
   },
   {
    "name": "cheek_hole_neg",
    "body": "clevis",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 6.3,
    "what": "the -z cheek around the pin hole out to 6.3 mm: hole wall, hole edges and the seat of the head"
   },
   {
    "name": "cheek_hole_pos",
    "body": "clevis",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 6.3,
    "what": "the +z cheek around the pin hole out to 6.3 mm: hole wall, hole edges and the seat of the retainer"
   },
   {
    "name": "tongue_hole",
    "body": "tongue",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 5.6,
    "what": "the tongue around the pin hole out to 5.6 mm"
   },
   {
    "name": "pin_body",
    "body": "pin",
-   "at_mm": [
-    0.0,
-    0.0
-   ],
-   "radius_mm": 1000.0,
    "what": "the pin with its head and retainer: the steel side of the hole and seat contacts, meshed at 1.5 times the local size"
   }
  ],
@@ -414,5 +384,19 @@
   "measured material values",
   "the clip's seat in its groove",
   "the couple of the retained stub's own body load along the stub"
- ]
+ ],
+ "withheld": {
+  "keys": [
+   "probes[].radius_mm",
+   "the tab radius quoted in probes[].what",
+   "runs[].probes.*.path.s_mm (kept as s_over_length)",
+   "at_mm (at any depth)",
+   "at_in_plane_mm (at any depth)",
+   "at_across_mm (at any depth)",
+   "at_of_in_plane_max_mm (at any depth)",
+   "pressure_centroid_mm (at any depth)"
+  ],
+  "reason": "places in the hinge frame (a probe on the tab circle, a peak at a corner or wall, a contact's pressure centroid) and the length of the path across the tail root are chord-scaled joint lengths: they give the source blade's chord at the hinge back",
+  "full_record": "fe_summary_full.json beside the private run files (not committed)"
+ }
 }

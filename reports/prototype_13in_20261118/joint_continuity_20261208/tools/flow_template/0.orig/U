@@ -1,0 +1,10 @@
+FoamFile { format ascii; class volVectorField; object U; }
+#include "$FOAM_CASE/system/caseParameters"
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform ($Ux 0 $Uz);
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    "(inlet|outlet|top|bottom)" { type freestreamVelocity; freestreamValue $internalField; value $internalField; }
+    bladeGroup { type noSlip; }
+}

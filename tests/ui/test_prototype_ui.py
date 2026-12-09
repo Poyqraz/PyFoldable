@@ -880,6 +880,7 @@ def test_real_profile_section_keeps_parent_candidate_and_bound_apart(fake):
     assert "yeterli motor torku" in t and "kök kesmesi" in t                                     # torque is not inferred from adjustable speed
     screened = _rp_tables(at, "Kaynak-türevi aday")[0]
     assert screened and all("/" in r["Çift: pim yolu / yüz yolu"] for r in screened)
+    assert "Katlı boy / çap" not in screened[0]                     # a source-derived rotor's folded size gives its chord back: private
     # a built candidate: its own block names the parent, the candidate and the bound separately, and the hand rows as unverified
     built = at.selectbox(key="proto_rp_candidate")
     assert built.options and all((RP / "candidates" / n / "candidate.json").is_file() for n in built.options)
@@ -887,6 +888,11 @@ def test_real_profile_section_keeps_parent_candidate_and_bound_apart(fake):
     built.set_value(source).run()
     t = text(at)
     assert "kaynak" in t.lower() and "Doğrulanmış pay değildir" in t and "Modellenmeyenler" in t
+    motion = [r for rows in _rp_tables(at, "Büyüklük") for r in rows if r["Büyüklük"] == "Katlı zarf (katılardan)"]
+    assert motion and all("özel mühendislik paketinde" in r["Değer"] and "×" not in r["Değer"] for r in motion)
+    reach = [r["Değer"] for rows in _rp_tables(at, "Büyüklük") for r in rows if r["Büyüklük"].startswith("Rotorun geri kalanı")]
+    assert reach and all("erişim yarıçapı özel kayıtta" in v for v in reach)          # flags only: the reach is a blade part's extent
+    assert {"Kalınlık oranı", "Yüzey sapması [mm]"}.isdisjoint(screened[0])           # beside the knuckle thickness they give chord and thickness
     aero = _rp_tables(at, "Katlanmayan ana kanat")[0]
     assert {"Aday (mafsal bölgesi kendi kesitleriyle)", "Modellenmeyenler için ek (mafsal açıklığı itkisiz + Cd = 1 varsayımı)"} <= set(aero[0])
     assert any(b.key == "proto_rp_json" for b in at.get("download_button"))

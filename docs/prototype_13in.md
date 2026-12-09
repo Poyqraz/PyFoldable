@@ -756,10 +756,10 @@ Physical qualification is false; nothing was printed, measured, spun, sent or bo
   every fold-angle pair. Play is taken with a named pin in the named hole.
 - **Shortlist** (bounds and open items, no weighted score; every number is in the record's section 9):
   - *Leading:* `SB-h231-p8-t20-c18-fwd55-r73`, 660.4 mm, hinge at 0.70 R, forward fold, metal Ø8 pin. Hand rows with the
-    aerodynamic load 0.46 on the higher couple path, root 0.53, free fold 87°, folded 532 × 179 × 36 mm, 221.8 g,
-    1751 rpm / 87.7 W / 0.478 N·m at the comparison point. It pays with the surface: 2.32 mm deviation at 17 % thickness.
+    aerodynamic load 0.46 on the higher couple path, root 0.53, free fold 87°, folded size private (it gives the source chord at the joint back), 221.8 g,
+    1751 rpm / 87.7 W / 0.478 N·m at the comparison point. It pays with the surface (deviation and thickness ratio: private since 2026-12-08).
   - *Alternative:* `SB-h231-p6-t20-c18-back40-r73`, backward fold, Ø6 pin: the smoothest joint found on the real
-    profile (1.47 mm, 14 %), but 1.06 on the face path of the hinge couple and with a printed pin; free fold 78.25°.
+    profile, but 1.06 on the face path of the hinge couple and with a printed pin; free fold 78.25°.
   - *Short envelope:* `SC-h165-L71-p6-t20-c18-back40-r73`, 471.7 mm: its root governs (0.95 across the layers), its own
     sections are outside the polar data at the comparison point, and it has no contact solution.
   - *13 inches (330.2 mm)* is not a folding option on this blade with this joint: the built arrangement loses its
@@ -951,7 +951,8 @@ stays frozen as issued; the record builds revisions B1 to B5 from it and selects
   the outer blade's lower skin beside its shoulder on the inner blade's fold-side edge. The joint has no designed
   fold-end stop. A positive clearance of 0.5 mm along the path is stated as the requirement; the angle that leaves it
   is in the private record. A 10 deg corner relief (B4) gains 0.35 deg, because the contact lies about 9 deg along
-  the shoulder; more fold does not shrink the packed envelope before 120 deg (packed length 532 mm from 80 deg on).
+  the shoulder; more fold does not shrink the packed envelope before 120 deg (the packed length is the same from 80
+  to 120 deg; its value is private since 2026-12-08, see `joint_continuity_20261208/PRIVACY_AUDIT.md`).
 - **Fold cycle** (`pyfoldable/dynamics/skew_hinge_cycle.py`, a contract of its own; `DYNAMICS.md`). A rigid outer blade
   on the tilted pin under prescribed speed histories, Coulomb friction with a static state, rigid stops. Under assumed
   friction (0.2 to 0.6): the blade opens and seats in all 54 runs; nothing releases it at steady speed; it folds only
@@ -1013,13 +1014,42 @@ or sent. B3 and every issued kit stay as they are; C1 is a geometric candidate w
   unresolved): every pose clear from 15 to 99 deg, the earliest contact at 99.75 deg and on the pad. A first version of
   the stop failed this check (the bite ended at the wall circle and the facet was too short for the pad's oblique
   approach); both were corrected and a test with the pin's float now holds it.
-- **Costs and limits.** The packed rotor does not get smaller (532.0 mm long at 87 and at 100 deg; width +0.6 mm,
-  height +1.3 mm). In five representative fold-cycle cases the blade still opens and seats, but reaches the deployed
+- **Costs and limits.** The packed rotor does not get smaller (the same length at 87 and at 100 deg; width +0.36 %,
+  height +3.77 % on the same bodies; sizes in millimetres are private). In five representative fold-cycle cases the blade still opens and seats, but reaches the deployed
   stop with 1.40 to 1.45 times the kinetic energy and 1.17 to 1.19 times the shaft impulse. No contact solution was
   made (the load-balance gate is not repaired and was not relaxed). The tip's aerodynamic effect is not evaluated: the
   rotor route's stations end at 0.98 R. Slicing shows the 0.3 mm facet as 0.2 mm terraces, the 4 mm tip end at the
   limit of a 0.4 mm nozzle, and that the B3-type specimen cannot show the stop (its facet falls on the edge gauge).
   B5's hole-entry chamfer stays a separately identified option outside C1.
+
+## Design candidate S95R: the deployed joint surface, the load accounting and the stop angle (2026-12-08/09)
+
+Record: `reports/prototype_13in_20261118/joint_continuity_20261208/` (`README.md`, `KARAR.md` in Turkish, `REVIEW.md`,
+`PRIVACY_AUDIT.md`). Physical qualification is false; nothing was printed, purchased, measured, run on a motor or sent.
+C1 and every issued kit stay as they are.
+
+- **The owner's defect.** The daylight in the deployed joint was mainly beside the cheek band, not the tail's pocket: the
+  generator kept a cheek only where both cheeks were thick enough. Generator levers, all off by default:
+  `ClevisSpec.cheek_fill_mm` (each cheek kept where it alone is thick enough; fixed), `tongue_fill_mm` (the tongue's layer
+  filled where a cheek is missing; turns with the outer blade) and `tongue_fill_flush` (that fill raised to the skin where
+  `sweep_free_regions` finds no cheek on its path through the fold). Through-openings fall from 11.8 % to 2.4 % of the
+  joint window (`tools/openings.py`). The joint is not flush: a step is left at the trailing edge on the tail's side, and
+  no lever acts outboard of the pin.
+- **Load accounting.** The earlier contact solutions were rejected by a correct equilibrium check: the linear coupling
+  kept undeformed lever arms under a rotation of about four degrees. The beam-spider coupling with the path hold at the
+  coupled patch gives accepted solutions without a widened tolerance (`rotor_fe.coupling_forces`, `failure_class`;
+  `tests/prototype/test_rotor_fe_coupling.py`).
+- **Stop angle.** The folded stop's bite leaves the tongue's rim at a sharp inside corner that governs the tongue's
+  tension. `ClevisSpec.fold_stop_root_mm` rounds it by removal. With a 1.0 mm root, 100 deg stays just over the
+  exploratory line and 95 deg is under it; the packed length does not depend on the last five degrees. The design
+  candidate is S95R: the three surface levers, the stop at 95 deg, the root radius. The tongue's hole is at the line in
+  every design and no peak is mesh-converged: strength is not shown.
+- **Flow.** A reduced local model (OpenFOAM slab, no rotation, no winner confirmed) puts the opening drag on the
+  through-openings the fixed fill closes, most of the remaining lift loss behind the cheek band (the flat tongue layer
+  against a cambered, thinning section), and half of the remaining drag on the pivot stack. A low-head screw on the
+  suction side is adopted in the parts list; a flush pivot is a different pivot.
+- **Specimen.** `clevis.specimen(..., tongue_flat="far_side", clevis_flat="far_side")` puts pad and facet on their own
+  assembled parts (no gauge). Turkish operator note and blank form are in `specimen/`.
 
 ## Next full-size prototype: from the measurements to the print
 

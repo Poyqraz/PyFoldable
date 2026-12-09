@@ -1710,8 +1710,9 @@ def _rp_candidate(rec: dict, fe: dict | None):
             near = reach.get("within_reach") or []
             facts.append({"Büyüklük": "Rotorun geri kalanı (göbek, karşı kanat, karşı pim/klips; her katlanma açısı)",
                           "Değer": ("erişim dışı: pim noktasından uzaklıklar erişim yarıçapından büyük" if not near else "ERİŞİM İÇİNDE: " + ", ".join(near))
-                                   + f" (rijit gövdeler, anma geometrisi; erişim {_f(reach.get('reach_mm'), 1)} mm + boşluk payı "
-                                     f"{_f(reach.get('play_allowance_mm'), 2)} mm; katı tarama değil, geometrik dışlama)"})
+                                   + (" (rijit gövdeler, anma geometrisi; erişim yarıçapı özel kayıtta" if "reach_mm" not in reach else
+                                      f" (rijit gövdeler, anma geometrisi; erişim {_f(reach.get('reach_mm'), 1)} mm")
+                                   + f" + boşluk payı {_f(reach.get('play_allowance_mm'), 2)} mm; katı tarama değil, geometrik dışlama)"})
         if isinstance(play, dict):
             per = (play.get("played_travel") or {}).get("per_pose_deg") or {}
             for label, group in (("Yanaklar arasında eğilmiş/kaymış uç pozlar: temassız katlanma",
@@ -1730,7 +1731,9 @@ def _rp_candidate(rec: dict, fe: dict | None):
             facts.append({"Büyüklük": "Oynamalı (boşluklu) katlanma denetimi", "Değer": "BAŞARISIZ: kısaltılmış mafsal geçerli katı olarak kurulamadı; "
                                                                                "hiçbir oynamalı poz denetlenmedi"})
         env = rec.get("folded_envelope_solids")
-        if isinstance(env, dict):
+        if isinstance(env, dict) and "length_mm" not in env:      # a source-derived rotor: the folded size gives the chord at the hinge back
+            facts.append({"Büyüklük": "Katlı zarf (katılardan)", "Değer": "özel mühendislik paketinde (katlı boy, kaynak kanadın mafsaldaki kordunu geri verir)"})
+        elif isinstance(env, dict):
             facts.append({"Büyüklük": "Katlı zarf (katılardan)", "Değer": f"{_f(env['length_mm'], 0)} × {_f(env['width_mm'], 0)} × {_f(env['height_mm'], 0)} mm; "
                                                                       f"boy açık çapın {_f(100 * env['length_over_deployed'], 0)} %'i"})
         st.markdown("*Hareket (katı model)*")
@@ -1921,13 +1924,14 @@ def _real_profile(root: Path):
         sizes = sorted({round(c["diameter_mm"], 1) for c in inside})
         size = st.selectbox("Rotor çapı [mm]", sizes, key="proto_rp_size") if sizes else None
         shown = sorted((c for c in inside if round(c["diameter_mm"], 1) == size and c.get("nondominated")),
-                       key=lambda c: (c["max_thickness_ratio"], c["max_utilisation_metal_pin"]))[:25]
+                       key=lambda c: c.get("thickness_order", 0))[:25]        # the order by thickness ratio is public, the ratio is not
         st.dataframe([{"Kaynak-türevi aday": c["candidate"], "h/R": _f(c["hinge_fraction"], 2), "Katlanma, yasa [°]": _f(c["travel_deg"], 0),
-                       "Oturma / sürtünme kolu": _f(c.get("seating_ratio"), 1), "Kalınlık oranı": f"%{100.0 * c['max_thickness_ratio']:.0f}",
-                       "Yüzey sapması [mm]": _f(c["smooth_deviation_mm"], 1), "Kullanım (metal pim)": _f(c["max_utilisation_metal_pin"], 2),
-                       "Çift: pim yolu / yüz yolu": f"{_f(c.get('couple_pin_path_utilisation'), 2)} / {_f(c.get('couple_face_path_utilisation'), 2)}",
-                       "Katlı boy / çap": _f(c.get("folded_length_fraction"), 2)} for c in shown], hide_index=True, **figure_style.dataframe_width_kwargs())
-        st.caption("Yüzey sapması aynı boydaki basılabilir kaynak kanada göredir (şablona göre değil). Katlanma açısı burada geometrik yasadan "
+                       "Oturma / sürtünme kolu": _f(c.get("seating_ratio"), 1), "Kullanım (metal pim)": _f(c["max_utilisation_metal_pin"], 2),
+                       "Çift: pim yolu / yüz yolu": f"{_f(c.get('couple_pin_path_utilisation'), 2)} / {_f(c.get('couple_face_path_utilisation'), 2)}"}
+                      for c in shown], hide_index=True, **figure_style.dataframe_width_kwargs())
+        st.caption("Katlı boy, kalınlık oranı ve yüzey sapması bu tabloda gösterilmez: kaynak kanadın mafsaldaki kordunu ve kalınlığını geri "
+                   "verdikleri için özel mühendislik paketindedir (baskın olmayan küme yine onlarla kurulmuştur; satırlar kalınlık oranı sırasındadır). "
+                   "Katlanma açısı burada geometrik yasadan "
                    "gelir; katı tarama değeri kurulan adayın kaydındadır. Yükler katlanmayan ana kanadın eşit itki devrindedir. Yeniden kurulan "
                    "kesitlerin alanı uç bölgesinde dosyanın kendi alan sütunundan küçüktür: gerçek kanat daha ağır olabilir (kaynak geometri "
                    "kaydında bölge bölge, aday kaydında dış kanat için oranı verilir).")

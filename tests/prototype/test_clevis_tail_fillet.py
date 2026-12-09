@@ -19,7 +19,7 @@ def spec():
 
 
 def test_the_fillet_circle_touches_the_flank_and_the_tab_circle():
-    R, rho = 17.27, 2.0
+    R, rho = 16.0, 2.0                           # any tab radius: the relations below hold for every one (a candidate's own is private)
     for flank, side in ((248.0, -1), (292.0, 1)):
         f = clevis.tail_root_fillet(R, flank, side, rho)
         c, e = f["centre"], f["flank_dir"]

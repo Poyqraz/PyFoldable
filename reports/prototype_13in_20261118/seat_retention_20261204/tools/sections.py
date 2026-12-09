@@ -225,8 +225,8 @@ def folding(out, m, f, table):
     out.append(f"**Nominal fold, full blades (hub to tip, {n['step_deg']:g}° steps, refined to 0.25°):** clear to **{n['clear_to_deg']:.2f}°**, in contact at "
                f"{p['nominal_contact_deg']:g}° (the outer blade's shoulder on a cheek rim; the first {n['step_deg']:g}° sample in contact is {n['first_contact_deg']:g}°); "
                f"failed poses: {len(n['failed_poses_deg'])}; the stop engages. The rest of the rotor (hub, opposite blade, its "
-               f"pivot) is out of reach by {min(b['margin_mm'] for b in m['rotor_reach']['bodies'].values()):.0f} mm or more (reach from bounding-box corners, "
-               "an upper bound).\n")
+               f"pivot) is {'out of reach' if all(b['out_of_reach'] for b in m['rotor_reach']['bodies'].values()) else '**within reach**'} (reach from "
+               "bounding-box corners, an upper bound; the reach and its margins are a blade part's extent and are in the private record).\n")
     ss, st = sh["short_joint"], sh.get("specimen_as_stored") or {}
     out.append(f"**Short-specimen travel (not the rotor's):** the joint on its stubs against its own inner body is clear to {ss['clear_to_deg']:.2f}°, like the full "
                f"blades; the specimen as it is printed (clamp block, load tab, and both parts cut flat just inside the fold-side edge), as stored with the "

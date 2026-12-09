@@ -316,6 +316,12 @@ def stage_played(c, res, stub):
 
 
 # --------------------------------------------------------------------------------------------------- export
+REACH_WITHHELD = {"keys": ["rotor_reach.reach_mm", "rotor_reach.bodies.*.distance_from_pin_point_mm", "rotor_reach.bodies.*.margin_mm"],
+                  "reason": "the reach is the farthest point of the folding blade from its pin: with the published outer span it is the outer part's chordwise "
+                            "extent, and a margin beside the published place of the hub gives the reach back. The out-of-reach flags are kept",
+                  "full_record": "motion_full.json in the owner's private engineering package (not committed)"}
+
+
 def public(c, res):
     r3 = lambda x: cd.rounded(x, 3)                              # noqa: E731
     pick = lambda d, keys: {k: d[k] for k in keys if k in d}     # noqa: E731
@@ -326,7 +332,8 @@ def public(c, res):
            "pivot": {"name": PIVOT, "kind": HW["kind"], "status": HW["status"], "axial_play_mm": PLAY}}
     if "nominal_fold" in res:
         out["nominal_fold"] = r3(pick(res["nominal_fold"], sweep_keys + ("bodies",)))
-        out["rotor_reach"] = cd.rounded(res["rotor_reach"], 1)
+        out["rotor_reach"] = cd.drop_private(cd.rounded(res["rotor_reach"], 1))      # flags stay; the reach and its margins are a blade part's extent (private)
+        out["withheld"] = REACH_WITHHELD
         if "rotor_sweep" in res:
             out["rotor_sweep"] = r3(pick(res["rotor_sweep"], ("names", "failed_poses_deg", "clear_to_deg", "first_contact_deg", "note")))
         out["short_specimen_sweep"] = {"short_joint": r3(pick(res["short_joint_sweep"], sweep_keys + ("stub_mm", "label")))}

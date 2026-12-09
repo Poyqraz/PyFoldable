@@ -1,0 +1,603 @@
+{
+ "schema": "pyfoldable.prototype.solidworks_rotor/1",
+ "physical_qualification": false,
+ "key": "S95R",
+ "application": "SOLIDWORKS",
+ "revision": "31.5.0",
+ "license": "Premium",
+ "route": "COM automation from Windows Python (pywin32); tools/sw_rotor.py",
+ "native_documents": "private: <home>/Documents/PyFoldable_CAD/joint_continuity_20261208/<KEY>/ with a copy under outputs/private/joint_continuity_20261208/solidworks_<KEY>/",
+ "imported_geometry": "gobek_alt, gobek_ust, ic_kanat_kok and dis_kanat are STEP imports saved as native part files: imported bodies with no feature history, labelled so in each part. The pivot and clamp hardware are native features (simplified cylinders and hexagons, no threads). The parametric source is the repository generator",
+ "components": {
+  "gobek_alt": {
+   "component": "gobek_alt-1",
+   "part": "gobek_alt",
+   "role": "göbek alt yarısı: dönen grubun tabanı"
+  },
+  "gobek_ust": {
+   "component": "gobek_ust-1",
+   "part": "gobek_ust",
+   "role": "göbek üst yarısı (kök saplarını sıkar)"
+  },
+  "gobek_civata_1": {
+   "component": "civata_M4x30_silindir-1",
+   "part": "civata_M4x30_silindir",
+   "role": "göbek sıkma civatası 1 (baş üstte)"
+  },
+  "gobek_somun_1": {
+   "component": "somun_M4-1",
+   "part": "somun_M4",
+   "role": "göbek sıkma somunu 1 (altta)"
+  },
+  "gobek_civata_2": {
+   "component": "civata_M4x30_silindir-2",
+   "part": "civata_M4x30_silindir",
+   "role": "göbek sıkma civatası 2 (baş üstte)"
+  },
+  "gobek_somun_2": {
+   "component": "somun_M4-2",
+   "part": "somun_M4",
+   "role": "göbek sıkma somunu 2 (altta)"
+  },
+  "gobek_civata_3": {
+   "component": "civata_M4x30_silindir-3",
+   "part": "civata_M4x30_silindir",
+   "role": "göbek sıkma civatası 3 (baş üstte)"
+  },
+  "gobek_somun_3": {
+   "component": "somun_M4-3",
+   "part": "somun_M4",
+   "role": "göbek sıkma somunu 3 (altta)"
+  },
+  "gobek_civata_4": {
+   "component": "civata_M4x30_silindir-4",
+   "part": "civata_M4x30_silindir",
+   "role": "göbek sıkma civatası 4 (baş üstte)"
+  },
+  "gobek_somun_4": {
+   "component": "somun_M4-4",
+   "part": "somun_M4",
+   "role": "göbek sıkma somunu 4 (altta)"
+  },
+  "ic_kanat_kok_1": {
+   "component": "ic_kanat_kok-1",
+   "part": "ic_kanat_kok",
+   "role": "kanat 1: iç kanat, kök sapı ve bileziğiyle"
+  },
+  "dis_kanat_1": {
+   "component": "dis_kanat-1",
+   "part": "dis_kanat",
+   "role": "kanat 1: dış kanat (dil), katlanır"
+  },
+  "civata_1": {
+   "component": "civata_M5x12_bombe-1",
+   "part": "civata_M5x12_bombe",
+   "role": "kanat 1: mafsal civata (pim ekseninde s = -4.050 mm)"
+  },
+  "pul_bas_1": {
+   "component": "pul_5p3x12x1-1",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 1: mafsal baş tarafı pulu (pim ekseninde s = -4.050 mm)"
+  },
+  "burc_1": {
+   "component": "burc_S5C-1",
+   "part": "burc_S5C",
+   "role": "kanat 1: mafsal burç (pim ekseninde s = -3.050 mm)"
+  },
+  "pul_somun_1": {
+   "component": "pul_5p3x12x1-2",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 1: mafsal somun tarafı pulu (pim ekseninde s = +3.200 mm)"
+  },
+  "somun_1": {
+   "component": "somun_M5_ince-1",
+   "part": "somun_M5_ince",
+   "role": "kanat 1: mafsal somun (pim ekseninde s = +4.200 mm)"
+  },
+  "ic_kanat_kok_2": {
+   "component": "ic_kanat_kok-2",
+   "part": "ic_kanat_kok",
+   "role": "kanat 2: iç kanat, kök sapı ve bileziğiyle"
+  },
+  "dis_kanat_2": {
+   "component": "dis_kanat-2",
+   "part": "dis_kanat",
+   "role": "kanat 2: dış kanat (dil), katlanır"
+  },
+  "civata_2": {
+   "component": "civata_M5x12_bombe-2",
+   "part": "civata_M5x12_bombe",
+   "role": "kanat 2: mafsal civata (pim ekseninde s = -4.050 mm)"
+  },
+  "pul_bas_2": {
+   "component": "pul_5p3x12x1-3",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 2: mafsal baş tarafı pulu (pim ekseninde s = -4.050 mm)"
+  },
+  "burc_2": {
+   "component": "burc_S5C-2",
+   "part": "burc_S5C",
+   "role": "kanat 2: mafsal burç (pim ekseninde s = -3.050 mm)"
+  },
+  "pul_somun_2": {
+   "component": "pul_5p3x12x1-4",
+   "part": "pul_5p3x12x1",
+   "role": "kanat 2: mafsal somun tarafı pulu (pim ekseninde s = +3.200 mm)"
+  },
+  "somun_2": {
+   "component": "somun_M5_ince-2",
+   "part": "somun_M5_ince",
+   "role": "kanat 2: mafsal somun (pim ekseninde s = +4.200 mm)"
+  }
+ },
+ "relationships": {
+  "ground": "nothing is fixed. Hub lower half: Saft_yatagi (its Rotor_ekseni on the assembly axis Saft_ekseni) and Saft_eksenel (its XY plane on the assembly's XY plane) leave one rotation about z; Saft_acisi (angle between the YZ planes, 0 deg) holds it and is suppressed only in Dinamik",
+  "hub_group": "21 Lock mates (Kilit_<component>) tie the hub upper half, both inner blades, the clamp screws and nuts and both pivots' sleeves, washers, screws and nuts to the hub lower half; each was placed by its exact transform first",
+  "outer_blades": "Pim_ekseni_k (pin axes coincident), Pim_noktasi_k (points P coincident), Katlama_acisi_k (angle between the chord axes)",
+  "open_pose_error_with_all_mates_deg_mm": [
+   0.0,
+   8.881784197001252e-16
+  ]
+ },
+ "hardware": {
+  "pivot_screw": {
+   "shank_needed_mm": 11.95,
+   "length_used_mm": 12,
+   "designation": "ISO 7380-1 M5 x 12",
+   "end_beyond_nut_mm": 1.0500000000000007
+  },
+  "hub_clamp_screw": {
+   "through_mm": 24.0,
+   "nut_mm": 3.2,
+   "needed_mm": 28.2,
+   "length_used_mm": 30,
+   "designation": "ISO 4762 M4 x 30",
+   "end_beyond_nut_mm": 2.8,
+   "head": "on the upper half's top face (the STEP has no counterbore)",
+   "nut": "on the lower half's bottom face (the STEP has no pocket)",
+   "simplified": "cylinders; sizes are nominal envelopes"
+  }
+ },
+ "parts": {
+  "burc_S5C": {
+   "solid_bodies": 1,
+   "mass_g": 1.2577366188646737,
+   "volume_mm3": 160.22122533307945,
+   "density_kg_m3": 7850.0
+  },
+  "pul_5p3x12x1": {
+   "solid_bodies": 1,
+   "mass_g": 0.7146286837872761,
+   "volume_mm3": 91.03550111939822,
+   "density_kg_m3": 7850.0
+  },
+  "somun_M5_ince": {
+   "solid_bodies": 1,
+   "mass_g": 0.7585832878952923,
+   "volume_mm3": 96.63481374462323,
+   "density_kg_m3": 7850.0
+  },
+  "civata_M5x12_bombe": {
+   "solid_bodies": 1,
+   "mass_g": 3.3797818272248943,
+   "volume_mm3": 430.54545569743874,
+   "density_kg_m3": 7850.0
+  },
+  "civata_M4x30_silindir": {
+   "solid_bodies": 1,
+   "mass_g": 4.167793893884899,
+   "volume_mm3": 530.929158456675,
+   "density_kg_m3": 7850.0
+  },
+  "somun_M4": {
+   "solid_bodies": 1,
+   "mass_g": 0.7503061191774874,
+   "volume_mm3": 95.58039734745063,
+   "density_kg_m3": 7850.0
+  },
+  "gobek_alt": {
+   "solid_bodies": 1,
+   "mass_g": 41.45198649823821,
+   "volume_against_generator_percent": 0.17740096136555916
+  },
+  "gobek_ust": {
+   "solid_bodies": 1,
+   "mass_g": 41.677563964568876,
+   "volume_against_generator_percent": -0.0001977693504850997
+  },
+  "ic_kanat_kok": {
+   "solid_bodies": 1,
+   "mass_g": 68.41669823573997,
+   "volume_against_generator_percent": 0.017663703583514767
+  },
+  "dis_kanat": {
+   "solid_bodies": 1,
+   "mass_g": 10.47968531791682,
+   "volume_against_generator_percent": 0.0035984298663915837
+  }
+ },
+ "configurations": {
+  "Acik": {
+   "components_suppressed": [],
+   "mates_suppressed": [],
+   "fold_angles_deg": [
+    0.0,
+    0.0
+   ],
+   "largest_rotation_error_deg": 0.0,
+   "largest_translation_error_mm": 8.881784197001252e-16
+  },
+  "Katli": {
+   "components_suppressed": [],
+   "mates_suppressed": [],
+   "fold_angles_deg": [
+    95.0,
+    95.0
+   ],
+   "largest_rotation_error_deg": 0.0,
+   "largest_translation_error_mm": 9.237055564881302e-14
+  },
+  "Tek_katli": {
+   "components_suppressed": [],
+   "mates_suppressed": [],
+   "fold_angles_deg": [
+    95.0,
+    0.0
+   ],
+   "largest_rotation_error_deg": 0.0,
+   "largest_translation_error_mm": 9.237055564881302e-14
+  },
+  "Serbest": {
+   "components_suppressed": [],
+   "mates_suppressed": [
+    "Katlama_acisi_1",
+    "Katlama_acisi_2"
+   ]
+  },
+  "Patlatilmis": {
+   "components_suppressed": [],
+   "mates_suppressed": [],
+   "fold_angles_deg": [
+    0.0,
+    0.0
+   ],
+   "largest_rotation_error_deg": 0.0,
+   "largest_translation_error_mm": 8.881784197001252e-16
+  },
+  "Servis": {
+   "components_suppressed": [
+    "gobek_ust",
+    "gobek_civata_1",
+    "gobek_civata_2",
+    "gobek_civata_3",
+    "gobek_civata_4"
+   ],
+   "mates_suppressed": [],
+   "fold_angles_deg": [
+    0.0,
+    0.0
+   ],
+   "largest_rotation_error_deg": 0.0,
+   "largest_translation_error_mm": 8.881784197001252e-16
+  },
+  "Dinamik": {
+   "components_suppressed": [],
+   "mates_suppressed": [
+    "Saft_acisi",
+    "Katlama_acisi_1",
+    "Katlama_acisi_2"
+   ]
+  }
+ },
+ "fold_check": {
+  "what": "every component's transform read from SolidWorks against its nominal pose; the outer blades against the rotation by fold_sign*angle about n through P",
+  "largest_rotation_error_deg": 0.0,
+  "largest_translation_error_mm": 9.237055564881302e-14
+ },
+ "fold_end": {
+  "deg": 95.0,
+  "used": "Katli and Tek_katli are at the largest angle, stepping down by 0.1 deg from the design value, at which SolidWorks' interference detection finds no outer blade touching anything",
+  "interference_of_the_outer_blades_by_angle": [
+   {
+    "deg": 95.0,
+    "outer_blade_interference_mm3": 0,
+    "pairs": 0
+   }
+  ]
+ },
+ "checks": {
+  "Acik": {
+   "interference": {
+    "count": 0,
+    "total_volume_mm3": 0,
+    "pose": "as the configuration stands: fold angles 0 / 0 deg",
+    "detected": []
+   },
+   "rotor_mass_g": 274.2454358254891,
+   "rotor_centre_of_mass_mm": [
+    0.0,
+    -0.0,
+    8.8324
+   ],
+   "rotor_inertia_about_shaft_axis_kg_m2": 0.005055748734820153,
+   "rotor_mass_summed_from_parts_g": 274.24543582548915,
+   "blade_mass_g": [
+    85.7217426552162,
+    85.7217426552162
+   ],
+   "envelope_mm": {
+    "size": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)",
+    "method": "extreme points of every solid body (exact)"
+   }
+  },
+  "Katli": {
+   "interference": {
+    "count": 0,
+    "total_volume_mm3": 0,
+    "pose": "as the configuration stands: fold angles 95 / 95 deg",
+    "detected": []
+   },
+   "rotor_mass_g": 274.2454358254891,
+   "rotor_centre_of_mass_mm": [
+    0.0,
+    -0.0,
+    9.2894
+   ],
+   "rotor_inertia_about_shaft_axis_kg_m2": 0.004757669232832329,
+   "rotor_mass_summed_from_parts_g": 274.24543582548915,
+   "blade_mass_g": [
+    85.7217426552162,
+    85.7217426552162
+   ],
+   "envelope_mm": {
+    "size": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)",
+    "method": "extreme points of every solid body (exact)"
+   }
+  },
+  "Tek_katli": {
+   "interference": {
+    "count": 0,
+    "total_volume_mm3": 0,
+    "pose": "as the configuration stands: fold angles 95 / 0 deg",
+    "detected": []
+   },
+   "rotor_mass_g": 274.2454358254891,
+   "rotor_centre_of_mass_mm": [
+    -0.8314,
+    -1.1412,
+    9.0609
+   ],
+   "rotor_inertia_about_shaft_axis_kg_m2": 0.004906708983826241,
+   "rotor_mass_summed_from_parts_g": 274.24543582548915,
+   "blade_mass_g": [
+    85.7217426552162,
+    85.7217426552162
+   ],
+   "envelope_mm": {
+    "size": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)",
+    "method": "extreme points of every solid body (exact)"
+   }
+  }
+ },
+ "withheld": {
+  "keys": [
+   "checks.*.envelope_mm.size"
+  ],
+  "reason": "private: the extents of the open and packed rotor give the source blade's chord at the joint back (sw_report.json, private package)"
+ },
+ "interference_settings": {
+  "tool": "IInterferenceDetectionMgr on the whole assembly, all 24 components (Servis: without the five suppressed)",
+  "treat_coincidence_as_interference": false,
+  "blade": "inner blade with root + outer blade + screw, two washers, sleeve, nut"
+ },
+ "interference_by_configuration": {
+  "Acik": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles 0 / 0 deg"
+  },
+  "Katli": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles 95 / 95 deg"
+  },
+  "Tek_katli": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles 95 / 0 deg"
+  },
+  "Serbest": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles free, here at 0 / 0 deg"
+  },
+  "Patlatilmis": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles 0 / 0 deg"
+  },
+  "Servis": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles 0 / 0 deg"
+  },
+  "Dinamik": {
+   "count": 0,
+   "total_volume_mm3": 0,
+   "pose": "as the configuration stands: fold angles free, here at 0 / 0 deg"
+  }
+ },
+ "fold_end_probe": {
+  "what": "the outer blade turned past the folded angle in memory (nothing saved): what interferes first. Touching without overlap is not interference in these settings, so zero at the folded angle alone does not show that a stop engages; this probe does",
+  "folded_angle_deg": 95.0,
+  "pieces": 1,
+  "past_the_end_by_deg": [
+   0.3
+  ],
+  "volume_mm3": [
+   0.839896379888588
+  ],
+  "where": "owner-private record (its distance from the pin axis is a length of the joint)"
+ },
+ "float_check": null,
+ "outer_blade_about_its_pin_axis": {
+  "inertia_g_mm2": 19124.42802177617,
+  "mass_g": 10.47968531791682,
+  "design_model_inertia_g_mm2": 19121.858539663972,
+  "how": "part dis_kanat in SolidWorks: IMassProperty.GetMomentOfInertia about the centre of mass (density 1.24 g/cm3, mass overridden to volume x 1.24 g/cm3: SolidWorks scales the inertia with the density, the override leaves it alone), taken along n, plus mass x (distance of the centre of mass from the pin axis)^2"
+ },
+ "inertia_method": "rotor about the shaft axis: SolidWorks' assembly mass properties (IMassProperty.GetMomentOfInertia about the centre of mass, zz component, plus mass x offset^2 of the centre of mass from z), with the imported parts' override masses; cross-checked against the sum over components of each part's own tensor turned by the component transform",
+ "exploded_view": {
+  "configuration": "Patlatilmis",
+  "steps_in_order": [
+   "civatalar",
+   "gobek_ust",
+   "somunlar",
+   "kanat_1_kok",
+   "dis_kanat_1",
+   "civata_1",
+   "pul_bas_1",
+   "somun_1",
+   "pul_somun_1",
+   "burc_1"
+  ],
+  "components_that_must_not_move": 8,
+  "largest_difference_over_all_components_mm": 4.263256414560601e-14,
+  "saved_state": "collapsed: in SolidWorks activate configuration Patlatilmis and choose Explode on the view"
+ },
+ "kinematic_sequence": {
+  "angles_deg": [
+   0.0,
+   95.0
+  ],
+  "both_blades": true,
+  "largest_pose_error_over_frames_deg_or_mm": 1.2074182697257333e-06,
+  "what": "kinematic sequence: the mates solved at each fold angle; no dynamics, no contact",
+  "gif": "rotor_katlanma_kinematik.gif",
+  "mp4": "rotor_katlanma_kinematik.mp4",
+  "frames": 31
+ },
+ "motion_analysis": {
+  "status": "not run for this build (see failed_or_skipped)"
+ },
+ "playback": {},
+ "reopen_check": {
+  "open_errors": 0,
+  "open_warnings": 0,
+  "components": 24,
+  "components_when_saved": 24,
+  "rebuild_errors_whats_wrong_count": 0,
+  "configurations": [
+   "Acik",
+   "Katli",
+   "Tek_katli",
+   "Serbest",
+   "Patlatilmis",
+   "Servis",
+   "Dinamik"
+  ],
+  "active_configuration": "Acik",
+  "mass_g": 274.2454358254891,
+  "mass_when_saved_g": 274.2454358254891,
+  "mass_difference_g": 0.0,
+  "mass_difference_to_sum_of_parts_g": 5.684341886080802e-14,
+  "motion_studies": [
+   "Motion Study 1"
+  ]
+ },
+ "failed_or_skipped": [
+  {
+   "step": "SOLIDWORKS Motion Analysis",
+   "reason": "skipped on request (--no-motion)"
+  }
+ ],
+ "superseded_failures": null,
+ "documents_open_before_not_ours": 0,
+ "foreign_documents_untouched": true,
+ "files": {
+  "count": 76,
+  "native_and_exports": [
+   {
+    "file": "burc_S5C.SLDPRT",
+    "bytes": 67347,
+    "sha256": "e7ad49131f241fcc6ff10a845bf847d4521f11263908c540ed65c6abf60de4cd"
+   },
+   {
+    "file": "civata_M4x30_silindir.SLDPRT",
+    "bytes": 56656,
+    "sha256": "1566c3c596aa4756a9fc25988d32f239d44e36168f16bf00f8de3161a79fef8d"
+   },
+   {
+    "file": "civata_M5x12_bombe.SLDPRT",
+    "bytes": 58967,
+    "sha256": "2034519361485fae15cd6dad37f78b710c59d4b251dcac4fb5c4acc84ab85423"
+   },
+   {
+    "file": "dis_kanat.SLDPRT",
+    "bytes": 1297317,
+    "sha256": "b28c321e87711e101285e1901d81530630a24de24aee36d3c8aa85e7adfd1860"
+   },
+   {
+    "file": "gobek_alt.SLDPRT",
+    "bytes": 813740,
+    "sha256": "68e677414dc26dbaba7846b20a74a62e835ebcaca2c48f7661a203b9784563dd"
+   },
+   {
+    "file": "gobek_ust.SLDPRT",
+    "bytes": 426073,
+    "sha256": "9a08355c03de71bd60e67b0092ca736346138ee478a41f0ae2a0e6f32ee571f3"
+   },
+   {
+    "file": "ic_kanat_kok.SLDPRT",
+    "bytes": 1841344,
+    "sha256": "f6d803066586e4eb20dff553bbf763db7a7e6121200c7de8a489fdb646d395c5"
+   },
+   {
+    "file": "pul_5p3x12x1.SLDPRT",
+    "bytes": 59522,
+    "sha256": "0f6c32193ef29ed3e73a15e22643841fd6b28107c7618dac9ca98ee4b8f5dac2"
+   },
+   {
+    "file": "rotor.SLDASM",
+    "bytes": 628932,
+    "sha256": "4683ab4f5178bf503bdfcb74e632eab778330101f0efada8bcde1bb758fb202e"
+   },
+   {
+    "file": "rotor_acik.step",
+    "bytes": 23207281,
+    "sha256": "18ddb69b97f5ae7084f20753ebe7c7f95ae8f0504f35bc476538eb27107e62db"
+   },
+   {
+    "file": "rotor_katlanma_kinematik.gif",
+    "bytes": 1030833,
+    "sha256": "c202d217ecd8a222a741e9ac21a1c4f609edeae5dfcc956371fb83097b5add63"
+   },
+   {
+    "file": "rotor_katlanma_kinematik.mp4",
+    "bytes": 114154,
+    "sha256": "d07eeeef66fca45f7bc4ce0f71c00482fd2f0ae927bff0bea4d506a3bf38a6f2"
+   },
+   {
+    "file": "rotor_katli.step",
+    "bytes": 23207243,
+    "sha256": "b55ef24dcb874afc00a39dc9aeb2cf96707b64c7c7b12a8a81242eff1334abdd"
+   },
+   {
+    "file": "somun_M4.SLDPRT",
+    "bytes": 60859,
+    "sha256": "64135282f1184a8ba6558b463bea97a731fdaab9f3f41dfef9d622fcb28206d6"
+   },
+   {
+    "file": "somun_M5_ince.SLDPRT",
+    "bytes": 62432,
+    "sha256": "48cbf8531b16428c443c9fb4764212cc263bf16d44d2ff941f883c9bdc89a443"
+   }
+  ],
+  "folders": "captures, frame sets and motion tables are listed with their hashes in the private report"
+ },
+ "limits": [
+  "a CAD model and its own mass properties: nothing printed, weighed or assembled",
+  "the STEP exports were written with the pose checked and were not re-imported here",
+  "fastener heads, sockets and threads are not modelled; the hub has no counterbores or nut pockets"
+ ]
+}

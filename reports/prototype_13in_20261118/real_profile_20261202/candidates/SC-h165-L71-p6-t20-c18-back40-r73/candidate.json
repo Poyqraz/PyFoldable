@@ -1,7 +1,7 @@
 {
  "kind": "pyfoldable.prototype.real_profile_candidate/1",
  "physical_qualification": false,
- "note": "rounded. For a source-derived blade the full record is private; left out here: chord, twist and section thickness, the zone's section list, section stresses from which an area follows. Kept: masses, centres of mass, loads, utilisations, the knuckle's own dimensions, motion and envelope",
+ "note": "rounded. For a source-derived blade the full record is private; left out here: chord, twist and section thickness, the zone's section list, section stresses from which an area follows. Kept: masses, centres of mass, loads, utilisations, the knuckle's own dimensions and motion. Not kept since 2026-12-08: see `withheld`",
  "aero": {
   "scope": "parent: the nonfolding printable source blade of this size. candidate: the same blade with the joint zone's own thickened sections (their own polars at their own Reynolds and Mach numbers). bound: an allowance, see its basis.",
   "not_modelled": [
@@ -17,10 +17,6 @@
    0.98
   ],
   "root_cutout": "inboard of the span's start the blade gives no thrust and no torque in this model (sections outside the polars)",
-  "zone_radius_mm": [
-   119.98,
-   201.49
-  ],
   "zone_polar_families": [
    {
     "complete_cells": 52,
@@ -111,10 +107,6 @@
      "torque_nm": 0.339,
      "added_drag_power_w": 33.428,
      "assumed_cd": 1.0,
-     "knuckle_span_mm": [
-      130.953,
-      190.274
-     ],
      "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
     },
     "hover_parent": {
@@ -164,10 +156,6 @@
      "torque_nm": 0.517,
      "added_drag_power_w": 63.512,
      "assumed_cd": 1.0,
-     "knuckle_span_mm": [
-      130.953,
-      190.274
-     ],
      "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
     },
     "hover_parent": {
@@ -217,10 +205,6 @@
      "torque_nm": 0.771,
      "added_drag_power_w": 104.867,
      "assumed_cd": 1.0,
-     "knuckle_span_mm": [
-      130.953,
-      190.274
-     ],
      "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
     },
     "hover_parent": {
@@ -282,10 +266,6 @@
      "torque_nm": 0.724,
      "added_drag_power_w": 106.698,
      "assumed_cd": 1.0,
-     "knuckle_span_mm": [
-      130.953,
-      190.274
-     ],
      "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
     },
     "hover_parent": {
@@ -447,7 +427,6 @@
     "seating_moment_nmm": 185.19,
     "seated": true,
     "stop_force_n": 7.12,
-    "stop_lever_mm": 26.0,
     "pin_force_n": [
      5.61,
      -81.94,
@@ -478,7 +457,6 @@
     "drag_radius_mm": 209.32,
     "pitching_moment_nmm": -5.79,
     "annuli": 10,
-    "from_radius_mm": 190.27,
     "application": "each annulus at the quarter-chord point of its stacked section; pitching moment about the span axis"
    },
    "with_aero": {
@@ -496,7 +474,6 @@
     "seating_moment_nmm": 184.38,
     "seated": true,
     "stop_force_n": 7.09,
-    "stop_lever_mm": 26.0,
     "pin_force_n": [
      5.37,
      -81.94,
@@ -574,7 +551,6 @@
     "seating_moment_nmm": 269.72,
     "seated": true,
     "stop_force_n": 10.38,
-    "stop_lever_mm": 26.0,
     "pin_force_n": [
      8.16,
      -119.34,
@@ -605,7 +581,6 @@
     "drag_radius_mm": 209.32,
     "pitching_moment_nmm": -9.1,
     "annuli": 10,
-    "from_radius_mm": 190.27,
     "application": "each annulus at the quarter-chord point of its stacked section; pitching moment about the span axis"
    },
    "with_aero": {
@@ -623,7 +598,6 @@
     "seating_moment_nmm": 270.44,
     "seated": true,
     "stop_force_n": 10.4,
-    "stop_lever_mm": 26.0,
     "pin_force_n": [
      7.86,
      -119.34,
@@ -1343,43 +1317,32 @@
   "first_blocked_unresolved": false,
   "limit_checked_deg": 81.62,
   "stop_engages": true,
-  "stop_contact_radius_mm": 26.16,
   "stop_contact_psi_deg": 292.5,
   "stop_overlap_at_1deg_mm3": 1.77,
   "law_travel_deg": 69.62,
   "bodies": "the blade's own inner body; full blades"
  },
  "rotor_reach": {
-  "reach_mm": 73.7,
   "reach_from": "bounding-box corners (upper bound: a face could not be tessellated)",
   "play_allowance_mm": 1.8,
   "tilt_bound_deg": 0.841,
   "pin_diameter_mm": 5.7,
   "bodies": {
    "hub": {
-    "distance_from_pin_point_mm": 143.7,
-    "out_of_reach": true,
-    "margin_mm": 68.2
+    "out_of_reach": true
    },
    "opposite inner blade": {
-    "distance_from_pin_point_mm": 185.0,
-    "out_of_reach": true,
-    "margin_mm": 109.5
+    "out_of_reach": true
    },
    "opposite pin": {
-    "distance_from_pin_point_mm": 325.0,
-    "out_of_reach": true,
-    "margin_mm": 249.4
+    "out_of_reach": true
    },
    "opposite clip": {
-    "distance_from_pin_point_mm": 326.6,
-    "out_of_reach": true,
-    "margin_mm": 251.1
+    "out_of_reach": true
    },
    "opposite outer blade (any fold angle of either)": {
     "pin_points_apart_mm": 330.2,
-    "out_of_reach": true,
-    "margin_mm": 179.2
+    "out_of_reach": true
    }
   },
   "within_reach": [],
@@ -1399,19 +1362,11 @@
  },
  "folded_envelope_planform": {
   "fold_deg": 76.8,
-  "tip_radius_mm": 194.0,
-  "circumscribed_diameter_mm": 387.9,
-  "length_mm": 379.9,
-  "width_mm": 137.7,
   "deployed_diameter_mm": 471.7
  },
  "folded_envelope_solids": {
   "fold_deg": 76.8,
-  "length_mm": 380.1,
-  "width_mm": 143.0,
-  "height_mm": 24.3,
-  "deployed_diameter_mm": 471.7,
-  "length_over_deployed": 0.806
+  "deployed_diameter_mm": 471.7
  },
  "files": {
   "where": "outputs/private/source/candidates/<name>/step (private)",
@@ -1455,17 +1410,14 @@
   "brim_mm": 5.0,
   "parts": {
    "inner": {
-    "longest_mm": 170.125,
     "fits_axis_with_brim": true,
     "fits_diagonal_with_brim": true
    },
    "outer": {
-    "longest_mm": 97.884,
     "fits_axis_with_brim": true,
     "fits_diagonal_with_brim": true
    },
    "hub": {
-    "longest_mm": 42.857,
     "fits_axis_with_brim": true,
     "fits_diagonal_with_brim": true
    }
@@ -1548,7 +1500,6 @@
    "first_blocked_unresolved": false,
    "limit_checked_deg": 81.619,
    "stop_engages": true,
-   "stop_contact_radius_mm": 26.156,
    "stop_contact_psi_deg": 292.5,
    "stop_overlap_at_1deg_mm3": 1.771,
    "law_travel_deg": 69.619
@@ -2895,9 +2846,6 @@
  },
  "surface": {
   "skin": "blended",
-  "smooth_deviation_mm": 2.02,
-  "max_thickness_ratio": 0.2,
-  "affected_span_mm": 82.0,
   "thickness_at_pin_mm": 6.1,
   "baseline": "the printable source blade of the same size (its own thickness at the pin; private)",
   "note": "smooth thickening of the section about its camber line; not an unchanged airfoil. The slot stays open at both edges, and beside the cheeks the surface drops to the tongue's face by the recess"
@@ -2911,11 +2859,34 @@
   "axial_gap_mm": 0.25,
   "radial_gap_mm": 0.3,
   "thickness_mm": 6.1,
-  "lap_radius_mm": 24.873728481766282,
-  "tab_radius_mm": 12.338029891616806,
-  "tail_reach_mm": 2.2432781621121465,
   "tail_half_angle_deg": 22.0,
   "fold": -1,
   "skin": "blended"
+ },
+ "withheld": {
+  "keys": [
+   "folded_envelope_planform.*",
+   "folded_envelope_solids.*",
+   "lap_radius_mm (at any depth)",
+   "tab_radius_mm (at any depth)",
+   "tail_reach_mm (at any depth)",
+   "stop_contact_radius_mm (at any depth)",
+   "stop_lever_mm (at any depth)",
+   "tab_lever_mm (at any depth)",
+   "zone_radius_mm (at any depth)",
+   "knuckle_span_mm (at any depth)",
+   "from_radius_mm (at any depth)",
+   "affected_span_mm (at any depth)",
+   "longest_mm (at any depth)",
+   "print_pose_size_mm (at any depth)",
+   "reach_mm (at any depth)",
+   "margin_mm (at any depth)",
+   "distance_from_pin_point_mm (at any depth)",
+   "max_thickness_ratio (at any depth)",
+   "smooth_deviation_mm (at any depth)",
+   "affected_span_fraction (at any depth)"
+  ],
+  "reason": "the packed envelope, the joint's radii and levers and a blade part's extent scale with the source blade's chord at the hinge and give it back (packed length = twice hinge radius plus wall radius; lap and wall radius are published fractions of the chord)",
+  "full_record": "candidate_full.json in the owner's private engineering package (not committed)"
  }
 }

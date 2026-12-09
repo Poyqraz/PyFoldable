@@ -13,8 +13,11 @@
   checked against it at twenty radii, not by a curvature measurement of the skin.
 - Published and private: absolute thickness scales, the reference's blend lengths, the thickened span, slopes and
   curvatures in millimetres and the blade parts' extents would give the source blade's chord or thickness at a
-  station back, so this record publishes ratios to the reference and joint dimensions only. The rotor's overall
-  envelope is published, as in the earlier records.
+  station back, so this record publishes ratios to the reference and joint dimensions only. The rotor's open and
+  packed envelope was published here until 2026-12-08 and is now private as well: the packed length is twice the
+  hinge radius plus the joint's wall radius, and the wall radius is a published fraction of the chord. The earlier
+  commits of this branch still hold those sizes
+  ([privacy audit](../joint_continuity_20261208/PRIVACY_AUDIT.md)).
 - Aerodynamics: strip model with each design's own zone-section polars at equal thrust. Slots, gaps, hardware, the
   recess beside the cheeks and three-dimensional flow are not modelled. The inner 30 % of the span is cut out of the
   model. The four designs differ by less than this model resolves.

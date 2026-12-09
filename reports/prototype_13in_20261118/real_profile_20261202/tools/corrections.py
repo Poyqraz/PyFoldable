@@ -99,8 +99,8 @@ src_b = [c for c in study["candidates"] if c.get("family") == "B" and abs(c["hin
          and not c.get("reasons_load")]
 add("surface benefit",
     f"{old['surface']['smooth_deviation_mm']:.2f} mm yüzey sapması %12 kalınlıktaki şablon kesitle bulunmuştu. Kaynak kanat %8 kalınlıktadır; aynı "
-    "boyda ve aynı mafsal konumunda sapma "
-    + (f"{min(c['smooth_deviation_mm'] for c in src_b):.1f}–{max(c['smooth_deviation_mm'] for c in src_b):.1f} mm aralığındadır." if src_b else "yeniden hesaplanmalıdır."),
+    "boyda ve aynı mafsal konumunda sapma kaynak kanada göre yeniden hesaplanmıştır; değerleri özel kayıttadır (düğüm kalınlığının yanında "
+    "kaynak kanadın kendi kalınlığını geri verir).",
     {"smooth_deviation_mm": old["surface"]["smooth_deviation_mm"], "max_thickness_ratio": old["surface"]["max_thickness_ratio"], "baseline": "NACA2412 template blade"},
     {"baseline": "printable source-derived blade of the same size", "candidates_inside_bounds": len(src_b)},
     "real_profile_20261202/families_source.json")
