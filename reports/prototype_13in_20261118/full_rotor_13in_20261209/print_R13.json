@@ -1,0 +1,122 @@
+{
+ "schema": "pyfoldable.prototype.print_parts_public/1",
+ "physical_qualification": false,
+ "key": "R13",
+ "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+ "joint_sha256": "01350ebbaf24fc546b8dd64cf43d7672193d7324246eaa9dfc78e7cde5f78f26",
+ "units": "mm",
+ "scale": "100 %",
+ "second_blade": "the same two blade parts turned 180 deg about the rotor axis (not mirrored)",
+ "stl_route": "cad.write_closed_stl (tol 0.01 mm, angular 0.1): refuses a mesh that is not closed",
+ "parts": {
+  "ic_kanat_kok": {
+   "what": "inner blade with root shank (clevis)",
+   "quantity_per_rotor": 2,
+   "step_sha256": "8020568846d82b2fb4a8f96ce9718589b7d0ce3b182b43533edaab0da8503865",
+   "stl_sha256": "6e9f5c15730c24e3b0f2375d20d59e07088043ed32e6a48c81c90de3217a278c",
+   "refused": null,
+   "faces": 129,
+   "untriangulated_faces_on_a_plain_mesh": 0,
+   "mesh": {
+    "closed": true,
+    "triangles": 35586,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "orientation_conflicts": 0,
+    "degenerate_triangles": 0,
+    "components": 1
+   },
+   "mesh_volume_over_solid": 0.9957,
+   "read_back_closed": true
+  },
+  "dis_kanat": {
+   "what": "outer blade (tongue)",
+   "quantity_per_rotor": 2,
+   "step_sha256": "80f18ae069a36022e8a95d240b2285d60e24b49ae04ec37156fc31a189ee4845",
+   "stl_sha256": "b5ce849d5276abf62600438ab2708d34a2b6f067216bd3eb1be16eb54a0695b1",
+   "refused": null,
+   "faces": 186,
+   "untriangulated_faces_on_a_plain_mesh": 0,
+   "mesh": {
+    "closed": true,
+    "triangles": 32664,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "orientation_conflicts": 0,
+    "degenerate_triangles": 0,
+    "components": 1
+   },
+   "mesh_volume_over_solid": 0.9931,
+   "read_back_closed": true
+  },
+  "gobek_alt": {
+   "what": "hub, lower half",
+   "quantity_per_rotor": 1,
+   "step_sha256": "ce556be7dd67c6719c70ac826e601bbe46e892e27d3b8c8a90aa374a23c21590",
+   "stl_sha256": "5179fd3ff7efda9b4329efa57bbdb569070b8a33701c84f4b3fd3a9c659b0871",
+   "refused": null,
+   "faces": 25,
+   "untriangulated_faces_on_a_plain_mesh": 0,
+   "mesh": {
+    "closed": true,
+    "triangles": 5972,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "orientation_conflicts": 0,
+    "degenerate_triangles": 0,
+    "components": 1
+   },
+   "mesh_volume_over_solid": 0.9997,
+   "read_back_closed": true
+  },
+  "gobek_ust": {
+   "what": "hub, upper half",
+   "quantity_per_rotor": 1,
+   "step_sha256": "d51f3e9c9a3af9df426e27a619b1c4441a5f5c29773d277286dfc1bcf1bb99af",
+   "stl_sha256": "5272eb1055d8ddacf0d210652808744afd75111f3882cd8830223b8f1e9e9c2b",
+   "refused": null,
+   "faces": 27,
+   "untriangulated_faces_on_a_plain_mesh": 0,
+   "mesh": {
+    "closed": true,
+    "triangles": 3992,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "orientation_conflicts": 0,
+    "degenerate_triangles": 0,
+    "components": 1
+   },
+   "mesh_volume_over_solid": 0.9997,
+   "read_back_closed": true
+  }
+ },
+ "deployed_size": {
+  "tip_radius_mm": 165.1,
+  "tip_to_tip_mm": 330.2,
+  "target_diameter_mm": 330.2,
+  "method": "vertices of a 0.005 mm mesh of the deployed solids; the second blade is the first turned 180 deg, so tip to tip is twice the farthest radius (same height)"
+ },
+ "tip_trim": {
+  "circle_radius_mm": 165.1,
+  "removed_mm3": 0.438,
+  "what": "the generator's outer blade intersected with a cylinder of the target radius about the rotor axis: only the tip's end, where the end section's chord lies off the span axis, is beyond it"
+ },
+ "mass_g": {
+  "ic_kanat_kok": 10.03,
+  "dis_kanat": 3.13,
+  "gobek_alt": 5.12,
+  "gobek_ust": 5.15,
+  "pivot_steel_per_blade": 1.62,
+  "blade": 14.78,
+  "rotor": 39.84
+ },
+ "rotor_inertia_about_axis_kg_m2": 0.00021459450354028393,
+ "mass_method": "PLA ρ=1.24 g/cm³, doluluk 100%, duvar 1.2 mm",
+ "asa": "the model's material is PLA; for ASA scale the printed masses and inertias by the filament's density over 1.24 g/cm3 (the owner's ASA grade and its density are not known)",
+ "mass_note": "design estimates, nothing weighed; the two halves are one blade turned 180 deg, so their imbalance is zero by construction",
+ "not_checked": [
+  "slicing, supports, orientation (other agents)",
+  "a print, a measurement, a weighing",
+  "the motor interface (unresolved, not drawn)"
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "schema": "pyfoldable.prototype.solidworks_assembly_public/1",
+ "physical_qualification": false,
+ "key": "R13",
+ "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+ "solidworks": "SOLIDWORKS 2023 (revision 31.5.0)",
+ "assembly": {
+  "components": 6,
+  "mates": "none: every component fixed at its transform from the deployed rotor frame",
+  "blade_2": "the same two parts again, turned 180 deg about z (rotation matrix diag(-1,-1,1), det +1), not mirrored",
+  "not_modelled": "pivot hardware (sleeve, screw, two washers, nut) is not in the assembly: the four printed parts only"
+ },
+ "parts": {
+  "gobek_alt": {
+   "solid_bodies": 1,
+   "sheet_bodies": 0,
+   "step_sha256_matches_manifest": true,
+   "volume_ratio_to_the_generator_solid": 0.999955
+  },
+  "gobek_ust": {
+   "solid_bodies": 1,
+   "sheet_bodies": 0,
+   "step_sha256_matches_manifest": true,
+   "volume_ratio_to_the_generator_solid": 0.999998
+  },
+  "ic_kanat_kok": {
+   "solid_bodies": 1,
+   "sheet_bodies": 0,
+   "step_sha256_matches_manifest": true,
+   "volume_ratio_to_the_generator_solid": 1.000112
+  },
+  "dis_kanat": {
+   "solid_bodies": 1,
+   "sheet_bodies": 0,
+   "step_sha256_matches_manifest": true,
+   "volume_ratio_to_the_generator_solid": 0.999978
+  }
+ },
+ "tip": {
+  "outer_blade_1_radius_mm": 165.1,
+  "outer_blade_2_radius_mm": 165.1,
+  "tip_to_tip_mm": 330.2,
+  "target_tip_to_tip_mm": 330.2
+ },
+ "interference": {
+  "deployed": {
+   "overlapping_pairs": 0,
+   "touching_pairs_0_mm3": [
+    "dis_kanat_1 / ic_kanat_kok_1",
+    "dis_kanat_2 / ic_kanat_kok_2",
+    "gobek_alt / gobek_ust",
+    "gobek_alt / ic_kanat_kok_1",
+    "gobek_alt / ic_kanat_kok_2",
+    "gobek_ust / ic_kanat_kok_1",
+    "gobek_ust / ic_kanat_kok_2"
+   ]
+  },
+  "folded_95_deg_one_blade": {
+   "sign_used": 1,
+   "design_fold_sign": 1,
+   "overlapping_pairs": 0,
+   "touching_pairs_0_mm3": [
+    "dis_kanat_1 / ic_kanat_kok_1",
+    "dis_kanat_2 / ic_kanat_kok_2",
+    "gobek_alt / gobek_ust",
+    "gobek_alt / ic_kanat_kok_1",
+    "gobek_alt / ic_kanat_kok_2",
+    "gobek_ust / ic_kanat_kok_1",
+    "gobek_ust / ic_kanat_kok_2"
+   ],
+   "outer_vs_inner_overlap_mm3": {
+    "+95": 0,
+    "-95": 0.991
+   },
+   "note": "+95 deg is the design fold direction (the pad meets the facet: touching, 0 mm3); -95 deg drives the outer blade into the inner one"
+  },
+  "after_save_close_reopen": {
+   "overlapping_pairs": 0,
+   "touching_pairs_0_mm3": [
+    "dis_kanat_1 / ic_kanat_kok_1",
+    "dis_kanat_2 / ic_kanat_kok_2",
+    "gobek_alt / gobek_ust",
+    "gobek_alt / ic_kanat_kok_1",
+    "gobek_alt / ic_kanat_kok_2",
+    "gobek_ust / ic_kanat_kok_1",
+    "gobek_ust / ic_kanat_kok_2"
+   ],
+   "open_errors": 0,
+   "rebuild_errors": 0
+  }
+ },
+ "step_export_reimport": {
+  "schema": "AP214 (AUTOMOTIVE_DESIGN)",
+  "components_with_one_solid": 6,
+  "largest_volume_deviation_from_native": 2.4599057971030902e-05,
+  "own_bound": "1 solid each, volume within 1e-5 of the native part",
+  "within_own_bound": false,
+  "note": "the bound was set before the run and not loosened; the deviation is 0.10 mm3 on one hub half"
+ },
+ "pictures": [
+  "a_dis_kanat_izometrik.png",
+  "b1_mafsal_acik_emme_yuzu.png",
+  "b2_mafsal_acik_basinc_yuzu.png",
+  "c1_katli_95_emme_yuzu.png",
+  "c2_katli_95_basinc_yuzu.png",
+  "c3_katli_95_rotor_z.png",
+  "c4_katli_95_dayanak_yakin.png",
+  "d_acik_rotor_z_ucuca_330.png"
+ ],
+ "pictures_note": "to scale, kept in the owner-private package",
+ "sides": {
+  "suction": "+n",
+  "pressure": "-n",
+  "why": "the outer blade's camber is convex toward +z, the side the pin axis points to"
+ }
+}

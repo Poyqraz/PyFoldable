@@ -106,6 +106,28 @@ PIVOT_HARDWARE = {
                          "are longer than the knuckle; what is left open is that two short threads of about 0.7 d each stay tight (thread lock), and their strength",
             "interface": "two washers, each clamped on its end of the threaded spacer by its own screw: one body with the pin in the model, as the clamped stack is; "
                          "the solid pin stands for the spacer (bending stiffness about 94 % of it at the thread's nominal diameter; the screws are ignored)"},
+    # the pivot of the 13-inch (330.2 mm) full-rotor derivative (``full_rotor_13in_20261209``, 2026-12-09): S5C's stack at M3 for a pin hole of
+    # 4.7 mm, with the ultra-low head on the suction side. One stack for CAD, bill of materials and clearance; nothing purchased or measured.
+    # pivot_solids draws the head at -w (the pressure side of that blade); the stack is installed turned over (head at +w), as S95R's is.
+    # seat_radius_mm: the washer's radius plus its largest float (``pivot_float``: 0.52 mm), rounded up to keep the rim 0.18 mm on the flat ring
+    "S3C": {"name": "S3C", "kind": "sleeve, screw, two washers, nut", "status": "catalogue and standard-table sizes; nothing purchased or measured",
+            "seat_radius_mm": 4.2,
+            "sleeve": {"outer_diameter_mm": 4.5, "bore_mm": 3.2, "length_over_knuckle_mm": {"nominal": 0.15, "largest": 0.35}, "material": "stainless steel 18-8",
+                       "catalogue_lengths_mm": [6.0],
+                       "source": "https://www.zoro.com/ (USA Industrials round unthreaded spacer for M3: 4.5 OD x 3.2 bore, 18-8 stainless, length 6 mm, as listed when "
+                                 "read on 2026-12-09; the product page's address and its tolerances were not recorded)",
+                       "note": "the sleeve is the pin; cut or ordered to the measured knuckle thickness plus the play, as S5C's"},
+            "washer": {"outer_diameter_mm": 7.0, "bore_mm": 3.2, "bore_max_mm": 3.38, "thickness_mm": 0.5,
+                       "note": "ISO 7089 M3 (7.0 x 3.2 x 0.5; bore upper limit 3.38): standard table values from memory of the standard, not read on a source here"},
+            "screw": {"thread": "M3", "pitch_mm": 0.5, "head_diameter_mm": 6.0, "head_height_mm": 1.3, "socket_mm": 1.5, "drive": "hexagon socket",
+                      "major_diameter_mm": {"nominal": 3.0, "min": 2.874},
+                      "source": "https://www.nbk1560.com/en-US/products/specialscrew/nedzicom/lowsmallheadscrew/SSH/SSH-M3/ (NBK SSH-M3 ultra low head socket "
+                                "screw: head 6.0 x 1.3, hex 1.5, read on the maker's page 2026-12-09)",
+                      "note": "head on the suction side (installed turned over from the drawn stack, which has the head at -w); the thread's smallest major diameter (6g, 2.874) is from memory of ISO 965, not read on a source"},
+            "nut": {"thread": "M3", "across_flats_mm": 5.5, "height_mm": 1.8,
+                    "note": "ISO 4035 thin nut M3 (5.5 across flats, 1.8 high) on the pressure side, with thread lock: standard table values, not read on a source here"},
+            "retention": "the washers are clamped on the sleeve's ends by the screw (metal on metal: head, washer, sleeve, washer, nut); the printed faces are not "
+                         "clamped while the sleeve is longer than the knuckle; what is left open is that the nut stays tight"},
 }
 
 

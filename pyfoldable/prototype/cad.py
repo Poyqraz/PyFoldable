@@ -381,27 +381,143 @@ def hole_coupon(d: PrototypeDesign, steps=(0.0, 0.1, 0.2, 0.3, 0.4)):
     return _single(plate, "hole coupon")
 
 
-def tessellate(shape, tol=0.05, angular_tol=0.2):
-    """(vertices, triangles). When the mesher returns a face without a triangulation (seams a few hundredths of a millimetre
-    long on a flat face defeat it), the body is meshed again with the faces that lie on one surface merged: nothing is moved or
-    rebuilt (``ShapeUpgrade_UnifySameDomain``, splines not concatenated). A second failure is raised as it is."""
-    try:
-        v, f = shape.tessellate(tol, angular_tol)
-    except AttributeError as exc:
-        if "NbNodes" not in str(exc):                             # only the mesher's "face without a triangulation"
-            raise
-        from OCP.BRepGProp import BRepGProp
-        from OCP.GProp import GProp_GProps
-        from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
-        merged = ShapeUpgrade_UnifySameDomain(shape.wrapped, True, True, False)
-        merged.Build()
+def untriangulated_faces(shape) -> list:
+    """Indices of the faces of ``shape`` that carry no triangulation after meshing: the faces a mesh of it would leave out."""
+    from OCP.BRep import BRep_Tool
+    from OCP.TopLoc import TopLoc_Location
+    return [i for i, face in enumerate(shape.faces()) if BRep_Tool.Triangulation_s(face.wrapped, TopLoc_Location()) is None]
 
-        def volume(body):
-            p = GProp_GProps()
-            BRepGProp.VolumeProperties_s(body, p, 1e-6)
-            return p.Mass()
-        v0, v1 = volume(shape.wrapped), volume(merged.Shape())
-        if abs(v1 - v0) > 1e-5 * abs(v0):
-            raise RuntimeError(f"tessellate: merging same-surface faces changed the body ({v0:.6g} -> {v1:.6g} mm3); not meshed.") from exc
-        v, f = _b3d().Compound(merged.Shape()).tessellate(tol, angular_tol)
-    return np.array([[p.X, p.Y, p.Z] for p in v]), np.array(f, dtype=int)
+
+def tessellate(shape, tol=0.05, angular_tol=0.2):
+    """(vertices, triangles). When the mesher leaves a face without a triangulation (seams a few hundredths of a millimetre
+    long on a flat face defeat it), the body is meshed again with the faces that lie on one surface merged: nothing is moved or
+    rebuilt (``ShapeUpgrade_UnifySameDomain``, splines not concatenated). The mesher may say so with an error or leave the face
+    out silently (a mesh with open edges of a body that has no hole); both are caught. The same body is first meshed again
+    finer (no geometry change); then with same-surface faces merged; last with adjoining spline faces also joined (CadQuery's
+    ``clean()``), each merge refused if it changes the volume by more than its bound. A face still left out is raised
+    (``RuntimeError``: callers fail closed). Every attempt first drops the triangulation stored on the shape (in place), so a
+    call always meshes at the tolerance it asks for, never at a finer one cached by an earlier call."""
+    from OCP.BRepGProp import BRepGProp
+    from OCP.BRepTools import BRepTools
+    from OCP.GProp import GProp_GProps
+    from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+
+    def once(body, t, a):
+        BRepTools.Clean_s(body.wrapped)                           # drop a cached mesh, so every face is meshed again
+        try:
+            v, f = body.tessellate(t, a)
+        except AttributeError as exc:
+            if "NbNodes" not in str(exc):                         # only the mesher's "face without a triangulation"
+                raise
+            return None
+        return None if untriangulated_faces(body) else (np.array([[p.X, p.Y, p.Z] for p in v]), np.array(f, dtype=int))
+
+    def volume(body):
+        p = GProp_GProps()
+        BRepGProp.VolumeProperties_s(body, p, 1e-6)
+        return p.Mass()
+    steps = ((1.0, 1.0), (0.5, 1.0), (0.25, 0.5))
+    for k, a in steps:
+        got = once(shape, k * tol, a * angular_tol)
+        if got is not None:
+            return got
+    v0 = volume(shape.wrapped)
+    for concat, bound in ((False, 1e-5), (True, 1e-4)):
+        merged = ShapeUpgrade_UnifySameDomain(shape.wrapped, True, True, concat)
+        merged.Build()
+        if abs(volume(merged.Shape()) - v0) > bound * abs(v0):
+            continue                                              # this merge would change the body: not used
+        body = _b3d().Compound(merged.Shape())
+        for k, a in steps:
+            got = once(body, k * tol, a * angular_tol)
+            if got is not None:
+                return got
+    raise RuntimeError("tessellate: a face is left without triangles at every tolerance tried, also with same-surface faces merged; not meshed.")
+
+
+def weld(v, f, weld_mm=1e-5):
+    """(vertices, triangles, collapsed): coincident vertices (within ``weld_mm``) merged and the triangles that collapse to a
+    line or a point removed (their count returned). Nothing else is changed: no hole is filled and no edge is moved."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    v, f = np.asarray(v, dtype=float), np.asarray(f, dtype=int)
+    pairs = cKDTree(v).query_pairs(weld_mm, output_type="ndarray")
+    n = len(v)
+    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(n, n)) if len(pairs) else coo_matrix((n, n))
+    _, label = connected_components(graph, directed=False)
+    first = np.full(label.max() + 1, -1)
+    for i in range(n - 1, -1, -1):                                # each merged vertex keeps its lowest index's position
+        first[label[i]] = i
+    used, idx = np.unique(label, return_inverse=True)
+    vw, fw = v[first[used]], idx[f]
+    area = 0.5 * np.linalg.norm(np.cross(vw[fw[:, 1]] - vw[fw[:, 0]], vw[fw[:, 2]] - vw[fw[:, 0]]), axis=1)
+    bad = (fw[:, 0] == fw[:, 1]) | (fw[:, 1] == fw[:, 2]) | (fw[:, 0] == fw[:, 2]) | (area <= 1e-12)
+    return vw, fw[~bad], int(bad.sum())
+
+
+def mesh_report(v, f, weld_mm=1e-5) -> dict:
+    """Counts that say whether a triangle mesh is a closed, consistently oriented surface: open (boundary) and non-manifold
+    edges, triangles collapsed to a line, edges walked twice in the same direction (a flipped triangle), separate bodies, and
+    the enclosed volume. Counted after welding coincident vertices; ``closed`` needs no open, non-manifold or flipped edge."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    vw, fw, collapsed = weld(v, f, weld_mm)
+    directed = np.vstack([fw[:, [0, 1]], fw[:, [1, 2]], fw[:, [2, 0]]])
+    undirected, count = np.unique(np.sort(directed, axis=1), axis=0, return_counts=True)
+    _, dcount = np.unique(directed, axis=0, return_counts=True)
+    used = np.unique(fw)
+    remap = np.zeros(len(vw), dtype=int)
+    remap[used] = np.arange(len(used))
+    e = remap[undirected]
+    graph = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(used), len(used)))
+    components = connected_components(graph, directed=False)[0] if len(used) else 0
+    volume = float(np.einsum("ij,ij->i", vw[fw[:, 0]], np.cross(vw[fw[:, 1]], vw[fw[:, 2]])).sum() / 6.0) if len(fw) else 0.0
+    out = {"vertices": int(len(used)), "triangles": int(len(fw)), "degenerate_triangles": collapsed,
+           "boundary_edges": int((count == 1).sum()), "nonmanifold_edges": int((count > 2).sum()),
+           "orientation_conflicts": int((dcount > 1).sum()), "components": int(components), "volume_mm3": abs(volume),
+           "outward": volume > 0.0, "weld_mm": weld_mm}
+    out["closed"] = out["boundary_edges"] == 0 and out["nonmanifold_edges"] == 0 and out["orientation_conflicts"] == 0
+    return out
+
+
+def write_closed_stl(shape, path, tol=0.01, angular_tol=0.1, weld_mm=1e-5) -> dict:
+    """A full printed part as a binary STL in millimetres, only when its mesh is closed: meshed with ``tessellate`` (which
+    re-meshes a face the mesher left out), coincident vertices welded, collapsed triangles removed, oriented outward, and
+    counted with ``mesh_report``. An open or non-manifold mesh is refused and nothing is written: a designed bore or a motion
+    gap is never filled to make a mesh close. Returns the report with the volume ratio to the solid."""
+    import struct
+    from pathlib import Path
+    path = Path(path)
+    v, f = tessellate(shape, tol, angular_tol)
+    vw, fw, collapsed = weld(v, f, weld_mm)
+    report = mesh_report(vw, fw, weld_mm)
+    report["degenerate_triangles"] = collapsed
+    if not report["closed"] or report["triangles"] == 0:
+        raise RuntimeError(f"write_closed_stl: mesh not closed ({report['boundary_edges']} open, {report['nonmanifold_edges']} non-manifold, "
+                           f"{report['orientation_conflicts']} flipped edges); nothing written to {path.name}.")
+    if not report["outward"]:
+        fw = fw[:, ::-1]
+        report["outward"] = True
+    solid = float(shape.volume)
+    report["volume_ratio_to_solid"] = report["volume_mm3"] / solid if solid else None
+    p0, p1, p2 = vw[fw[:, 0]], vw[fw[:, 1]], vw[fw[:, 2]]
+    nrm = np.cross(p1 - p0, p2 - p0)
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-30)
+    rec = np.zeros(len(fw), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    rec["n"], rec["v"] = nrm, np.stack([p0, p1, p2], axis=1)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as fh:
+        fh.write(b"PyFoldable closed mesh, millimetres".ljust(80, b" "))
+        fh.write(struct.pack("<I", len(fw)))
+        fh.write(rec.tobytes())
+    report["units"] = "mm"
+    return report
+
+
+def read_stl(path):
+    """(vertices, triangles) of a binary STL, one vertex per triangle corner (``mesh_report`` welds them)."""
+    data = open(path, "rb").read()
+    n = int(np.frombuffer(data, dtype="<u4", count=1, offset=80)[0])
+    rec = np.frombuffer(data, dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")], count=n, offset=84)
+    return rec["v"].reshape(-1, 3).astype(float), np.arange(3 * n).reshape(-1, 3)

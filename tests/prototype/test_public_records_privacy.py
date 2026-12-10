@@ -10,7 +10,7 @@ from pathlib import Path
 
 P13 = Path(__file__).resolve().parents[2] / "reports/prototype_13in_20261118"
 RECORDS = ("real_profile_20261202", "rotor_loads_20261203", "seat_retention_20261204", "profile_assembly_20261205", "fold_dynamics_20261205",
-           "tip_fold_refinement_20261206", "joint_continuity_20261208", "joint_revision_study_20261209")
+           "tip_fold_refinement_20261206", "joint_continuity_20261208", "joint_revision_study_20261209", "full_rotor_13in_20261209")
 FIRST_PARTY = ("B-h231-interface", "process_reference_ct4")
 EXTENTS = {"box_xyz_mm", "plan_box_smallest_area_mm", "plan_area_mm2", "radius_about_axis_mm", "box_volume_cm3", "folded_length_mm", "folded_width_mm",
            "folded_length_fraction", "inner_part_length_mm", "outer_part_length_mm", "length_over_deployed", "circumscribed_diameter_mm", "longest_mm",
