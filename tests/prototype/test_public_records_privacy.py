@@ -10,7 +10,8 @@ from pathlib import Path
 
 P13 = Path(__file__).resolve().parents[2] / "reports/prototype_13in_20261118"
 RECORDS = ("real_profile_20261202", "rotor_loads_20261203", "seat_retention_20261204", "profile_assembly_20261205", "fold_dynamics_20261205",
-           "tip_fold_refinement_20261206", "joint_continuity_20261208", "joint_revision_study_20261209", "full_rotor_13in_20261209")
+           "tip_fold_refinement_20261206", "joint_continuity_20261208", "joint_revision_study_20261209", "full_rotor_13in_20261209",
+           "r13_closure_20261210")
 FIRST_PARTY = ("B-h231-interface", "process_reference_ct4")
 EXTENTS = {"box_xyz_mm", "plan_box_smallest_area_mm", "plan_area_mm2", "radius_about_axis_mm", "box_volume_cm3", "folded_length_mm", "folded_width_mm",
            "folded_length_fraction", "inner_part_length_mm", "outer_part_length_mm", "length_over_deployed", "circumscribed_diameter_mm", "longest_mm",
@@ -51,6 +52,62 @@ def test_source_derived_records_publish_no_extent_and_no_chord_scaled_length():
                     or (under.startswith("folded_envelope") and key not in ("fold_deg", "deployed_diameter_mm")):
                 found.append(f"{p.relative_to(P13)}: {under + '.' if under else ''}{key}")
     assert not found, found[:20]
+
+
+def test_the_r13b_closure_record_is_scanned_and_keeps_the_root_places_private():
+    """R13B's record is all there (the scan above reads it), and no key of the private hub record that holds a place (the root
+    axis, centres of mass, the root's stations along its axis) is published. Key names only: derivable values are the next tests'.
+    (The radial lever of the outer blade's centre of mass follows from the published pull-out, archived scalar and masses; it
+    is a mass property, not a chord or thickness at a station, and is not treated as private.)"""
+    rec = P13 / "r13_closure_20261210"
+    assert {"hub_R13B.json", "fold_end_R13B.json", "surface_R13.json", "sw_R13B.json", "slicer_summary_R13B.json"} <= {p.name for p in rec.glob("*.json")}
+    assert list((rec / "candidates").rglob("motion.json"))
+    private = {"axis_xz_mm", "airfoil_inboard_end_y_mm", "y_grip_end_mm", "y_pocket_mm", "rotor_cg_mm", "cg_mm", "outer_cg_mm",
+               "audit_partial_correction_n", "outer_at_own_cg_same_convention_n"}
+    found = [f"{p.relative_to(rec)}: {k}" for p in sorted(rec.rglob("*.json")) for k, _, _ in _keys(json.loads(p.read_text(encoding="utf-8"))) if k in private]
+    assert not found, found
+
+
+def test_the_r13b_hub_record_gives_root_dependent_distances_only_as_bands():
+    """The root inside the hub is source-derived (a taper of the first station's chord) and sits on a private, eccentric axis.
+    An exact distance from the hub to it, the clear range of the bolt pattern or the first-contact pitch angle (beside the
+    published clearance) gives its extent or place back: bands or verdicts only. First-party walls stay exact: the hardware to
+    the rim, and the vertical covers over the collar, its flat and the shank."""
+    doc = json.loads((P13 / "r13_closure_20261210/hub_R13B.json").read_text(encoding="utf-8"))
+    for side in ("before", "after"):              # every probe table: even a "first-party" feature's minimum lies at a grid
+        for table in ("smallest_cover_by_feature_mm", "smallest_rim_wall_by_feature_mm", "smallest_wall_by_feature_mm"):  # line or
+            bad = {k: v for k, v in doc[side][table].items() if not isinstance(v, str)}       # beside a part placed on the root's axis
+            assert not bad, (side, table, bad)
+    a, t = doc["after"], doc["tolerance_and_contact_stack"]
+    assert t["airfoil_first_contact_deg"] and all(isinstance(v, str) for v in t["airfoil_first_contact_deg"].values())
+    assert "pair_angle_ranges_with_the_wall_deg" not in doc["hardware"]
+    assert isinstance(a["hardware_to_root_cavities_mm"], str) and all(isinstance(v, str) for v in a["hardware_to_opened_root_cavity_mm"].values())
+    assert not [k for k in a if "lines_below" in k or "points_below" in k]          # counts beside the probes' spacing give lengths
+
+
+def test_withheld_r13b_values_do_not_appear_in_its_public_text():
+    """Where the owner-private records exist (not in CI): the exact values they keep (root axis, hub-to-root walls, the pitch
+    and no-pad contact angles) appear nowhere in R13B's public README, the erratum, or its hub and fold-end records."""
+    import math
+    import pytest
+    priv = Path(__file__).resolve().parents[2] / "outputs/private/r13_closure_20261210"
+    hub, fold = priv / "R13B/hub/hub_private.json", priv / "fold_end_R13B_private.json"
+    if not (hub.exists() and fold.exists()):
+        pytest.skip("the owner-private records are not on this machine")
+    h, f = json.loads(hub.read_text(encoding="utf-8")), json.loads(fold.read_text(encoding="utf-8"))
+    m = h["measured"]
+    values = [*h["axis_xz_mm"], h["pattern"]["wall_mm"], *(v["wall_mm"] for v in m["opened_cavity_hardware_wall"].values()),
+              *(v["deg"] for v in m["pitch_first_airfoil_contact_deg"].values() if isinstance(v, dict) and v.get("deg")),
+              f["incidental_contact"]["first_contact_deg"]]
+    rec = P13 / "r13_closure_20261210"
+    text = "\n".join(p.read_text(encoding="utf-8") for p in (rec / "README.md", rec / "hub_R13B.json", rec / "fold_end_R13B.json",
+                                                              P13 / "full_rotor_13in_20261209/ERRATUM_20261210.md"))
+    found = []
+    for v in values:
+        for s in {f"{math.floor(abs(v) * 100) / 100:.2f}", f"{math.ceil(abs(v) * 100) / 100:.2f}", f"{abs(v):.3f}", f"{abs(v):.4f}"}:
+            if re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", text):
+                found.append((v, s))
+    assert not found, found
 
 
 def test_the_generators_public_forms_drop_what_the_private_records_keep():

@@ -108,7 +108,8 @@ PIVOT_HARDWARE = {
                          "the solid pin stands for the spacer (bending stiffness about 94 % of it at the thread's nominal diameter; the screws are ignored)"},
     # the pivot of the 13-inch (330.2 mm) full-rotor derivative (``full_rotor_13in_20261209``, 2026-12-09): S5C's stack at M3 for a pin hole of
     # 4.7 mm, with the ultra-low head on the suction side. One stack for CAD, bill of materials and clearance; nothing purchased or measured.
-    # pivot_solids draws the head at -w (the pressure side of that blade); the stack is installed turned over (head at +w), as S95R's is.
+    # pivot_solids draws the head at -w (the pressure side of that blade); the stack is installed turned over (head at +w), as S95R's is:
+    # ``pivot_solids(..., turned_over=True)`` draws it so
     # seat_radius_mm: the washer's radius plus its largest float (``pivot_float``: 0.52 mm), rounded up to keep the rim 0.18 mm on the flat ring
     "S3C": {"name": "S3C", "kind": "sleeve, screw, two washers, nut", "status": "catalogue and standard-table sizes; nothing purchased or measured",
             "seat_radius_mm": 4.2,
@@ -131,12 +132,14 @@ PIVOT_HARDWARE = {
 }
 
 
-def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm: float = 0.0) -> dict:
+def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm: float = 0.0, turned_over: bool = False) -> dict:
     """The metal pivot ``PIVOT_HARDWARE[name]`` on a joint in the open pose, as plain round solids in the blade frame:
     {part: solid}. The stack is drawn with the axial play ``play_mm`` (default: the nominal one) and moved ``shift_mm``
     along w from the position where its head (the element under the -w cheek) lies on its seat. The admissible range
     is ``-play_mm <= shift_mm <= 0``: at ``-play_mm`` the other element lies on its seat, and a positive shift would
-    push the head into the cheek."""
+    push the head into the cheek. ``turned_over``: the stack as installed turned over (head at +w, nut at -w), the drawn
+    stack mirrored about the knuckle's mid-plane, so the same (play, shift) name the same physical state (shift 0: the
+    head's washer on its seat, now the +w one)."""
     b3d = cad._b3d()
     hw, s = PIVOT_HARDWARE[name], joint["spec"]
     T, loc = s.thickness_mm, joint["meta"]["location"]
@@ -145,7 +148,7 @@ def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm:
         body = b3d.Solid.make_cylinder(r, w1 - w0)
         if r_in:
             body = body - b3d.Solid.make_cylinder(r_in, w1 - w0)
-        return loc * (b3d.Pos(0.0, 0.0, w0 + shift_mm) * body)
+        return loc * (b3d.Pos(0.0, 0.0, -(w1 + shift_mm) if turned_over else w0 + shift_mm) * body)
     if "sleeve" in hw:
         play = hw["sleeve"]["length_over_knuckle_mm"]["nominal"] if play_mm is None else play_mm
         tw, rw = hw["washer"]["thickness_mm"], 0.5 * hw["washer"]["outer_diameter_mm"]

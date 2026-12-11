@@ -1,0 +1,3899 @@
+{
+ "schema": "pyfoldable.prototype.deployed_surface/1",
+ "physical_qualification": false,
+ "key": "R13",
+ "design_key_for_frame_and_references": "R13",
+ "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+ "joint_sha256": "01350ebbaf24fc546b8dd64cf43d7672193d7324246eaa9dfc78e7cde5f78f26",
+ "parts_step_sha256": {
+  "ic_kanat_kok": "8020568846d82b2fb4a8f96ce9718589b7d0ce3b182b43533edaab0da8503865",
+  "dis_kanat": "80f18ae069a36022e8a95d240b2285d60e24b49ae04ec37156fc31a189ee4845"
+ },
+ "what": "continuity of the deployed printed surface on each side across the joint's seams: gap width (no surface within the open threshold, as arc length on the envelope, perpendicular to the seam), step height (normal offset between the surfaces on either side of a seam) and tangent mismatch (angle between their slopes across the seam), on chordwise and spanwise sample lines; and each printed surface against the envelope (the thickened continuous loft the parts are cut from)",
+ "sides": {
+  "suction": "+w, the side the pin axis points to; the blade's camber is convex toward it (+z)",
+  "pressure": "-w"
+ },
+ "method": {
+  "sample_spacing_along_a_line_mm": 0.02,
+  "line_spacing_mm": 0.25,
+  "mesh_chordal_deviation_mm": 0.002,
+  "open_threshold_mm": 0.1,
+  "jump_splitting_a_piece_mm": 0.01,
+  "fit_samples_each_side": 15,
+  "shortest_piece_samples": 3,
+  "oblique_limit_cos": 0.45,
+  "window": "the openings survey's joint window",
+  "rays": "along the pin axis",
+  "references": {
+   "envelope": "clevis.build's full-blade lofts with the joint's thickness scale (inner loft for the inner blade, outer for the outer)",
+   "ideal": "the same lofts with scale 1: the parent design's blade without the joint (statistics private: with the public knuckle they give the section thickness back)"
+  },
+  "hardware": "pivot hardware not counted; its seat is a zone of its own",
+  "gap": "open run along the line as arc length on the envelope, reduced to the width across the seam by the other line set's run through the gap's middle (strip width L1 L2 / hypot(L1, L2)), else by the crossing angle from the neighbouring lines",
+  "step": "difference of the two sides' straight-line fits of their deviation from the envelope (15 samples, 0.02-0.30 mm from the edge), extrapolated toward the seam by at most 0.3 mm, times the cosine of the envelope's tilt",
+  "tangent": "angle between the two sides' normals at the seam: the envelope's slope there plus each side's mean slope against its own envelope over the fit samples, from the exact surface normals at the mesh nodes",
+  "mesh_convergence": "the nominal pose repeated at half the mesh deviation (method_check)"
+ },
+ "poses": {
+  "nominal": {
+   "shift_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "axial +w": {
+   "shift_mm": [
+    0.0,
+    0.0,
+    0.2375
+   ]
+  },
+  "axial -w": {
+   "shift_mm": [
+    0.0,
+    0.0,
+    -0.2375
+   ]
+  },
+  "rocked +rx": {
+   "rocked_to_the_face_bound": true,
+   "axial_shift": false
+  },
+  "rocked -rx": {
+   "rocked_to_the_face_bound": true,
+   "axial_shift": false
+  },
+  "rocked +ry": {
+   "rocked_to_the_face_bound": true,
+   "axial_shift": false
+  },
+  "rocked -ry": {
+   "rocked_to_the_face_bound": true,
+   "axial_shift": false
+  },
+  "corner +w+rx+ry": {
+   "rocked_to_the_face_bound": true,
+   "axial_shift": true
+  },
+  "corner -w-rx-ry": {
+   "rocked_to_the_face_bound": true,
+   "axial_shift": true
+  },
+  "in-plane +u": {
+   "shift_mm": [
+    0.19,
+    0.0,
+    0.0
+   ]
+  },
+  "in-plane -u": {
+   "shift_mm": [
+    -0.19,
+    0.0,
+    0.0
+   ]
+  },
+  "in-plane +v": {
+   "shift_mm": [
+    0.0,
+    0.19,
+    0.0
+   ]
+  },
+  "in-plane -v": {
+   "shift_mm": [
+    0.0,
+    -0.19,
+    0.0
+   ]
+  }
+ },
+ "poses_note": "the outer blade moved rigidly about the pin point to 95 % of a clearance limit (clevis.admissible_play, clevis_motion.pin_fit): tolerance positions, not poses under load; rocking angles private (with the public gap they give the lap radius back)",
+ "stats_are": "[max, p95, median, count] of absolute values over seam crossings: step over every crossing; gap over those with one, as the strip width from both line sets (or the crossing angle); tangent where both fits hold 5 samples and the crossing angle is known. Crossings on a skin tilted more than 60 deg from the pin (the blade's edges) are counted apart and not measured",
+ "results": {
+  "suction": {
+   "by_pose_all_zones": {
+    "nominal": {
+     "crossings": 640,
+     "steep_crossings_not_measured": 13,
+     "with_a_gap": 568,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      1.1812,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.3807,
+      0.0067,
+      640
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.6238,
+      0.1507,
+      632
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2101,
+      0.001,
+      1280
+     ],
+     "steps_at_least_0p05_mm": 280,
+     "tangent_at_least_1_deg": 294
+    },
+    "axial +w": {
+     "crossings": 640,
+     "steep_crossings_not_measured": 13,
+     "with_a_gap": 568,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      1.1812,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.4019,
+      0.1887,
+      640
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.6238,
+      0.1507,
+      632
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2371,
+      0.0394,
+      1280
+     ],
+     "steps_at_least_0p05_mm": 464,
+     "tangent_at_least_1_deg": 294
+    },
+    "axial -w": {
+     "crossings": 640,
+     "steep_crossings_not_measured": 13,
+     "with_a_gap": 568,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      1.1812,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.4296,
+      0.2241,
+      640
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.6238,
+      0.1507,
+      632
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.4261,
+      0.1449,
+      1280
+     ],
+     "steps_at_least_0p05_mm": 535,
+     "tangent_at_least_1_deg": 294
+    },
+    "rocked +rx": {
+     "crossings": 646,
+     "steep_crossings_not_measured": 13,
+     "with_a_gap": 568,
+     "through_gaps": 64,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      1.1947,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.3882,
+      0.1141,
+      646
+     ],
+     "tangent_deg": [
+      61.9113,
+      24.4285,
+      0.65,
+      636
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2477,
+      0.0293,
+      1292
+     ],
+     "steps_at_least_0p05_mm": 466,
+     "tangent_at_least_1_deg": 298
+    },
+    "rocked -rx": {
+     "crossings": 645,
+     "steep_crossings_not_measured": 12,
+     "with_a_gap": 568,
+     "through_gaps": 64,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      1.1812,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.3951,
+      0.1688,
+      645
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.7225,
+      0.6613,
+      635
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.3253,
+      0.0401,
+      1290
+     ],
+     "steps_at_least_0p05_mm": 512,
+     "tangent_at_least_1_deg": 298
+    },
+    "rocked +ry": {
+     "crossings": 640,
+     "steep_crossings_not_measured": 12,
+     "with_a_gap": 568,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      1.1644,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.3807,
+      0.1393,
+      640
+     ],
+     "tangent_deg": [
+      61.9113,
+      24.0644,
+      0.9859,
+      631
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2972,
+      0.053,
+      1280
+     ],
+     "steps_at_least_0p05_mm": 485,
+     "tangent_at_least_1_deg": 309
+    },
+    "rocked -ry": {
+     "crossings": 640,
+     "steep_crossings_not_measured": 16,
+     "with_a_gap": 567,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0564,
+      1.2089,
+      566
+     ],
+     "step_mm": [
+      0.6391,
+      0.3807,
+      0.1037,
+      640
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.4379,
+      1.2572,
+      629
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2386,
+      0.0531,
+      1280
+     ],
+     "steps_at_least_0p05_mm": 541,
+     "tangent_at_least_1_deg": 394
+    },
+    "corner +w+rx+ry": {
+     "crossings": 647,
+     "steep_crossings_not_measured": 12,
+     "with_a_gap": 569,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.044,
+      1.1799,
+      568
+     ],
+     "step_mm": [
+      0.6391,
+      0.3792,
+      0.1258,
+      647
+     ],
+     "tangent_deg": [
+      62.715,
+      30.8869,
+      0.521,
+      637
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2103,
+      0.0186,
+      1294
+     ],
+     "steps_at_least_0p05_mm": 471,
+     "tangent_at_least_1_deg": 300
+    },
+    "corner -w-rx-ry": {
+     "crossings": 640,
+     "steep_crossings_not_measured": 22,
+     "with_a_gap": 567,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0564,
+      1.196,
+      566
+     ],
+     "step_mm": [
+      0.6391,
+      0.3807,
+      0.164,
+      640
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.6949,
+      0.5609,
+      631
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2952,
+      0.019,
+      1280
+     ],
+     "steps_at_least_0p05_mm": 486,
+     "tangent_at_least_1_deg": 294
+    },
+    "in-plane +u": {
+     "crossings": 734,
+     "steep_crossings_not_measured": 48,
+     "with_a_gap": 568,
+     "through_gaps": 66,
+     "gap_mm": [
+      5.8043,
+      5.0502,
+      0.9837,
+      567
+     ],
+     "step_mm": [
+      0.6391,
+      0.2975,
+      0.0981,
+      734
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.0624,
+      6.0487,
+      643
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2264,
+      0.0433,
+      1468
+     ],
+     "steps_at_least_0p05_mm": 434,
+     "tangent_at_least_1_deg": 447
+    },
+    "in-plane -u": {
+     "crossings": 642,
+     "steep_crossings_not_measured": 120,
+     "with_a_gap": 566,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.0626,
+      1.4307,
+      565
+     ],
+     "step_mm": [
+      0.6391,
+      0.3802,
+      0.1002,
+      642
+     ],
+     "tangent_deg": [
+      63.3751,
+      24.1255,
+      9.0471,
+      628
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2561,
+      0.0244,
+      1284
+     ],
+     "steps_at_least_0p05_mm": 419,
+     "tangent_at_least_1_deg": 437
+    },
+    "in-plane +v": {
+     "crossings": 639,
+     "steep_crossings_not_measured": 20,
+     "with_a_gap": 568,
+     "through_gaps": 67,
+     "gap_mm": [
+      5.8043,
+      5.0564,
+      1.2439,
+      566
+     ],
+     "step_mm": [
+      0.6391,
+      0.3811,
+      0.0207,
+      639
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.6274,
+      0.8403,
+      631
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.2101,
+      0.0044,
+      1278
+     ],
+     "steps_at_least_0p05_mm": 277,
+     "tangent_at_least_1_deg": 294
+    },
+    "in-plane -v": {
+     "crossings": 647,
+     "steep_crossings_not_measured": 13,
+     "with_a_gap": 569,
+     "through_gaps": 65,
+     "gap_mm": [
+      5.8043,
+      5.044,
+      1.1452,
+      568
+     ],
+     "step_mm": [
+      0.6391,
+      0.399,
+      0.0206,
+      647
+     ],
+     "tangent_deg": [
+      61.9113,
+      23.6058,
+      0.8484,
+      637
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.6396,
+      0.219,
+      0.0048,
+      1294
+     ],
+     "steps_at_least_0p05_mm": 284,
+     "tangent_at_least_1_deg": 298
+    }
+   },
+   "by_zone": {
+    "pivot seat and its land (washer seat and skirt; hardware not counted)": {
+     "nominal": {
+      "seams": {
+       "crossings": 134,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 69,
+       "through_gaps": 38,
+       "gap_mm": [
+        5.8043,
+        5.7686,
+        4.5501,
+        68
+       ],
+       "step_mm": [
+        0.6391,
+        0.6229,
+        0.1457,
+        134
+       ],
+       "tangent_deg": [
+        61.9113,
+        36.0303,
+        9.1602,
+        128
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.6396,
+        0.5792,
+        0.0203,
+        268
+       ],
+       "steps_at_least_0p05_mm": 94,
+       "tangent_at_least_1_deg": 103
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.5882,
+         0.4834,
+         0.0372,
+         9770
+        ],
+        "proud_max": 0.5882,
+        "recessed_max": 0.099
+       },
+       "outer": null
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 1742,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 897,
+       "through_gaps": 489,
+       "gap_mm": [
+        5.8043,
+        5.7757,
+        4.5501,
+        884
+       ],
+       "step_mm": [
+        0.6391,
+        0.6272,
+        0.1457,
+        1742
+       ],
+       "tangent_deg": [
+        61.9113,
+        36.5693,
+        9.1602,
+        1664
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.6396,
+        0.5804,
+        0.0203,
+        3484
+       ],
+       "steps_at_least_0p05_mm": 1222,
+       "tangent_at_least_1_deg": 1339
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.5882,
+         0.4835,
+         0.0372,
+         127010
+        ],
+        "proud_max": 0.5882,
+        "recessed_max": 0.099
+       },
+       "outer": null
+      }
+     }
+    },
+    "fold-side corner (bite, pad, facet)": {
+     "nominal": {
+      "seams": {
+       "crossings": 25,
+       "steep_crossings_not_measured": 5,
+       "with_a_gap": 25,
+       "through_gaps": 15,
+       "gap_mm": [
+        2.1581,
+        1.8698,
+        0.6478,
+        25
+       ],
+       "step_mm": [
+        0.0309,
+        0.0273,
+        0.0015,
+        25
+       ],
+       "tangent_deg": [
+        33.4495,
+        14.5444,
+        0.0102,
+        25
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.0318,
+        0.0209,
+        0.0008,
+        50
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 2
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 14,
+       "steep_crossings_not_measured": 2,
+       "with_a_gap": 14,
+       "through_gaps": 8,
+       "gap_mm": [
+        2.1581,
+        2.0674,
+        0.5273,
+        14
+       ],
+       "step_mm": [
+        0.0122,
+        0.0061,
+        0.001,
+        14
+       ],
+       "tangent_deg": [
+        18.1642,
+        6.3743,
+        0.007,
+        14
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.017,
+        0.0034,
+        0.0006,
+        28
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 1
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0174,
+         0.0036,
+         0.0004,
+         3722
+        ],
+        "proud_max": 0.0174,
+        "recessed_max": 0.0018
+       },
+       "outer": {
+        "abs": [
+         0.0488,
+         0.0011,
+         0.0003,
+         3173
+        ],
+        "proud_max": 0.0016,
+        "recessed_max": 0.0488
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 336,
+       "steep_crossings_not_measured": 63,
+       "with_a_gap": 326,
+       "through_gaps": 197,
+       "gap_mm": [
+        2.3772,
+        2.0186,
+        0.6463,
+        325
+       ],
+       "step_mm": [
+        0.2386,
+        0.2212,
+        0.0249,
+        336
+       ],
+       "tangent_deg": [
+        49.3773,
+        21.8457,
+        0.2013,
+        326
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2425,
+        0.2085,
+        0.0229,
+        672
+       ],
+       "steps_at_least_0p05_mm": 131,
+       "tangent_at_least_1_deg": 61
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 184,
+       "steep_crossings_not_measured": 25,
+       "with_a_gap": 184,
+       "through_gaps": 107,
+       "gap_mm": [
+        2.3772,
+        2.1581,
+        0.5556,
+        184
+       ],
+       "step_mm": [
+        0.2386,
+        0.2275,
+        0.1386,
+        184
+       ],
+       "tangent_deg": [
+        49.3773,
+        16.8434,
+        0.5777,
+        184
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2425,
+        0.2205,
+        0.0023,
+        368
+       ],
+       "steps_at_least_0p05_mm": 131,
+       "tangent_at_least_1_deg": 41
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0174,
+         0.0036,
+         0.0004,
+         48386
+        ],
+        "proud_max": 0.0174,
+        "recessed_max": 0.0018
+       },
+       "outer": {
+        "abs": [
+         0.2448,
+         0.213,
+         0.1346,
+         41341
+        ],
+        "proud_max": 0.231,
+        "recessed_max": 0.2448
+       }
+      }
+     }
+    },
+    "sliding tail (tail, flanks, pocket channel)": {
+     "nominal": {
+      "seams": {
+       "crossings": 59,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 56,
+       "through_gaps": 0,
+       "gap_mm": [
+        2.8083,
+        2.4281,
+        0.5554,
+        56
+       ],
+       "step_mm": [
+        0.2056,
+        0.1781,
+        0.002,
+        59
+       ],
+       "tangent_deg": [
+        23.0819,
+        16.9175,
+        0.0953,
+        57
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2063,
+        0.1739,
+        0.001,
+        118
+       ],
+       "steps_at_least_0p05_mm": 22,
+       "tangent_at_least_1_deg": 24
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 46,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 46,
+       "through_gaps": 0,
+       "gap_mm": [
+        2.8083,
+        2.4286,
+        0.6053,
+        46
+       ],
+       "step_mm": [
+        0.2056,
+        0.18,
+        0.0019,
+        46
+       ],
+       "tangent_deg": [
+        16.9624,
+        16.8799,
+        0.0869,
+        45
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2063,
+        0.1747,
+        0.001,
+        92
+       ],
+       "steps_at_least_0p05_mm": 18,
+       "tangent_at_least_1_deg": 18
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0915,
+         0.0011,
+         0.0003,
+         9242
+        ],
+        "proud_max": 0.0017,
+        "recessed_max": 0.0915
+       },
+       "outer": {
+        "abs": [
+         0.0967,
+         0.0477,
+         0.0007,
+         1617
+        ],
+        "proud_max": 0.0018,
+        "recessed_max": 0.0967
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 770,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 726,
+       "through_gaps": 0,
+       "gap_mm": [
+        3.0198,
+        2.4493,
+        0.5404,
+        726
+       ],
+       "step_mm": [
+        0.4227,
+        0.3034,
+        0.0804,
+        770
+       ],
+       "tangent_deg": [
+        23.0819,
+        16.9243,
+        0.8171,
+        744
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4048,
+        0.2216,
+        0.0084,
+        1540
+       ],
+       "steps_at_least_0p05_mm": 462,
+       "tangent_at_least_1_deg": 321
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 601,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 601,
+       "through_gaps": 0,
+       "gap_mm": [
+        3.0198,
+        2.4903,
+        0.5984,
+        601
+       ],
+       "step_mm": [
+        0.4227,
+        0.3394,
+        0.1153,
+        601
+       ],
+       "tangent_deg": [
+        17.8506,
+        16.9009,
+        0.816,
+        588
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4009,
+        0.2198,
+        0.0286,
+        1202
+       ],
+       "steps_at_least_0p05_mm": 410,
+       "tangent_at_least_1_deg": 242
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0915,
+         0.0011,
+         0.0003,
+         120146
+        ],
+        "proud_max": 0.0017,
+        "recessed_max": 0.0915
+       },
+       "outer": {
+        "abs": [
+         0.3271,
+         0.2278,
+         0.0707,
+         21044
+        ],
+        "proud_max": 0.2309,
+        "recessed_max": 0.3271
+       }
+      }
+     }
+    },
+    "wall circle (cheek rim | outer shoulder)": {
+     "nominal": {
+      "seams": {
+       "crossings": 68,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 66,
+       "through_gaps": 1,
+       "gap_mm": [
+        2.9303,
+        1.7416,
+        0.2988,
+        66
+       ],
+       "step_mm": [
+        0.1885,
+        0.0588,
+        0.0012,
+        68
+       ],
+       "tangent_deg": [
+        54.7069,
+        17.4599,
+        0.0108,
+        68
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.1888,
+        0.0028,
+        0.0006,
+        136
+       ],
+       "steps_at_least_0p05_mm": 5,
+       "tangent_at_least_1_deg": 5
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 64,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 64,
+       "through_gaps": 1,
+       "gap_mm": [
+        2.9303,
+        1.7507,
+        0.2988,
+        64
+       ],
+       "step_mm": [
+        0.1885,
+        0.0028,
+        0.0011,
+        64
+       ],
+       "tangent_deg": [
+        54.7069,
+        0.1048,
+        0.0105,
+        64
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.1888,
+        0.002,
+        0.0005,
+        128
+       ],
+       "steps_at_least_0p05_mm": 3,
+       "tangent_at_least_1_deg": 3
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.046,
+         0.0012,
+         0.0003,
+         3569
+        ],
+        "proud_max": 0.0142,
+        "recessed_max": 0.046
+       },
+       "outer": {
+        "abs": [
+         0.0946,
+         0.0012,
+         0.0003,
+         4715
+        ],
+        "proud_max": 0.0018,
+        "recessed_max": 0.0946
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 880,
+       "steep_crossings_not_measured": 18,
+       "with_a_gap": 853,
+       "through_gaps": 13,
+       "gap_mm": [
+        3.1115,
+        1.8059,
+        0.2993,
+        853
+       ],
+       "step_mm": [
+        0.4231,
+        0.2368,
+        0.0786,
+        880
+       ],
+       "tangent_deg": [
+        61.5476,
+        17.5895,
+        0.4025,
+        871
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4235,
+        0.2356,
+        0.0017,
+        1760
+       ],
+       "steps_at_least_0p05_mm": 495,
+       "tangent_at_least_1_deg": 69
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 827,
+       "steep_crossings_not_measured": 11,
+       "with_a_gap": 827,
+       "through_gaps": 13,
+       "gap_mm": [
+        3.1115,
+        1.8411,
+        0.2988,
+        827
+       ],
+       "step_mm": [
+        0.4231,
+        0.2369,
+        0.0986,
+        827
+       ],
+       "tangent_deg": [
+        61.5476,
+        1.3868,
+        0.403,
+        821
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4235,
+        0.2356,
+        0.0014,
+        1654
+       ],
+       "steps_at_least_0p05_mm": 472,
+       "tangent_at_least_1_deg": 45
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.046,
+         0.0012,
+         0.0003,
+         46397
+        ],
+        "proud_max": 0.0142,
+        "recessed_max": 0.046
+       },
+       "outer": {
+        "abs": [
+         0.6944,
+         0.2356,
+         0.1054,
+         61207
+        ],
+        "proud_max": 0.2388,
+        "recessed_max": 0.6944
+       }
+      }
+     }
+    },
+    "inboard of the split inside the wall circle (cheeks, cheek fill, tongue fill, tab)": {
+     "nominal": {
+      "seams": {
+       "crossings": 182,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 181,
+       "through_gaps": 8,
+       "gap_mm": [
+        3.4294,
+        2.9149,
+        1.0642,
+        181
+       ],
+       "step_mm": [
+        0.1983,
+        0.1933,
+        0.0019,
+        182
+       ],
+       "tangent_deg": [
+        56.092,
+        18.408,
+        0.1197,
+        182
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.1966,
+        0.189,
+        0.001,
+        364
+       ],
+       "steps_at_least_0p05_mm": 68,
+       "tangent_at_least_1_deg": 68
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 177,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 177,
+       "through_gaps": 8,
+       "gap_mm": [
+        3.4294,
+        2.9151,
+        1.0741,
+        177
+       ],
+       "step_mm": [
+        0.1983,
+        0.1934,
+        0.0019,
+        177
+       ],
+       "tangent_deg": [
+        56.092,
+        18.4059,
+        0.1189,
+        177
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.1966,
+        0.189,
+        0.001,
+        354
+       ],
+       "steps_at_least_0p05_mm": 66,
+       "tangent_at_least_1_deg": 66
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0915,
+         0.0011,
+         0.0003,
+         59435
+        ],
+        "proud_max": 0.0082,
+        "recessed_max": 0.0915
+       },
+       "outer": {
+        "abs": [
+         0.0944,
+         0.0028,
+         0.0007,
+         14738
+        ],
+        "proud_max": 0.0042,
+        "recessed_max": 0.0944
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 2421,
+       "steep_crossings_not_measured": 117,
+       "with_a_gap": 2360,
+       "through_gaps": 107,
+       "gap_mm": [
+        3.5981,
+        2.9172,
+        1.0641,
+        2360
+       ],
+       "step_mm": [
+        0.4299,
+        0.2972,
+        0.1003,
+        2421
+       ],
+       "tangent_deg": [
+        63.3751,
+        19.2232,
+        0.8888,
+        2381
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4282,
+        0.2224,
+        0.0148,
+        4842
+       ],
+       "steps_at_least_0p05_mm": 1590,
+       "tangent_at_least_1_deg": 1062
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 2304,
+       "steep_crossings_not_measured": 12,
+       "with_a_gap": 2304,
+       "through_gaps": 107,
+       "gap_mm": [
+        3.5981,
+        2.9172,
+        1.0734,
+        2304
+       ],
+       "step_mm": [
+        0.4299,
+        0.3001,
+        0.1051,
+        2304
+       ],
+       "tangent_deg": [
+        63.3751,
+        19.2301,
+        0.8878,
+        2302
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4282,
+        0.2224,
+        0.0126,
+        4608
+       ],
+       "steps_at_least_0p05_mm": 1562,
+       "tangent_at_least_1_deg": 1024
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0915,
+         0.0011,
+         0.0003,
+         772655
+        ],
+        "proud_max": 0.0082,
+        "recessed_max": 0.0915
+       },
+       "outer": {
+        "abs": [
+         0.3193,
+         0.2287,
+         0.0666,
+         191523
+        ],
+        "proud_max": 0.2361,
+        "recessed_max": 0.3193
+       }
+      }
+     }
+    },
+    "outboard of the split inside the wall circle (cheeks over the tongue)": {
+     "nominal": {
+      "seams": {
+       "crossings": 171,
+       "steep_crossings_not_measured": 5,
+       "with_a_gap": 171,
+       "through_gaps": 3,
+       "gap_mm": [
+        2.9515,
+        2.9332,
+        2.287,
+        171
+       ],
+       "step_mm": [
+        0.1997,
+        0.1966,
+        0.1097,
+        171
+       ],
+       "tangent_deg": [
+        48.4913,
+        36.5076,
+        16.9798,
+        171
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.1992,
+        0.1955,
+        0.001,
+        342
+       ],
+       "steps_at_least_0p05_mm": 90,
+       "tangent_at_least_1_deg": 91
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 160,
+       "steep_crossings_not_measured": 4,
+       "with_a_gap": 160,
+       "through_gaps": 3,
+       "gap_mm": [
+        2.9515,
+        2.9333,
+        2.2625,
+        160
+       ],
+       "step_mm": [
+        0.1997,
+        0.1967,
+        0.1182,
+        160
+       ],
+       "tangent_deg": [
+        48.4913,
+        37.2379,
+        17.009,
+        160
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.1992,
+        0.1959,
+        0.001,
+        320
+       ],
+       "steps_at_least_0p05_mm": 86,
+       "tangent_at_least_1_deg": 86
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0151,
+         0.0011,
+         0.0003,
+         50540
+        ],
+        "proud_max": 0.0151,
+        "recessed_max": 0.0018
+       },
+       "outer": {
+        "abs": [
+         0.0946,
+         0.0335,
+         0.0004,
+         18035
+        ],
+        "proud_max": 0.0023,
+        "recessed_max": 0.0946
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 2253,
+       "steep_crossings_not_measured": 100,
+       "with_a_gap": 2220,
+       "through_gaps": 40,
+       "gap_mm": [
+        3.1587,
+        2.9475,
+        2.287,
+        2220
+       ],
+       "step_mm": [
+        0.4313,
+        0.3186,
+        0.1406,
+        2253
+       ],
+       "tangent_deg": [
+        53.1539,
+        37.1729,
+        16.5531,
+        2218
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4308,
+        0.2871,
+        0.0176,
+        4506
+       ],
+       "steps_at_least_0p05_mm": 1733,
+       "tangent_at_least_1_deg": 1369
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 2080,
+       "steep_crossings_not_measured": 49,
+       "with_a_gap": 2080,
+       "through_gaps": 40,
+       "gap_mm": [
+        3.1587,
+        2.9478,
+        2.2492,
+        2080
+       ],
+       "step_mm": [
+        0.4313,
+        0.3246,
+        0.1483,
+        2080
+       ],
+       "tangent_deg": [
+        53.1539,
+        37.6232,
+        16.6407,
+        2080
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4308,
+        0.2894,
+        0.0049,
+        4160
+       ],
+       "steps_at_least_0p05_mm": 1669,
+       "tangent_at_least_1_deg": 1302
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0151,
+         0.0011,
+         0.0003,
+         657020
+        ],
+        "proud_max": 0.0151,
+        "recessed_max": 0.0018
+       },
+       "outer": {
+        "abs": [
+         0.3203,
+         0.2237,
+         0.0705,
+         234084
+        ],
+        "proud_max": 0.2283,
+        "recessed_max": 0.3203
+       }
+      }
+     }
+    },
+    "outside the wall circle (blend and far field)": {
+     "nominal": {
+      "seams": {
+       "crossings": 1,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": [
+        0.0557,
+        0.0557,
+        0.0557,
+        1
+       ],
+       "tangent_deg": [
+        23.8606,
+        23.8606,
+        23.8606,
+        1
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.0571,
+        0.0543,
+        0.0292,
+        2
+       ],
+       "steps_at_least_0p05_mm": 1,
+       "tangent_at_least_1_deg": 1
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0077,
+         0.0011,
+         0.0004,
+         74270
+        ],
+        "proud_max": 0.0077,
+        "recessed_max": 0.003
+       },
+       "outer": {
+        "abs": [
+         0.0028,
+         0.0012,
+         0.0004,
+         48934
+        ],
+        "proud_max": 0.0026,
+        "recessed_max": 0.0028
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 38,
+       "steep_crossings_not_measured": 29,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": [
+        0.4533,
+        0.4044,
+        0.0557,
+        38
+       ],
+       "tangent_deg": [
+        62.715,
+        60.1698,
+        23.8606,
+        30
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.4558,
+        0.3748,
+        0.1048,
+        76
+       ],
+       "steps_at_least_0p05_mm": 21,
+       "tangent_at_least_1_deg": 30
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0077,
+         0.0011,
+         0.0004,
+         965510
+        ],
+        "proud_max": 0.0077,
+        "recessed_max": 0.003
+       },
+       "outer": {
+        "abs": [
+         0.6939,
+         0.2971,
+         0.1157,
+         635587
+        ],
+        "proud_max": 0.3501,
+        "recessed_max": 0.6939
+       }
+      }
+     }
+    }
+   },
+   "by_seam_kind": {
+    "inner|inner": {
+     "nominal": {
+      "crossings": 150,
+      "steep_crossings_not_measured": 2,
+      "with_a_gap": 82,
+      "through_gaps": 38,
+      "gap_mm": [
+       5.8043,
+       5.7555,
+       3.9128,
+       81
+      ],
+      "step_mm": [
+       0.6391,
+       0.6198,
+       0.1419,
+       150
+      ],
+      "tangent_deg": [
+       61.9113,
+       34.5512,
+       9.1086,
+       143
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.6396,
+       0.5614,
+       0.0024,
+       300
+      ],
+      "steps_at_least_0p05_mm": 95,
+      "tangent_at_least_1_deg": 105
+     },
+     "all_poses": {
+      "crossings": 1949,
+      "steep_crossings_not_measured": 26,
+      "with_a_gap": 1065,
+      "through_gaps": 489,
+      "gap_mm": [
+       5.8043,
+       5.7555,
+       3.9128,
+       1052
+      ],
+      "step_mm": [
+       0.6391,
+       0.6207,
+       0.1421,
+       1949
+      ],
+      "tangent_deg": [
+       61.9113,
+       35.0293,
+       9.1086,
+       1858
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.6396,
+       0.5631,
+       0.0025,
+       3898
+      ],
+      "steps_at_least_0p05_mm": 1235,
+      "tangent_at_least_1_deg": 1365
+     }
+    },
+    "inner|outer": {
+     "nominal": {
+      "crossings": 461,
+      "steep_crossings_not_measured": 8,
+      "with_a_gap": 461,
+      "through_gaps": 20,
+      "gap_mm": [
+       3.4294,
+       2.93,
+       1.0939,
+       461
+      ],
+      "step_mm": [
+       0.2056,
+       0.1956,
+       0.0022,
+       461
+      ],
+      "tangent_deg": [
+       56.092,
+       18.6376,
+       0.076,
+       460
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2063,
+       0.1931,
+       0.0009,
+       922
+      ],
+      "steps_at_least_0p05_mm": 173,
+      "tangent_at_least_1_deg": 174
+     },
+     "all_poses": {
+      "crossings": 5996,
+      "steep_crossings_not_measured": 97,
+      "with_a_gap": 5996,
+      "through_gaps": 267,
+      "gap_mm": [
+       3.5981,
+       2.9326,
+       1.0948,
+       5996
+      ],
+      "step_mm": [
+       0.4313,
+       0.3007,
+       0.128,
+       5996
+      ],
+      "tangent_deg": [
+       63.3751,
+       19.0497,
+       0.864,
+       5975
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.4308,
+       0.2361,
+       0.0063,
+       11992
+      ],
+      "steps_at_least_0p05_mm": 4244,
+      "tangent_at_least_1_deg": 2654
+     }
+    },
+    "outer|outer": {
+     "nominal": {
+      "crossings": 29,
+      "steep_crossings_not_measured": 3,
+      "with_a_gap": 25,
+      "through_gaps": 7,
+      "gap_mm": [
+       2.6271,
+       2.6271,
+       1.0016,
+       25
+      ],
+      "step_mm": [
+       0.1834,
+       0.1608,
+       0.006,
+       29
+      ],
+      "tangent_deg": [
+       33.4495,
+       18.8869,
+       14.0269,
+       29
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.1837,
+       0.1148,
+       0.0012,
+       58
+      ],
+      "steps_at_least_0p05_mm": 12,
+      "tangent_at_least_1_deg": 15
+     },
+     "all_poses": {
+      "crossings": 495,
+      "steep_crossings_not_measured": 204,
+      "with_a_gap": 321,
+      "through_gaps": 90,
+      "gap_mm": [
+       2.8043,
+       2.6271,
+       1.0057,
+       320
+      ],
+      "step_mm": [
+       0.4533,
+       0.1866,
+       0.0096,
+       495
+      ],
+      "tangent_deg": [
+       62.715,
+       33.1948,
+       14.0269,
+       401
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.4558,
+       0.2345,
+       0.1324,
+       990
+      ],
+      "steps_at_least_0p05_mm": 175,
+      "tangent_at_least_1_deg": 232
+     }
+    }
+   },
+   "by_gap": {
+    "adjacent surfaces (no gap)": {
+     "nominal": {
+      "crossings": 72,
+      "steep_crossings_not_measured": 3,
+      "with_a_gap": 0,
+      "through_gaps": 0,
+      "gap_mm": null,
+      "step_mm": [
+       0.6391,
+       0.633,
+       0.3198,
+       72
+      ],
+      "tangent_deg": [
+       61.9113,
+       38.6873,
+       9.4383,
+       67
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.6396,
+       0.6206,
+       0.0094,
+       144
+      ],
+      "steps_at_least_0p05_mm": 58,
+      "tangent_at_least_1_deg": 67
+     },
+     "all_poses": {
+      "crossings": 1058,
+      "steep_crossings_not_measured": 206,
+      "with_a_gap": 0,
+      "through_gaps": 0,
+      "gap_mm": null,
+      "step_mm": [
+       0.6391,
+       0.6318,
+       0.2496,
+       1058
+      ],
+      "tangent_deg": [
+       62.715,
+       39.3731,
+       9.4383,
+       902
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.6396,
+       0.6191,
+       0.0499,
+       2116
+      ],
+      "steps_at_least_0p05_mm": 762,
+      "tangent_at_least_1_deg": 901
+     }
+    },
+    "across an opening": {
+     "nominal": {
+      "crossings": 568,
+      "steep_crossings_not_measured": 10,
+      "with_a_gap": 568,
+      "through_gaps": 65,
+      "gap_mm": [
+       5.8043,
+       5.0502,
+       1.1812,
+       567
+      ],
+      "step_mm": [
+       0.2447,
+       0.1965,
+       0.0026,
+       568
+      ],
+      "tangent_deg": [
+       56.092,
+       18.733,
+       0.0868,
+       565
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2761,
+       0.1947,
+       0.001,
+       1136
+      ],
+      "steps_at_least_0p05_mm": 222,
+      "tangent_at_least_1_deg": 227
+     },
+     "all_poses": {
+      "crossings": 7382,
+      "steep_crossings_not_measured": 121,
+      "with_a_gap": 7382,
+      "through_gaps": 846,
+      "gap_mm": [
+       5.8043,
+       5.0874,
+       1.2025,
+       7368
+      ],
+      "step_mm": [
+       0.4313,
+       0.2926,
+       0.1157,
+       7382
+      ],
+      "tangent_deg": [
+       63.3751,
+       19.2061,
+       0.8737,
+       7332
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.4308,
+       0.2363,
+       0.0089,
+       14764
+      ],
+      "steps_at_least_0p05_mm": 4892,
+      "tangent_at_least_1_deg": 3350
+     }
+    }
+   },
+   "open_share_of_the_window": {
+    "nominal": 0.1255,
+    "axial +w": 0.1255,
+    "axial -w": 0.1255,
+    "rocked +rx": 0.1253,
+    "rocked -rx": 0.1258,
+    "rocked +ry": 0.1258,
+    "rocked -ry": 0.1258,
+    "corner +w+rx+ry": 0.1256,
+    "corner -w-rx-ry": 0.1257,
+    "in-plane +u": 0.1283,
+    "in-plane -u": 0.1293,
+    "in-plane +v": 0.1278,
+    "in-plane -v": 0.1233
+   }
+  },
+  "pressure": {
+   "by_pose_all_zones": {
+    "nominal": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7677,
+      6.3622,
+      2.9595,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.004,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.0796,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.236,
+      0.0008,
+      490
+     ],
+     "steps_at_least_0p05_mm": 86,
+     "tangent_at_least_1_deg": 96
+    },
+    "axial +w": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7677,
+      6.3622,
+      2.9595,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.2339,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.0796,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2386,
+      0.0054,
+      490
+     ],
+     "steps_at_least_0p05_mm": 204,
+     "tangent_at_least_1_deg": 96
+    },
+    "axial -w": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7677,
+      6.3622,
+      2.9595,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.231,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.0796,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2397,
+      0.0054,
+      490
+     ],
+     "steps_at_least_0p05_mm": 204,
+     "tangent_at_least_1_deg": 96
+    },
+    "rocked +rx": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 61,
+     "gap_mm": [
+      6.7851,
+      6.3653,
+      2.9844,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.1955,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.6231,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.236,
+      0.0054,
+      490
+     ],
+     "steps_at_least_0p05_mm": 204,
+     "tangent_at_least_1_deg": 96
+    },
+    "rocked -rx": {
+     "crossings": 246,
+     "steep_crossings_not_measured": 6,
+     "with_a_gap": 189,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7497,
+      6.3503,
+      2.952,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.1939,
+      246
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.6229,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2359,
+      0.0054,
+      492
+     ],
+     "steps_at_least_0p05_mm": 205,
+     "tangent_at_least_1_deg": 96
+    },
+    "rocked +ry": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7497,
+      6.3503,
+      2.9578,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.1075,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.9834,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.236,
+      0.0028,
+      490
+     ],
+     "steps_at_least_0p05_mm": 178,
+     "tangent_at_least_1_deg": 121
+    },
+    "rocked -ry": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 6,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7851,
+      6.3649,
+      2.9695,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.1102,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.9696,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.236,
+      0.0028,
+      490
+     ],
+     "steps_at_least_0p05_mm": 180,
+     "tangent_at_least_1_deg": 113
+    },
+    "corner +w+rx+ry": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7677,
+      6.3626,
+      2.9676,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.1407,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.4777,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.236,
+      0.0054,
+      490
+     ],
+     "steps_at_least_0p05_mm": 204,
+     "tangent_at_least_1_deg": 96
+    },
+    "corner -w-rx-ry": {
+     "crossings": 245,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.7677,
+      6.3613,
+      2.9595,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.1401,
+      245
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.4755,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.236,
+      0.0054,
+      490
+     ],
+     "steps_at_least_0p05_mm": 204,
+     "tangent_at_least_1_deg": 97
+    },
+    "in-plane +u": {
+     "crossings": 253,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 187,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.5557,
+      6.3263,
+      3.0252,
+      187
+     ],
+     "step_mm": [
+      0.2912,
+      0.2722,
+      0.026,
+      253
+     ],
+     "tangent_deg": [
+      47.6727,
+      20.9857,
+      1.4306,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2348,
+      0.0067,
+      506
+     ],
+     "steps_at_least_0p05_mm": 93,
+     "tangent_at_least_1_deg": 129
+    },
+    "in-plane -u": {
+     "crossings": 261,
+     "steep_crossings_not_measured": 6,
+     "with_a_gap": 188,
+     "through_gaps": 62,
+     "gap_mm": [
+      6.5502,
+      6.317,
+      2.9491,
+      188
+     ],
+     "step_mm": [
+      0.2912,
+      0.2716,
+      0.0315,
+      261
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.6362,
+      1.5483,
+      244
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2334,
+      0.0111,
+      522
+     ],
+     "steps_at_least_0p05_mm": 93,
+     "tangent_at_least_1_deg": 130
+    },
+    "in-plane +v": {
+     "crossings": 244,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 187,
+     "through_gaps": 64,
+     "gap_mm": [
+      6.7047,
+      6.3437,
+      3.1841,
+      186
+     ],
+     "step_mm": [
+      0.2912,
+      0.2729,
+      0.0069,
+      244
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.5274,
+      0.2177,
+      242
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2362,
+      0.0016,
+      488
+     ],
+     "steps_at_least_0p05_mm": 86,
+     "tangent_at_least_1_deg": 101
+    },
+    "in-plane -v": {
+     "crossings": 246,
+     "steep_crossings_not_measured": 5,
+     "with_a_gap": 189,
+     "through_gaps": 61,
+     "gap_mm": [
+      6.8294,
+      6.3481,
+      2.95,
+      189
+     ],
+     "step_mm": [
+      0.2912,
+      0.2728,
+      0.008,
+      246
+     ],
+     "tangent_deg": [
+      47.6727,
+      15.1174,
+      0.1713,
+      243
+     ],
+     "seam_side_offset_vs_envelope_mm": [
+      0.2904,
+      0.2359,
+      0.0014,
+      492
+     ],
+     "steps_at_least_0p05_mm": 86,
+     "tangent_at_least_1_deg": 100
+    }
+   },
+   "by_zone": {
+    "pivot seat and its land (washer seat and skirt; hardware not counted)": {
+     "nominal": {
+      "seams": {
+       "crossings": 124,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 67,
+       "through_gaps": 38,
+       "gap_mm": [
+        5.8664,
+        5.835,
+        4.8383,
+        67
+       ],
+       "step_mm": [
+        0.2912,
+        0.2843,
+        0.1305,
+        124
+       ],
+       "tangent_deg": [
+        47.6727,
+        25.8731,
+        4.5181,
+        122
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2904,
+        0.272,
+        0.0019,
+        248
+       ],
+       "steps_at_least_0p05_mm": 86,
+       "tangent_at_least_1_deg": 96
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.2817,
+         0.242,
+         0.001,
+         9506
+        ],
+        "proud_max": 0.2817,
+        "recessed_max": 0.099
+       },
+       "outer": null
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 1612,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 871,
+       "through_gaps": 489,
+       "gap_mm": [
+        5.8664,
+        5.8382,
+        4.8383,
+        871
+       ],
+       "step_mm": [
+        0.2912,
+        0.2843,
+        0.1305,
+        1612
+       ],
+       "tangent_deg": [
+        47.6727,
+        25.9754,
+        4.5181,
+        1586
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2904,
+        0.2725,
+        0.0019,
+        3224
+       ],
+       "steps_at_least_0p05_mm": 1118,
+       "tangent_at_least_1_deg": 1248
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.2817,
+         0.242,
+         0.001,
+         123578
+        ],
+        "proud_max": 0.2817,
+        "recessed_max": 0.099
+       },
+       "outer": null
+      }
+     }
+    },
+    "fold-side corner (bite, pad, facet)": {
+     "nominal": {
+      "seams": {
+       "crossings": 25,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 25,
+       "through_gaps": 20,
+       "gap_mm": [
+        1.1806,
+        1.0675,
+        0.705,
+        25
+       ],
+       "step_mm": [
+        0.011,
+        0.005,
+        0.0016,
+        25
+       ],
+       "tangent_deg": [
+        0.1295,
+        0.0931,
+        0.0247,
+        25
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.0034,
+        0.0028,
+        0.0011,
+        50
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 23,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 23,
+       "through_gaps": 18,
+       "gap_mm": [
+        1.1806,
+        1.0734,
+        0.7141,
+        23
+       ],
+       "step_mm": [
+        0.011,
+        0.0051,
+        0.0017,
+        23
+       ],
+       "tangent_deg": [
+        0.1295,
+        0.0937,
+        0.0248,
+        23
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.0034,
+        0.0029,
+        0.0012,
+        46
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.017,
+         0.0011,
+         0.0003,
+         4346
+        ],
+        "proud_max": 0.017,
+        "recessed_max": 0.0019
+       },
+       "outer": {
+        "abs": [
+         0.0029,
+         0.0011,
+         0.0004,
+         3429
+        ],
+        "proud_max": 0.0017,
+        "recessed_max": 0.0029
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 350,
+       "steep_crossings_not_measured": 16,
+       "with_a_gap": 327,
+       "through_gaps": 263,
+       "gap_mm": [
+        1.2835,
+        1.0936,
+        0.7,
+        325
+       ],
+       "step_mm": [
+        0.2425,
+        0.2358,
+        0.1373,
+        350
+       ],
+       "tangent_deg": [
+        25.2345,
+        3.8165,
+        0.384,
+        328
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2403,
+        0.233,
+        0.0046,
+        700
+       ],
+       "steps_at_least_0p05_mm": 199,
+       "tangent_at_least_1_deg": 51
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 302,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 302,
+       "through_gaps": 238,
+       "gap_mm": [
+        1.2835,
+        1.1426,
+        0.7142,
+        302
+       ],
+       "step_mm": [
+        0.2425,
+        0.2366,
+        0.1543,
+        302
+       ],
+       "tangent_deg": [
+        25.2345,
+        3.0808,
+        0.3919,
+        301
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2403,
+        0.2331,
+        0.0022,
+        604
+       ],
+       "steps_at_least_0p05_mm": 199,
+       "tangent_at_least_1_deg": 47
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.017,
+         0.0011,
+         0.0003,
+         56498
+        ],
+        "proud_max": 0.017,
+        "recessed_max": 0.0019
+       },
+       "outer": {
+        "abs": [
+         0.3634,
+         0.2357,
+         0.1476,
+         44581
+        ],
+        "proud_max": 0.2416,
+        "recessed_max": 0.3634
+       }
+      }
+     }
+    },
+    "sliding tail (tail, flanks, pocket channel)": {
+     "nominal": {
+      "seams": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0024,
+         0.001,
+         0.0003,
+         13044
+        ],
+        "proud_max": 0.0024,
+        "recessed_max": 0.0018
+       },
+       "outer": null
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0024,
+         0.001,
+         0.0003,
+         169572
+        ],
+        "proud_max": 0.0024,
+        "recessed_max": 0.0018
+       },
+       "outer": null
+      }
+     }
+    },
+    "wall circle (cheek rim | outer shoulder)": {
+     "nominal": {
+      "seams": {
+       "crossings": 62,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 62,
+       "through_gaps": 0,
+       "gap_mm": [
+        4.6751,
+        2.9105,
+        0.2986,
+        62
+       ],
+       "step_mm": [
+        0.0058,
+        0.0045,
+        0.0033,
+        62
+       ],
+       "tangent_deg": [
+        0.1763,
+        0.1213,
+        0.0169,
+        62
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.0038,
+        0.0019,
+        0.0004,
+        124
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 61,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 61,
+       "through_gaps": 0,
+       "gap_mm": [
+        4.6751,
+        2.9479,
+        0.2986,
+        61
+       ],
+       "step_mm": [
+        0.0058,
+        0.0045,
+        0.0033,
+        61
+       ],
+       "tangent_deg": [
+        0.1763,
+        0.1218,
+        0.0169,
+        61
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.0038,
+        0.0018,
+        0.0004,
+        122
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0802,
+         0.0011,
+         0.0003,
+         4158
+        ],
+        "proud_max": 0.0177,
+        "recessed_max": 0.0802
+       },
+       "outer": {
+        "abs": [
+         0.0018,
+         0.0011,
+         0.0004,
+         3568
+        ],
+        "proud_max": 0.0016,
+        "recessed_max": 0.0018
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 803,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 803,
+       "through_gaps": 0,
+       "gap_mm": [
+        5.0666,
+        2.9665,
+        0.2986,
+        803
+       ],
+       "step_mm": [
+        0.2425,
+        0.238,
+        0.0946,
+        803
+       ],
+       "tangent_deg": [
+        1.1023,
+        0.9344,
+        0.2658,
+        803
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2397,
+        0.2347,
+        0.0012,
+        1606
+       ],
+       "steps_at_least_0p05_mm": 438,
+       "tangent_at_least_1_deg": 6
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 790,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 790,
+       "through_gaps": 0,
+       "gap_mm": [
+        5.0666,
+        2.9765,
+        0.2986,
+        790
+       ],
+       "step_mm": [
+        0.2425,
+        0.2381,
+        0.1021,
+        790
+       ],
+       "tangent_deg": [
+        1.1023,
+        0.9348,
+        0.2809,
+        790
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2397,
+        0.2347,
+        0.0011,
+        1580
+       ],
+       "steps_at_least_0p05_mm": 438,
+       "tangent_at_least_1_deg": 6
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0802,
+         0.0011,
+         0.0003,
+         54054
+        ],
+        "proud_max": 0.0177,
+        "recessed_max": 0.0802
+       },
+       "outer": {
+        "abs": [
+         0.2814,
+         0.2362,
+         0.1057,
+         46419
+        ],
+        "proud_max": 0.2387,
+        "recessed_max": 0.2814
+       }
+      }
+     }
+    },
+    "inboard of the split inside the wall circle (cheeks, cheek fill, tongue fill, tab)": {
+     "nominal": {
+      "seams": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 1,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0044,
+         0.0011,
+         0.0003,
+         82475
+        ],
+        "proud_max": 0.0044,
+        "recessed_max": 0.0018
+       },
+       "outer": null
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 13,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0044,
+         0.0011,
+         0.0003,
+         1072175
+        ],
+        "proud_max": 0.0044,
+        "recessed_max": 0.0018
+       },
+       "outer": null
+      }
+     }
+    },
+    "outboard of the split inside the wall circle (cheeks over the tongue)": {
+     "nominal": {
+      "seams": {
+       "crossings": 34,
+       "steep_crossings_not_measured": 3,
+       "with_a_gap": 34,
+       "through_gaps": 4,
+       "gap_mm": [
+        6.7677,
+        6.5349,
+        6.1005,
+        34
+       ],
+       "step_mm": [
+        0.0099,
+        0.0065,
+        0.0018,
+        34
+       ],
+       "tangent_deg": [
+        0.3197,
+        0.171,
+        0.0245,
+        34
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.003,
+        0.0023,
+        0.0008,
+        68
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 34,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 34,
+       "through_gaps": 4,
+       "gap_mm": [
+        6.7677,
+        6.5349,
+        6.1005,
+        34
+       ],
+       "step_mm": [
+        0.0099,
+        0.0065,
+        0.0018,
+        34
+       ],
+       "tangent_deg": [
+        0.3197,
+        0.171,
+        0.0245,
+        34
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.003,
+        0.0023,
+        0.0008,
+        68
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0289,
+         0.0011,
+         0.0003,
+         59001
+        ],
+        "proud_max": 0.0289,
+        "recessed_max": 0.0028
+       },
+       "outer": null
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 443,
+       "steep_crossings_not_measured": 39,
+       "with_a_gap": 443,
+       "through_gaps": 54,
+       "gap_mm": [
+        6.8294,
+        6.5421,
+        6.1198,
+        443
+       ],
+       "step_mm": [
+        0.2448,
+        0.2376,
+        0.1067,
+        443
+       ],
+       "tangent_deg": [
+        2.2435,
+        1.3113,
+        0.4564,
+        442
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2397,
+        0.2352,
+        0.0021,
+        886
+       ],
+       "steps_at_least_0p05_mm": 272,
+       "tangent_at_least_1_deg": 62
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 443,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 443,
+       "through_gaps": 54,
+       "gap_mm": [
+        6.8294,
+        6.5421,
+        6.1198,
+        443
+       ],
+       "step_mm": [
+        0.2448,
+        0.2376,
+        0.1067,
+        443
+       ],
+       "tangent_deg": [
+        2.2435,
+        1.3113,
+        0.4564,
+        442
+       ],
+       "seam_side_offset_vs_envelope_mm": [
+        0.2397,
+        0.2352,
+        0.0021,
+        886
+       ],
+       "steps_at_least_0p05_mm": 272,
+       "tangent_at_least_1_deg": 62
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0289,
+         0.0011,
+         0.0003,
+         767013
+        ],
+        "proud_max": 0.0289,
+        "recessed_max": 0.0028
+       },
+       "outer": null
+      }
+     }
+    },
+    "outside the wall circle (blend and far field)": {
+     "nominal": {
+      "seams": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0034,
+         0.0012,
+         0.0004,
+         74522
+        ],
+        "proud_max": 0.0034,
+        "recessed_max": 0.003
+       },
+       "outer": {
+        "abs": [
+         0.0025,
+         0.0011,
+         0.0004,
+         49114
+        ],
+        "proud_max": 0.0025,
+        "recessed_max": 0.0025
+       }
+      }
+     },
+     "all_poses": {
+      "seams": {
+       "crossings": 2,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": [
+        0.0075,
+        0.0075,
+        0.0074,
+        2
+       ],
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": [
+        0.1505,
+        0.1494,
+        0.1291,
+        4
+       ],
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "seams_between_the_two_blades": {
+       "crossings": 0,
+       "steep_crossings_not_measured": 0,
+       "with_a_gap": 0,
+       "through_gaps": 0,
+       "gap_mm": null,
+       "step_mm": null,
+       "tangent_deg": null,
+       "seam_side_offset_vs_envelope_mm": null,
+       "steps_at_least_0p05_mm": 0,
+       "tangent_at_least_1_deg": 0
+      },
+      "surface_vs_envelope_mm": {
+       "inner": {
+        "abs": [
+         0.0034,
+         0.0012,
+         0.0004,
+         968786
+        ],
+        "proud_max": 0.0034,
+        "recessed_max": 0.003
+       },
+       "outer": {
+        "abs": [
+         0.3516,
+         0.3012,
+         0.1206,
+         637607
+        ],
+        "proud_max": 0.3516,
+        "recessed_max": 0.3513
+       }
+      }
+     }
+    }
+   },
+   "by_seam_kind": {
+    "inner|inner": {
+     "nominal": {
+      "crossings": 124,
+      "steep_crossings_not_measured": 5,
+      "with_a_gap": 67,
+      "through_gaps": 38,
+      "gap_mm": [
+       5.8664,
+       5.835,
+       4.8383,
+       67
+      ],
+      "step_mm": [
+       0.2912,
+       0.2843,
+       0.1305,
+       124
+      ],
+      "tangent_deg": [
+       47.6727,
+       25.8731,
+       4.5181,
+       122
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2904,
+       0.272,
+       0.0019,
+       248
+      ],
+      "steps_at_least_0p05_mm": 86,
+      "tangent_at_least_1_deg": 96
+     },
+     "all_poses": {
+      "crossings": 1612,
+      "steep_crossings_not_measured": 65,
+      "with_a_gap": 871,
+      "through_gaps": 489,
+      "gap_mm": [
+       5.8664,
+       5.8382,
+       4.8383,
+       871
+      ],
+      "step_mm": [
+       0.2912,
+       0.2843,
+       0.1305,
+       1612
+      ],
+      "tangent_deg": [
+       47.6727,
+       25.9754,
+       4.5181,
+       1586
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2904,
+       0.2725,
+       0.0019,
+       3224
+      ],
+      "steps_at_least_0p05_mm": 1118,
+      "tangent_at_least_1_deg": 1248
+     }
+    },
+    "inner|outer": {
+     "nominal": {
+      "crossings": 118,
+      "steep_crossings_not_measured": 0,
+      "with_a_gap": 118,
+      "through_gaps": 22,
+      "gap_mm": [
+       6.7677,
+       6.4238,
+       0.3602,
+       118
+      ],
+      "step_mm": [
+       0.011,
+       0.0052,
+       0.003,
+       118
+      ],
+      "tangent_deg": [
+       0.3197,
+       0.1296,
+       0.0181,
+       118
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.0038,
+       0.0022,
+       0.0006,
+       236
+      ],
+      "steps_at_least_0p05_mm": 0,
+      "tangent_at_least_1_deg": 0
+     },
+     "all_poses": {
+      "crossings": 1535,
+      "steep_crossings_not_measured": 0,
+      "with_a_gap": 1535,
+      "through_gaps": 292,
+      "gap_mm": [
+       6.8294,
+       6.4741,
+       0.4985,
+       1535
+      ],
+      "step_mm": [
+       0.2448,
+       0.2378,
+       0.1176,
+       1535
+      ],
+      "tangent_deg": [
+       25.2345,
+       1.1237,
+       0.3841,
+       1533
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2403,
+       0.2347,
+       0.0018,
+       3070
+      ],
+      "steps_at_least_0p05_mm": 909,
+      "tangent_at_least_1_deg": 115
+     }
+    },
+    "outer|outer": {
+     "nominal": {
+      "crossings": 3,
+      "steep_crossings_not_measured": 0,
+      "with_a_gap": 3,
+      "through_gaps": 2,
+      "gap_mm": [
+       0.415,
+       0.415,
+       0.4147,
+       3
+      ],
+      "step_mm": [
+       0.0017,
+       0.0016,
+       0.001,
+       3
+      ],
+      "tangent_deg": [
+       0.0146,
+       0.014,
+       0.0083,
+       3
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.0019,
+       0.0017,
+       0.0005,
+       6
+      ],
+      "steps_at_least_0p05_mm": 0,
+      "tangent_at_least_1_deg": 0
+     },
+     "all_poses": {
+      "crossings": 63,
+      "steep_crossings_not_measured": 3,
+      "with_a_gap": 38,
+      "through_gaps": 25,
+      "gap_mm": [
+       0.6498,
+       0.5524,
+       0.4136,
+       36
+      ],
+      "step_mm": [
+       0.0436,
+       0.0139,
+       0.0051,
+       63
+      ],
+      "tangent_deg": [
+       6.4285,
+       4.9956,
+       0.0651,
+       40
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2379,
+       0.2341,
+       0.1294,
+       126
+      ],
+      "steps_at_least_0p05_mm": 0,
+      "tangent_at_least_1_deg": 4
+     }
+    }
+   },
+   "by_gap": {
+    "adjacent surfaces (no gap)": {
+     "nominal": {
+      "crossings": 57,
+      "steep_crossings_not_measured": 4,
+      "with_a_gap": 0,
+      "through_gaps": 0,
+      "gap_mm": null,
+      "step_mm": [
+       0.2912,
+       0.2893,
+       0.2118,
+       57
+      ],
+      "tangent_deg": [
+       47.6727,
+       27.1237,
+       4.1427,
+       56
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2904,
+       0.2853,
+       0.0116,
+       114
+      ],
+      "steps_at_least_0p05_mm": 49,
+      "tangent_at_least_1_deg": 56
+     },
+     "all_poses": {
+      "crossings": 766,
+      "steep_crossings_not_measured": 55,
+      "with_a_gap": 0,
+      "through_gaps": 0,
+      "gap_mm": null,
+      "step_mm": [
+       0.2912,
+       0.2896,
+       0.2054,
+       766
+      ],
+      "tangent_deg": [
+       47.6727,
+       30.5684,
+       4.1633,
+       730
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2904,
+       0.2864,
+       0.0225,
+       1532
+      ],
+      "steps_at_least_0p05_mm": 637,
+      "tangent_at_least_1_deg": 730
+     }
+    },
+    "across an opening": {
+     "nominal": {
+      "crossings": 188,
+      "steep_crossings_not_measured": 1,
+      "with_a_gap": 188,
+      "through_gaps": 62,
+      "gap_mm": [
+       6.7677,
+       6.3622,
+       2.9595,
+       188
+      ],
+      "step_mm": [
+       0.2359,
+       0.1359,
+       0.0034,
+       188
+      ],
+      "tangent_deg": [
+       43.7135,
+       7.6317,
+       0.0283,
+       187
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.239,
+       0.1358,
+       0.0008,
+       376
+      ],
+      "steps_at_least_0p05_mm": 37,
+      "tangent_at_least_1_deg": 40
+     },
+     "all_poses": {
+      "crossings": 2444,
+      "steep_crossings_not_measured": 13,
+      "with_a_gap": 2444,
+      "through_gaps": 806,
+      "gap_mm": [
+       6.8294,
+       6.3828,
+       2.9663,
+       2442
+      ],
+      "step_mm": [
+       0.2448,
+       0.2359,
+       0.0999,
+       2444
+      ],
+      "tangent_deg": [
+       43.7135,
+       7.6655,
+       0.4697,
+       2429
+      ],
+      "seam_side_offset_vs_envelope_mm": [
+       0.2403,
+       0.2341,
+       0.0019,
+       4888
+      ],
+      "steps_at_least_0p05_mm": 1390,
+      "tangent_at_least_1_deg": 637
+     }
+    }
+   },
+   "open_share_of_the_window": {
+    "nominal": 0.1275,
+    "axial +w": 0.1275,
+    "axial -w": 0.1275,
+    "rocked +rx": 0.1278,
+    "rocked -rx": 0.1271,
+    "rocked +ry": 0.1277,
+    "rocked -ry": 0.1276,
+    "corner +w+rx+ry": 0.1277,
+    "corner -w-rx-ry": 0.1274,
+    "in-plane +u": 0.1291,
+    "in-plane -u": 0.1291,
+    "in-plane +v": 0.1298,
+    "in-plane -v": 0.1253
+   }
+  }
+ },
+ "verdicts": {
+  "suction": {
+   "nominal_largest_step_mm": 0.6391,
+   "any_pose_largest_step_mm": 0.6391,
+   "nominal_largest_gap_mm": 5.8043,
+   "any_pose_largest_gap_mm": 5.8043,
+   "nominal_largest_tangent_deg": 61.9113,
+   "any_pose_largest_tangent_deg": 63.3751,
+   "nominal_every_seam_within_0p05_mm_and_1_deg": false,
+   "nominal_crossings_with_a_gap": 568
+  },
+  "pressure": {
+   "nominal_largest_step_mm": 0.2912,
+   "any_pose_largest_step_mm": 0.2912,
+   "nominal_largest_gap_mm": 6.7677,
+   "any_pose_largest_gap_mm": 6.8294,
+   "nominal_largest_tangent_deg": 47.6727,
+   "any_pose_largest_tangent_deg": 47.6727,
+   "nominal_every_seam_within_0p05_mm_and_1_deg": false,
+   "nominal_crossings_with_a_gap": 188
+  },
+  "method_check_on_a_synthetic_seam_passed": true,
+  "nominal_open_share_reproduces_openings_json_within_0p01": {
+   "suction": true,
+   "pressure": false
+  },
+  "parts_on_the_envelope_outside_the_wall_circle_p95_mm": 0.0012
+ },
+ "method_check": {
+  "synthetic_seam": {
+   "passed": true,
+   "seam_turned_to_the_lines_deg": 30.0,
+   "cases": {
+    "suction inner|outer": {
+     "crossings": 37,
+     "step_mm": 0.04973,
+     "tangent_deg": 0.989,
+     "crossings_without_a_tangent": 0,
+     "tangent_spread_deg": 7e-05,
+     "gap_mm": 0.29685,
+     "gap_spread_mm": 0.01464,
+     "step_spread_mm": 0.00044,
+     "want": {
+      "step_mm": 0.04977,
+      "tangent_deg": 0.989,
+      "gap_mm": 0.3014
+     },
+     "passed": true
+    },
+    "pressure inner|outer": {
+     "crossings": 37,
+     "step_mm": 0.0799,
+     "tangent_deg": 0.0,
+     "crossings_without_a_tangent": 0,
+     "tangent_spread_deg": 0.0,
+     "gap_mm": 0.29608,
+     "gap_spread_mm": 0.0146,
+     "step_spread_mm": 0.0,
+     "want": {
+      "step_mm": 0.0799,
+      "tangent_deg": 0.0,
+      "gap_mm": 0.3004
+     },
+     "passed": true
+    },
+    "suction inner|inner": {
+     "crossings": 24,
+     "step_mm": 0.04923,
+     "tangent_deg": 0.0,
+     "crossings_without_a_tangent": 1,
+     "tangent_spread_deg": 1e-05,
+     "gap_mm": 0.0,
+     "gap_spread_mm": 0.0,
+     "step_spread_mm": 0.00012,
+     "want": {
+      "step_mm": 0.04921,
+      "tangent_deg": 0.0,
+      "gap_mm": 0.0
+     },
+     "passed": true
+    }
+   },
+   "unexpected_crossings": 0,
+   "tolerance": "medians within step 0.003 mm, tangent 0.01 deg, gap 0.025 mm; spreads over the crossings within step 0.01 mm, tangent 0.02 deg, gap 0.05 mm"
+  },
+  "mesh_convergence_nominal": {
+   "mesh_chordal_deviation_mm": [
+    0.002,
+    0.001
+   ],
+   "suction": {
+    "open_share": [
+     0.1255,
+     0.1256
+    ],
+    "crossings": [
+     640,
+     639
+    ],
+    "gap_mm": [
+     [
+      5.8043,
+      5.0502,
+      1.1812,
+      567
+     ],
+     [
+      5.8043,
+      5.0502,
+      1.1812,
+      567
+     ]
+    ],
+    "step_mm": [
+     [
+      0.6391,
+      0.3807,
+      0.0067,
+      640
+     ],
+     [
+      0.6386,
+      0.3679,
+      0.0023,
+      639
+     ]
+    ],
+    "tangent_deg": [
+     [
+      61.9113,
+      23.6238,
+      0.1507,
+      632
+     ],
+     [
+      61.0008,
+      23.4462,
+      0.1287,
+      629
+     ]
+    ]
+   },
+   "pressure": {
+    "open_share": [
+     0.1275,
+     0.1274
+    ],
+    "crossings": [
+     245,
+     245
+    ],
+    "gap_mm": [
+     [
+      6.7677,
+      6.3622,
+      2.9595,
+      188
+     ],
+     [
+      6.7678,
+      6.3621,
+      2.9595,
+      188
+     ]
+    ],
+    "step_mm": [
+     [
+      0.2912,
+      0.2728,
+      0.004,
+      245
+     ],
+     [
+      0.2899,
+      0.2724,
+      0.004,
+      245
+     ]
+    ],
+    "tangent_deg": [
+     [
+      47.6727,
+      15.1174,
+      0.0796,
+      243
+     ],
+     [
+      47.0905,
+      15.1339,
+      0.0277,
+      243
+     ]
+    ]
+   }
+  }
+ },
+ "cross_check_with_openings_json": {
+  "this_tool_nominal": {
+   "suction": 0.1255,
+   "pressure": 0.1275
+  },
+  "openings_json_nominal": {
+   "plus_w": 0.12226097895699907,
+   "minus_w": 0.2723924977127173
+  },
+  "note": "openings.json gives 0.272 open on the pressure side at nominal; this tool measures 0.1275. The survey's own short joint, measured by this tool, gives 0.2597 (suction 0.1243) when meshed as the survey meshed it (cad.tessellate 0.02/0.1: build123d's mesher takes the deviation relative to each edge's size) and 0.1275 (suction 0.1256) at an absolute 0.002 mm, the same as the full printed parts (0.1275 / 0.1255); the full parts meshed the survey's way give 0.1689 / 0.1363. The pressure share and its shallow class (floor 0.1 to 0.5 mm, 0.166) are mostly the mesh's deviation on the flat pressure skin; the suction (0.122) and through (0.029) shares hold. The displaced-pose shares and depth classes of openings.json used the same meshing (not re-run). The archived record is left unchanged."
+ },
+ "limits": [
+  "nominal CAD of the printed parts: no layer steps, seam lines, elephant foot or shrinkage; no as-printed measurement",
+  "displaced poses are rigid tolerance positions of the outer blade, one clearance at a time (no combined in-plane and axial pose), not poses under load",
+  "a view along the pin axis: overhangs are hidden, walls parallel to it bound the gaps; floors of gaps are private",
+  "positions on a line to 0.02 mm, heights to about 0.004 mm (two mesh deviations); a jump below 0.01 mm inside one body is not a seam; a seam narrower than 0.02 mm reads as a step without a gap; seams closer together than the lines (0.25 mm) along their length are sampled once per line",
+  "the strip-width gap is exact for a straight strip; at a corner or a curved rim it lies between the two runs' values",
+  "rays along the pin see the blade's leading and trailing edges at a grazing angle: seams there are counted, not measured; in a displaced pose the moved outer blade's curved leading-edge skin can split into pieces against the fixed envelope (outer|outer crossings outside the wall circle): a misfit of the moved skin, not a seam",
+  "steps and tangents describe the 0.3 mm next to the seam on each side: a fillet, cove or chamfer at a rim enters them (the large tangents are rims that turn down into an opening, not kinks between flush skins)",
+  "zones are geometric (the design's wall circle, lap radius, tail and stop sector), the first named zone wins; seams are counted as crossings (a seam is crossed once per line, so the statistics weight seams by length)",
+  "no flow, drag or power statement"
+ ]
+}

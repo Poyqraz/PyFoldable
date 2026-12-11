@@ -1,0 +1,530 @@
+{
+ "schema": "pyfoldable.prototype.hub_root/2",
+ "physical_qualification": false,
+ "key": "R13B",
+ "record": "r13_closure_20261210",
+ "supersedes": "full_rotor_13in_20261209/hub_R13.json for the hub and root connection (the archived record is unchanged)",
+ "design": "S95R's collared round root shank on each inner blade (unchanged), clamped in a split hub; the hub revised",
+ "shank": {
+  "diameter_mm": 8.0,
+  "collar_diameter_mm": 11.0,
+  "collar_length_mm": 2.5,
+  "flat_depth_mm": 0.75,
+  "root": "unchanged from R13"
+ },
+ "decisions": {
+  "clamped_root": "each half's split face relieved by 0.4 mm, so the halves never meet when tightened and the preload goes into the root (coordinator start 0.30 mm; 0.4 mm makes each half 6.6 mm = 33 whole layers of 0.2 mm, so the printed split face lands where drawn, and widens the margin against bottoming out)",
+  "bores": "shank 8.0 and collar 11.0 with its flat at nominal size (zero radial clearance); the upper half's flat bears on the collar's flat: positive pitch index",
+  "collar_pocket_axial_clearance_mm": 0.1,
+  "pull_out_restraint": "the collar's outboard shoulder on the pocket's outboard face",
+  "other_root_surfaces_clearance_mm": 0.3,
+  "other_root_surfaces": "the airfoil from its inboard end to the rim, the spar cone and the shank beyond the grip are cut with this clearance (the root piece's sections, offset 0.75 mm in their planes every 0.25 mm from 0.3 + 0.05 mm before the airfoil's inboard end to beyond the rim: the shank beyond the grip, the spar cone and the airfoil; each section swept along the hub axis to its half's split face and lofted, one cut per half, open toward the split face for straight assembly), and measured: no zero-clearance pitch stop. They bear only if the collar sits loose enough at its flat that a pitch turn reaches the airfoil before the flat engages (see tolerance_and_contact_stack)",
+  "hub_mm": {
+   "diameter": 35.0,
+   "height": 14.0,
+   "was": [
+    33.0,
+    12.0
+   ]
+  },
+  "motor_interface": "UNRESOLVED: no shaft bore, no motor bolt pattern (the motor is not known)"
+ },
+ "hardware": {
+  "bill_of_materials": [
+   {
+    "item": "socket head cap screw M3 x 10",
+    "standard": "ISO 4762 hexagon socket head cap screw",
+    "quantity": 4,
+    "head_mm": [
+     5.5,
+     3.0
+    ],
+    "socket_mm": 2.5,
+    "length_limits_mm": [
+     9.71,
+     10.29
+    ],
+    "material": "steel, property class 8.8 or A2-70 (either: the clamp is set by the printed parts, not the screw)"
+   },
+   {
+    "item": "plain washer M3, small series",
+    "standard": "ISO 7092 plain washer, small series",
+    "quantity": 4,
+    "mm": [
+     3.2,
+     6.0,
+     0.5
+    ],
+    "place": "under each screw head"
+   },
+   {
+    "item": "hexagon nut M3",
+    "standard": "ISO 4032 hexagon nut, style 1",
+    "quantity": 4,
+    "across_flats_mm": 5.5,
+    "height_mm": 2.4,
+    "place": "captive in a hex trap of the lower half, a flat facing the rim"
+   }
+  ],
+  "source": "standard table values from memory of the standards (not read on a source here); check the bought parts with a caliper",
+  "clearance_hole_mm": 3.4,
+  "counterbore_diameter_mm": 6.4,
+  "counterbore_depth_mm": 3.8,
+  "trap_across_flats_mm": 5.7,
+  "trap_depth_mm": 4.4,
+  "notes": [
+   "washer 6.0 + 0.2 mm radial print allowance; the head (5.5) sits inside the washer",
+   "nut 5.5 + 0.1 mm on each flat (print allowance for a vertical hex hole; to confirm on the print)",
+   "ISO 273 medium series for M3 (as the archived hub)"
+  ],
+  "bolt_circle_mm": 27.0,
+  "pattern_pair_angles_deg": [
+   0.0,
+   60.0
+  ],
+  "pair_separation_deg": 60.0,
+  "pattern": "symmetric under the 180 deg turn that maps one blade on the other (bolts at a, b, a + 180, b + 180), so both roots are clamped alike; no turn of the archived square (90 deg) pattern leaves 0.5 mm between the complete hardware and both roots: one pair meets the collar pocket where the other clears the airfoil (1 deg scan)",
+  "pattern_scan_result": "the chosen pair lies inside a run of pair angles that keep the wall (1 deg scan); the run's ends are private (they depend on the root's place)",
+  "pattern_scan": "1 deg scan of a bolt pair's angle: exact distance from its complete hardware (hole, counterbore with washer and head, trap) to every root cavity of both blades (to the airfoil piece less 0.75, the most its cutter reaches); the chosen pattern checked again with the envelopes grown by 0.5 mm against the cavities as cut by checked Booleans, and a 6.4 mm vertical key-access cylinder 30 mm above the upper face against both inner blades: all zero",
+  "stack": {
+   "screw_length_mm": 10,
+   "head_below_upper_face_mm": [
+    0.25,
+    0.49
+   ],
+   "tip_below_lower_face_mm": [
+    0.06,
+    1.34
+   ],
+   "tip_beyond_nut_mm": [
+    0.66,
+    2.19
+   ],
+   "thread_engaged_mm": [
+    2.15,
+    2.4
+   ],
+   "engagement": "the whole nut height at every limit",
+   "upper_floor_mm": 2.8,
+   "lower_floor_mm": 2.2,
+   "why_this_length": "of 8, 10, 12, 16 and 20 mm the feasible length (head never proud, tip never beyond the lower face, whole nut engaged with a pitch beyond it, over the gap window and the screw's length limits) with the thickest floors",
+   "other_lengths": {
+    "8": "feasible",
+    "10": "feasible",
+    "12": "not feasible",
+    "16": "not feasible",
+    "20": "not feasible"
+   }
+  },
+  "overhang": "none: the counterbore stays 0.8 mm and the trap's nearest corner 1.0674 mm inside the 35 mm disc; the 6.0 mm washer sits 0.2 mm inside its counterbore on radius, the nut 0.1 mm inside its trap on each flat",
+  "rim_margins_mm": {
+   "counterbore_to_rim_mm": 0.8,
+   "trap_corner_to_rim_mm": 1.0674,
+   "washer_inside_counterbore_on_radius_mm": 0.2,
+   "nut_inside_trap_on_each_flat_mm": 0.1
+  },
+  "tool": "2.5 mm hexagon key (ISO 2936), vertically from above; the nut is captive (no tool)",
+  "tightening": "snug until the root cannot be turned by hand, then check the split gap with feelers: expected 0.5 to 1.1 mm (nominal 0.8); no numeric torque for printed bodies"
+ },
+ "tolerance_and_contact_stack": {
+  "assumption": "printed diameters of the bores and the root within +-0.15 mm (not measured); the root's lower side in its print is support-printed (the inner blade stands on its leading edge with the root axis on the bed), so that side's diameter is the least certain",
+  "split_gap_after_seating_mm": {
+   "min": 0.5,
+   "nominal": 0.8,
+   "max": 1.1
+  },
+  "gap_rule": "gap = 2 x relief + (root diameter - bore diameter) of the tighter of shank and collar (the collar's height including its flat)",
+  "bottoming_out": "the halves meet before gripping the root only if both shank and collar bores exceed the root by more than 0.8 mm on diameter: outside the assumption (worst case within it: 0.3 mm)",
+  "seat": "the tighter of shank and collar seats top and bottom; the collar's flat bears on the upper half's flat when the collar is the tighter",
+  "stay_apart": [
+   "the two halves' split faces (0.5 to 1.1 mm)",
+   "the collar's two end faces and the pocket (0.1 mm each side, nominal)",
+   "every airfoil, spar and shank-beyond-grip surface (0.3 mm, measured)",
+   "screw shank in the clearance holes",
+   "head and washer in the counterbore (0.2 mm on radius)"
+  ],
+  "looser_element": "the other element is left with up to 0.6 mm diametral clearance; pitch is then held by friction until the collar's flat edge meets the pocket flat after 2.07 deg per 0.1 mm of clearance at the flat",
+  "airfoil_first_contact_deg": {
+   "+": "more than 4 deg",
+   "-": "none up to 10 deg (sampled every 0.5 deg; the gap's rate bound rules out a contact between samples)"
+  },
+  "flat_stops_pitch_before_the_airfoil_while_clearance_at_the_flat_below_mm": 0.19,
+  "flat_stops_note": "from the lower end of the first-contact band (a whole degree), so the published limit is on the safe side",
+  "assembly": "straight along the hub axis: each root drops into the lower half, the upper half closes over both; the bores are less than half cylinders (relief) and the airfoil/spar cavity of each half is open toward its split face (its sections swept along the axis), so nothing of a half lies over or under the airfoil's edges; pull-out is held by the collar shoulder, not by friction",
+  "straight_assembly_check": {
+   "root 1 up out of gobek_alt": {
+    "lifts": 70,
+    "largest_common_mm3": 0.0,
+    "blocked_or_unresolved": 0
+   },
+   "gobek_ust up off root 1": {
+    "lifts": 70,
+    "largest_common_mm3": 0.0,
+    "blocked_or_unresolved": 0
+   },
+   "root 2 up out of gobek_alt": {
+    "lifts": 70,
+    "largest_common_mm3": 0.0,
+    "blocked_or_unresolved": 0
+   },
+   "gobek_ust up off root 2": {
+    "lifts": 70,
+    "largest_common_mm3": 0.0,
+    "blocked_or_unresolved": 0
+   }
+  },
+  "straight_assembly_method": "each root (the inner blade within the hub circle) lifted out of the lower half and the upper half lifted off each root every 0.1 mm up to 7.0 mm: common volume by clevis.contact (two operations must agree; blocked above 0.01 mm3)",
+  "straight_assembly_first_revision": "the first R13B halves (offset-loft cavity only) were blocked: the native assembly's straight moves met material over or under the airfoil's edges near the rim (largest common volume 3.48 mm3 for the root out of the lower half, 1.22 mm3 for the upper half off the root); never issued",
+  "straight_assembly_second_revision": "the second R13B halves (the swept cutter cut on top of the loft) lifted straight with no common volume, but where the two cutters' surfaces nearly coincide (the grip end, the rim) sliver faces remained and no closed mesh was made of either half; never issued. The cavity is now cut once per half by its swept cutter, its envelope read from the offset section at 2400 points",
+  "measure_on_the_print": [
+   "shank and collar diameters, the collar's flat height, on the root and in both halves' bores",
+   "the split gap at four places after snugging",
+   "pitch play by hand before and after snugging",
+   "the collar's axial play"
+  ]
+ },
+ "load_path": [
+  {
+   "load": "clamp (bolt preload)",
+   "path": "head, washer, counterbore floor; upper half around the bores; root (shank and collar, flat); lower half; trap ceiling; nut",
+   "covers": "bores' crowns in compression, the thin covers as short panels over the pocket; the split faces carry nothing"
+  },
+  {
+   "load": "pull-out (centrifugal)",
+   "path": "collar shoulder on the pocket's outboard face (both halves); hub core between the two root ends in tension",
+   "covers": "none directly: the pocket face is backed by the core and the walls beside the bore"
+  },
+  {
+   "load": "flap bending",
+   "path": "contact couple at the two ends of the shank grip: upward on one half, downward on the other; the bolts hold the halves on the root",
+   "covers": "the covers over the shank and the collar take the end pressures; preload must exceed the couple's end force"
+  },
+  {
+   "load": "lead-lag bending (eccentric root axis: the centrifugal line does not pass through the shank axis)",
+   "path": "side pressure on the bore walls beside the split, both halves",
+   "covers": "the thick walls between the bores and the bolts, not the covers"
+  },
+  {
+   "load": "torsion about the shank (products of inertia, centrifugal)",
+   "path": "the collar's flat on the upper half's flat when seated; otherwise friction on the clamped root",
+   "covers": "the upper cover over the flat"
+  }
+ ],
+ "print": {
+  "hub_halves": "each half printed with its outer face on the bed: sockets and split face open upward with no support in the sockets; the upper half turned over. Counterbores and traps open on the bed face: their floor/ceiling bridges are the slicer's (the slicer agent's) job",
+  "cover_layers": "the lower cover under the collar 1.5 mm = 7.5 layers of 0.2 mm (100 % infill print model: fully solid)"
+ },
+ "loads": {
+  "method": "mass.centrifugal_resultant: each body (inner blade with root, outer blade trimmed as printed, pivot steel as installed) at its own CG with its own products of inertia, about root points on the shank axis; centrifugal only, exploratory speeds, no aerodynamic load",
+  "rows": {
+   "3000 rpm, exploratory": {
+    "pull_out_at_collar_shoulder_n": 113.02,
+    "pull_out_at_hub_rim_exit_n": 112.11,
+    "archived_scalar_n": 108.1,
+    "pull_out_over_archived": 1.0454,
+    "collar_shoulder_bearing_mpa": 2.86,
+    "collar_shoulder_bearing_utilisation": 0.143,
+    "shank_tension_only_utilisation_in_plane": 0.112,
+    "shank_tension_bending_torsion_utilisation_in_plane": "0.5 to 1",
+    "shank_tension_bending_torsion_utilisation_across_layers": "1 to 2",
+    "bore_bearing_peak_utilisation": "below 0.5",
+    "preload_per_bolt_to_keep_both_halves_bearing_under_the_flap_couple": "0.5 to 1 x 100 N",
+    "preload_per_bolt_for_friction_alone_to_hold_the_centrifugal_torsion": "below 0.5 x 100 N"
+   },
+   "4500 rpm, exploratory": {
+    "pull_out_at_collar_shoulder_n": 254.28,
+    "pull_out_at_hub_rim_exit_n": 252.24,
+    "archived_scalar_n": 243.23,
+    "pull_out_over_archived": 1.0454,
+    "collar_shoulder_bearing_mpa": 6.43,
+    "collar_shoulder_bearing_utilisation": 0.321,
+    "shank_tension_only_utilisation_in_plane": 0.252,
+    "shank_tension_bending_torsion_utilisation_in_plane": "1 to 2",
+    "shank_tension_bending_torsion_utilisation_across_layers": "2 or more",
+    "bore_bearing_peak_utilisation": "0.5 to 1",
+    "preload_per_bolt_to_keep_both_halves_bearing_under_the_flap_couple": "2 or more x 100 N",
+    "preload_per_bolt_for_friction_alone_to_hold_the_centrifugal_torsion": "below 0.5 x 100 N"
+   },
+   "6000 rpm, exploratory": {
+    "pull_out_at_collar_shoulder_n": 452.06,
+    "pull_out_at_hub_rim_exit_n": 448.43,
+    "archived_scalar_n": 432.41,
+    "pull_out_over_archived": 1.0454,
+    "collar_shoulder_bearing_mpa": 11.43,
+    "collar_shoulder_bearing_utilisation": 0.571,
+    "shank_tension_only_utilisation_in_plane": 0.447,
+    "shank_tension_bending_torsion_utilisation_in_plane": "2 or more",
+    "shank_tension_bending_torsion_utilisation_across_layers": "2 or more",
+    "bore_bearing_peak_utilisation": "1 to 2",
+    "preload_per_bolt_to_keep_both_halves_bearing_under_the_flap_couple": "2 or more x 100 N",
+    "preload_per_bolt_for_friction_alone_to_hold_the_centrifugal_torsion": "below 0.5 x 100 N"
+   }
+  },
+  "correction": "the archived scalar put the outer blade's mass at the hinge radius and summed radii as scalars; the vector resultant at the real CGs, and the eccentric root axis add a lead-lag moment the archived row did not have",
+  "withheld": "moments, the in-plane force and CG coordinates (with the published pull-out they give the root axis's offset from the centrifugal line); rows that contain them are given as bands, exact values in the private record. The radial lever of the outer blade's CG follows from the published pull-out, archived scalar and masses: a mass property, not a chord or thickness at a station, so it is not treated as private",
+  "per_newton_of_preload_per_bolt_mpa": {
+   "washer_on_counterbore_floor_mpa": 0.0608,
+   "nut_on_trap_ceiling_mpa": 0.0584,
+   "upper_floor_punch_shear_mpa": 0.0199,
+   "lower_floor_punch_shear_mpa": 0.023,
+   "lower_cover_under_collar_bending_mpa": 0.0406,
+   "upper_cover_over_flat_bending_mpa": 0.018
+  },
+  "friction_torque_per_newton_of_preload_per_bolt_nmm": 6.112,
+  "assumed_friction": 0.3,
+  "pla_allowables_mpa": {
+   "tensile_xy_mpa": 40.0,
+   "tensile_z_mpa": 20.0,
+   "bearing_mpa": 40.0,
+   "shear_mpa": 20.0
+  },
+  "safety_factor": 2.0,
+  "asa": "no ASA allowable in the repository: no ASA row; PLA values are not transferred"
+ },
+ "mass": {
+  "parts_g": {
+   "ic_kanat_kok": 10.033,
+   "dis_kanat": 3.131,
+   "gobek_alt": 6.132,
+   "gobek_ust": 6.192
+  },
+  "pivot_steel_per_blade_g": 1.619,
+  "hub_hardware_total_g": 5.996,
+  "rotor_g": 47.89,
+  "rotor_without_hub_hardware_g": 41.89,
+  "rotor_inertia_about_axis_kg_m2": 0.00021612966920994765,
+  "archived_rotor_g": 39.84,
+  "method": "PLA 1.24 g/cm3 100 % infill print model; steel 7.85 g/cm3 on the drawn hardware envelopes (nothing weighed)"
+ },
+ "before": {
+  "what": "the archived R13 hub (full_rotor_13in_20261209, unchanged): 33 x 12 mm, halves meeting at the split, bores +0.15 mm on radius, 4 x M3 through holes, 7 mm washers on the 27 mm circle; probed on its STEP with the same tools as the revision",
+  "lower_cover_under_collar_mm": 0.35,
+  "upper_cover_over_flat_mm": 1.1,
+  "covers_over_shank_mm": [
+   1.85,
+   1.85
+  ],
+  "root_socket_gap_on_radius_mm": 0.15,
+  "rim_ligament_through_hole_centres_mm": 1.3,
+  "washer_overhang_beyond_rim_mm": 0.5,
+  "smallest_cover_by_feature_mm": {
+   "airfoil/spar cut (lower)": "1 to 2",
+   "airfoil/spar cut (upper)": "1 to 2",
+   "clamp hardware": "2 to 3",
+   "collar pocket, over the flat (upper)": "1 to 2",
+   "collar pocket, round part (lower)": "below 0.45",
+   "collar pocket, round part (upper)": "1 to 2",
+   "rim beside the airfoil cut (lower)": "1 to 2",
+   "rim beside the airfoil cut (upper)": "1 to 2",
+   "shank bore (lower)": "1 to 2",
+   "shank bore (upper)": "1 to 2"
+  },
+  "smallest_rim_wall_by_feature_mm": {
+   "airfoil/spar cut (lower)": "0.45 to 1",
+   "airfoil/spar cut (upper)": "0.45 to 1",
+   "clamp hardware": "1 to 2",
+   "collar pocket, over the flat (upper)": "3 or more",
+   "collar pocket, round part (lower)": "3 or more",
+   "collar pocket, round part (upper)": "3 or more",
+   "rim beside the airfoil cut (lower)": "below 0.45",
+   "rim beside the airfoil cut (upper)": "below 0.45",
+   "shank bore (lower)": "0.45 to 1",
+   "shank bore (upper)": "0.45 to 1"
+  },
+  "smallest_wall_by_feature_mm": {
+   "airfoil/spar cut (lower)": "0.45 to 1",
+   "airfoil/spar cut (upper)": "1 to 2",
+   "clamp hardware": "0.45 to 1",
+   "collar pocket, over the flat (upper)": "1 to 2",
+   "collar pocket, round part (lower)": "below 0.45",
+   "collar pocket, round part (upper)": "1 to 2",
+   "core between the root ends (lower)": "3 or more",
+   "core between the root ends (upper)": "3 or more",
+   "rim beside the airfoil cut (lower)": "below 0.45",
+   "rim beside the airfoil cut (upper)": "below 0.45",
+   "shank bore (lower)": "1 to 2",
+   "shank bore (upper)": "1 to 2"
+  },
+  "pitch_rotation_overlap_mm3": {
+   "+0 deg": 0.0,
+   "-2 deg": 1.2793,
+   "-1 deg": 0.6427,
+   "-0.5 deg": 0.3222,
+   "-0.1 deg": 0.0646,
+   "+0.1 deg": 0.0753,
+   "+0.5 deg": 0.3769,
+   "+1 deg": 0.7552,
+   "+2 deg": 1.5167
+  },
+  "pitch_contact_surfaces": "the airfoil root between its inboard end and the rim (lower half) and its other face where it leaves the rim (upper half): the hub was cut by the blade's root piece with zero clearance, so these, not the flat (0.15 mm clearance, about 3 deg of free play), stopped a pitch turn",
+  "audit_values": "0.35 / 1.10 / 0.15 mm and the +-0.1 deg overlaps (0.065 / 0.075 mm3) reproduced"
+ },
+ "after": {
+  "lower_cover_under_collar_mm": 1.5,
+  "upper_cover_over_flat_mm": 2.25,
+  "covers_over_shank_mm": [
+   3.0,
+   3.0
+  ],
+  "root_socket_gap_on_radius_mm": 0.0,
+  "rim_wall_through_hole_centres_mm": {
+   "gobek_alt trap": 1.15,
+   "gobek_alt hole": 2.3,
+   "gobek_ust counterbore": 0.8,
+   "gobek_ust hole": 2.3
+  },
+  "smallest_cover_by_feature_mm": {
+   "airfoil/spar cut (lower)": "1 to 2",
+   "airfoil/spar cut (upper)": "2 to 3",
+   "clamp hardware": "2 to 3",
+   "collar pocket, over the flat (upper)": "2 to 3",
+   "collar pocket, round part (lower)": "1 to 2",
+   "collar pocket, round part (upper)": "2 to 3",
+   "core between the root ends (lower)": "3 or more",
+   "core between the root ends (upper)": "3 or more",
+   "rim beside the airfoil cut (lower)": "1 to 2",
+   "rim beside the airfoil cut (upper)": "2 to 3",
+   "shank bore (lower)": "3 or more",
+   "shank bore (upper)": "3 or more"
+  },
+  "smallest_rim_wall_by_feature_mm": {
+   "airfoil/spar cut (lower)": "0.45 to 1",
+   "airfoil/spar cut (upper)": "0.45 to 1",
+   "clamp hardware": "0.45 to 1",
+   "collar pocket, over the flat (upper)": "3 or more",
+   "collar pocket, round part (lower)": "3 or more",
+   "collar pocket, round part (upper)": "3 or more",
+   "rim beside the airfoil cut (lower)": "below 0.45",
+   "rim beside the airfoil cut (upper)": "below 0.45",
+   "shank bore (lower)": "2 to 3",
+   "shank bore (upper)": "3 or more"
+  },
+  "smallest_wall_by_feature_mm": {
+   "airfoil/spar cut (lower)": "0.45 to 1",
+   "airfoil/spar cut (upper)": "1 to 2",
+   "clamp hardware": "0.45 to 1",
+   "collar pocket, over the flat (upper)": "2 to 3",
+   "collar pocket, round part (lower)": "1 to 2",
+   "collar pocket, round part (upper)": "2 to 3",
+   "core between the root ends (lower)": "1 to 2",
+   "core between the root ends (upper)": "0.45 to 1",
+   "rim beside the airfoil cut (lower)": "below 0.45",
+   "rim beside the airfoil cut (upper)": "below 0.45",
+   "shank bore (lower)": "3 or more",
+   "shank bore (upper)": "3 or more"
+  },
+  "below_0.45_mm_only_at": [
+   "rim beside the airfoil cut (lower)",
+   "rim beside the airfoil cut (upper)"
+  ],
+  "section_gate": {
+   "rule_mm": 0.45,
+   "exempt": "rim beside the airfoil cut (knife edge where the relieved cavity leaves the rim)",
+   "checked": true
+  },
+  "hardware_to_root_cavities_mm": "2 to 3",
+  "hardware_to_opened_root_cavity_mm": {
+   "gobek_alt": "2 to 3",
+   "gobek_ust": "3 or more"
+  },
+  "smallest_clearance_of_the_other_root_surfaces_mm": 0.35,
+  "bore_contact_distance_mm": {
+   "shank / gobek_alt": 0.0,
+   "shank / gobek_ust": 0.0,
+   "collar / gobek_alt": 0.0,
+   "collar / gobek_ust": 0.0
+  },
+  "overlap_mm3": {
+   "largest": 0.0,
+   "unresolved": []
+  },
+  "feather_edges": "the smallest values (to a few hundredths) are knife edges, not walls: where the root cavity leaves the rim at a shallow angle (as in the archived hub) and where its rounded edge meets a relieved split face; they carry no load, are thinner than one extrusion line and are dropped by the slicer. Every load-bearing section is listed by feature beside them",
+  "method": "exact kernel line/face intersections: vertical lines on a 0.25 mm grid, radial lines every 1 deg and 0.1 mm of height, and inward-normal rays from points spread over the whole surface (one per 0.1 mm2); minimum distances by BRepExtrema"
+ },
+ "files": {
+  "gobek_alt.step": {
+   "sha256": "51960a7774d59aa0815fdb991cf219c39ad3e3a3397dc6e0db077229845a8cde",
+   "solids": 1
+  },
+  "gobek_ust.step": {
+   "sha256": "d80d410c6cda099f8881ba6bbafe825ce35592164040d6965a75a4d745f9dc05",
+   "solids": 1
+  },
+  "ic_kanat_kok.step": {
+   "sha256": "7ba84f5cf56873b40c396e9eaf1afc7ba7067b761d13eb79853dd66b27c81725",
+   "solids": 1
+  },
+  "m3_vida_1.step": {
+   "sha256": "87c635f9afb1a85c6e2fca82fa914980f45b6b2149dc10ca6bda8b23c6c17b01",
+   "solids": 1
+  },
+  "m3_pul_1.step": {
+   "sha256": "3fef74607ac3400b4cdd1a6ee26d3cfd79a60569d0252f9afd1815baa98add53",
+   "solids": 1
+  },
+  "m3_somun_1.step": {
+   "sha256": "b23eb04487b16075d284500d329ea61621d123666cec19d8027c1c650d20e892",
+   "solids": 1
+  },
+  "m3_vida_2.step": {
+   "sha256": "28f5ff83306a5703dfd97aebd4e95fc3bc8d63b5062d8d8c1d58520c9aa86e47",
+   "solids": 1
+  },
+  "m3_pul_2.step": {
+   "sha256": "3187c78b22e4147ddc411977cdefd4b0075a0e0bc74c7016ee02a872099a229a",
+   "solids": 1
+  },
+  "m3_somun_2.step": {
+   "sha256": "324e304e693392e0e008a1200a484343d241b47c7d02eb8bdb7bf6a6c60c492a",
+   "solids": 1
+  },
+  "m3_vida_3.step": {
+   "sha256": "08d1680fdc6fb12c022e898abe22abd7cb1635560057e661f985317949e376f4",
+   "solids": 1
+  },
+  "m3_pul_3.step": {
+   "sha256": "3a6eb9df8afd8a421abb7cd545381c07dcbaf3f46777151e3bcc5258d4c7b826",
+   "solids": 1
+  },
+  "m3_somun_3.step": {
+   "sha256": "e076689dc4127f116a94d3e739818c0c71007fe82da2e2c8331956ba23528517",
+   "solids": 1
+  },
+  "m3_vida_4.step": {
+   "sha256": "283531f1c57b9971da365a961925add14d8055b49963e716f1a20857cb129425",
+   "solids": 1
+  },
+  "m3_pul_4.step": {
+   "sha256": "5330481b8f23bc9e4326020ddf94d14def954de93cfa2b3d265bfa71725f0293",
+   "solids": 1
+  },
+  "m3_somun_4.step": {
+   "sha256": "b327576ce146ea2b88d6ff848be9d19b11ee9cde21d4e7e504f64335fbc1f4d7",
+   "solids": 1
+  },
+  "gobek_alt.stl": {
+   "sha256": "7cd3b31a50a1159994abf8f25e1b7bf09912095f162bf7e6ec8d67a4347aaa69",
+   "closed": true,
+   "read_back_closed": true,
+   "components": 1,
+   "mesh_tolerance_mm": 0.01
+  },
+  "gobek_ust.stl": {
+   "sha256": "c7eb62c10354fe1a13313644cd0d86e46d79638079ba5ec52ae95c3b552d2ad4",
+   "closed": true,
+   "read_back_closed": true,
+   "components": 1,
+   "mesh_tolerance_mm": 0.01
+  },
+  "gobek_montaj.step": {
+   "sha256": "f897fb4ecbaafc95f280d986b5297d111cc70fc0fe0285669171a14c33583b3a"
+  }
+ },
+ "unresolved": [
+  "printed fits: all diameters, the split gap and the pitch play are to be measured on the print (assumed +-0.15 mm)",
+  "the motor interface",
+  "no contact/structural solver run: the hand rows are plain-section estimates, centrifugal only",
+  "ASA strength (no allowable)",
+  "the nut trap and counterbore print fit (bridging, hex size) until sliced and printed"
+ ]
+}

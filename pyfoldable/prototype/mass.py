@@ -74,6 +74,26 @@ def combine(items, method="toplam") -> MassProps:
     return MassProps(m, tuple(c), tuple(map(tuple, I)), sum(p.volume_mm3 for p in items), method)
 
 
+def centrifugal_resultant(items, omega_rad_s: float, point_mm) -> dict:
+    """Force and moment about ``point_mm`` of the centrifugal loads of rigid bodies spinning at ``omega_rad_s`` about the
+    rotor z axis through the origin (no angular acceleration, no gravity, no aerodynamic load).
+
+    F = Σ m ω² (x, y, 0) at each body's own CG; M = Σ [(c − Q) × F_i + ω² (−S_yz, S_xz, 0)], S the body's second moments
+    about its CG. The second term is exact for a rigid body and zero for a point mass: the products of inertia of a pitched
+    blade (its centrifugal twisting moment). Units: g, mm, rad/s in; N and N·mm out."""
+    q = np.asarray(point_mm, dtype=float)
+    w2 = omega_rad_s ** 2
+    F, Mp, Mi = np.zeros(3), np.zeros(3), np.zeros(3)
+    for p in items:
+        c = np.array(p.cg_mm, dtype=float)
+        f = p.mass_g * 1e-6 * w2 * np.array([c[0], c[1], 0.0])
+        S = 0.5 * np.trace(p.I) * np.eye(3) - p.I
+        F += f
+        Mp += np.cross(c - q, f)
+        Mi += w2 * 1e-6 * np.array([-S[1, 2], S[0, 2], 0.0])
+    return {"force_n": F.tolist(), "moment_nmm": (Mp + Mi).tolist(), "moment_point_mass_nmm": Mp.tolist(), "moment_inertia_nmm": Mi.tolist()}
+
+
 def to_si(p: MassProps):
     """(kg, m, kg·m²)."""
     return p.mass_g / 1000.0, np.array(p.cg_mm) / 1000.0, p.I * 1e-9
