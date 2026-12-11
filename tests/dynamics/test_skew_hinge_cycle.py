@@ -500,3 +500,74 @@ def test_a_blade_that_starts_seated_is_first_seated_at_the_start_even_if_it_leav
     kinds = [e["kind"] for e in out["events"]]
     assert kinds[0] == "unseat_open" and "seat_open" in kinds                                        # it left the stop and returned to it
     assert out["summary"]["first_seated_open_s"] == 0.0
+
+
+def test_aerodynamic_force_and_moment_enter_the_pin_reaction_and_keep_the_hinge_torque():
+    """An aerodynamic load given as a force and its moment about the hinge point (rotor frame, deployed, at the reference
+    speed) turns with the blade and scales with Omega²: its hinge component is the scalar input, the joint reaction loses
+    it (so the friction capacity follows), and the drive must add its moment about the shaft. Without the vectors the
+    model is unchanged."""
+    blade = _planar()
+    a = blade._a
+    F0, M0 = np.array([0.3, -0.1, 0.8]), np.array([0.004, -0.002, 0.001])
+    ref, om, th = 200.0, 150.0, 0.4
+    aero = shc.AeroHingeMoment(float(a @ M0), ref, "held", force_n=tuple(F0), moment_about_hinge_nm=tuple(M0))
+    friction = shc.HingeFriction(0.3, 0.2, 0.002, 0.004, couple_factor=1.0)
+    with_vectors = shc.HingeModel(blade, friction=friction, aero=aero)
+    scalar_only = shc.HingeModel(blade, friction=friction, aero=replace(aero, force_n=None, moment_about_hinge_nm=None))
+    s, r = (om / ref) ** 2, _rot(a, th)
+    fa, ma = r @ F0 * s, r @ M0 * s
+    t_v, t_s = shc.static_torques(with_vectors, om, 0.0, th), shc.static_torques(scalar_only, om, 0.0, th)
+    assert t_v["aero_nm"] == pytest.approx(t_s["aero_nm"]) and t_v["aero_nm"] == pytest.approx(float(a @ M0) * s)
+    f0, m0 = shc.joint_wrench(blade, om, 0.0, th, 0.0, 0.0)
+    f1, m1 = shc.joint_wrench(blade, om, 0.0, th, 0.0, 0.0, aero_force_n=fa, aero_moment_nm=ma)
+    assert np.allclose(f1, f0 - fa) and np.allclose(m1, m0 - ma)
+    na, mz = float(f1 @ a), float(m1 @ a)
+    assert t_v["pin_force_axial_n"] == pytest.approx(na)
+    assert t_v["pin_force_radial_n"] == pytest.approx(math.sqrt(float(f1 @ f1) - na * na))
+    assert t_v["pin_couple_nm"] == pytest.approx(math.sqrt(float(m1 @ m1) - mz * mz))
+    assert t_v["friction_static_capacity_nm"] == pytest.approx(
+        0.3 * (t_v["pin_force_radial_n"] * 0.002 + abs(na) * 0.004 + t_v["pin_couple_nm"]))
+    assert t_v["friction_static_capacity_nm"] != pytest.approx(t_s["friction_static_capacity_nm"])
+    p = np.array(blade.hinge_point_m)
+    assert t_v["aero_shaft_torque_nm"] == pytest.approx(-float(ma[2] + np.cross(p, fa)[2]))
+    assert t_s["aero_shaft_torque_nm"] == 0.0                     # a scalar hinge moment alone states no shaft torque
+    with pytest.raises(ValueError):                                # the scalar must be the vectors' hinge component
+        shc.HingeModel(blade, aero=replace(aero, deployed_nm=float(a @ M0) + 1e-3))
+    with pytest.raises(ValueError):
+        shc.AeroHingeMoment(0.0, ref, "held", force_n=(1.0, 0.0, 0.0))
+
+
+def test_the_pin_holds_a_resting_blade_against_the_aerodynamic_load_alone():
+    """Independent of the wrench algebra: with no rotation, acceleration or gravity the blade is in equilibrium under the
+    aerodynamic force and its moment about the hinge point and the joint's reaction alone, so the joint supplies exactly
+    their opposite (the force acts at the hinge point: no moment of its own about it)."""
+    pts, ms = _cloud()
+    blade = _blade(pts, ms)
+    fa, ma = np.array([0.2, -0.4, 0.7]), np.array([0.003, 0.001, -0.002])
+    for th in (0.0, 0.6, 1.2):
+        f, m = shc.joint_wrench(blade, 0.0, 0.0, th, 0.0, 0.0, aero_force_n=fa, aero_moment_nm=ma)
+        assert np.allclose(f, -fa, atol=1e-15) and np.allclose(m, -ma, atol=1e-15)
+
+
+def test_aerodynamic_vectors_through_a_run_on_a_tilted_pin_follow_the_folded_law():
+    """A whole cycle on a tilted pin with the aerodynamic force and moment and a fading folded law: the energy balance
+    closes and the reported drive torque of the aerodynamic load is that load's moment about the shaft, turned with the
+    blade and scaled by (Omega/Omega_ref)² and the folded factor at every output sample."""
+    pts, ms = _cloud()
+    blade = _blade(pts, ms)
+    a, P = TILT_N, np.array(TILT_P)
+    F0, M0 = np.array([0.05, -0.02, 0.4]), np.array([0.002, -0.001, 0.0015])
+    ref = 150.0
+    aero = shc.AeroHingeMoment(float(a @ M0), ref, "cosine_fade", force_n=tuple(F0), moment_about_hinge_nm=tuple(M0))
+    model = shc.HingeModel(blade, friction=_friction(), aero=aero)
+    out = shc.run_cycle(model, shc.ramp_cycle(ref, rise_s=0.5, hold_s=0.3, fall_s=1.0, tail_s=0.5), blade.theta_max_rad)
+    assert out["checks"]["energy"]["relative_residual"] < 1e-6
+    s = out["series"]
+    assert "aero_shaft_torque_nm" in s and np.any(np.abs(s["aero_shaft_torque_nm"]) > 0)
+    for i in np.linspace(0, len(s["t_s"]) - 1, 25).astype(int):
+        th, om = float(s["theta_rad"][i]), float(s["omega_rad_s"][i])
+        k = (om / ref) ** 2 * max(math.cos(th), 0.0)
+        fa, ma = _rot(a, th) @ F0 * k, _rot(a, th) @ M0 * k
+        assert s["aero_shaft_torque_nm"][i] == pytest.approx(-float(ma[2] + np.cross(P, fa)[2]), abs=1e-12)
+        assert s["torque_aero_nm"][i] == pytest.approx(float(a @ M0) * k, abs=1e-12)

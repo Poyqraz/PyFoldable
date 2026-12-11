@@ -36,10 +36,12 @@ Generalised loads Q (each reported separately)
 * aerodynamic hinge moment: an input. A deployed value at a reference speed scaled with Omega² (a constant
   advance-ratio assumption) times a declared factor for folded angles: ``zero`` (linear fade to zero over the deployed
   band), ``cosine_fade``, ``held``, a ``table``, or ``unresolved`` (not a number away from deployed; a run refuses it);
+  Optionally the load itself (force and moment about the hinge point, turning with the blade): it then enters the pin
+  reaction, and the drive torque it demands is reported; without it only the hinge moment is an input;
 * Coulomb friction with a static state: capacity = mu·(N_radial·r_pin + |N_axial|·r_face + couple_factor·|M_pin|)
   + constant drag, from the pin reaction of the rigid body (``joint_wrench``): exact at rest, and while slipping the
-  reaction at the frictionless acceleration (one pass, no iteration). Stop and spring act as pure couples, and the
-  aerodynamic force is not an input: neither changes the pin reaction here;
+  reaction at the frictionless acceleration (one pass, no iteration). Stop and spring act as pure couples and do not
+  change the pin reaction here;
 * torsion return spring toward folded: k·(theta_max + preload − theta), with its own constant friction if given;
 * rigid unilateral stops at 0 and theta_max: a seated state with a contact torque ≥ 0, a declared restitution at
   impact (default 0: capture). No contact compliance is invented: impact stress stays unresolved.
@@ -71,7 +73,7 @@ REFINEMENT_LIMITS = {"final_angle_rad": 1.0e-4, "event_time_s": 1.0e-3}
 SERIES = ("t_s", "omega_rad_s", "omega_dot_rad_s2", "psi_rad", "theta_rad", "theta_dot_rad_s", "theta_ddot_rad_s2",
           "torque_centrifugal_nm", "torque_euler_nm", "torque_gravity_nm", "torque_aero_nm", "torque_spring_nm",
           "torque_friction_nm", "torque_stop_nm", "net_non_friction_nm", "friction_static_capacity_nm",
-          "pin_force_radial_n", "pin_force_axial_n", "pin_couple_nm", "shaft_torque_nm", "state")
+          "pin_force_radial_n", "pin_force_axial_n", "pin_couple_nm", "shaft_torque_nm", "aero_shaft_torque_nm", "state")
 
 
 # ----------------------------------------------------------------------------------------------- inputs
@@ -171,8 +173,20 @@ class AeroHingeMoment:
     table_theta_rad: tuple = ()
     table_factor: tuple = ()
     label: str = ""
+    # optional: the load itself, rotor-frame components on the deployed blade at the reference speed (it turns with the
+    # blade): with them the force and its moment across the pin enter the pin reaction, hence the friction capacity, and
+    # the drive torque the load demands is reported. ``deployed_nm`` must then be the moment's hinge component. Like the
+    # scalar, the vectors scale with (Omega/Omega_ref)²: they describe one sense of rotation (the in-plane drag does not
+    # turn round with Omega), so a run in the other sense needs its own vectors.
+    force_n: tuple | None = None
+    moment_about_hinge_nm: tuple | None = None
 
     def __post_init__(self):
+        if (self.force_n is None) != (self.moment_about_hinge_nm is None):
+            raise ValueError("Give the aerodynamic force and its moment about the hinge point together, or neither.")
+        if self.force_n is not None:
+            object.__setattr__(self, "force_n", tuple(_vec3("force_n", self.force_n)))
+            object.__setattr__(self, "moment_about_hinge_nm", tuple(_vec3("moment_about_hinge_nm", self.moment_about_hinge_nm)))
         _finite("deployed_nm", self.deployed_nm)
         if _finite("reference_omega_rad_s", self.reference_omega_rad_s) == 0 or _finite("deployed_band_rad", self.deployed_band_rad) <= 0:
             raise ValueError("The reference speed must be non-zero and the deployed band positive.")
@@ -298,11 +312,16 @@ class HingeModel:
         _finite("psi0_rad", self.psi0_rad)
         if not 0 <= _finite("restitution", self.restitution) <= 1:
             raise ValueError("restitution must lie in [0, 1].")
+        a = self.aero
+        if a is not None and a.moment_about_hinge_nm is not None:
+            hinge = float(self.blade._a @ np.array(a.moment_about_hinge_nm))
+            if abs(hinge - a.deployed_nm) > 1e-12 + 1e-9 * max(abs(hinge), abs(a.deployed_nm)):
+                raise ValueError(f"The aerodynamic hinge moment {a.deployed_nm!r} N·m is not the given moment's hinge component {hinge!r} N·m.")
 
 
 # ---------------------------------------------------------------------------------------------- rigid body
 class _Geometry:
-    __slots__ = ("c", "d", "ic", "ad", "aad", "jz", "djz", "h", "dh")
+    __slots__ = ("r", "c", "d", "ic", "ad", "aad", "jz", "djz", "h", "dh")
 
 
 def _geometry(blade, theta):
@@ -310,6 +329,7 @@ def _geometry(blade, theta):
     a, m = blade._a, blade.mass_kg
     r = np.eye(3) + math.sin(theta) * blade._k + (1.0 - math.cos(theta)) * blade._k2
     g = _Geometry()
+    g.r = r
     g.d = r @ blade._d0
     g.c = blade._p + g.d
     g.ic = r @ blade._i0 @ r.T
@@ -341,7 +361,7 @@ def inertial_torques(blade, omega_rad_s, omega_dot_rad_s2, theta_rad):
     return 0.5 * omega_rad_s ** 2 * g.djz, -omega_dot_rad_s2 * g.h
 
 
-def _wrench(blade, g, om, od, thd, thdd, grot):
+def _wrench(blade, g, om, od, thd, thdd, grot, fa=None, ma=None):
     a, m = blade._a, blade.mass_kg
     c = g.c
     acc = np.array([-od * c[1] - om * om * c[0] - 2.0 * om * thd * g.ad[1], od * c[0] - om * om * c[1] + 2.0 * om * thd * g.ad[0], 0.0])
@@ -349,15 +369,24 @@ def _wrench(blade, g, om, od, thd, thdd, grot):
     force = m * (acc - grot) if grot is not None else m * acc
     w = np.array([thd * a[0], thd * a[1], om + thd * a[2]])
     alpha = np.array([thdd * a[0] - thd * om * a[1], thdd * a[1] + thd * om * a[0], od + thdd * a[2]])   # inertial rate of w; a turns with the rotor
-    return force, g.ic @ alpha + _cross(w, g.ic @ w) + _cross(g.d, force)
+    moment = g.ic @ alpha + _cross(w, g.ic @ w) + _cross(g.d, force)
+    if fa is not None:                                  # the aerodynamic load carries its share: the joint transmits the rest
+        force, moment = force - fa, moment - ma
+    return force, moment
 
 
-def joint_wrench(blade, omega_rad_s, omega_dot_rad_s2, theta_rad, theta_dot_rad_s, theta_ddot_rad_s2, gravity_rotor_m_s2=None):
+def joint_wrench(blade, omega_rad_s, omega_dot_rad_s2, theta_rad, theta_dot_rad_s, theta_ddot_rad_s2, gravity_rotor_m_s2=None,
+                 aero_force_n=None, aero_moment_nm=None):
     """Force [N] and moment about the hinge point [N·m] the joint (pin, stop, friction, spring, any other hinge load)
-    transmits to the outer blade for the given motion, rotor-frame components (Newton–Euler; gravity is the only
-    load taken off). The moment along the hinge axis is the total hinge load of the equation of motion."""
+    transmits to the outer blade for the given motion, rotor-frame components (Newton–Euler; gravity and, when given,
+    the aerodynamic force and its moment about the hinge point are taken off). The moment along the hinge axis is the
+    total hinge load of the equation of motion."""
     grot = None if gravity_rotor_m_s2 is None else _vec3("gravity_rotor_m_s2", gravity_rotor_m_s2)
-    return _wrench(blade, _geometry(blade, theta_rad), omega_rad_s, omega_dot_rad_s2, theta_dot_rad_s, theta_ddot_rad_s2, grot)
+    if (aero_force_n is None) != (aero_moment_nm is None):
+        raise ValueError("Give the aerodynamic force and its moment together, or neither.")
+    fa = None if aero_force_n is None else _vec3("aero_force_n", aero_force_n)
+    ma = None if aero_moment_nm is None else _vec3("aero_moment_nm", aero_moment_nm)
+    return _wrench(blade, _geometry(blade, theta_rad), omega_rad_s, omega_dot_rad_s2, theta_dot_rad_s, theta_ddot_rad_s2, grot, fa, ma)
 
 
 def planar_formula_error(blade, thetas_rad):
@@ -410,7 +439,14 @@ def _loads(model, om, od, psi, theta, thd, state, sigma=0, geom=None):
     grot = _gravity_rotor(model, psi)
     cf, eu = 0.5 * om * om * g.djz, -od * g.h
     gr = b.mass_kg * float(grot @ g.ad) if grot is not None else 0.0
-    ae = model.aero.deployed_nm * (om / model.aero.reference_omega_rad_s) ** 2 * aero_factor(model.aero, theta) if model.aero else 0.0
+    aero = model.aero
+    scale = (om / aero.reference_omega_rad_s) ** 2 * aero_factor(aero, theta) if aero else 0.0
+    ae = aero.deployed_nm * scale if aero else 0.0
+    fa = ma = None
+    ae_shaft = 0.0
+    if aero is not None and aero.force_n is not None and not math.isnan(scale):
+        fa, ma = g.r @ np.array(aero.force_n) * scale, g.r @ np.array(aero.moment_about_hinge_nm) * scale
+        ae_shaft = -float(ma[2] + _cross(b._p, fa)[2])           # what the drive must add against the load's moment about the shaft
     sp = model.spring.stiffness_nm_per_rad * (b.theta_max_rad + model.spring.preload_angle_rad - theta) if model.spring else 0.0
     net = cf + eu + gr + ae + sp
     mu_s, mu_k = (model.friction.mu_static, model.friction.mu_kinetic) if model.friction else (0.0, 0.0)
@@ -418,14 +454,14 @@ def _loads(model, om, od, psi, theta, thd, state, sigma=0, geom=None):
     up = down = math.nan
     if state == FREE:
         # the reaction at the frictionless acceleration sets the kinetic friction (one pass: no iteration on theta'')
-        lever, nr, na, mc = _lever(model, *_wrench(b, g, om, od, thd, net / b._jn, grot))
+        lever, nr, na, mc = _lever(model, *_wrench(b, g, om, od, thd, net / b._jn, grot, fa, ma))
         cap_s, fric, stop = mu_s * lever + const, -sigma * (mu_k * lever + const), 0.0
         thdd = (net + fric) / b._jn
     else:
-        lever, nr, na, mc = _lever(model, *_wrench(b, g, om, od, 0.0, 0.0, grot))
+        lever, nr, na, mc = _lever(model, *_wrench(b, g, om, od, 0.0, 0.0, grot, fa, ma))
         cap_s = mu_s * lever + const
         # slip must also be able to start: the kinetic friction at the start of slip must not exceed the load
-        hold = max(cap_s, mu_k * _lever(model, *_wrench(b, g, om, od, 0.0, net / b._jn, grot))[0] + const)
+        hold = max(cap_s, mu_k * _lever(model, *_wrench(b, g, om, od, 0.0, net / b._jn, grot, fa, ma))[0] + const)
         up, down, thdd = net - hold, -net - hold, 0.0
         if state == SEATED_OPEN:            # the stop takes the whole seating torque; friction only resists folding
             stop, fric = max(-net, 0.0), -max(net, 0.0)
@@ -436,7 +472,7 @@ def _loads(model, om, od, psi, theta, thd, state, sigma=0, geom=None):
     grav_z = b.mass_kg * (g.c[0] * grot[1] - g.c[1] * grot[0]) if grot is not None else 0.0
     shaft = od * g.jz + om * g.djz * thd + thdd * g.h + thd * thd * g.dh - grav_z        # d(L_z)/dt minus gravity about z
     return {"cf": cf, "eu": eu, "gr": gr, "ae": ae, "sp": sp, "net": net, "fric": fric, "stop": stop, "cap_s": cap_s,
-            "up": up, "down": down, "thdd": thdd, "nr": nr, "na": na, "mc": mc, "shaft": shaft, "grav_z": grav_z}
+            "up": up, "down": down, "thdd": thdd, "nr": nr, "na": na, "mc": mc, "shaft": shaft, "grav_z": grav_z, "ae_shaft": ae_shaft}
 
 
 _PUBLIC = (("centrifugal_nm", "cf"), ("euler_nm", "eu"), ("gravity_nm", "gr"), ("aero_nm", "ae"), ("spring_nm", "sp"),
@@ -453,6 +489,7 @@ def static_torques(model, omega_rad_s, omega_dot_rad_s2, theta_rad, psi_rad=0.0)
     out["breakaway_capacity_nm"] = load["net"] - load["up"]
     out["closing_margin_nm"], out["opening_margin_nm"] = load["up"], load["down"]
     out["shaft_torque_nm"] = load["shaft"]
+    out["aero_shaft_torque_nm"] = load["ae_shaft"]
     out["verdict"] = ("unresolved" if math.isnan(load["net"]) else "closes" if load["up"] > 0 else "opens" if load["down"] > 0 else "holds")
     return out
 
@@ -561,7 +598,8 @@ def _declaration(model):
                   "torques are generalised loads on theta (positive folds)",
         "equation": "J_n theta'' = ½ Omega² dJ_z/dtheta − Omega' h(theta) + gravity + aero + spring + friction + stop",
         "drive": "prescribed shaft speed history; the shaft torque is what this outer blade demands of the drive (inertial and gravity "
-                 "parts only, no aerodynamic shaft torque): a real motor may not deliver it. No motor model, not motor-coupled",
+                 "parts); the aerodynamic shaft torque is reported apart (aero_shaft_torque_nm) when the aerodynamic force and moment are "
+                 "given, and not at all otherwise: a real motor may not deliver either. No motor model, not motor-coupled",
         "friction": "not modelled (frictionless hinge)" if f is None else
                     "Coulomb with stick and slip states; capacity from the rigid-body pin reaction: exact at rest, at the frictionless "
                     "acceleration while slipping (one pass); stop and spring as pure couples; "
@@ -573,9 +611,12 @@ def _declaration(model):
                 {"included": True, "folded_bound": a.folded_scenario, "label": a.label, "deployed_nm": a.deployed_nm,
                  "reference_omega_rad_s": a.reference_omega_rad_s,
                  "speed_scaling": "deployed value × (Omega/Omega_ref)²: a constant advance ratio assumption",
-                 "deployed_band_rad": a.deployed_band_rad,
-                 "not_in_the_pin_reaction": "only the moment about the hinge axis is an input: the aerodynamic force and its moment across "
-                                            "the pin are not in the pin reaction, so not in the friction capacity"},
+                 "deployed_band_rad": a.deployed_band_rad, "in_pin_reaction": a.force_n is not None,
+                 "pin_reaction": ("the aerodynamic force and its moment about the hinge point (turning with the blade, scaled like the hinge "
+                                  "moment) are taken off the pin reaction, so they change the friction capacity; the drive torque they demand "
+                                  "is reported separately (aero_shaft_torque_nm)") if a.force_n is not None else
+                                 ("only the moment about the hinge axis is an input: the aerodynamic force and its moment across the pin are "
+                                  "not in the pin reaction, so not in the friction capacity")},
         "gravity": "not modelled" if model.gravity_shaft_frame_m_s2 is None else
                    {"shaft_frame_m_s2": list(model.gravity_shaft_frame_m_s2), "psi0_rad": model.psi0_rad},
         "spring": "none" if model.spring is None else
@@ -618,7 +659,7 @@ def run_cycle(model, history, theta0_rad, theta_dot0_rad_s=0.0, *, rtol=1e-8, at
     def record(t, seg, theta, thd, state, sigma=0, geom=None):
         om, od, psi, q = loads(t, seg, theta, thd, state, sigma, geom)
         rows.append((t, om, od, psi, theta, thd, q["thdd"], q["cf"], q["eu"], q["gr"], q["ae"], q["sp"], q["fric"], q["stop"],
-                     q["net"], q["cap_s"], q["nr"], q["na"], q["mc"], q["shaft"], state))
+                     q["net"], q["cap_s"], q["nr"], q["na"], q["mc"], q["shaft"], q["ae_shaft"], state))
 
     def event(kind, t, seg, theta, thd, state, sigma=0, **extra):
         om, od, _, q = loads(t, seg, theta, thd, state, sigma)

@@ -1,0 +1,2667 @@
+{
+ "schema": "pyfoldable.r13_autofold.summary/3",
+ "physical_qualification": false,
+ "status_vocabulary": [
+  "PASS_CAD",
+  "PASS_SIMULATION_WITHIN_STATED_ENVELOPE",
+  "FAIL",
+  "UNRESOLVED",
+  "NOT_EVALUATED",
+  "NOT_PHYSICALLY_TESTED",
+  "UNCHANGED MODEL INPUTS"
+ ],
+ "inputs_sha256": "f4be28b3825066fe18973983efb44994b17ef67d6082cb3430d95addc0057081",
+ "selected_design": {
+  "name": "R13.3 (R13B)",
+  "return_element": "none",
+  "geometry_and_hardware": "unchanged from 18de26a"
+ },
+ "withdrawn_alternative": {
+  "name": "R13.4-S",
+  "what": "a torsion return spring with a longer pivot stack and two drilled holes",
+  "status": "WITHDRAWN by the owner's no-spring constraint; never issued; its evidence is kept private as history"
+ },
+ "operator_release": {
+  "name": "R13.3-OP1",
+  "archive": "R13B_OPERATOR_R13.3-OP1.rar",
+  "status": "kept: valid, spring-free and unchanged; no new release issued",
+  "sha256": "28d417b8b181195da6fc5323a61cbb355990e996d4e8abf8116a3e590d1fb7f2",
+  "bytes": 31589338,
+  "paket_json_sha256": "ec0f65b85c13a8c4c9d264e14536383b048ef4bc885739e8582c356421fbbae4",
+  "package_sha256_in_paket_json": "ee3af1b3a846358fd9c8d006435d81524192d3a419a600941b415c5648e57941"
+ },
+ "thrust": {
+  "label": "UNCHANGED MODEL INPUTS",
+  "why": "no deployed geometry, pose, hardware or surface condition changed",
+  "evidence_level": "still-air blade-element momentum estimate with bounded section coefficients (no polars for this section); R13.3 profile continuity PARTIAL; no 3D flow solution of the joint; no measurement"
+ },
+ "gravity": {
+  "precheck": "reproduced from the R13.3 package records (the owner's three numbers match to their stated digits); tau_g = -dU/dtheta holds; the dynamics module's gravity term equals the formula; clevis.outer_at's positive fold is the dynamics' positive fold; the delivered assembly's open/folded centre of mass agrees",
+  "moving_body": "the outer blade alone; the pivot stack's items lie on the hinge axis",
+  "by_shaft_inclination_from_thrust_up": {
+   "0 deg": {
+    "gravity_on_the_folded_stop": "opens it at every rest azimuth (friction-held endpoint)",
+    "both_folded_blades_retained_at_rest_azimuths": "360 to 360 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "15 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "40 to 360 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "30 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "22 to 360 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "45 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "16 to 220 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "60 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "12 to 122 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "75 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "8 to 66 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "90 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "8 to 56 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "105 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "10 to 66 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "120 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "14 to 124 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "135 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "18 to 226 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "150 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "26 to 360 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "165 deg": {
+    "gravity_on_the_folded_stop": "folds one blade and opens the other at most rest azimuths",
+    "both_folded_blades_retained_at_rest_azimuths": "50 to 360 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   },
+   "180 deg": {
+    "gravity_on_the_folded_stop": "folds it at every rest azimuth (gravity-favoured endpoint)",
+    "both_folded_blades_retained_at_rest_azimuths": "360 to 360 of 360 (over the nine friction states)",
+    "nudged_10_deg_both_return": "0 to 0 of 360"
+   }
+  }
+ },
+ "ledgers": {
+  "cycle_baseline": {
+   "what": "prescribed speed histories (scenarios, not a motor), spring-free, 1198 runs as first reported",
+   "per_blade": {
+    "runs": 1198,
+    "unresolved": {
+     "count": 0,
+     "ids": []
+    },
+    "resolved": 1198,
+    "deployment": {
+     "count": 1198,
+     "of": 1198
+    },
+    "operational_holding": {
+     "count": 1198,
+     "of": 1198
+    },
+    "brief_unseat_events_in_useful": 0,
+    "reached_folded_stop": {
+     "count": 926,
+     "of": 1198
+    },
+    "reached_folded_before_stop": {
+     "count": 592,
+     "of": 1198
+    },
+    "settled_folded": {
+     "before_stop": 136,
+     "after_stop": 214,
+     "bracketing_stop": 0,
+     "not_settled": 848,
+     "of": 1198
+    },
+    "retained_at_rest": {
+     "count": 350,
+     "of": 926
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 168,
+     "of": 1198
+    },
+    "retained_any_phase": {
+     "count": 101,
+     "of": 350
+    },
+    "retained_tilt5": {
+     "count": 89,
+     "of": 350
+    },
+    "retained_tilt15": {
+     "count": 41,
+     "of": 350
+    },
+    "redeployed_on_restart": {
+     "count": 162,
+     "of": 162
+    },
+    "full_requirement": {
+     "pass": 136,
+     "fail": 1062,
+     "of": 1198
+    },
+    "mechanisms": {
+     "rebound": 533,
+     "late arrival": 214,
+     "adverse gravity": 197,
+     "insufficient inertial closing action": 118
+    }
+   }
+  },
+  "stops_main": {
+   "what": "realisable stops (reduced rotor/motor torque balance), both blades, shaft vertical thrust-up, tilted 15 deg, horizontal",
+   "per_blade": {
+    "runs": 3213,
+    "unresolved": {
+     "count": 9,
+     "ids": [
+      "stops_main:00926",
+      "stops_main:01592",
+      "stops_main:01611",
+      "stops_main:01633",
+      "stops_main:01749",
+      "stops_main:01949",
+      "stops_main:01968",
+      "stops_main:02366",
+      "stops_main:03188"
+     ]
+    },
+    "resolved": 3204,
+    "deployment": {
+     "count": 3204,
+     "of": 3204
+    },
+    "operational_holding": {
+     "count": 3144,
+     "of": 3204
+    },
+    "brief_unseat_events_in_useful": 60,
+    "reached_folded_stop": {
+     "count": 1194,
+     "of": 3144
+    },
+    "reached_folded_before_stop": {
+     "count": 1077,
+     "of": 3144
+    },
+    "settled_folded": {
+     "before_stop": 463,
+     "after_stop": 151,
+     "bracketing_stop": 0,
+     "not_settled": 2530,
+     "of": 3144
+    },
+    "retained_at_rest": {
+     "count": 614,
+     "of": 1194
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 644,
+     "of": 3144
+    },
+    "retained_any_phase": {
+     "count": 33,
+     "of": 614
+    },
+    "retained_tilt5": {
+     "count": 32,
+     "of": 614
+    },
+    "retained_tilt15": {
+     "count": 8,
+     "of": 614
+    },
+    "redeployed_on_restart": {
+     "count": 3204,
+     "of": 3204
+    },
+    "full_requirement": {
+     "pass": 463,
+     "fail": 2741,
+     "of": 3204
+    },
+    "mechanisms": {
+     "insufficient inertial closing action": 1340,
+     "late arrival": 151,
+     "rebound": 518,
+     "adverse gravity": 318,
+     "static friction": 48,
+     "deployment or holding failure": 60,
+     "premature stiction": 306
+    }
+   },
+   "per_rotor": {
+    "pairs": 1701,
+    "pass": 24,
+    "fail": 1677,
+    "unresolved": 0,
+    "diagnostic_within_5deg": 64
+   }
+  },
+  "stops_sens": {
+   "what": "one drive or speed-band parameter at a time, shaft vertical thrust-up",
+   "per_blade": {
+    "runs": 672,
+    "unresolved": {
+     "count": 0,
+     "ids": []
+    },
+    "resolved": 672,
+    "deployment": {
+     "count": 672,
+     "of": 672
+    },
+    "operational_holding": {
+     "count": 650,
+     "of": 672
+    },
+    "brief_unseat_events_in_useful": 22,
+    "reached_folded_stop": {
+     "count": 134,
+     "of": 650
+    },
+    "reached_folded_before_stop": {
+     "count": 110,
+     "of": 650
+    },
+    "settled_folded": {
+     "before_stop": 55,
+     "after_stop": 12,
+     "bracketing_stop": 0,
+     "not_settled": 583,
+     "of": 650
+    },
+    "retained_at_rest": {
+     "count": 67,
+     "of": 134
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 114,
+     "of": 650
+    },
+    "retained_any_phase": {
+     "count": 67,
+     "of": 67
+    },
+    "retained_tilt5": {
+     "count": 53,
+     "of": 67
+    },
+    "retained_tilt15": {
+     "count": 8,
+     "of": 67
+    },
+    "redeployed_on_restart": {
+     "count": 672,
+     "of": 672
+    },
+    "full_requirement": {
+     "pass": 55,
+     "fail": 617,
+     "of": 672
+    },
+    "mechanisms": {
+     "insufficient inertial closing action": 324,
+     "adverse gravity": 92,
+     "deployment or holding failure": 22,
+     "rebound": 67,
+     "premature stiction": 100,
+     "late arrival": 12
+    }
+   },
+   "per_rotor": {
+    "pairs": 672,
+    "pass": 55,
+    "fail": 617,
+    "unresolved": 0,
+    "diagnostic_within_5deg": 114
+   }
+  },
+  "stops_unequal": {
+   "what": "blade 2 differs from blade 1 (mass, friction, start angle, restitution)",
+   "per_blade": {
+    "runs": 288,
+    "unresolved": {
+     "count": 0,
+     "ids": []
+    },
+    "resolved": 288,
+    "deployment": {
+     "count": 288,
+     "of": 288
+    },
+    "operational_holding": {
+     "count": 288,
+     "of": 288
+    },
+    "brief_unseat_events_in_useful": 0,
+    "reached_folded_stop": {
+     "count": 63,
+     "of": 288
+    },
+    "reached_folded_before_stop": {
+     "count": 63,
+     "of": 288
+    },
+    "settled_folded": {
+     "before_stop": 57,
+     "after_stop": 0,
+     "bracketing_stop": 0,
+     "not_settled": 231,
+     "of": 288
+    },
+    "retained_at_rest": {
+     "count": 57,
+     "of": 63
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 59,
+     "of": 288
+    },
+    "retained_any_phase": {
+     "count": 18,
+     "of": 57
+    },
+    "retained_tilt5": {
+     "count": 11,
+     "of": 57
+    },
+    "retained_tilt15": {
+     "count": 0,
+     "of": 57
+    },
+    "redeployed_on_restart": {
+     "count": 288,
+     "of": 288
+    },
+    "full_requirement": {
+     "pass": 57,
+     "fail": 231,
+     "of": 288
+    },
+    "mechanisms": {
+     "adverse gravity": 95,
+     "premature stiction": 77,
+     "insufficient inertial closing action": 48,
+     "rebound": 6,
+     "static friction": 5
+    }
+   },
+   "per_rotor": {
+    "pairs": 144,
+    "pass": 6,
+    "fail": 138,
+    "unresolved": 0,
+    "diagnostic_within_5deg": 8
+   }
+  },
+  "stops_folded": {
+   "what": "the other two declared air-load laws on a folding blade",
+   "per_blade": {
+    "runs": 168,
+    "unresolved": {
+     "count": 0,
+     "ids": []
+    },
+    "resolved": 168,
+    "deployment": {
+     "count": 168,
+     "of": 168
+    },
+    "operational_holding": {
+     "count": 164,
+     "of": 168
+    },
+    "brief_unseat_events_in_useful": 4,
+    "reached_folded_stop": {
+     "count": 28,
+     "of": 164
+    },
+    "reached_folded_before_stop": {
+     "count": 28,
+     "of": 164
+    },
+    "settled_folded": {
+     "before_stop": 14,
+     "after_stop": 0,
+     "bracketing_stop": 0,
+     "not_settled": 150,
+     "of": 164
+    },
+    "retained_at_rest": {
+     "count": 14,
+     "of": 28
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 30,
+     "of": 164
+    },
+    "retained_any_phase": {
+     "count": 14,
+     "of": 14
+    },
+    "retained_tilt5": {
+     "count": 12,
+     "of": 14
+    },
+    "retained_tilt15": {
+     "count": 2,
+     "of": 14
+    },
+    "redeployed_on_restart": {
+     "count": 168,
+     "of": 168
+    },
+    "full_requirement": {
+     "pass": 14,
+     "fail": 154,
+     "of": 168
+    },
+    "mechanisms": {
+     "insufficient inertial closing action": 80,
+     "adverse gravity": 28,
+     "deployment or holding failure": 4,
+     "rebound": 14,
+     "premature stiction": 28
+    }
+   },
+   "per_rotor": {
+    "pairs": 168,
+    "pass": 14,
+    "fail": 154,
+    "unresolved": 0,
+    "diagnostic_within_5deg": 30
+   }
+  },
+  "stops_partial": {
+   "what": "a stop broken off at a low speed, back to the useful speed, then the final stop",
+   "per_blade": {
+    "runs": 72,
+    "unresolved": {
+     "count": 0,
+     "ids": []
+    },
+    "resolved": 72,
+    "deployment": {
+     "count": 72,
+     "of": 72
+    },
+    "operational_holding": {
+     "count": 68,
+     "of": 72
+    },
+    "brief_unseat_events_in_useful": 4,
+    "reached_folded_stop": {
+     "count": 28,
+     "of": 68
+    },
+    "reached_folded_before_stop": {
+     "count": 28,
+     "of": 68
+    },
+    "settled_folded": {
+     "before_stop": 14,
+     "after_stop": 0,
+     "bracketing_stop": 0,
+     "not_settled": 54,
+     "of": 68
+    },
+    "retained_at_rest": {
+     "count": 14,
+     "of": 28
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 28,
+     "of": 68
+    },
+    "retained_any_phase": {
+     "count": 14,
+     "of": 14
+    },
+    "retained_tilt5": {
+     "count": 12,
+     "of": 14
+    },
+    "retained_tilt15": {
+     "count": 2,
+     "of": 14
+    },
+    "redeployed_on_restart": {
+     "count": 72,
+     "of": 72
+    },
+    "full_requirement": {
+     "pass": 14,
+     "fail": 58,
+     "of": 72
+    },
+    "mechanisms": {
+     "deployment or holding failure": 4,
+     "adverse gravity": 12,
+     "rebound": 14,
+     "premature stiction": 24,
+     "insufficient inertial closing action": 4
+    }
+   },
+   "per_rotor": {
+    "pairs": 72,
+    "pass": 14,
+    "fail": 58,
+    "unresolved": 0,
+    "diagnostic_within_5deg": 28
+   }
+  },
+  "stops_boundary": {
+   "what": "the thrust-up brake and restitution edges, at the nominal and a halved time step",
+   "per_blade": {
+    "runs": 324,
+    "unresolved": {
+     "count": 4,
+     "ids": [
+      "stops_boundary:00025",
+      "stops_boundary:00043",
+      "stops_boundary:00187",
+      "stops_boundary:00205"
+     ]
+    },
+    "resolved": 320,
+    "deployment": {
+     "count": 320,
+     "of": 320
+    },
+    "operational_holding": {
+     "count": 314,
+     "of": 320
+    },
+    "brief_unseat_events_in_useful": 6,
+    "reached_folded_stop": {
+     "count": 98,
+     "of": 314
+    },
+    "reached_folded_before_stop": {
+     "count": 92,
+     "of": 314
+    },
+    "settled_folded": {
+     "before_stop": 32,
+     "after_stop": 2,
+     "bracketing_stop": 0,
+     "not_settled": 280,
+     "of": 314
+    },
+    "retained_at_rest": {
+     "count": 34,
+     "of": 98
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 92,
+     "of": 314
+    },
+    "retained_any_phase": {
+     "count": 34,
+     "of": 34
+    },
+    "retained_tilt5": {
+     "count": 26,
+     "of": 34
+    },
+    "retained_tilt15": {
+     "count": 4,
+     "of": 34
+    },
+    "redeployed_on_restart": {
+     "count": 320,
+     "of": 320
+    },
+    "full_requirement": {
+     "pass": 32,
+     "fail": 288,
+     "of": 320
+    },
+    "mechanisms": {
+     "deployment or holding failure": 6,
+     "late arrival": 2,
+     "adverse gravity": 24,
+     "rebound": 64,
+     "premature stiction": 180,
+     "insufficient inertial closing action": 12
+    }
+   },
+   "per_rotor": {
+    "pairs": 324,
+    "pass": 32,
+    "fail": 288,
+    "unresolved": 4,
+    "diagnostic_within_5deg": 92
+   }
+  },
+  "stops_brakestop": {
+   "what": "an ESC that brakes only on the stop command (the throttle cut coasts)",
+   "per_blade": {
+    "runs": 108,
+    "unresolved": {
+     "count": 0,
+     "ids": []
+    },
+    "resolved": 108,
+    "deployment": {
+     "count": 108,
+     "of": 108
+    },
+    "operational_holding": {
+     "count": 108,
+     "of": 108
+    },
+    "brief_unseat_events_in_useful": 0,
+    "reached_folded_stop": {
+     "count": 20,
+     "of": 108
+    },
+    "reached_folded_before_stop": {
+     "count": 20,
+     "of": 108
+    },
+    "settled_folded": {
+     "before_stop": 10,
+     "after_stop": 0,
+     "bracketing_stop": 0,
+     "not_settled": 98,
+     "of": 108
+    },
+    "retained_at_rest": {
+     "count": 10,
+     "of": 20
+    },
+    "diagnostic_within_5deg_before_stop": {
+     "count": 20,
+     "of": 108
+    },
+    "retained_any_phase": {
+     "count": 10,
+     "of": 10
+    },
+    "retained_tilt5": {
+     "count": 8,
+     "of": 10
+    },
+    "retained_tilt15": {
+     "count": 2,
+     "of": 10
+    },
+    "redeployed_on_restart": {
+     "count": 108,
+     "of": 108
+    },
+    "full_requirement": {
+     "pass": 10,
+     "fail": 98,
+     "of": 108
+    },
+    "mechanisms": {
+     "insufficient inertial closing action": 46,
+     "adverse gravity": 14,
+     "rebound": 10,
+     "premature stiction": 28
+    }
+   },
+   "per_rotor": {
+    "pairs": 108,
+    "pass": 10,
+    "fail": 98,
+    "unresolved": 0,
+    "diagnostic_within_5deg": 20
+   }
+  }
+ },
+ "pairs": {
+  "stops_main": {
+   "0 | 0.0 | 0.05 s": {
+    "pass": 6,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "0 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "0 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "0 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "0 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.3 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "0 | 0.3 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "0 | 0.3 | 0.2 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.3 | 0.3 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.3 | 0.5 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.3 | 1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0 | 0.3 | coast": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.0 | 0.05 s": {
+    "pass": 15,
+    "pairs": 36,
+    "diagnostic_within_5deg": 18,
+    "unresolved": 0
+   },
+   "15 | 0.0 | 0.1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 12,
+    "unresolved": 0
+   },
+   "15 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.3 | 0.05 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 10,
+    "unresolved": 0
+   },
+   "15 | 0.3 | 0.1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.3 | 0.2 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.3 | 0.3 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.3 | 0.5 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.3 | 1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "15 | 0.3 | coast": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | 0.05 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | 0.1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | 0.05 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | 0.1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | 0.2 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | 0.3 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | 0.5 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | 1 s": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "90 | 0.3 | coast": {
+    "pass": 0,
+    "pairs": 36,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  },
+  "stops_sens": {
+   "I_motor 2e-4 | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 2e-4 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "I_motor 5e-6 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero high | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "aero low | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | 0.1 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | 0.2 s": {
+    "pass": 1,
+    "pairs": 6,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-2 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "bearing 1e-3 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 1000 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | 0.05 s": {
+    "pass": 5,
+    "pairs": 6,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "n_min 2000 | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  },
+  "stops_unequal": {
+   "friction x1.5 | 0 | 0.1 s": {
+    "pass": 2,
+    "pairs": 4,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "friction x1.5 | 0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "friction x1.5 | 0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "friction x1.5 | 15 | 0.1 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "friction x1.5 | 15 | 0.2 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "friction x1.5 | 15 | 0.3 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "mass +5% | 0 | 0.1 s": {
+    "pass": 2,
+    "pairs": 4,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "mass +5% | 0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "mass +5% | 0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "mass +5% | 15 | 0.1 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "mass +5% | 15 | 0.2 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "mass +5% | 15 | 0.3 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "restitution 0.1 | 0 | 0.1 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "restitution 0.1 | 0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "restitution 0.1 | 0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "restitution 0.1 | 15 | 0.1 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "restitution 0.1 | 15 | 0.2 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "restitution 0.1 | 15 | 0.3 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "start 60 deg | 0 | 0.1 s": {
+    "pass": 2,
+    "pairs": 4,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "start 60 deg | 0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "start 60 deg | 0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 4,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "start 60 deg | 15 | 0.1 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "start 60 deg | 15 | 0.2 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "start 60 deg | 15 | 0.3 s": {
+    "pass": 0,
+    "pairs": 8,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  },
+  "stops_folded": {
+   "folded held | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "folded held | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "folded held | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded held | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.0 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "folded zero | 0.1 | coast": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  },
+  "stops_partial": {
+   "partial stop to 100 rpm | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "partial stop to 100 rpm | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "partial stop to 100 rpm | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "partial stop to 100 rpm | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "partial stop to 100 rpm | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "partial stop to 100 rpm | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "partial stop to 300 rpm | 0.0 | 0.05 s": {
+    "pass": 4,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "partial stop to 300 rpm | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "partial stop to 300 rpm | 0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "partial stop to 300 rpm | 0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 4,
+    "unresolved": 0
+   },
+   "partial stop to 300 rpm | 0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "partial stop to 300 rpm | 0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 6,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  },
+  "stops_boundary": {
+   "boundary, step x0.5 | 0.0 | 0.05 s": {
+    "pass": 6,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.0 | 0.075 s": {
+    "pass": 5,
+    "pairs": 9,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.0 | 0.125 s": {
+    "pass": 2,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.0 | 0.15 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.0 | 0.175 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.02 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.02 | 0.075 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 2
+   },
+   "boundary, step x0.5 | 0.02 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.02 | 0.125 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.02 | 0.15 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.02 | 0.175 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.05 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.05 | 0.075 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.05 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.05 | 0.125 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.05 | 0.15 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x0.5 | 0.05 | 0.175 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.0 | 0.05 s": {
+    "pass": 6,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.0 | 0.075 s": {
+    "pass": 5,
+    "pairs": 9,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.0 | 0.125 s": {
+    "pass": 2,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.0 | 0.15 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.0 | 0.175 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.02 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.02 | 0.075 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 2
+   },
+   "boundary, step x1 | 0.02 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.02 | 0.125 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.02 | 0.15 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.02 | 0.175 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.05 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 6,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.05 | 0.075 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 5,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.05 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.05 | 0.125 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 2,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.05 | 0.15 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "boundary, step x1 | 0.05 | 0.175 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  },
+  "stops_brakestop": {
+   "0.0 | 0.05 s": {
+    "pass": 7,
+    "pairs": 9,
+    "diagnostic_within_5deg": 7,
+    "unresolved": 0
+   },
+   "0.0 | 0.1 s": {
+    "pass": 3,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "0.0 | 0.2 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.0 | 0.3 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.0 | 0.5 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.0 | 1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.1 | 0.05 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 7,
+    "unresolved": 0
+   },
+   "0.1 | 0.1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 3,
+    "unresolved": 0
+   },
+   "0.1 | 0.2 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.1 | 0.3 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.1 | 0.5 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   },
+   "0.1 | 1 s": {
+    "pass": 0,
+    "pairs": 9,
+    "diagnostic_within_5deg": 0,
+    "unresolved": 0
+   }
+  }
+ },
+ "loads": {
+  "return_element": "none (spring-free cases only)",
+  "joint_rows": {
+   "3000": {
+    "centrifugal_only": {
+     "pin_shear": "below 0.5",
+     "pin_bending": "below 0.5",
+     "bearing_tongue": "below 0.5",
+     "bearing_cheeks": "below 0.5",
+     "neck_tongue": "below 0.5",
+     "net_tongue": "below 0.5",
+     "shear_out_tongue": "below 0.5",
+     "net_cheeks": "below 0.5",
+     "cheek_root": "below 0.5",
+     "stop_face": "below 0.5",
+     "stop_tail_bending": "below 0.5",
+     "stop_tail_root": "below 0.5"
+    },
+    "all_loads_worst": {
+     "pin_shear": "below 0.5",
+     "pin_bending": "below 0.5",
+     "bearing_tongue": "below 0.5",
+     "bearing_cheeks": "below 0.5",
+     "neck_tongue": "below 0.5",
+     "net_tongue": "below 0.5",
+     "shear_out_tongue": "below 0.5",
+     "net_cheeks": "below 0.5",
+     "cheek_root": "below 0.5",
+     "stop_face": "below 0.5",
+     "stop_tail_bending": "below 0.5",
+     "stop_tail_root": "below 0.5"
+    },
+    "cheeks_with_hardware_worst": {
+     "cad": {
+      "bearing_cheeks": "below 0.5",
+      "net_cheeks": "below 0.5",
+      "cheek_root_upper_bound": "0.5 to 1"
+     },
+     "catalogue_screw": {
+      "bearing_cheeks": "below 0.5",
+      "net_cheeks": "below 0.5",
+      "cheek_root_upper_bound": "0.5 to 1"
+     }
+    }
+   },
+   "4500": {
+    "centrifugal_only": {
+     "pin_shear": "below 0.5",
+     "pin_bending": "below 0.5",
+     "bearing_tongue": "0.5 to 1",
+     "bearing_cheeks": "0.5 to 1",
+     "neck_tongue": "below 0.5",
+     "net_tongue": "below 0.5",
+     "shear_out_tongue": "below 0.5",
+     "net_cheeks": "below 0.5",
+     "cheek_root": "0.5 to 1",
+     "stop_face": "below 0.5",
+     "stop_tail_bending": "below 0.5",
+     "stop_tail_root": "below 0.5"
+    },
+    "all_loads_worst": {
+     "pin_shear": "below 0.5",
+     "pin_bending": "below 0.5",
+     "bearing_tongue": "0.5 to 1",
+     "bearing_cheeks": "0.5 to 1",
+     "neck_tongue": "below 0.5",
+     "net_tongue": "below 0.5",
+     "shear_out_tongue": "below 0.5",
+     "net_cheeks": "below 0.5",
+     "cheek_root": "0.5 to 1",
+     "stop_face": "below 0.5",
+     "stop_tail_bending": "below 0.5",
+     "stop_tail_root": "below 0.5"
+    },
+    "cheeks_with_hardware_worst": {
+     "cad": {
+      "bearing_cheeks": "1 to 2",
+      "net_cheeks": "below 0.5",
+      "cheek_root_upper_bound": "1 to 2"
+     },
+     "catalogue_screw": {
+      "bearing_cheeks": "0.5 to 1",
+      "net_cheeks": "below 0.5",
+      "cheek_root_upper_bound": "1 to 2"
+     }
+    }
+   },
+   "6000": {
+    "centrifugal_only": {
+     "pin_shear": "below 0.5",
+     "pin_bending": "below 0.5",
+     "bearing_tongue": "0.5 to 1",
+     "bearing_cheeks": "1 to 2",
+     "neck_tongue": "below 0.5",
+     "net_tongue": "below 0.5",
+     "shear_out_tongue": "0.5 to 1",
+     "net_cheeks": "below 0.5",
+     "cheek_root": "1 to 2",
+     "stop_face": "below 0.5",
+     "stop_tail_bending": "below 0.5",
+     "stop_tail_root": "below 0.5"
+    },
+    "all_loads_worst": {
+     "pin_shear": "below 0.5",
+     "pin_bending": "below 0.5",
+     "bearing_tongue": "0.5 to 1",
+     "bearing_cheeks": "1 to 2",
+     "neck_tongue": "below 0.5",
+     "net_tongue": "below 0.5",
+     "shear_out_tongue": "0.5 to 1",
+     "net_cheeks": "below 0.5",
+     "cheek_root": "1 to 2",
+     "stop_face": "below 0.5",
+     "stop_tail_bending": "below 0.5",
+     "stop_tail_root": "below 0.5"
+    },
+    "cheeks_with_hardware_worst": {
+     "cad": {
+      "bearing_cheeks": "1 to 2",
+      "net_cheeks": "below 0.5",
+      "cheek_root_upper_bound": "2 or more"
+     },
+     "catalogue_screw": {
+      "bearing_cheeks": "1 to 2",
+      "net_cheeks": "below 0.5",
+      "cheek_root_upper_bound": "2 or more"
+     }
+    }
+   }
+  },
+  "root_rows": {
+   "3000": {
+    "centrifugal_only": {
+     "collar_shoulder_bearing_utilisation": "below 0.5",
+     "shank_tension_only_utilisation_xy": "below 0.5",
+     "shank_combined_utilisation_xy": "0.5 to 1",
+     "shank_combined_utilisation_across_layers": "1 to 2",
+     "bore_bearing_peak_utilisation": "below 0.5"
+    },
+    "all_loads_worst": {
+     "collar_shoulder_bearing_utilisation": "below 0.5",
+     "shank_tension_only_utilisation_xy": "below 0.5",
+     "shank_combined_utilisation_xy": "0.5 to 1",
+     "shank_combined_utilisation_across_layers": "1 to 2",
+     "bore_bearing_peak_utilisation": "0.5 to 1"
+    }
+   },
+   "4500": {
+    "centrifugal_only": {
+     "collar_shoulder_bearing_utilisation": "below 0.5",
+     "shank_tension_only_utilisation_xy": "below 0.5",
+     "shank_combined_utilisation_xy": "1 to 2",
+     "shank_combined_utilisation_across_layers": "2 or more",
+     "bore_bearing_peak_utilisation": "0.5 to 1"
+    },
+    "all_loads_worst": {
+     "collar_shoulder_bearing_utilisation": "below 0.5",
+     "shank_tension_only_utilisation_xy": "below 0.5",
+     "shank_combined_utilisation_xy": "1 to 2",
+     "shank_combined_utilisation_across_layers": "2 or more",
+     "bore_bearing_peak_utilisation": "1 to 2"
+    }
+   },
+   "6000": {
+    "centrifugal_only": {
+     "collar_shoulder_bearing_utilisation": "0.5 to 1",
+     "shank_tension_only_utilisation_xy": "below 0.5",
+     "shank_combined_utilisation_xy": "2 or more",
+     "shank_combined_utilisation_across_layers": "2 or more",
+     "bore_bearing_peak_utilisation": "1 to 2"
+    },
+    "all_loads_worst": {
+     "collar_shoulder_bearing_utilisation": "0.5 to 1",
+     "shank_tension_only_utilisation_xy": "below 0.5",
+     "shank_combined_utilisation_xy": "2 or more",
+     "shank_combined_utilisation_across_layers": "2 or more",
+     "bore_bearing_peak_utilisation": "1 to 2"
+    }
+   }
+  },
+  "root_shank_in_layers_reaches_1": "between 3000 and 4500 rpm",
+  "root_bore_bearing_reaches_1": "between 3000 and 4500 rpm",
+  "clamp_preload_exceeds_the_printed_floors": "between 4500 and 6000 rpm"
+ }
+}
