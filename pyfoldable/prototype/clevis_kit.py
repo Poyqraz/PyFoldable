@@ -113,20 +113,41 @@ PIVOT_HARDWARE = {
     # seat_radius_mm: the washer's radius plus its largest float (``pivot_float``: 0.52 mm), rounded up to keep the rim 0.18 mm on the flat ring
     "S3C": {"name": "S3C", "kind": "sleeve, screw, two washers, nut", "status": "catalogue and standard-table sizes; nothing purchased or measured",
             "seat_radius_mm": 4.2,
-            "sleeve": {"outer_diameter_mm": 4.5, "bore_mm": 3.2, "length_over_knuckle_mm": {"nominal": 0.15, "largest": 0.35}, "material": "stainless steel 18-8",
-                       "catalogue_lengths_mm": [6.0],
-                       "source": "https://www.zoro.com/ (USA Industrials round unthreaded spacer for M3: 4.5 OD x 3.2 bore, 18-8 stainless, length 6 mm, as listed when "
-                                 "read on 2026-12-09; the product page's address and its tolerances were not recorded)",
-                       "note": "the sleeve is the pin; cut or ordered to the measured knuckle thickness plus the play, as S5C's"},
-            "washer": {"outer_diameter_mm": 7.0, "bore_mm": 3.2, "bore_max_mm": 3.38, "thickness_mm": 0.5,
-                       "note": "ISO 7089 M3 (7.0 x 3.2 x 0.5; bore upper limit 3.38): standard table values from memory of the standard, not read on a source here"},
+            "sleeve": {"outer_diameter_mm": 4.5, "bore_mm": 3.2, "length_over_knuckle_mm": {"nominal": 0.15, "largest": 0.35},
+                       "material": "stainless steel 303 (an 18-8 grade; not 304 / A2)", "catalogue_lengths_mm": [6.0],
+                       "tolerance_mm": {"outer_diameter": 0.3, "bore": 0.13, "length": 0.3},
+                       # the operator's cut: the measured knuckle + 0.15, at most + 0.30 and at most 4.80 long, so the screw's end stays
+                       # flush with the thickest washers and nut and the shortest screw (``pivot_stack``); the analyses cover play to 0.35.
+                       # The + 0.15 (the cheeks' play) is kept where it is already longer than 4.80: then the flush check at assembly decides
+                       "cut_limit_mm": {"over_knuckle": 0.30, "sleeve_length": 4.80},
+                       "source": "https://www.lyntron.com/4.5mm-stainless-steel-round-spacer-unplated/pn/SS5003-30-06.0-00 (Lyn-Tron SS5003-30-06.0-00, maker "
+                                 "drawing read 2026-12-11: bore 3.2 +-0.13; outside 4.5 and length 6.0 +-0.3 from the drawing's general tolerance block; 303 "
+                                 "stainless, unplated). The earlier listing (Zoro, USA Industrials) could not be read",
+                       "note": "the sleeve is the pin; cut to the measured knuckle thickness plus the play. Its outside may be up to 4.8 by the general block, "
+                               "against the printed 4.7 hole: measure both before assembly"},
+            "washer": {"outer_diameter_mm": 7.0, "outer_diameter_min_mm": 6.64, "bore_mm": 3.2, "bore_max_mm": 3.38, "thickness_mm": 0.5,
+                       "thickness_limits_mm": [0.45, 0.55], "mass_g": 0.119,
+                       "source": "ISO 7089 M3 from two distributor tables read 2026-12-11 (https://www.fasteners.eu/standards/ISO/7089/, "
+                                 "https://www.westfieldfasteners.co.uk/Standards/Washer-ISO7089-M.html): d1 3.20-3.38, d2 6.64-7.00, h 0.45-0.55, 0.119 g; "
+                                 "the ISO table itself was not read"},
             "screw": {"thread": "M3", "pitch_mm": 0.5, "head_diameter_mm": 6.0, "head_height_mm": 1.3, "socket_mm": 1.5, "drive": "hexagon socket",
+                      "length_mm": 8.0, "socket_depth_mm": 2.0, "full_thread_from_bearing_face_mm": 1.5,
                       "major_diameter_mm": {"nominal": 3.0, "min": 2.874},
-                      "source": "https://www.nbk1560.com/en-US/products/specialscrew/nedzicom/lowsmallheadscrew/SSH/SSH-M3/ (NBK SSH-M3 ultra low head socket "
-                                "screw: head 6.0 x 1.3, hex 1.5, read on the maker's page 2026-12-09)",
-                      "note": "head on the suction side (installed turned over from the drawn stack, which has the head at -w); the thread's smallest major diameter (6g, 2.874) is from memory of ISO 965, not read on a source"},
-            "nut": {"thread": "M3", "across_flats_mm": 5.5, "height_mm": 1.8,
-                    "note": "ISO 4035 thin nut M3 (5.5 across flats, 1.8 high) on the pressure side, with thread lock: standard table values, not read on a source here"},
+                      "material": "SCM435, black oxide; strength class 10.9 (head 5.8)", "mass_g_series": [0.36, 0.69], "maker_torque_rating_nm": 0.7,
+                      "source": "NBK catalogue p.590 (SSH, SSH-M3-8: M3, L 8, head 6 x 1.3, hex 1.5, socket depth t max 2, Lb max 1.5 to the first full "
+                                "thread, SCM435 black oxide, masses 0.36-0.69 g over L 4-12, torque 0.7 N m) as MISUMI hosts it: "
+                                "https://in.c.misumi-ec.com/book/NBK1_SEA_05/pdf/0012.pdf, read 2026-12-11 (NBK's own site was under maintenance); one source",
+                      "assumed": {"length_limits_mm": "ISO 4762's for 8 mm (NBK's tolerance was not found)",
+                                  "end_chamfer_mm": "a 45 deg chamfer to about the thread's minor diameter, drawn; NBK's end is undimensioned",
+                                  "end_incomplete_thread_mm": "ISO 4753's bound u <= 2P, as ISO 4762 cites it (NBK's end form was not found)"},
+                      "length_limits_mm": [7.71, 8.29], "end_chamfer_mm": 0.3, "end_incomplete_thread_mm": 1.0,
+                      "note": "head on the suction side (installed turned over from the drawn stack, which has the head at -w); 6g major 2.874-2.980 (Ganter, "
+                              "Optimas tables, read 2026-12-11). The maker's torque rating is the screw's, not a tightening instruction for this assembly"},
+            "nut": {"thread": "M3", "across_flats_mm": 5.5, "across_flats_min_mm": 5.32, "height_mm": 1.8, "height_limits_mm": [1.55, 1.8],
+                    "across_corners_min_mm": 6.01, "bearing_face_min_mm": 4.6, "mass_g": 0.24,
+                    "source": "ISO 4035:2012 M3 (https://cdn.standards.iteh.ai/samples/61671/80e6085c74a64e5bb25f5198a1356852/ISO-4035-2012.pdf, read "
+                              "2026-12-11): s 5.32-5.50, m 1.55-1.80, e min 6.01, dw min 4.60; mass 0.24 g from one distributor item",
+                    "note": "on the pressure side, with medium-strength thread lock; drawn with sharp corners (6.35 across) inside the round envelope"},
             "retention": "the washers are clamped on the sleeve's ends by the screw (metal on metal: head, washer, sleeve, washer, nut); the printed faces are not "
                          "clamped while the sleeve is longer than the knuckle; what is left open is that the nut stays tight"},
 }
@@ -165,6 +186,80 @@ def pivot_solids(joint: dict, name: str, play_mm: float | None = None, shift_mm:
             "ring": cyl(0.5 * hw["ring"]["outer_diameter_mm"], 0.5 * T + play, 0.5 * T + play + tr, 0.5 * hw["pin"]["diameter_mm"])}
 
 
+def _hex_prism(b3d, across_flats_mm: float, z0: float, z1: float):
+    """Hexagonal prism on the z axis between z0 and z1, two flats normal to x (``across_flats_mm`` apart along x)."""
+    r = across_flats_mm / math.sqrt(3.0)
+    pts = [b3d.Vector(r * math.cos(math.radians(30.0 + 60.0 * k)), r * math.sin(math.radians(30.0 + 60.0 * k)), z0) for k in range(6)]
+    return b3d.Solid.extrude(b3d.Face(b3d.Wire.make_polygon(pts, close=True)), b3d.Vector(0.0, 0.0, z1 - z0))
+
+
+def pivot_parts(joint: dict, name: str, play_mm: float | None = None, shift_mm: float = 0.0, turned_over: bool = False) -> dict:
+    """The sleeve pivot ``PIVOT_HARDWARE[name]`` as its real parts, in the frame and stack of ``pivot_solids`` (the same play,
+    shift and turn): the bored sleeve, two bored washers, the screw (head with its hexagon socket; the shank to the full
+    under-head length, its thread drawn as the nominal major-diameter cylinder without a helix, the end chamfered at 45 deg)
+    and the hexagon nut (flats normal to x before ``loc``; its bore drawn at the same nominal diameter, so screw and nut touch
+    along the engaged length: the thread's engagement is ``pivot_stack``'s, not drawn). ``pivot_solids`` stays the envelope
+    the earlier records used; each part here lies inside its envelope part, but the screw's end beyond the nut."""
+    b3d = cad._b3d()
+    hw, s = PIVOT_HARDWARE[name], joint["spec"]
+    if "sleeve" not in hw or "nut" not in hw or "length_mm" not in hw["screw"]:
+        raise ValueError(f"{name}: real parts need a sleeve, a nut and the screw's under-head length")
+    T, loc = s.thickness_mm, joint["meta"]["location"]
+    sl, w, sc, nu = hw["sleeve"], hw["washer"], hw["screw"], hw["nut"]
+    play = sl["length_over_knuckle_mm"]["nominal"] if play_mm is None else play_mm
+    tw, d = w["thickness_mm"], sc["major_diameter_mm"]["nominal"]
+    z0, z1 = -0.5 * T, 0.5 * T + play                                    # the sleeve's two ends: the washers lie on them
+
+    def ring(r_out, r_in, za, zb):
+        return b3d.Pos(0.0, 0.0, za) * (b3d.Solid.make_cylinder(r_out, zb - za) - b3d.Solid.make_cylinder(r_in, zb - za))
+
+    def place(body):                                                     # the drawn stack (head at -w), shifted, mirrored when turned over
+        body = b3d.Pos(0.0, 0.0, shift_mm) * body
+        return loc * (body.mirror(b3d.Plane.XY) if turned_over else body)
+    za = z0 - tw - sc["head_height_mm"]                                  # the head's outer face; its under-head face is za + head height
+    zu, L, c = z0 - tw, sc["length_mm"], sc["end_chamfer_mm"]
+    head = b3d.Pos(0.0, 0.0, za) * b3d.Solid.make_cylinder(0.5 * sc["head_diameter_mm"], sc["head_height_mm"])
+    shank = b3d.Pos(0.0, 0.0, zu) * b3d.Solid.make_cylinder(0.5 * d, L - c)
+    end = b3d.Pos(0.0, 0.0, zu + L - c) * b3d.Solid.make_cone(0.5 * d, 0.5 * d - c, c)
+    screw = (head + shank + end) - _hex_prism(b3d, sc["socket_mm"], za, za + sc["socket_depth_mm"])
+    zn = z1 + tw
+    nut = _hex_prism(b3d, nu["across_flats_mm"], zn, zn + nu["height_mm"]) - (b3d.Pos(0.0, 0.0, zn) * b3d.Solid.make_cylinder(0.5 * d, nu["height_mm"]))
+    rw, rb = 0.5 * w["outer_diameter_mm"], 0.5 * w["bore_mm"]
+    parts = {"sleeve": ring(0.5 * sl["outer_diameter_mm"], 0.5 * sl["bore_mm"], z0, z1), "washer_head": ring(rw, rb, z0 - tw, z0),
+             "washer_nut": ring(rw, rb, z1, z1 + tw), "screw": screw, "nut": nut}
+    return {k: place(clevis._solid(v, f"{name} {k}")) for k, v in parts.items()}
+
+
+def pivot_stack(name: str, knuckle_mm: float) -> dict:
+    """The axial stack of the sleeve pivot ``PIVOT_HARDWARE[name]`` on a knuckle of ``knuckle_mm`` (measured or nominal: the
+    sleeve is cut to it plus the play): what the screw clamps (head, washer, sleeve, washer, nut: the printed cheeks only see the
+    play), the screw's end beyond the nut face (negative: inside it), and the full-form thread in the nut (the nut's height less
+    the end's incomplete thread where it lies inside the nut). Three rows: nominal sizes; the least protrusion (thickest
+    washers and nut, the play at its largest, the shortest screw); the most (the opposite). Limits are the entry's."""
+    hw = PIVOT_HARDWARE[name]
+    sl, w, sc, nu = hw["sleeve"], hw["washer"], hw["screw"], hw["nut"]
+    play, u, pitch = sl["length_over_knuckle_mm"], sc["end_incomplete_thread_mm"], sc["pitch_mm"]
+
+    def row(t_w, p, m, L):
+        stack = 2.0 * t_w + knuckle_mm + p + m
+        protrusion = L - stack
+        full = max(0.0, min(m, m + protrusion - u))
+        return {"washer_mm": t_w, "sleeve_mm": knuckle_mm + p, "nut_mm": m, "screw_length_mm": L, "clamped_stack_mm": stack,
+                "protrusion_mm": protrusion, "full_thread_in_nut_mm": full, "full_turns_in_nut": full / pitch, "cheek_axial_play_mm": p}
+    (w_lo, w_hi), (m_lo, m_hi), (L_lo, L_hi) = w["thickness_limits_mm"], nu["height_limits_mm"], sc["length_limits_mm"]
+    return {"knuckle_mm": knuckle_mm, "nominal": row(w["thickness_mm"], play["nominal"], nu["height_mm"], sc["length_mm"]),
+            "least_protrusion": row(w_hi, play["largest"], m_hi, L_lo), "most_protrusion": row(w_lo, play["nominal"], m_lo, L_hi),
+            # the longest sleeve, and its cut over this knuckle, that keep the screw's end flush with the nut when washers and nut
+            # are thickest and the screw shortest (an assembly limit: it may lie below the analysed largest play)
+            "longest_sleeve_with_the_end_flush_mm": L_lo - 2.0 * w_hi - m_hi,
+            "longest_play_with_the_end_flush_mm": L_lo - 2.0 * w_hi - m_hi - knuckle_mm,
+            "cheek_axial_play_mm": {"least": play["nominal"], "most": play["largest"]},
+            "clamp_path": ["screw head", "washer", "sleeve", "washer", "nut"],
+            "end_incomplete_thread_mm": u, "pitch_mm": pitch,
+            "note": "the sleeve is longer than the knuckle by the play, so tightening clamps metal on metal (head, washer, sleeve, washer, nut) "
+                    "and the printed cheeks are not loaded; the knuckle's own tolerance enters through the measured length the sleeve is cut to"}
+
+
 def pivot_retention(name: str) -> dict:
     """What the contact model needs of a metal pivot: the two bearing elements as a head and a ring on the pin, the
     nominal and largest axial play, and what the model's ring stands for."""
@@ -187,7 +282,9 @@ def pivot_float(name: str, hole_diameter_mm: float, seat_radius_mm: float | None
 
     Three clearances add up: the sleeve in the printed hole, the screw in the sleeve's bore, the washer on the screw. "nominal":
     all three at their nominal sizes; "largest": the screw at its smallest major diameter and the washer's bore at its upper limit
-    where the entry names them (the printed hole and the sleeve's bore are taken at nominal: their tolerances are not known).
+    where the entry names them. The printed hole and the sleeve (outside and bore) are taken at nominal: the hole is not
+    measured, and a sleeve's general tolerance (S3C: outside 4.5 +-0.3, bore +-0.13 by its drawing) is not applied here; the
+    operator measures both and stops when the sleeve is looser in the hole than the joint was analysed for.
     A negative margin means the rim can leave the flat ring and ride onto the cove."""
     hw = PIVOT_HARDWARE[name]
     sl, w, sc = hw["sleeve"], hw["washer"], hw["screw"]

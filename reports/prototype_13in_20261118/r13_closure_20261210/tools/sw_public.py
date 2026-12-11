@@ -43,7 +43,7 @@ BOUND = 1e-5                                                      # the native -
 HUB_SEATING = {"head_on_washer": "distance", "washer_on_counterbore_floor": "distance", "nut_against_trap_ceiling": "distance",
                "nut_flats_in_the_trap": "flats", "screw_end_beyond_the_nut_face_mm": "value"}
 PIVOT_SEATING = {"head_side_washer_on_its_seat": "distance", "screw_head_on_its_washer": "distance", "nut_side_washer_on_its_seat": "distance",
-                 "nut_on_its_washer": "distance", "sleeve_through_both_cheeks": "through"}
+                 "nut_on_its_washer": "distance", "sleeve_through_both_cheeks": "through", "screw_end_beyond_the_nut_face": "separation"}
 
 
 def reimport_bound(d):
@@ -85,9 +85,11 @@ def seating(sd):
                 out["nut_flat_to_trap_wall_mm"] = [round(float(x), 4) for x in v["flat_to_wall_mm"]]
             elif how == "through":
                 out["sleeve_through_both_cheeks"] = bool(v["through_both"])
+            elif how == "separation":                                      # parallel faces that do not face each other: their plane offset
+                out[k + "_mm"], out[k + "_nominal_mm"] = round(float(v["plane_separation_mm"]), 4), round(float(v["nominal_mm"]), 4)
         return out
     return {"hub_screws": {i: row(r, HUB_SEATING) for i, r in sd["hub_screws"].items()},
-            "pivot_stacks": {k: row(r, PIVOT_SEATING) for k, r in sd["pivot_stacks"].items()},
+            "pivot_stacks": {k: row(r, PIVOT_SEATING) for k, r in sd["pivot_stacks"].items()},      # every check required
             "nut_side_washer_note": "the S3C sleeve is 0.15 mm longer than the knuckle: the nut-side washer is clamped on the sleeve's end, "
                                     "0.15 mm off its seat (nominal play)",
             "threads": sd["threads"]}
@@ -110,6 +112,7 @@ def main():
     ms = d["mass"]
     out = {
         "schema": "pyfoldable.prototype.solidworks_assembly_public/2", "physical_qualification": False, "key": d["key"], "design": d["design"],
+        "release": d["release"], "previous_release": d.get("previous_release"),
         "record": "r13_closure_20261210", "supersedes": "full_rotor_13in_20261209/solidworks_R13.json for the assembly (the archived record is unchanged)",
         "solidworks": f'{d["solidworks"]["version"]} (revision {d["solidworks"]["revision"]})',
         "assembly": {"components": len(d["component_names"]), "components_by_kind": comps, "blade_2": d["frames"]["blade_2"],
@@ -140,7 +143,9 @@ def main():
                  "inertia_ratio_to_hub_agent": round(ms["before_reopen"]["hub_agent"]["inertia_ratio_solidworks_over_hub_agent"], 6),
                  "folded_inertia_about_axis_kg_m2": ms["before_reopen"]["Katli_95"]["inertia_about_rotor_axis_kg_m2"],
                  "method": ms["before_reopen"]["method"],
-                 "checked_against_solidworks_assembly_at_1000_kg_m3": all(ms["before_reopen"][c]["check_against_solidworks_assembly_at_1000_kg_m3"]["ok"] for c in ("Acik", "Katli_95"))},
+                 "checked_against_solidworks_assembly_at_1000_kg_m3": all(ms["before_reopen"][c]["check_against_solidworks_assembly_at_1000_kg_m3"]["ok"] for c in ("Acik", "Katli_95")),
+                 "vs_R13_2": None if "vs_R13_2" not in ms["before_reopen"] else {
+                     k: ms["before_reopen"]["vs_R13_2"][k] for k in ("R13_2_rotor_g", "difference_g", "expected_difference_g", "inertia_difference_kg_m2")}},
         "reopen": {"open_errors": d["reopen"]["open_errors"], "open_warnings": d["reopen"]["open_warnings"],
                    "configurations": {c: status(d["reopen"][c]["status"]) for c in ("Acik", "Katli_95", "Serbest")},
                    "largest_pose_change_deg": d["reopen"]["largest_pose_change_on_reopen"]["rotation_deg"],
@@ -166,7 +171,10 @@ def main():
             "removal_paths": {k: {"clear": v["clear"], "blocked_by": (v["blocked"] or {}).get("by") and kind(v["blocked"]["by"]), "step_mm": v["step_mm"],
                                   "unresolved": len(v["unresolved"])} for k, v in acc["removal_paths"].items()},
             "tools": {k: {"clear": v["clear"], "blocked_by": sorted({kind(x) for x in v["hits"]})} for k, v in acc["tools"].items()},
-            "tongue_free_in_plane_directions_deg_from_e1": {pose: acc["tongue_in_plane_paths"][pose]["free_directions_deg"] for pose in ("deployed", "folded_95_deg")},
+            "tongue_free_in_plane_directions_deg_from_e1": {b: {pose: acc["tongue_in_plane_paths"][b][pose]["free_directions_deg"]
+                                                                for pose in ("deployed", "folded_95_deg")}
+                                                            for b in ("blade_1", "blade_2")},      # both blades required
+            "carried_over_from_R13_2": sorted(k for k, v in {**acc["removal_paths"], **acc["tools"]}.items() if v.get("carried_over_from")),
             "vertical_assembly_blocked": {k: {kk: vv for kk, vv in v.items() if kk != "where"}
                                           for k, v in d.get("assembly_order_and_access", {}).get("vertical_assembly_blocked", {}).items()},
             "vertical_assembly_reading": d.get("assembly_order_and_access", {}).get("vertical_assembly_reading"),
@@ -188,7 +196,14 @@ def main():
             "overlapping_steps": d["motion_sweep"]["overlapping_steps"], "steps_with_unexpected_touch": d["motion_sweep"]["steps_with_unexpected_touch"],
             "pad_on_facet_at_deg": d["motion_sweep"]["pad_on_facet_at"], "tail_on_wall_at_deg": d["motion_sweep"]["tail_on_wall_at"],
             "pair_sets_by_step_class": d["motion_sweep"].get("pair_sets_by_step_class"), "designed_touch_set": d["motion_sweep"].get("designed_touch_set"),
+            "pivot_parts_clear_of_their_folding_blade_at_every_step": (None if not d["motion_sweep"].get("pivot_part_to_its_outer_blade_min_mm") else
+                                                                       all(v["min_mm"] > 0 for v in d["motion_sweep"]["pivot_part_to_its_outer_blade_min_mm"].values())),
             "ok": d["motion_sweep"]["ok"]},
+        "surface_comparison": None if "surface_comparison" not in d else {
+            k: d["surface_comparison"][k] for k in ("overall_max_mm", "reverse_overall_max_mm", "by_group_max_mm", "groups", "carries_over_to_R13_3",
+                                                     "volume_check", "export_release") if k in d["surface_comparison"]}
+            | {"reverse_explained": "edge points only, within the exported edges' tolerance; interior points of every face within 1e-13 mm"
+               if d["surface_comparison"].get("reverse_explained", {}).get("faces_over_1e-5_mm_interior") == 0 else None},
         "seating": None if "seating" not in d else seating(d["seating"]),
         "exploded_view": None if "explode" not in d else {"configuration": "Patlatilmis", "steps": [r["step"] for r in d["explode"]["steps"]],
                                                          "saved_view_reproduces_the_steps": d["explode"].get("largest_difference_from_the_steps_mm", 1.0) < 0.01},

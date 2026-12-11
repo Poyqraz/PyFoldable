@@ -57,8 +57,9 @@ def test_source_derived_records_publish_no_extent_and_no_chord_scaled_length():
 def test_the_r13b_closure_record_is_scanned_and_keeps_the_root_places_private():
     """R13B's record is all there (the scan above reads it), and no key of the private hub record that holds a place (the root
     axis, centres of mass, the root's stations along its axis) is published. Key names only: derivable values are the next tests'.
-    (The radial lever of the outer blade's centre of mass follows from the published pull-out, archived scalar and masses; it
-    is a mass property, not a chord or thickness at a station, and is not treated as private.)"""
+    (The radial lever of the outer blade's centre of mass is not private in the current tree: R13's archived record, left
+    unchanged as issued, still contains values that give it, and earlier commits keep R13B's exact rows. By the owner's
+    decision of 2026-12-11 R13B's new rows add no exact value: pull-outs and joint rows are ranges.)"""
     rec = P13 / "r13_closure_20261210"
     assert {"hub_R13B.json", "fold_end_R13B.json", "surface_R13.json", "sw_R13B.json", "slicer_summary_R13B.json"} <= {p.name for p in rec.glob("*.json")}
     assert list((rec / "candidates").rglob("motion.json"))
@@ -83,6 +84,32 @@ def test_the_r13b_hub_record_gives_root_dependent_distances_only_as_bands():
     assert "pair_angle_ranges_with_the_wall_deg" not in doc["hardware"]
     assert isinstance(a["hardware_to_root_cavities_mm"], str) and all(isinstance(v, str) for v in a["hardware_to_opened_root_cavity_mm"].values())
     assert not [k for k in a if "lines_below" in k or "points_below" in k]          # counts beside the probes' spacing give lengths
+    # the owner's decision of 2026-12-11: exact load rows stay private (beside the archived row and the masses, the pull-out gives
+    # the outer blade's centre-of-mass lever back); every row of every speed is a range or a verdict
+    rows = doc["loads"]["rows"]
+    assert rows and not [(rpm, k, v) for rpm, r in rows.items() for k, v in r.items() if not isinstance(v, str)]
+    # the joint's cheek rows with the pivot hardware: bands, and no exact joint row quoted in the text beside them
+    jc = doc["loads"]["joint_cheeks_with_the_pivot_hardware"]
+    assert jc["rows"] and not [(rpm, k, v) for rpm, r in jc["rows"].items() for k, v in r.items() if not isinstance(v, str)]
+    assert not re.search(r"\d\.\d\d", jc["why"]), jc["why"]
+
+
+def test_the_exact_r13b_load_rows_appear_in_no_public_text():
+    """Where the owner-private hub record exists (not in CI): no exact pull-out of R13B (any speed, either section) and no exact
+    joint cheek row with the pivot hardware appears in the public README, the erratum or the record's JSON."""
+    import pytest
+    hub = Path(__file__).resolve().parents[2] / "outputs/private/r13_closure_20261210/R13B/hub/hub_private.json"
+    if not hub.exists():
+        pytest.skip("the owner-private record is not on this machine")
+    loads = json.loads(hub.read_text(encoding="utf-8"))["loads"]
+    exact = {f"{r[sec]['pull_out_n']:.{n}f}" for r in loads["rows"].values() for sec in ("collar_shoulder", "hub_rim_exit") for n in (1, 2)}
+    # the cheek-bearing rows and the factor (the net-section rows are small, common numbers: seam data in the surface record
+    # shares their digits by chance)
+    exact |= {f"{r[k]:.3f}" for r in (loads.get("joint_with_pivot") or {}).values()
+              for k in ("bearing_cheeks", "cheek_root_upper_bound", "cheek_force_factor")}
+    rec = P13 / "r13_closure_20261210"
+    text = "\n".join(p.read_text(encoding="utf-8") for p in [rec / "README.md", P13 / "full_rotor_13in_20261209/ERRATUM_20261210.md", *sorted(rec.glob("*.json"))])
+    assert not [s for s in exact if re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", text)]
 
 
 def test_withheld_r13b_values_do_not_appear_in_its_public_text():

@@ -66,7 +66,7 @@
     "place": "captive in a hex trap of the lower half, a flat facing the rim"
    }
   ],
-  "source": "standard table values from memory of the standards (not read on a source here); check the bought parts with a caliper",
+  "source": "ISO 4762:2004, ISO 7092:2000 and ISO 4032:1999 tables, read on 2026-12-11 in the standards' public previews (cdn.standards.iteh.ai) and distributor tables (fasteners.eu); check the bought parts with a caliper",
   "clearance_hole_mm": 3.4,
   "counterbore_diameter_mm": 6.4,
   "counterbore_depth_mm": 3.8,
@@ -215,16 +215,13 @@
   "cover_layers": "the lower cover under the collar 1.5 mm = 7.5 layers of 0.2 mm (100 % infill print model: fully solid)"
  },
  "loads": {
-  "method": "mass.centrifugal_resultant: each body (inner blade with root, outer blade trimmed as printed, pivot steel as installed) at its own CG with its own products of inertia, about root points on the shank axis; centrifugal only, exploratory speeds, no aerodynamic load",
+  "method": "mass.centrifugal_resultant: each body (inner blade with root, outer blade trimmed as printed, the pivot hardware as its real parts, installed) at its own CG with its own products of inertia, about root points on the shank axis; centrifugal only, exploratory speeds, no aerodynamic load",
   "rows": {
    "3000 rpm, exploratory": {
-    "pull_out_at_collar_shoulder_n": 113.02,
-    "pull_out_at_hub_rim_exit_n": 112.11,
-    "archived_scalar_n": 108.1,
-    "pull_out_over_archived": 1.0454,
-    "collar_shoulder_bearing_mpa": 2.86,
-    "collar_shoulder_bearing_utilisation": 0.143,
-    "shank_tension_only_utilisation_in_plane": 0.112,
+    "pull_out_at_collar_shoulder_n": "100 to 150 N",
+    "pull_out_over_archived": "above the archived row by less than 10 %",
+    "collar_shoulder_bearing_utilisation": "below 0.5",
+    "shank_tension_only_utilisation_in_plane": "below 0.5",
     "shank_tension_bending_torsion_utilisation_in_plane": "0.5 to 1",
     "shank_tension_bending_torsion_utilisation_across_layers": "1 to 2",
     "bore_bearing_peak_utilisation": "below 0.5",
@@ -232,13 +229,10 @@
     "preload_per_bolt_for_friction_alone_to_hold_the_centrifugal_torsion": "below 0.5 x 100 N"
    },
    "4500 rpm, exploratory": {
-    "pull_out_at_collar_shoulder_n": 254.28,
-    "pull_out_at_hub_rim_exit_n": 252.24,
-    "archived_scalar_n": 243.23,
-    "pull_out_over_archived": 1.0454,
-    "collar_shoulder_bearing_mpa": 6.43,
-    "collar_shoulder_bearing_utilisation": 0.321,
-    "shank_tension_only_utilisation_in_plane": 0.252,
+    "pull_out_at_collar_shoulder_n": "250 to 300 N",
+    "pull_out_over_archived": "above the archived row by less than 10 %",
+    "collar_shoulder_bearing_utilisation": "below 0.5",
+    "shank_tension_only_utilisation_in_plane": "below 0.5",
     "shank_tension_bending_torsion_utilisation_in_plane": "1 to 2",
     "shank_tension_bending_torsion_utilisation_across_layers": "2 or more",
     "bore_bearing_peak_utilisation": "0.5 to 1",
@@ -246,13 +240,10 @@
     "preload_per_bolt_for_friction_alone_to_hold_the_centrifugal_torsion": "below 0.5 x 100 N"
    },
    "6000 rpm, exploratory": {
-    "pull_out_at_collar_shoulder_n": 452.06,
-    "pull_out_at_hub_rim_exit_n": 448.43,
-    "archived_scalar_n": 432.41,
-    "pull_out_over_archived": 1.0454,
-    "collar_shoulder_bearing_mpa": 11.43,
-    "collar_shoulder_bearing_utilisation": 0.571,
-    "shank_tension_only_utilisation_in_plane": 0.447,
+    "pull_out_at_collar_shoulder_n": "400 to 450 N",
+    "pull_out_over_archived": "above the archived row by less than 10 %",
+    "collar_shoulder_bearing_utilisation": "0.5 to 1",
+    "shank_tension_only_utilisation_in_plane": "below 0.5",
     "shank_tension_bending_torsion_utilisation_in_plane": "2 or more",
     "shank_tension_bending_torsion_utilisation_across_layers": "2 or more",
     "bore_bearing_peak_utilisation": "1 to 2",
@@ -261,7 +252,7 @@
    }
   },
   "correction": "the archived scalar put the outer blade's mass at the hinge radius and summed radii as scalars; the vector resultant at the real CGs, and the eccentric root axis add a lead-lag moment the archived row did not have",
-  "withheld": "moments, the in-plane force and CG coordinates (with the published pull-out they give the root axis's offset from the centrifugal line); rows that contain them are given as bands, exact values in the private record. The radial lever of the outer blade's CG follows from the published pull-out, archived scalar and masses: a mass property, not a chord or thickness at a station, so it is not treated as private",
+  "withheld": "every exact load row, the moments, the in-plane force and CG coordinates (the owner's decision of 2026-12-11): pull-outs are 50 N ranges and utilisations bands. Beside the archived row and the masses an exact pull-out gives the outer blade's centre-of-mass lever; with it, the moments give the root axis's offset. The exact rows are in the private record. The ranges add no new exact row but do not make the lever private: R13's archived record, left unchanged as issued, still contains values that give it, and commit 6db3e33 holds the exact rows published on 2026-12-11; this record does not remove them",
   "per_newton_of_preload_per_bolt_mpa": {
    "washer_on_counterbore_floor_mpa": 0.0608,
    "nut_on_trap_ceiling_mpa": 0.0584,
@@ -279,7 +270,27 @@
    "shear_mpa": 20.0
   },
   "safety_factor": 2.0,
-  "asa": "no ASA allowable in the repository: no ASA row; PLA values are not transferred"
+  "asa": "no ASA allowable in the repository: no ASA row; PLA values are not transferred",
+  "joint_cheeks_with_the_pivot_hardware": {
+   "rows": {
+    "3000 rpm, exploratory": {
+     "bearing_on_the_cheeks": "below 0.5",
+     "net_section_of_the_cheeks": "below 0.5",
+     "cheek_root_upper_bound": "below 0.5"
+    },
+    "4500 rpm, exploratory": {
+     "bearing_on_the_cheeks": "0.5 to 1",
+     "net_section_of_the_cheeks": "below 0.5",
+     "cheek_root_upper_bound": "0.5 to 1"
+    },
+    "6000 rpm, exploratory": {
+     "bearing_on_the_cheeks": "1 to 2",
+     "net_section_of_the_cheeks": "below 0.5",
+     "cheek_root_upper_bound": "1 to 2"
+    }
+   },
+   "why": "the joint's hand rows (R13B's joint record: the same joint as R13) carry the outer blade's force on the pin and its couple. The pivot hardware is clamped on the sleeve and bears on the two cheek holes through it, so its own centrifugal force adds to the cheeks' pin-force terms (not to the couple term, not to the tongue); the cheek nearer the hardware's centre of mass takes the larger share. The cheek root's row is scaled in full, an upper bound. Centrifugal only, PLA allowables, SF 2; the screen's couple path and the pin's shear and bending were not recomputed. Exact rows owner-private"
+  }
  },
  "mass": {
   "parts_g": {
@@ -288,13 +299,13 @@
    "gobek_alt": 6.132,
    "gobek_ust": 6.192
   },
-  "pivot_steel_per_blade_g": 1.619,
+  "pivot_steel_per_blade_g": 1.495,
   "hub_hardware_total_g": 5.996,
-  "rotor_g": 47.89,
-  "rotor_without_hub_hardware_g": 41.89,
-  "rotor_inertia_about_axis_kg_m2": 0.00021612966920994765,
+  "rotor_g": 47.64,
+  "rotor_without_hub_hardware_g": 41.64,
+  "rotor_inertia_about_axis_kg_m2": 0.00021369518373427058,
   "archived_rotor_g": 39.84,
-  "method": "PLA 1.24 g/cm3 100 % infill print model; steel 7.85 g/cm3 on the drawn hardware envelopes (nothing weighed)"
+  "method": "CAD mass: PLA 1.24 g/cm3 100 % infill print model; steel 7.85 g/cm3 on the drawn hardware (the pivot as its real parts, the screw's thread drawn at its major diameter; the stainless sleeve taken as steel); no catalogue or weighed mass here"
  },
  "before": {
   "what": "the archived R13 hub (full_rotor_13in_20261209, unchanged): 33 x 12 mm, halves meeting at the split, bores +0.15 mm on radius, 4 x M3 through holes, 7 mm washers on the 27 mm circle; probed on its STEP with the same tools as the revision",

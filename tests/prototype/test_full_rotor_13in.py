@@ -37,8 +37,10 @@ def test_s3c_is_one_m3_stack_with_an_ultra_low_head_and_a_thin_nut():
     assert (hw["washer"]["outer_diameter_mm"], hw["washer"]["bore_mm"], hw["washer"]["thickness_mm"]) == (7.0, 3.2, 0.5)
     assert (hw["screw"]["thread"], hw["screw"]["head_diameter_mm"], hw["screw"]["head_height_mm"], hw["screw"]["socket_mm"]) == ("M3", 6.0, 1.3, 1.5)
     assert (hw["nut"]["thread"], hw["nut"]["across_flats_mm"], hw["nut"]["height_mm"]) == ("M3", 5.5, 1.8)
-    assert hw["screw"]["source"].startswith("https://www.nbk1560.com/") and hw["sleeve"]["source"].startswith("http")
-    assert "not read" in hw["washer"]["note"] and "not read" in hw["nut"]["note"]            # standard table values, not read on a source here
+    # sources read on 2026-12-11: the maker's catalogue page (screw), the maker's drawing (sleeve), distributor tables (washer) and the
+    # standard's preview (nut); catalogue values, nothing purchased or measured
+    assert "NBK catalogue p.590" in hw["screw"]["source"] and "misumi" in hw["screw"]["source"] and hw["sleeve"]["source"].startswith("https://www.lyntron.com/")
+    assert "ISO 7089" in hw["washer"]["source"] and "ISO 4035" in hw["nut"]["source"] and "nothing purchased or measured" in hw["status"]
     assert hw["sleeve"]["length_over_knuckle_mm"] == {"nominal": 0.15, "largest": 0.35}
     spec = clevis.ClevisSpec(tongue_mm=1.6, cheek_mm=1.2, pin_diameter_mm=4.5, hole_clearance_mm=0.2)
     joint, T = {"spec": spec, "meta": {"location": b3d.Location()}}, spec.thickness_mm

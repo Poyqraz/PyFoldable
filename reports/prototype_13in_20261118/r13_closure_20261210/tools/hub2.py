@@ -47,6 +47,8 @@ import parts  # noqa: E402
 from pyfoldable.prototype import cad, clevis, clevis_kit, mass  # noqa: E402
 from pyfoldable.prototype.design import MATERIALS  # noqa: E402
 
+CODE_SHA256 = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()      # the code as imported: the records' provenance
+               for p in (Path(__file__), Path(clevis_kit.__file__), Path(mass.__file__))}
 REPO = r13.alt.REPO
 ARCHIVE = r13.PRIVATE / "R13"                                  # the archived R13 (before)
 PRIVATE = REPO / "outputs/private/r13_closure_20261210"
@@ -339,7 +341,8 @@ HW = {
                "outer_diameter_min_mm": 5.7, "thickness_mm": {"nominal": 0.5, "min": 0.45, "max": 0.55}},
     "nut": {"standard": "ISO 4032 hexagon nut, style 1", "thread": "M3", "across_flats_mm": 5.5, "across_corners_min_mm": 6.01,
             "height_mm": {"max": 2.4, "min": 2.15}},
-    "source": "standard table values from memory of the standards (not read on a source here); check the bought parts with a caliper",
+    "source": "ISO 4762:2004, ISO 7092:2000 and ISO 4032:1999 tables, read on 2026-12-11 in the standards' public previews "
+              "(cdn.standards.iteh.ai) and distributor tables (fasteners.eu); check the bought parts with a caliper",
     "clearance_hole_mm": 3.4, "clearance_hole_note": "ISO 273 medium series for M3 (as the archived hub)",
     "counterbore_diameter_mm": 6.4, "counterbore_note": "washer 6.0 + 0.2 mm radial print allowance; the head (5.5) sits inside the washer",
     "trap_across_flats_mm": 5.7, "trap_note": "nut 5.5 + 0.1 mm on each flat (print allowance for a vertical hex hole; to confirm on the print)",
@@ -1005,7 +1008,7 @@ def root_loads(b3d, d, spec, R, C, outer, key):
     """Centrifugal resultant (``mass.centrifugal_resultant``) of the inner blade with root, the outer blade and the pivot
     steel at their own CGs, about three root points on the shank axis; the archived scalar row recomputed beside it."""
     z, xc, zc = R["z"], R["xc"], R["zc"]
-    pivot = clevis_kit.pivot_solids(parts._frame_location(d, spec), r13.PIVOT, turned_over=True)     # the stack as installed (head +w)
+    pivot = clevis_kit.pivot_parts(parts._frame_location(d, spec), r13.PIVOT, turned_over=True)      # the real parts as installed (head +w)
     steel = [mass.steel(s) for s in pivot.values()]
     m_out = mass.printed(outer, d)
     y_rim = math.sqrt((0.5 * HUB_D) ** 2 - xc * xc)
@@ -1041,7 +1044,129 @@ def root_loads(b3d, d, spec, R, C, outer, key):
     return {"rows": rows, "archived": archived, "masses_g": {"inner_blade_with_root": sections["collar_shoulder"][1][0].mass_g, "outer_blade": m_out.mass_g,
                                                             "pivot_steel": sum(p.mass_g for p in steel)},
             "cg_mm": {"inner_blade_with_root": list(sections["collar_shoulder"][1][0].cg_mm), "outer_blade": list(m_out.cg_mm),
-                      "pivot_steel": list(mass.combine(steel).cg_mm)}, "pivot": pivot, "steel": steel, "outer_props": m_out}
+                      "pivot_steel": list(mass.combine(steel).cg_mm)}, "pivot": pivot, "steel": steel, "outer_props": m_out,
+            "pivot_geometry": "real parts (clevis_kit.pivot_parts: bored sleeve and washers, full screw with socket, hexagon nut)"}
+
+
+def joint_rows_with_pivot(alt, L):
+    """The joint's cheek rows with the pivot hardware's own centrifugal force. The joint's hand rows (``alt``: the joint record,
+    built by ``clevis.strength``) carry the outer blade's force P on the pin and its couple C. The hardware is clamped on the
+    sleeve and bears on the two cheek holes through it, so its force F (m r w^2 at its centre of mass) adds to the cheeks' P
+    terms only, not to the couple term and not to the tongue. The cheek nearer the hardware's centre of mass (``e``, along the pin
+    from the knuckle's mid-plane) takes F (1/2 + |e| / arm), arm between the cheek mid-planes. Bearing: that share over the
+    hole's projected area added to the row's stress; net section: the more loaded cheek's force over its half of P; cheek root:
+    its tension share is not split out, so its whole row is scaled the same way as an upper bound. Centrifugal only, as the
+    joint rows: {rpm: rows}."""
+    s, sf = alt["spec"], alt["safety_factor"]
+    m, r = L["masses_g"]["pivot_steel"] * 1e-3, math.hypot(*L["cg_mm"]["pivot_steel"][:2]) * 1e-3
+    share = 0.5 + abs(L["pivot_axial_cg_mm"]) / (s["tongue_mm"] + 2.0 * s["axial_gap_mm"] + s["cheek_mm"])
+    out = {}
+    for e in alt["loads"].values():
+        w = e["rpm"] * math.pi / 30.0
+        f, P = m * r * w * w, e["pin_force_inplane_n"]
+        rows, k = {h["key"]: h for h in e["hand_rows"]}, 1.0 + 2.0 * share * f / P
+        u = lambda key, stress: sf * stress / rows[key]["allowable_mpa"]       # noqa: E731  as the joint record's utilisation
+        out[f"{e['rpm']:.0f}"] = {
+            "hardware_force_n": f, "pin_force_n": P, "share_of_the_nearer_cheek": share, "cheek_force_factor": k,
+            "bearing_cheeks": u("bearing_cheeks", rows["bearing_cheeks"]["stress_mpa"] + share * f / (s["pin_diameter_mm"] * s["cheek_mm"])),
+            "net_cheeks": u("net_cheeks", rows["net_cheeks"]["stress_mpa"] * k),
+            "cheek_root_upper_bound": u("cheek_root", rows["cheek_root"]["stress_mpa"] * k),
+            "bearing_tongue": rows["bearing_tongue"]["utilisation_with_safety_factor"],
+            "without_hardware": {h: rows[h]["utilisation_with_safety_factor"] for h in ("bearing_cheeks", "net_cheeks", "cheek_root")}}
+    return out
+
+
+PRIVATE_LOADS = ("rows", "archived", "masses_g", "cg_mm", "pivot_geometry", "pivot_axial_cg_mm", "joint_with_pivot")  # kept of ``loads``
+
+
+def loads_and_masses(b3d, key, d, spec, R, C, st, halves, hw, outer_path):
+    """Root load (``root_loads``), hand rows and the masses of parts, blade and rotor, with the pivot as its real parts. Returns
+    (loads, hand rows, masses, the printed outer blade)."""
+    outer = b3d.import_step(str(outer_path)).solids()[0]
+    trim = r13.KEYS.get(key, {}).get("trim_tip_mm")
+    if trim:                                    # the printed outer blade, as ``parts.export`` trims it (no change on a trimmed one)
+        outer = clevis._solid(clevis._bool("&", outer, cad._zcyl(b3d, 0.0, 0.0, -200.0, 200.0, trim)), "outer blade trimmed to the target circle")
+    L = root_loads(b3d, d, spec, R, C, outer, key)
+    ident = clevis_kit.pivot_parts({"spec": spec, "meta": {"location": b3d.Location()}}, r13.PIVOT, turned_over=True)
+    L["pivot_axial_cg_mm"] = float(mass.combine([mass.steel(v) for v in ident.values()]).cg_mm[2])    # along the pin, from the knuckle's mid-plane
+    jp = PRIVATE / key / "alternative_full.json"                         # the joint's hand rows (owner-private)
+    L["joint_with_pivot"] = joint_rows_with_pivot(json.loads(jp.read_text(encoding="utf-8")), L) if jp.is_file() else None
+    H = hand_rows(d, R["z"], C, L, st)
+    for rpm in L["rows"]:
+        sh = L["rows"][rpm]["collar_shoulder"]
+        log(rpm, "rpm shoulder F", [round(sh[k], 2) for k in ("pull_out_n", "in_plane_shear_n")], "M flap/torsion/lead-lag",
+            [round(sh[k], 1) for k in ("flap_moment_nmm", "torsion_about_shank_nmm", "lead_lag_moment_nmm")], "| archived",
+            {k: round(v, 2) for k, v in (L["archived"] or {}).get(rpm, {}).items()}, "| rows", {k: round(v, 3) for k, v in H["rows"][rpm].items()})
+    turn = lambda s: _turn(b3d, s)                                   # noqa: E731
+    printed = {"ic_kanat_kok": mass.printed(R["root"], d), "dis_kanat": L["outer_props"], **{k: mass.printed(v, d) for k, v in halves.items()}}
+    hwm = {k: mass.steel(v) for k, v in hw.items()}
+    blade = mass.combine([printed["ic_kanat_kok"], printed["dis_kanat"], *L["steel"]])
+    other = mass.combine([mass.printed(turn(R["root"]), d), mass.printed(turn(outer), d)] + [mass.steel(turn(s)) for s in L["pivot"].values()])
+    rotor = mass.combine([blade, other, printed["gobek_alt"], printed["gobek_ust"], *hwm.values()])
+    no_hw = mass.combine([blade, other, printed["gobek_alt"], printed["gobek_ust"]])
+    e3 = np.array([0.0, 0.0, 1.0])
+    M = {"parts_g": {k: v.mass_g for k, v in printed.items()}, "pivot_steel_per_blade_g": L["masses_g"]["pivot_steel"],
+         "pivot_parts_g": {k: mass.steel(v).mass_g for k, v in L["pivot"].items()}, "pivot_geometry": L["pivot_geometry"],
+         "hub_hardware_g": {k: v.mass_g for k, v in hwm.items()}, "hub_hardware_total_g": sum(v.mass_g for v in hwm.values()),
+         "blade_g": blade.mass_g, "rotor_g": rotor.mass_g, "rotor_without_hub_hardware_g": no_hw.mass_g, "rotor_cg_mm": list(rotor.cg_mm),
+         "rotor_inertia_about_axis_kg_m2": float(e3 @ rotor.inertia_about((0, 0, 0)) @ e3) * 1e-9,
+         "rotor_inertia_without_hub_hardware_kg_m2": float(e3 @ no_hw.inertia_about((0, 0, 0)) @ e3) * 1e-9,
+         "kind": "CAD mass: drawn volumes at PLA 1.24 and steel 7.85 g/cm3 (the 18-8 sleeve taken as steel); no catalogue or measured mass here"}
+    log("mass", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in M.items() if not isinstance(v, dict)})
+    return L, H, M, outer
+
+
+def _run_record(by, inner_path, outer_path, L, before):
+    """Provenance of the loads and masses: the code as imported (this file, clevis_kit, mass) and both blade STEPs by sha256,
+    the pivot's geometry, and what the record ``before`` gave for an earlier pivot geometry. ``replaces`` is set by the run that
+    changes the pivot's geometry and kept (with its source) by later runs; a fresh build (``before`` None) replaces nothing."""
+    prev = (before or {}).get("loads_run") or {}
+    changed = before is not None and prev.get("pivot_geometry", "round envelopes (clevis_kit.pivot_solids)") != L["pivot_geometry"]
+    run = {"by": by, "code_sha256": CODE_SHA256["hub2.py"], "code_sha256_by_file": CODE_SHA256,
+           "inputs_sha256": {"inner_step": parts.sha(inner_path), "outer_step": parts.sha(outer_path)}, "pivot_geometry": L["pivot_geometry"],
+           "replaces": ({"pivot_steel_per_blade_g": before["mass"]["pivot_steel_per_blade_g"], "rotor_g": before["mass"]["rotor_g"]}
+                        if changed else prev.get("replaces"))}
+    if not changed and "replaces_source" in prev:
+        run["replaces_source"] = prev["replaces_source"]
+    return run
+
+
+def loads(key, argv):
+    """``loads KEY [--context MODULE]``: the root load, hand rows and masses again (``loads_and_masses``, the pivot as its real
+    parts) on the recorded halves and hub hardware (their sha256 checked) and the root rebuilt as the build makes it (its axis
+    and volume checked against the record; the outer blade against the print manifest); the private record takes the result
+    with the sha256 of this file, clevis_kit.py, mass.py and both blade STEPs, the public one is
+    written again. The halves' geometry is not touched."""
+    b3d = cad._b3d()
+    c, inner_path, outer_path = resolve(key, argv)
+    d, spec = c["d"], c["spec"]
+    out = PRIVATE / key / "hub"
+    priv = json.loads((out / "hub_private.json").read_text(encoding="utf-8"))
+
+    def back(n):
+        p = out / "step" / f"{n}.step"
+        if parts.sha(p) != priv["files"][p.name]["sha256"]:
+            raise SystemExit(f"{p} is not the part the record lists")
+        return clevis._solid(b3d.import_step(str(p)).solids()[0], f"{n} read back")
+    halves = {n: back(n) for n in ("gobek_alt", "gobek_ust")}
+    hw = {n: back(n) for n in priv["mass"]["hub_hardware_g"]}
+    R = root_of(b3d, d, b3d.import_step(str(inner_path)).solids()[0])
+    if max(abs(a - b) for a, b in zip((R["xc"], R["zc"]), priv["axis_xz_mm"])) > 1e-9 or \
+            not abs(clevis.volume(R["root"]) / priv["files"]["ic_kanat_kok.step"]["volume_mm3"] - 1.0) <= 1e-9:
+        raise SystemExit("the rebuilt root is not the recorded one (axis or volume)")
+    man = PRIVATE / key / "print" / "manifest.json"                     # the outer blade must be the delivered print part
+    want = json.loads(man.read_text(encoding="utf-8"))["parts"]["dis_kanat"]["step_sha256"] if man.is_file() else None
+    if want and parts.sha(outer_path) != want:
+        raise SystemExit(f"{outer_path} is not the outer blade the print manifest lists")
+    bs = priv["bolt_stack"]
+    st = {**(bs["rows"].get(str(bs["length_mm"])) or bs["rows"][bs["length_mm"]]), "length_mm": bs["length_mm"]}
+    L, H, M, _ = loads_and_masses(b3d, key, d, spec, R, cavities(b3d, R), st, halves, hw, outer_path)
+    run = _run_record("hub2.py loads", inner_path, outer_path, L, priv)
+    priv["loads"] = {k: v for k, v in L.items() if k in PRIVATE_LOADS}
+    priv["hand"], priv["mass"], priv["loads_run"] = H, M, run
+    (out / "hub_private.json").write_text(json.dumps(priv, indent=1, default=float) + "\n", encoding="utf-8")
+    log("written", out / "hub_private.json")
+    publish(key)
 
 
 def hand_rows(d, z, C, loads, stack):
@@ -1304,31 +1429,7 @@ def build(key, argv):
         raise SystemExit(f"pitch first contact unresolved: {m['pitch_first_airfoil_contact_deg']}")
 
     # ---- loads, hand rows, mass
-    outer = b3d.import_step(str(outer_path)).solids()[0]
-    trim = r13.KEYS.get(key, {}).get("trim_tip_mm")
-    if trim:                                    # the printed outer blade, as ``parts.export`` trims it (no change on a trimmed one)
-        outer = clevis._solid(clevis._bool("&", outer, cad._zcyl(b3d, 0.0, 0.0, -200.0, 200.0, trim)), "outer blade trimmed to the target circle")
-    L = root_loads(b3d, d, spec, R, C, outer, key)
-    H = hand_rows(d, z, C, L, st)
-    for rpm in L["rows"]:
-        sh = L["rows"][rpm]["collar_shoulder"]
-        log(rpm, "rpm shoulder F", [round(sh[k], 2) for k in ("pull_out_n", "in_plane_shear_n")], "M flap/torsion/lead-lag",
-            [round(sh[k], 1) for k in ("flap_moment_nmm", "torsion_about_shank_nmm", "lead_lag_moment_nmm")], "| archived",
-            {k: round(v, 2) for k, v in (L["archived"] or {}).get(rpm, {}).items()}, "| rows", {k: round(v, 3) for k, v in H["rows"][rpm].items()})
-    turn = lambda s: _turn(b3d, s)                                   # noqa: E731
-    printed = {"ic_kanat_kok": mass.printed(R["root"], d), "dis_kanat": L["outer_props"], **{k: mass.printed(v, d) for k, v in halves.items()}}
-    hwm = {k: mass.steel(v) for k, v in hw.items()}
-    blade = mass.combine([printed["ic_kanat_kok"], printed["dis_kanat"], *L["steel"]])
-    other = mass.combine([mass.printed(turn(R["root"]), d), mass.printed(turn(outer), d)] + [mass.steel(turn(s)) for s in L["pivot"].values()])
-    rotor = mass.combine([blade, other, printed["gobek_alt"], printed["gobek_ust"], *hwm.values()])
-    no_hw = mass.combine([blade, other, printed["gobek_alt"], printed["gobek_ust"]])
-    e3 = np.array([0.0, 0.0, 1.0])
-    M = {"parts_g": {k: v.mass_g for k, v in printed.items()}, "pivot_steel_per_blade_g": L["masses_g"]["pivot_steel"],
-         "hub_hardware_g": {k: v.mass_g for k, v in hwm.items()}, "hub_hardware_total_g": sum(v.mass_g for v in hwm.values()),
-         "blade_g": blade.mass_g, "rotor_g": rotor.mass_g, "rotor_without_hub_hardware_g": no_hw.mass_g, "rotor_cg_mm": list(rotor.cg_mm),
-         "rotor_inertia_about_axis_kg_m2": float(e3 @ rotor.inertia_about((0, 0, 0)) @ e3) * 1e-9,
-         "rotor_inertia_without_hub_hardware_kg_m2": float(e3 @ no_hw.inertia_about((0, 0, 0)) @ e3) * 1e-9}
-    log("mass", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in M.items() if not isinstance(v, dict)})
+    L, H, M, outer = loads_and_masses(b3d, key, d, spec, R, C, st, halves, hw, outer_path)
 
     # ---- files and picture
     solids = {"gobek_alt": halves["gobek_alt"], "gobek_ust": halves["gobek_ust"], "ic_kanat_kok": R["root"], **hw}
@@ -1336,13 +1437,13 @@ def build(key, argv):
     if any("refused" in v for v in files.values()):                  # no record of a part without its closed mesh
         raise SystemExit("no closed mesh: " + json.dumps({k: v["refused"] for k, v in files.items() if "refused" in v}))
     asm = out / "step" / "gobek_montaj.step"
-    b3d.export_step(b3d.Compound([halves["gobek_alt"], halves["gobek_ust"], R["root"], turn(R["root"]), *hw.values()]), str(asm))
+    b3d.export_step(b3d.Compound([halves["gobek_alt"], halves["gobek_ust"], R["root"], _turn(b3d, R["root"]), *hw.values()]), str(asm))
     files[asm.name] = {"sha256": parts.sha(asm), "what": "both halves, both inner blades with root, the 12 hardware solids (fixed places, no mates)"}
     section_picture(b3d, R, halves, hw, tuple(pat["angle_deg"]), out / "hub_section.png")
     priv = {"key": key, "inner_step": str(inner_path), "outer_step": str(outer_path), "axis_xz_mm": [xc, zc], "airfoil_inboard_end_y_mm": R["airfoil_y0"],
-            "y_grip_end_mm": C["y_grip_end"], "y_pocket_mm": C["y_pocket"], "bolt_stack": bs, "pattern": pat, "measured": m, "loads": {k: v for k, v in L.items() if k in ("rows", "archived", "masses_g", "cg_mm")},
+            "y_grip_end_mm": C["y_grip_end"], "y_pocket_mm": C["y_pocket"], "bolt_stack": bs, "pattern": pat, "measured": m, "loads": {k: v for k, v in L.items() if k in PRIVATE_LOADS},
             "hand": H, "mass": M, "files": files, "root_union": parts.UNIONS, "cuts_retried": CUTS, "rim_margins": margins,
-            "code_sha256": _code_sha()}
+            "code_sha256": _code_sha(), "loads_run": _run_record("hub2.py build", inner_path, outer_path, L, None)}
     (out / "hub_private.json").write_text(json.dumps(priv, indent=1, default=float) + "\n", encoding="utf-8")
     log("written", out / "hub_private.json")
     publish(key, priv, d, spec)
@@ -1364,6 +1465,13 @@ def _ranges(angles, step=1.0):
 
 def _band(u):
     return "below 0.5" if u < 0.5 else "0.5 to 1" if u < 1.0 else "1 to 2" if u < 2.0 else "2 or more"
+
+
+def _force_band(f):
+    """A load row as a 50 N range (the owner's decision of 2026-12-11: exact load rows stay in the private record; beside the
+    archived row and the published masses an exact pull-out gives the outer blade's centre-of-mass lever back)."""
+    lo = 50.0 * math.floor(f / 50.0)
+    return f"{lo:.0f} to {lo + 50.0:.0f} N"
 
 
 def _wall_band(v):
@@ -1396,8 +1504,8 @@ def _mins(probes, family, table):
 
 def publish(key, priv=None, d=None, spec=None):
     """``hub_<KEY>.json`` here from the private record: first-party hub values, ratios, bands and verdicts. Withheld: the root
-    axis place, every probe place, the airfoil's inboard end, CG coordinates, moments and the in-plane force (with the
-    published pull-out they give the root axis's offset from the centrifugal line), bending rows except as bands, every
+    axis place, every probe place, the airfoil's inboard end, CG coordinates, moments, the in-plane force and every exact load
+    row (pull-outs as 50 N ranges, utilisations and the joint's cheek rows as bands: the owner's decision of 2026-12-11), every
     probed minimum and every exact distance or angle from the hub to the source-derived root (bands and verdicts instead:
     ``_mins``, ``_wall_band``, ``_pitch_band``). The sections are gated again here (``gate_sections``), so no record is
     written of a failing hub. The inner blade's STL is not listed: its print mesh is exported by the print step, finer."""
@@ -1453,16 +1561,19 @@ def publish(key, priv=None, d=None, spec=None):
         "method": "exact kernel line/face intersections: vertical lines on a 0.25 mm grid, radial lines every 1 deg and 0.1 mm of height, and "
                   "inward-normal rays from points spread over the whole surface (one per 0.1 mm2); minimum distances by BRepExtrema",
     }
+    jp = priv["loads"].get("joint_with_pivot")                          # None: the joint's private record was not found
     rows = {}
     for rpm, r in priv["loads"]["rows"].items():
         h = H["rows"][rpm]
         arch = (priv["loads"].get("archived") or {}).get(rpm, {})
+        ratio = r["collar_shoulder"]["pull_out_n"] / arch["archived_scalar_n"] if arch else None
         rows[f"{rpm} rpm, exploratory"] = {
-            "pull_out_at_collar_shoulder_n": round(r["collar_shoulder"]["pull_out_n"], 2), "pull_out_at_hub_rim_exit_n": round(r["hub_rim_exit"]["pull_out_n"], 2),
-            "archived_scalar_n": round(arch["archived_scalar_n"], 2) if arch else None,
-            "pull_out_over_archived": round(r["collar_shoulder"]["pull_out_n"] / arch["archived_scalar_n"], 4) if arch else None,
-            "collar_shoulder_bearing_mpa": round(h["collar_shoulder_bearing_mpa"], 2), "collar_shoulder_bearing_utilisation": round(h["collar_shoulder_bearing_utilisation"], 3),
-            "shank_tension_only_utilisation_in_plane": round(h["shank_tension_only_utilisation_xy"], 3),
+            # one section only: two sections' ranges meeting at a boundary would narrow the shoulder's value
+            "pull_out_at_collar_shoulder_n": _force_band(r["collar_shoulder"]["pull_out_n"]),
+            "pull_out_over_archived": ("no archived row" if ratio is None else "above the archived row by less than 10 %" if 1.0 < ratio < 1.1
+                                       else "not within 10 % above the archived row"),
+            "collar_shoulder_bearing_utilisation": _band(h["collar_shoulder_bearing_utilisation"]),
+            "shank_tension_only_utilisation_in_plane": _band(h["shank_tension_only_utilisation_xy"]),
             "shank_tension_bending_torsion_utilisation_in_plane": _band(h["shank_combined_utilisation_xy"]),
             "shank_tension_bending_torsion_utilisation_across_layers": _band(h["shank_combined_utilisation_across_layers"]),
             "bore_bearing_peak_utilisation": _band(h["bore_bearing_peak_utilisation"]),
@@ -1577,23 +1688,38 @@ def publish(key, priv=None, d=None, spec=None):
                                 "the upper half turned over. Counterbores and traps open on the bed face: their floor/ceiling bridges are the slicer's (the slicer agent's) job",
                   "cover_layers": f"the lower cover under the collar {after['lower_cover_under_collar_mm']} mm = "
                                   f"{after['lower_cover_under_collar_mm'] / LAYER:g} layers of {LAYER} mm (100 % infill print model: fully solid)"},
-        "loads": {"method": "mass.centrifugal_resultant: each body (inner blade with root, outer blade trimmed as printed, pivot steel as installed) at its own "
-                            "CG with its own products of inertia, about root points on the shank axis; centrifugal only, exploratory speeds, no aerodynamic load",
+        "loads": {"method": "mass.centrifugal_resultant: each body (inner blade with root, outer blade trimmed as printed, the pivot hardware as its real "
+                            "parts, installed) at its own CG with its own products of inertia, about root points on the shank axis; centrifugal only, "
+                            "exploratory speeds, no aerodynamic load",
                   "rows": rows,
                   "correction": "the archived scalar put the outer blade's mass at the hinge radius and summed radii as scalars; the vector resultant at the "
                                 "real CGs, and the eccentric root axis add a lead-lag moment the archived row did not have",
-                  "withheld": "moments, the in-plane force and CG coordinates (with the published pull-out they give the root axis's offset "
-                              "from the centrifugal line); rows that contain them are given as bands, exact values in the private record. "
-                              "The radial lever of the outer blade's CG follows from the published pull-out, archived scalar and masses: a mass "
-                              "property, not a chord or thickness at a station, so it is not treated as private",
+                  "withheld": "every exact load row, the moments, the in-plane force and CG coordinates (the owner's decision of 2026-12-11): "
+                              "pull-outs are 50 N ranges and utilisations bands. Beside the archived row and the masses an exact pull-out gives "
+                              "the outer blade's centre-of-mass lever; with it, the moments give the root axis's offset. The exact rows are in the "
+                              "private record. The ranges add no new exact row but do not make the lever private: R13's archived record, "
+                              "left unchanged as issued, still contains values that give it, and commit 6db3e33 holds the exact rows "
+                              "published on 2026-12-11; this record does not remove them",
                   "per_newton_of_preload_per_bolt_mpa": {k: round(v, 4) for k, v in H["per_newton_of_preload_per_bolt"].items()},
                   "friction_torque_per_newton_of_preload_per_bolt_nmm": round(H["friction_torque_per_newton_preload_per_bolt_nmm"], 3),
                   "assumed_friction": MU, "pla_allowables_mpa": H["pla"], "safety_factor": H["safety_factor"],
-                  "asa": "no ASA allowable in the repository: no ASA row; PLA values are not transferred"},
+                  "asa": "no ASA allowable in the repository: no ASA row; PLA values are not transferred",
+                  "joint_cheeks_with_the_pivot_hardware": (
+                      {"rows": {f"{rpm} rpm, exploratory": {"bearing_on_the_cheeks": _band(v["bearing_cheeks"]), "net_section_of_the_cheeks": _band(v["net_cheeks"]),
+                                                            "cheek_root_upper_bound": _band(v["cheek_root_upper_bound"])}
+                                for rpm, v in jp.items()},
+                       "why": "the joint's hand rows (R13B's joint record: the same joint as R13) carry the outer blade's force on the pin and "
+                              "its couple. The pivot hardware is clamped on the sleeve and bears on the two cheek holes through it, so its own "
+                              "centrifugal force adds to the cheeks' pin-force terms (not to the couple term, not to the tongue); the cheek "
+                              "nearer the hardware's centre of mass takes the larger share. The cheek root's row is scaled in full, an upper "
+                              "bound. Centrifugal only, PLA allowables, SF 2; the screen's couple path and the pin's shear and bending were "
+                              "not recomputed. Exact rows owner-private"}
+                      if jp else "not computed: the joint's owner-private record was not found")},
         "mass": {"parts_g": {k: round(v, 3) for k, v in M["parts_g"].items()}, "pivot_steel_per_blade_g": round(M["pivot_steel_per_blade_g"], 3),
                  "hub_hardware_total_g": round(M["hub_hardware_total_g"], 3), "rotor_g": round(M["rotor_g"], 2), "rotor_without_hub_hardware_g": round(M["rotor_without_hub_hardware_g"], 2),
                  "rotor_inertia_about_axis_kg_m2": M["rotor_inertia_about_axis_kg_m2"], "archived_rotor_g": 39.84,
-                 "method": "PLA 1.24 g/cm3 100 % infill print model; steel 7.85 g/cm3 on the drawn hardware envelopes (nothing weighed)"},
+                 "method": "CAD mass: PLA 1.24 g/cm3 100 % infill print model; steel 7.85 g/cm3 on the drawn hardware (the pivot as its real parts, "
+                           "the screw's thread drawn at its major diameter; the stainless sleeve taken as steel); no catalogue or weighed mass here"},
         "before": before, "after": after,
         "files": {k: {a: b for a, b in v.items() if a in ("sha256", "solids", "closed", "read_back_closed", "components", "mesh_tolerance_mm", "refused")}
                   for k, v in priv["files"].items() if k != "ic_kanat_kok.stl"},      # an earlier build's coarse blade mesh: not a print file
@@ -1614,6 +1740,8 @@ if __name__ == "__main__":
         lift(a[1], a[2:])
     elif a and a[0] == "pitch":
         pitch(a[1], a[2:])
+    elif a and a[0] == "loads":
+        loads(a[1], a[2:])
     elif a and a[0] == "publish":
         publish(a[1])
     elif a:
