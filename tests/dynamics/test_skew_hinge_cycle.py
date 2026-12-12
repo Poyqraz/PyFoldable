@@ -594,3 +594,62 @@ def test_the_folded_stop_can_take_its_own_restitution_and_the_open_stop_keeps_th
     assert first["restitution"] == 0.0 and first["energy_dissipated_j"] == pytest.approx(first["pre_impact_kinetic_energy_j"])
     with pytest.raises(ValueError, match="restitution_folded"):
         replace(base, restitution_folded=1.5)
+
+
+def test_an_impact_states_its_outgoing_speed_what_follows_and_a_zero_speed_departure_is_not_a_rebound():
+    """A stop impact records the outgoing speed after restitution and capture, whether a positive restitution was captured
+    below the capture speed, the state the blade lands in and the release margin at zero speed on the stop. Restitution 0 on a
+    stop that holds the load seats the blade; with the load beyond the stop's static capacity the blade departs at once at zero
+    speed (not a rebound); a positive restitution leaves at minus e times the arrival speed until the outgoing speed falls below
+    the capture speed, and that last impact is captured and seats."""
+    P = np.array([0.0, 0.1, 0.0])
+    keys = ("post_impact_speed_rad_s", "captured", "post_impact_state", "departs_at_zero_speed", "release_margin_nm")
+
+    def first_folded(model, theta0_deg, thd0=0.0, end_s=1.5):
+        res = shc.run_cycle(model, shc.SpeedHistory((0.0, end_s), (0.0, 0.0)), math.radians(theta0_deg), thd0)
+        return [e for e in res["events"] if e["kind"] == "impact_folded"], res
+
+    blade = shc.OuterBlade(0.003, tuple(P + [0.0, 0.03, 0.0]), tuple(map(tuple, 2e-7 * np.eye(3))), tuple(P), (0.0, 0.0, 1.0), math.radians(60.0))
+    closing = shc.HingeModel(blade, gravity_shaft_frame_m_s2=(-shc.G0, 0.0, 0.0), psi0_rad=math.radians(10.0), restitution=0.0)
+    imp, _ = first_folded(closing, 10.0)
+    assert {k: imp[0][k] for k in keys[:4]} == {"post_impact_speed_rad_s": 0.0, "captured": False, "post_impact_state": "seated_folded",
+                                                 "departs_at_zero_speed": False} and imp[0]["release_margin_nm"] < 0
+    opening = replace(closing, gravity_shaft_frame_m_s2=(shc.G0, 0.0, 0.0))        # thrown onto the stop against gravity
+    imp, res = first_folded(opening, 20.0, 20.0)
+    assert imp[0]["post_impact_speed_rad_s"] == 0.0 and imp[0]["departs_at_zero_speed"] and imp[0]["post_impact_state"] == "free"
+    assert imp[0]["release_margin_nm"] == pytest.approx(-imp[0]["gravity_nm"]) and imp[0]["release_margin_nm"] > 1e-4   # no friction
+    assert [e["kind"] for e in res["events"]][:3] == ["impact_folded", "impact_open", "seat_open"]     # it opens all the way
+    imp, _ = first_folded(replace(closing, restitution=0.5), 10.0, end_s=3.0)
+    bounce, last = imp[0], imp[-1]
+    assert bounce["post_impact_speed_rad_s"] == pytest.approx(-0.5 * bounce["pre_impact_speed_rad_s"]) and bounce["post_impact_state"] == "free"
+    assert not bounce["departs_at_zero_speed"] and not bounce["captured"]
+    assert last["captured"] and last["post_impact_speed_rad_s"] == 0.0 and last["post_impact_state"] == "seated_folded"
+    assert abs(last["pre_impact_speed_rad_s"]) * 0.5 < shc.CAPTURE_SPEED_RAD_S
+    # the open stop uses the folding margin: thrown open against folding gravity it departs at once toward folding (margin > 0);
+    # reached under opening gravity it seats there (margin < 0)
+    res = shc.run_cycle(closing, shc.SpeedHistory((0.0, 1.5), (0.0, 0.0)), math.radians(30.0), -20.0)
+    hit = next(e for e in res["events"] if e["kind"] == "impact_open")
+    assert hit["departs_at_zero_speed"] and hit["post_impact_state"] == "free" and hit["release_margin_nm"] > 1e-4 and hit["release_gravity_nm"] > 0
+    res = shc.run_cycle(opening, shc.SpeedHistory((0.0, 1.5), (0.0, 0.0)), math.radians(20.0), 20.0)
+    hit = next(e for e in res["events"] if e["kind"] == "impact_open")
+    assert hit["post_impact_state"] == "seated_open" and not hit["departs_at_zero_speed"] and hit["release_margin_nm"] < 0
+
+
+def test_recording_what_follows_an_impact_leaves_the_trajectory_unchanged():
+    """The event kinds and times of three runs equal those of the module before the impact fields were added (c1f0b8b): a
+    bounce series, a blade thrown onto the folded stop against gravity and one thrown onto the open stop."""
+    P = np.array([0.0, 0.1, 0.0])
+    blade = shc.OuterBlade(0.003, tuple(P + [0.0, 0.03, 0.0]), tuple(map(tuple, 2e-7 * np.eye(3))), tuple(P), (0.0, 0.0, 1.0), math.radians(60.0))
+    closing = shc.HingeModel(blade, gravity_shaft_frame_m_s2=(-shc.G0, 0.0, 0.0), psi0_rad=math.radians(10.0), restitution=0.0)
+    opening = replace(closing, gravity_shaft_frame_m_s2=(shc.G0, 0.0, 0.0))
+    runs = {"bounce": (replace(closing, restitution=0.5), 10.0, 0.0, 3.0), "fold": (opening, 20.0, 20.0, 1.5), "open": (closing, 30.0, -20.0, 1.5)}
+    got = {k: shc.run_cycle(m, shc.SpeedHistory((0.0, T), (0.0, 0.0)), math.radians(th), thd) for k, (m, th, thd, T) in runs.items()}
+    pinned = {"fold": [("impact_folded", 0.046144), ("impact_open", 0.167684), ("seat_open", 0.167684)],
+              "open": [("impact_open", 0.033714), ("impact_folded", 0.120373), ("seat_folded", 0.120373)]}
+    for k, ev in pinned.items():
+        assert [e["kind"] for e in got[k]["events"]] == [x[0] for x in ev]
+        assert [e["t_s"] for e in got[k]["events"]] == pytest.approx([x[1] for x in ev], abs=1e-6)
+    bounce = got["bounce"]["events"]
+    assert len(bounce) == 31 and got["bounce"]["summary"]["final_state"] == "seated_folded"
+    assert [(e["kind"], round(e["t_s"], 6)) for e in bounce[:6]] == [("release", 0.0), ("impact_folded", 0.081516), ("reversal", 0.141452),
+                                                                   ("impact_folded", 0.201387), ("reversal", 0.240442), ("impact_folded", 0.279496)]

@@ -145,10 +145,16 @@ def cases_and_histories(rows, which, pol):
     pick = {}
     if passes:
         pick["best"] = max(passes, key=lambda k: min(x["least_angle_in_dwell_deg"] for x in passes[k]))
-    if fails:
-        pick["worst_rebound"] = max(fails, key=lambda k: max((x.get("largest_reopening_after_band_entry_deg") or 0.0) for x in fails[k]))
-        pick["worst_short_travel"] = min(fails, key=lambda k: min((x.get("most_folded_after_shutdown_deg") or 0.0) for x in fails[k]))
-    fig, axes = plt.subplots(2, len(pick), figsize=(5.6 * len(pick), 6.0), sharex="col", gridspec_kw={"height_ratios": [2.2, 1]}, squeeze=False)
+    reopen = lambda k: max((x.get("largest_reopening_after_band_entry_deg") or 0.0) for x in by[k])          # noqa: E731
+    if fails:                                         # named by what they show; each blade's own failure class is drawn with it
+        pick["largest_reopening"] = max(fails, key=reopen)
+        rebounds = [k for k in fails if any(x.get("functional_class") == "rebound beyond the band" for x in fails[k])]
+        if rebounds:
+            pick["largest_true_rebound"] = max(rebounds, key=reopen)
+        pick["least_travel"] = min(fails, key=lambda k: min((x.get("most_folded_after_shutdown_deg") or 0.0) for x in fails[k]))
+    for old in OUT.glob("case_*.csv"):                 # no case file of an earlier pick survives a new figure
+        old.unlink()
+    fig, axes = plt.subplots(2, len(pick), figsize=(4.8 * len(pick), 6.0), sharex="col", gridspec_kw={"height_ratios": [2.2, 1]}, squeeze=False)
     for col, (label, pid) in enumerate(pick.items()):
         runs = []
         for x in sorted(by[pid], key=lambda r: r["blade"]):
@@ -173,8 +179,9 @@ def cases_and_histories(rows, which, pol):
             t = np.asarray(s["t_s"]) - t0
             keep = t >= -0.2
             ax.plot(t[keep], np.degrees(np.asarray(s["theta_rad"]))[keep], color=SERIES[k], label=f"blade {x['blade']}")
-            ax.annotate(f"blade {x['blade']}: {x['functional'].lower()}", (t[keep][-1], math.degrees(s["theta_rad"][-1])), xytext=(-70, -14 - 12 * k),
-                        textcoords="offset points", color=TEXT, fontsize=8)
+            what = x["functional"].lower() if x["functional"] == "PASS" else x.get("functional_class") or x["functional"].lower()
+            ax.annotate(f"blade {x['blade']}: {what}", (t[keep][-1], math.degrees(s["theta_rad"][-1])), xytext=(-150, -14 - 12 * k),
+                        textcoords="offset points", color=TEXT, fontsize=7)
             if k == 0:
                 axw.plot(t[keep], np.asarray(s["omega_rad_s"])[keep] / s13.RPM, color=TEXT2)
         if tz is not None:
@@ -188,7 +195,7 @@ def cases_and_histories(rows, which, pol):
         axw.set_ylabel("shaft speed (rpm)")
         axw.set_xlabel("time after the stop command (s)")
         ax.legend(loc="lower right", fontsize=8)
-    fig.suptitle(f"15° tilt, {short(pol)}: best pair and the two worst (both blades; shaft speed below)", color=TEXT, fontsize=10)
+    fig.suptitle(f"15° tilt, {short(pol)}: the best pair and failing pairs, each blade with its failure class (shaft speed below)", color=TEXT, fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / "fig_case_histories.png", dpi=130)
     plt.close(fig)

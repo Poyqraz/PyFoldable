@@ -152,12 +152,16 @@ def metrics(res, phases):
         out["closure_lateness_s"] = (settled - stop) if (settled is not None and stop is not None) else None
         out["impacts_after_shutdown"] = sum(1 for e in after if e["kind"].startswith("impact_"))
         out["folded_contacts_after_shutdown"] = sum(1 for e in after if e["kind"] == "impact_folded")
-        # an impact is captured when a seat on the same stop follows at the same instant; otherwise the blade bounced off
-        seats = {(e["kind"][5:], e["t_s"]) for e in after if e["kind"] in ("seat_open", "seat_folded")}
-        bounced = [e for e in after if e["kind"].startswith("impact_") and (e["kind"][7:], e["t_s"]) not in seats]
+        # a rebound leaves the stop with a nonzero outgoing speed (after restitution and capture); at zero outgoing speed the
+        # blade either seats or, with the load beyond the stop's static capacity, departs at once: that is not a rebound
+        bounced = [e for e in after if e["kind"].startswith("impact_") and e.get("post_impact_speed_rad_s")]
+        zero = [e for e in after if e["kind"] == "impact_folded" and e.get("departs_at_zero_speed")]
         out["rebounds_after_shutdown"] = len(bounced)
         out["folded_rebounds_after_shutdown"] = sum(1 for e in bounced if e["kind"] == "impact_folded")
+        out["folded_zero_speed_departures_after_shutdown"] = len(zero)
+        out["open_zero_speed_departures_after_shutdown"] = sum(1 for e in after if e["kind"] == "impact_open" and e.get("departs_at_zero_speed"))
         departures = [("rebound", e["t_s"]) for e in bounced if e["kind"] == "impact_folded"] + \
+                     [("zero-speed departure", e["t_s"]) for e in zero] + \
                      [("unseat", e["t_s"]) for e in after if e["kind"] == "unseat_folded"]
         last_dep = max(departures, key=lambda d: d[1]) if departures else (None, None)
         out["left_folded_by"], out["left_folded_s"] = last_dep
@@ -276,6 +280,18 @@ def functional(res, phases):
             start = max(starts, key=lambda e: e["t_s"]) if starts else None
             out.update(band90_exit_rel_stop_s=tx - tz, band90_exit_started_by=start["kind"] if start else None,
                        band90_exit_motion_start_rel_stop_s=(start["t_s"] - tz) if start else None)
+            if start:
+                # the evidence for what took it out: the outgoing speed of an impact (nonzero: a rebound; zero: a departure at zero
+                # speed), its release margin at zero speed, how long it rested before an unseat or a release, and the largest
+                # opening load (most negative fold torque) at that instant - a load, not a cause by assumption
+                rested = [e["t_s"] for e in ev if e["kind"] in ("seat_folded", "stick") and e["t_s"] <= start["t_s"] + 1e-12]
+                pre = "release_" if start["kind"] == "impact_folded" and start.get("release_gravity_nm") is not None else ""   # after the knot
+                opening = {k: start.get(f"{pre}{k}_nm") for k in ("gravity", "centrifugal", "euler", "aero", "spring")}
+                opening = {k: v for k, v in opening.items() if v is not None and v < 0.0}
+                out.update(band90_exit_post_impact_speed_rad_s=start.get("post_impact_speed_rad_s"),
+                           band90_exit_release_margin_nm=start.get("release_margin_nm"),
+                           band90_exit_rest_before_s=(start["t_s"] - rested[-1]) if (rested and start["kind"] in ("unseat_folded", "release")) else None,
+                           band90_exit_opening_load=min(opening, key=opening.get) if opening else None)
     # events and states: the half-open dwell [stop, end) - the restart's own events and states at the end instant are not the dwell's
     moves = [e["t_s"] for e in ev if shut - 1e-12 <= e["t_s"] < end - 1e-12 and e["kind"] not in ("seat_open",)]
     out["last_event_rel_stop_s"] = (max(moves) - tz) if moves else None

@@ -772,11 +772,20 @@ def run_cycle(model, history, theta0_rad, theta_dot0_rad_s=0.0, *, rtol=1e-8, at
             lost = before_j - 0.5 * jn * after * after
             work["stop_impacts"] -= lost
             work["drive_impulsive"] += om * impulse           # the prescribed shaft absorbs the jump of Omega·h·theta'
+            # what follows: a bounce (a nonzero outgoing speed after restitution and capture), a seat, or - at zero outgoing speed
+            # (restitution 0 or a captured bounce) with the load at the stop beyond its static capacity - a departure at once,
+            # which is not a rebound. The release margin is that load less the capacity at zero speed on the stop.
+            state, new_sigma = (FREE, -sigma) if after != 0.0 else rest_state(tb, seg_b, theta)
+            at_rest = loads(tb, seg_b, theta, 0.0, rest_kind(theta))[3]
             event(f"impact_{name}", tb, seg, theta, thd, FREE, sigma, stop=name, pre_impact_speed_rad_s=thd,
-                  pre_impact_kinetic_energy_j=before_j, energy_dissipated_j=lost, restitution=e, shaft_angular_impulse_nms=impulse)
+                  pre_impact_kinetic_energy_j=before_j, energy_dissipated_j=lost, restitution=e, shaft_angular_impulse_nms=impulse,
+                  post_impact_speed_rad_s=after, captured=bool(after == 0.0 and e * abs(thd) > 0.0), post_impact_state=STATE_NAMES[state],
+                  departs_at_zero_speed=bool(after == 0.0 and state == FREE),
+                  release_margin_nm=float(at_rest["down"] if sigma > 0 else at_rest["up"]),
+                  **{f"release_{name}_nm": float(at_rest[key]) for name, key in (("gravity", "gr"), ("centrifugal", "cf"), ("euler", "eu"),
+                                                                               ("aero", "ae"), ("spring", "sp"))})
             if after != 0.0:
                 return tb, theta, after, FREE, -sigma
-            state, new_sigma = rest_state(tb, seg_b, theta)
             if state != FREE:
                 event(f"seat_{name}", tb, seg_b, theta, 0.0, state)
             return tb, theta, 0.0, state, new_sigma

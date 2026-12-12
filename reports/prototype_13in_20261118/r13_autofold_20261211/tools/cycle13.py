@@ -193,7 +193,7 @@ def mechanism(row):
     stop = row.get("motor_stop_s")
     if row.get("left_folded_by") == "rebound":
         return "rebound"
-    if row.get("left_folded_by") == "unseat":
+    if row.get("left_folded_by") in ("unseat", "zero-speed departure"):   # off the stop at zero speed: the load beat the capacity
         return "insufficient inertial closing action" if (stop is None or row["left_folded_s"] <= stop) else "adverse gravity"
     if rest not in ("seated_open", "stuck"):
         return "unclassified"
@@ -329,11 +329,14 @@ def judge_functional(row):
 def functional_class(row):
     """The first cause of a functional failure, in a fixed order: unresolved; startup; ordinary-cut unseat (left the open stop
     during useful operation); then a band failure: did not leave the open stop; short travel (never reached 90 deg); late
-    arrival in the band (first reached 90 deg after the zero-speed stop); for a blade that reached the band and left it, what
-    started the opening motion that took it out (``band90_exit_started_by``): a bounce off the folded stop is rebound beyond
-    the band; a slide off it, a release from stick or a reversal is pulled back before the stop when that motion began while
-    the shaft turned and gravity reopening when it began at rest; still moving at the dwell's end with no recorded start,
-    persistent oscillation; then failed restart (after the dwell)."""
+    arrival in the band (first reached 90 deg after the zero-speed stop); for a blade that reached the band and left it, the
+    event that started the opening motion that took it out (``band90_exit_started_by``) with its evidence: an impact on the
+    folded stop that left with a nonzero outgoing speed is rebound beyond the band, one that left at zero speed (restitution 0
+    or a captured bounce, the load beyond the stop's static capacity) is a zero-speed departure from the folded stop; a slide
+    off the seat after resting on it is later loss of seating, a slip after sticking is later release from stick, a turn back
+    before reaching the stop is reversal before the folded stop. When that motion began (relative to the zero-speed stop) and
+    the largest opening load at that instant are kept as columns, never as the class; still moving at the dwell's end with no
+    recorded start, persistent oscillation; then failed restart (after the dwell)."""
     if row["functional"] == "PASS":
         return "pass"
     if row["functional"] == "UNRESOLVED":
@@ -351,11 +354,17 @@ def functional_class(row):
         if entry is not None and entry > 0:
             return "late arrival in the band"
         by = row.get("band90_exit_started_by")
-        if by == "impact_folded":
-            return "rebound beyond the band"
-        if by in ("unseat_folded", "release", "reversal"):
-            start = row.get("band90_exit_motion_start_rel_stop_s")
-            return "pulled back before the stop" if start is not None and start < 0 else "gravity reopening"
+        if by == "impact_folded":                                        # by the outgoing speed the impact left with
+            speed = row.get("band90_exit_post_impact_speed_rad_s")
+            if speed is None:
+                return "left the folded stop (outgoing speed not recorded)"
+            return "rebound beyond the band" if speed != 0.0 else "zero-speed departure from the folded stop"
+        if by == "unseat_folded":
+            return "later loss of seating"
+        if by == "release":
+            return "later release from stick"
+        if by == "reversal":
+            return "reversal before the folded stop"
         if row.get("moving_at_dwell_end"):
             return "persistent oscillation"
         return "left the band (cause not recorded)"

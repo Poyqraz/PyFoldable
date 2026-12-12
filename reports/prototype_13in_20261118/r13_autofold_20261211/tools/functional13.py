@@ -290,12 +290,14 @@ KEEP = ("id", "group", "policy", "cut", "case_key", "pair_id", "blade", "variant
         "release_rpm", "released_after_shutdown", "first_folded_contact_s", "motor_stop_s", "settled_closure_s", "closure_lateness_s",
         "rest_state", "rest_angle_deg", "rest_psi_rad", "rest_gravity_nm", "rest_capacity_nm", "retention_margin_nm",
         "retention_margin_any_phase_nm", "retention_margin_tilt5_nm", "retention_margin_tilt15_nm", "folded_contacts_after_shutdown",
-        "folded_rebounds_after_shutdown", "left_folded_by", "left_folded_s", "zero_stop_s", "dwell_end_s", "angle_at_zero_stop_deg",
+        "folded_rebounds_after_shutdown", "folded_zero_speed_departures_after_shutdown", "left_folded_by", "left_folded_s", "zero_stop_s", "dwell_end_s", "angle_at_zero_stop_deg",
         "angular_speed_at_zero_stop_rad_s", "least_angle_in_dwell_deg", "angle_at_dwell_end_deg", "moving_at_dwell_end",
         "band90_verdict", "band92_verdict", "band93_verdict", "band94_verdict", "band90_entry_rel_stop_s", "band92_entry_rel_stop_s",
         "band93_entry_rel_stop_s", "band94_entry_rel_stop_s", "one_rpm_stop_s", "band90_verdict_1rpm", "band92_verdict_1rpm", "band93_verdict_1rpm",
         "band94_verdict_1rpm", "most_folded_after_shutdown_deg", "largest_reopening_after_band_entry_deg",
-        "last_event_rel_stop_s", "exact_seat_zero_verdict", "f_deploy", "f_hold", "f_restart", "f_band90", "f_band92", "f_band93", "f_band94",
+        "last_event_rel_stop_s", "band90_exit_rel_stop_s", "band90_exit_started_by", "band90_exit_motion_start_rel_stop_s",
+        "band90_exit_post_impact_speed_rad_s", "band90_exit_release_margin_nm", "band90_exit_rest_before_s", "band90_exit_opening_load",
+        "exact_seat_zero_verdict", "f_deploy", "f_hold", "f_restart", "f_band90", "f_band92", "f_band93", "f_band94",
         "f_exact_zero", "f_energy", "functional", "functional_class", "stop_s", "reduction_s", "impact_energy_peak_j", "shaft_torque_peak_nm",
         "max_step_s", "seconds", "step_scale", "n_knots", "refines", "code")
 

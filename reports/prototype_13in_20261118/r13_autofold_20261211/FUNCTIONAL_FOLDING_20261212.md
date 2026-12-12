@@ -26,7 +26,7 @@ settling times, moments, margins, utilisations, drive demand, clearances and par
 
 - **Reproduction:** the earlier main set (1701 pairs; 24 requirement passes, 64 diagnostics) is reproduced pair for pair.
 - **Decomposition at 15°**, on the same 756 pairs:
-  - the requirement change gains 26 pairs and loses none;
+  - the requirement change gains 26 pairs (15 → 41) and loses none: a change of criterion, not of the mechanism;
   - the zero-speed reference adds 0;
   - braking only the deliberate stop instead of ordinary cuts gives 11 gains and 9 losses at τ = 0.05 s, out of 108 pairs.
 
@@ -51,24 +51,29 @@ settling times, moments, margins, utilisations, drive demand, clearances and par
     | 20° | 99 / 324 |
     | 90° (control) | 10 / 108 |
 
-    At 15°, the assumed mid friction level with a couple-carrying contact passes every case (108 of 108 for each such
-    contact state). High friction stalls short of the band, and a centred contact bounces or slides out.
+    At 15°, by friction state (each of 108 pairs): with the assumed mid friction level and a couple-carrying contact (bore
+    edges or faces) every pair passes, but neither that friction level nor that contact model is measured. Low friction with
+    those contacts passes 62 and 56, high friction 0 and 3; a centred contact passes 7 to 24 at each level. These are counts on
+    a parameter grid, not probabilities.
   - **Refinement:** 13 of 164 borderline pairs change verdict when the integration is tightened 4×. The counts use the
     refined verdicts.
-  - **Holdout** (separate phases, friction pairs and restitutions): 483 of 864 pairs at 10° and 387 of 864 at 15°. A friction
+  - **Holdout** (separate phases, friction pairs and restitutions): 483 of 864 pairs at 10° and 387 of 864 at 15°, with
+    1 pair at 15° unresolved in the counts (with the integration tightened 4× it fails). A friction
     pair whose kinetic value is close to its static value fails every couple-carrying case.
   - **Stress** (one change at a time): most changes stay within a few pairs of the baseline. A heavier motor with the same
     brake hardware collapses the 15° count (2 of 108).
   - **Optimisation:** the brake cap is not critical between 0.6 and 1.0 N·m (assumed).
-- **Status: no robust common policy at 15°.** The best supported subset depends on the friction state, and the remaining
-  failures are short travel and rebound beyond the band.
+- **Status: no robust common policy at 15°.** The best supported subset depends on the friction state. Failure classes at
+  15° (bounded law; pairs naming each class, by the event that took the blade out of the band): rebound beyond the band 277; short travel 213; zero-speed departure from the folded stop 59; later loss of seating 31; later release from stick 10.
 - **Single most useful unpowered measurement:** the hinge's static breakaway friction in both directions at 90-95°.
 - **Loads:**
   - pin reactions with moving blades stay within the quasi-static joint load;
   - the blades' shaft feedback is a small fraction of the brake torque;
   - the finalists keep every joint and root row below 1 at 3000 rpm.
 
-  No motor, ESC or battery is chosen or verified, and no ESC setting is given.
+  No motor, ESC or battery is chosen or verified, and no ESC setting is given. Every run holds the shaft at rest after the
+  stop (a prescribed speed history); a free shaft is not simulated, and the stop-only drive is hypothetical (motor, ESC and
+  rest-phase restraint unknown).
 
 ## R13.3 PRINT-FIT P01 (all-printed, motorless hand-articulation sample)
 
@@ -84,7 +89,26 @@ settling times, moments, margins, utilisations, drive demand, clearances and par
   routing can also take the other of the two solutions R13.3 documented (in one of four re-slices, PLA).
 - **Operator archive:** `R13B_PRINT_FIT_P01.rar` (owner-private), SHA-256 `f50959e1ca5502eaa37e4e3358ae8711a6e957a55fc37db1ce6445ebdf4a9fa4`. Decision: PLA and ASA **READY FOR
   ALL-PRINTED FIT TRIAL**, gated by the fit-first plate. Literal printed M3 threads are included only as a trial, expected
-  not to work.
+  not to work. Its joint step (the tongue slid straight in with the blade open) is wrong: see the correction below.
+
+## Correction after the owner's review (Increment 27, 2026-12-12)
+
+- **Failure classes:** a band exit is now classed by the event that took the blade out, with that impact's outgoing speed:
+  rebound beyond the band (nonzero outgoing speed), zero-speed departure from the folded stop (restitution 0 or a captured
+  bounce, the load at the stop beyond its static capacity), later loss of seating, later release from stick, reversal before
+  the folded stop, short travel. Increment 26 called every exit that started at a folded-stop impact a rebound. The impact's
+  outgoing speed, landing state, release margin and torques are recorded; no class assumes a cause. Every rerun set
+  (final, refine) keeps every verdict and trajectory number of Increment 26; only class labels changed.
+- **Joint assembly path:** the P01 step (tongue slid straight into the clevis with the blade open) interferes in both CAD
+  environments (OCC and SolidWorks 2023, both arms). A straight insertion along the slot with the outer blade held partly
+  folded at 60, 65 or 70° is free of interference in both through the whole path. The pivot clip, pushed onto its groove
+  from outboard as it is placed in the CAD model, meets the inner root in both; turned a quarter turn so that its mouth faces
+  the fold direction and pushed from the other side, it is free in both. The owner-private operator package
+  `R13B_PRINT_FIT_P02.rar` corrects both steps, the retention-observation forms and the print list; its print files are
+  byte-identical to P01's. Physical fit, friction and as-printed deviations are not verified.
+- **Evidence:** a new owner-private engineering ZIP replaces the earlier one's colliding manifest entries (three slicing
+  records written to one path) with distinct paths and adds the SolidWorks Pack and Go and the neutral STEP solids; the
+  connector-overlap record's non-standard NaN values are replaced by computed values or by null with a status.
 
 ## Reproduction
 

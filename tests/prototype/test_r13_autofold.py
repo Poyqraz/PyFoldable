@@ -237,10 +237,11 @@ def test_the_metrics_tell_a_rebound_off_the_folded_stop_from_a_capture_and_an_op
     states[t >= 6.8] = shc.STUCK
     hist = shc.SpeedHistory((0.0, 1.0, 5.0, 6.0, 10.0), (0.0, 100.0, 100.0, 0.0, 0.0))
     seat = [{"kind": "seat_open", "t_s": 0.2, "omega_rad_s": 50.0}, {"kind": "unseat_open", "t_s": 5.1, "omega_rad_s": 90.0}]
-    captured = [{"kind": "impact_folded", "t_s": 5.5, "omega_rad_s": 50.0, "restitution": 0.1},
+    captured = [{"kind": "impact_folded", "t_s": 5.5, "omega_rad_s": 50.0, "restitution": 0.1, "post_impact_speed_rad_s": 0.0, "captured": True},
                 {"kind": "seat_folded", "t_s": 5.5, "omega_rad_s": 50.0}, {"kind": "unseat_folded", "t_s": 5.8, "omega_rad_s": 20.0}]
-    bounced = [{"kind": "impact_folded", "t_s": 6.2, "omega_rad_s": 0.0, "restitution": 0.1},
-               {"kind": "impact_open", "t_s": 6.5, "omega_rad_s": 0.0, "restitution": 0.1}, {"kind": "stick", "t_s": 6.8, "omega_rad_s": 0.0}]
+    bounced = [{"kind": "impact_folded", "t_s": 6.2, "omega_rad_s": 0.0, "restitution": 0.1, "post_impact_speed_rad_s": -0.3},
+               {"kind": "impact_open", "t_s": 6.5, "omega_rad_s": 0.0, "restitution": 0.1, "post_impact_speed_rad_s": 0.2},
+               {"kind": "stick", "t_s": 6.8, "omega_rad_s": 0.0}]
     phases = {"useful_from_s": 1.0, "shutdown_from_s": 5.0}
     res = _fake_run(states, t, seat + captured + bounced)
     res["summary"]["final_state"], res["_history"] = "stuck", hist
@@ -252,6 +253,14 @@ def test_the_metrics_tell_a_rebound_off_the_folded_stop_from_a_capture_and_an_op
     res["summary"]["final_state"], res["_history"] = "stuck", hist
     mt = m13.metrics(res, phases)
     assert mt["left_folded_by"] == "unseat" and mt["left_folded_s"] == pytest.approx(5.8) and mt["folded_rebounds_after_shutdown"] == 0
+    # restitution 0, the load beyond the stop's capacity: it leaves at zero outgoing speed with no seat - not a rebound
+    zero = [{"kind": "impact_folded", "t_s": 6.2, "omega_rad_s": 0.0, "restitution": 0.0, "post_impact_speed_rad_s": 0.0,
+             "departs_at_zero_speed": True}, {"kind": "stick", "t_s": 6.8, "omega_rad_s": 0.0}]
+    res = _fake_run(states, t, seat + captured + zero)
+    res["summary"]["final_state"], res["_history"] = "stuck", hist
+    mt = m13.metrics(res, phases)
+    assert mt["folded_rebounds_after_shutdown"] == 0 and mt["folded_zero_speed_departures_after_shutdown"] == 1
+    assert mt["left_folded_by"] == "zero-speed departure" and mt["left_folded_s"] == pytest.approx(6.2)
     # a run that starts seated on the open stop is deployed from its start, whatever events follow
     res = _fake_run(np.full(t.size, shc.SEATED_OPEN), t, [{"kind": "seat_open", "t_s": 3.0, "omega_rad_s": 50.0}])
     assert m13.metrics(res, phases)["deployed_s"] == 0.0
@@ -613,13 +622,16 @@ def test_the_functional_verdict_keeps_each_criterion_apart_and_names_the_failure
     r = j(band90_verdict="FAIL", most_folded_after_shutdown_deg=0.0, released_after_shutdown=False, rest_state="seated_open")
     assert r["functional_class"] == "did not leave the open stop"
     assert j(band90_verdict="FAIL", most_folded_after_shutdown_deg=71.0, least_angle_in_dwell_deg=71.0)["functional_class"] == "short travel"
-    # the band exit's own starting event decides (not the last departure from the stop): see the band-exit test below
-    assert j(band90_verdict="FAIL", least_angle_in_dwell_deg=60.0, band90_exit_started_by="impact_folded",
-             band90_exit_motion_start_rel_stop_s=0.4)["functional_class"] == "rebound beyond the band"
-    assert j(band90_verdict="FAIL", least_angle_in_dwell_deg=0.0, band90_exit_started_by="unseat_folded",
-             band90_exit_motion_start_rel_stop_s=0.5)["functional_class"] == "gravity reopening"
-    assert j(band90_verdict="FAIL", least_angle_in_dwell_deg=0.0, band90_exit_started_by="unseat_folded",
-             band90_exit_motion_start_rel_stop_s=-0.5)["functional_class"] == "pulled back before the stop"
+    # the band exit's own starting event and its evidence decide (not the last departure from the stop, not an assumed cause)
+    out = dict(band90_verdict="FAIL", least_angle_in_dwell_deg=60.0, band90_exit_motion_start_rel_stop_s=0.4)
+    assert j(**out, band90_exit_started_by="impact_folded", band90_exit_post_impact_speed_rad_s=-0.4)["functional_class"] == "rebound beyond the band"
+    zero = j(**out, band90_exit_started_by="impact_folded", band90_exit_post_impact_speed_rad_s=0.0)       # restitution 0 or captured
+    assert zero["functional_class"] == "zero-speed departure from the folded stop"
+    assert j(**out, band90_exit_started_by="impact_folded")["functional_class"] == "left the folded stop (outgoing speed not recorded)"
+    for start in (0.5, -0.5):                                           # when it began is a column, not the class
+        assert j(**{**out, "band90_exit_motion_start_rel_stop_s": start}, band90_exit_started_by="unseat_folded")["functional_class"] == "later loss of seating"
+    assert j(**out, band90_exit_started_by="release")["functional_class"] == "later release from stick"
+    assert j(**out, band90_exit_started_by="reversal")["functional_class"] == "reversal before the folded stop"
     assert j(band90_verdict="FAIL", moving_at_dwell_end=True, least_angle_in_dwell_deg=40.0)["functional_class"] == "persistent oscillation"
 
 
@@ -742,16 +754,34 @@ def test_the_failure_class_follows_what_took_the_blade_out_of_the_band(tools):
     r = math.radians
     # reaches 92 deg without touching the stop and is pulled back below 90 while the shaft still turns (stop at 6.0 s)
     a = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.5, 92.0), (5.8, 60.0), (8.0, 60.0)], [{"kind": "reversal", "t_s": 5.5, "theta_rad": r(92.0)}])
-    assert a["functional"] == "FAIL" and a["functional_class"] == "pulled back before the stop"
-    # bounces off the stop but stays in the band, sticks at 93 deg, and slides out under gravity at rest (after 6.0 s)
-    ev = [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0)}, {"kind": "stick", "t_s": 5.5, "theta_rad": r(93.0)},
-          {"kind": "release", "t_s": 6.5, "theta_rad": r(93.0)}]
+    assert a["functional"] == "FAIL" and a["functional_class"] == "reversal before the folded stop"
+    assert a["band90_exit_motion_start_rel_stop_s"] == pytest.approx(-0.5)          # while the shaft turned: a column, not the class
+    # bounces off the stop but stays in the band, sticks at 93 deg, and slips out at rest (after 6.0 s) with gravity opening it
+    ev = [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0), "post_impact_speed_rad_s": -0.5}, {"kind": "stick", "t_s": 5.5, "theta_rad": r(93.0)},
+          {"kind": "release", "t_s": 6.5, "theta_rad": r(93.0), "gravity_nm": -1e-4, "centrifugal_nm": 0.0, "euler_nm": 0.0, "aero_nm": 0.0}]
     b = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.4, 95.0), (5.5, 93.0), (6.5, 93.0), (7.0, 80.0), (8.0, 80.0)], ev, left_folded_by="rebound")
-    assert b["functional"] == "FAIL" and b["functional_class"] == "gravity reopening"
-    # bounces off the stop straight out of the band
-    c = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.4, 95.0), (5.7, 70.0), (8.0, 70.0)], [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0)}],
+    assert b["functional"] == "FAIL" and b["functional_class"] == "later release from stick"
+    assert b["band90_exit_rest_before_s"] == pytest.approx(1.0) and b["band90_exit_opening_load"] == "gravity"
+    # a true rebound: it leaves the folded stop with a nonzero outgoing speed straight out of the band
+    straight = [(0.0, 0.0), (5.2, 0.0), (5.4, 95.0), (5.7, 70.0), (8.0, 70.0)]
+    c = _exit_row(tools, straight, [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0), "post_impact_speed_rad_s": -0.8, "restitution": 0.3}],
                   left_folded_by="rebound")
-    assert c["functional"] == "FAIL" and c["functional_class"] == "rebound beyond the band"
+    assert c["functional"] == "FAIL" and c["functional_class"] == "rebound beyond the band" and c["band90_exit_post_impact_speed_rad_s"] == -0.8
+    # restitution 0 with the load beyond the stop's capacity, and a positive restitution captured below the capture speed: both
+    # leave at zero outgoing speed with no seat - a zero-speed departure, not a rebound (the load at that instant is recorded)
+    for imp in ({"restitution": 0.0, "captured": False}, {"restitution": 0.3, "captured": True}):
+        e = {"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0), "post_impact_speed_rad_s": 0.0, "departs_at_zero_speed": True,
+             "release_margin_nm": 2e-5, "gravity_nm": -5e-4, "centrifugal_nm": 0.0, "euler_nm": 0.0, "aero_nm": 0.0,     # before a knot
+             "release_gravity_nm": -3e-5, "release_centrifugal_nm": -1e-4, "release_euler_nm": 2e-4, "release_aero_nm": 0.0,
+             "release_spring_nm": 0.0, **imp}                                                         # where it departs
+        d = _exit_row(tools, straight, [e], left_folded_by="zero-speed departure")
+        assert d["functional_class"] == "zero-speed departure from the folded stop" and d["band90_exit_release_margin_nm"] == 2e-5
+        assert d["band90_exit_opening_load"] == "centrifugal" and d["band90_exit_rest_before_s"] is None
+    # seated on the folded stop, then slides off later: later loss of seating, after resting 0.6 s
+    ev = [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0), "post_impact_speed_rad_s": 0.0}, {"kind": "seat_folded", "t_s": 5.4, "theta_rad": r(95.0)},
+          {"kind": "unseat_folded", "t_s": 6.0, "theta_rad": r(95.0), "gravity_nm": -2e-5, "centrifugal_nm": 0.0, "euler_nm": 0.0, "aero_nm": 0.0}]
+    f = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.4, 95.0), (6.0, 95.0), (6.4, 70.0), (8.0, 70.0)], ev, left_folded_by="unseat")
+    assert f["functional_class"] == "later loss of seating" and f["band90_exit_rest_before_s"] == pytest.approx(0.6)
 
 
 def test_the_dwell_includes_its_own_last_sample(tools):
