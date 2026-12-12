@@ -796,3 +796,73 @@ def test_the_restart_at_the_dwell_end_does_not_count_against_exact_seating(tools
     f = m13.functional(_fold_run(th, t, ev, st), PH)
     assert f["exact_seat_zero_verdict"] == "PASS" and f["band94_verdict"] == "PASS"
     assert f["last_event_rel_stop_s"] == pytest.approx(-0.5)            # the seat at 5.5 s, not the restart's unseat at the end
+
+
+def test_a_real_departure_from_the_seat_just_before_the_dwell_end_still_fails_exact_seating(tools):
+    m13, _ = tools
+    t = np.linspace(0.0, 8.0, 801)
+    th = np.where(t < 5.5, 0.0, np.where(t < 7.99 - 1e-9, 95.0, 94.5))
+    st = np.where(t < 5.5, shc.SEATED_OPEN, np.where(t < 7.99 - 1e-9, shc.SEATED_FOLDED, shc.FREE))
+    ev = [{"kind": "seat_folded", "t_s": 5.5, "theta_rad": math.radians(95.0)}, {"kind": "unseat_folded", "t_s": 7.99, "theta_rad": math.radians(95.0)}]
+    f = m13.functional(_fold_run(th, t, ev, st), PH)
+    assert f["exact_seat_zero_verdict"] == "FAIL" and f["band94_verdict"] == "PASS"
+    assert f["last_event_rel_stop_s"] == pytest.approx(1.99)
+
+
+def test_a_stop_at_the_observation_end_leaves_no_dwell_to_judge(tools):
+    m13, c13 = tools
+    t = np.linspace(0.0, 6.0, 601)                                       # the shaft reaches zero at 6.0 s, where the observation ends
+    th = np.where(t < 5.5, 0.0, 95.0)
+    st = np.where(t < 5.5, shc.SEATED_OPEN, shc.SEATED_FOLDED)
+    f = m13.functional(_fold_run(th, t, [{"kind": "seat_folded", "t_s": 5.5, "theta_rad": math.radians(95.0)}], st), {**PH, "observation_end_s": 6.0})
+    assert f["zero_stop_s"] == pytest.approx(6.0) and "functional_note" in f
+    assert "exact_seat_zero_verdict" not in f and "band90_verdict" not in f     # no vacuous pass from an empty dwell
+    row = c13.judge_functional(_frow(**{k: None for k in ("band90_verdict", "band92_verdict", "band93_verdict", "band94_verdict",
+                                                          "exact_seat_zero_verdict", "least_angle_in_dwell_deg")}, **f))
+    assert row["functional"] == "UNRESOLVED"
+
+
+def test_a_resume_keeps_only_this_codes_first_cases_in_order(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import functional13 as f13
+    todo = [{"id": f"functional_x:{i:06d}", "pair_id": f"p{i // 2}", "blade": str(1 + i % 2), "policy": "P", "case_key": f"k{i // 2}"} for i in range(4)]
+    line = lambda c, code="abc": json.dumps({**c, "code": code})                 # noqa: E731
+    out = tmp_path / "functional_x.jsonl"
+    out.write_text(line(todo[0]) + "\n" + line(todo[1]) + "\n" + line(todo[2])[:20], encoding="utf-8")    # a partial last line
+    assert f13.resumable(out, todo, "abc") == [line(todo[0]), line(todo[1])]
+    for first in (line(todo[0], code="older"), line({**todo[0], "policy": "Q"}), json.dumps({"x": 1}), line(todo[1])):
+        out.write_text(first + "\n", encoding="utf-8")                      # another code version, another case, no id, out of order
+        with pytest.raises(SystemExit):
+            f13.resumable(out, todo, "abc")
+    out.write_text("".join(line(c) + "\n" for c in todo + todo[:1]), encoding="utf-8")   # more rows than the set has
+    with pytest.raises(SystemExit):
+        f13.resumable(out, todo, "abc")
+    src = tmp_path / "model.py"
+    src.write_text("a = 1\n", encoding="utf-8")
+    monkeypatch.setattr(f13, "SOURCES", (src,))
+    fp = f13.code_fingerprint()
+    src.write_text("a = 2\n", encoding="utf-8")
+    assert f13.code_fingerprint() != fp                                    # a code change makes earlier rows not resumable
+
+
+def test_refined_verdicts_replace_final_pairs_only_from_a_complete_refine_set_of_that_grid(monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import functional_report13 as fr
+    base = {"policy": "p", "beta_deg": 15, "psi0_deg": 0.0, "level": "mid", "contact": "faces", "restitution": 0.0, "solver_status": "resolved",
+            "f_deploy": "PASS", "f_hold": "PASS", "f_energy": "PASS", "requirement": "FAIL", "least_angle_in_dwell_deg": 89.9}
+    blade = lambda i, key, b, v, **o: {**base, "id": f"functional_final:{i:06d}", "case_key": key, "pair_id": f"p|{key}", "blade": b,   # noqa: E731
+                                       "band90_verdict": v, "functional": v, **o}
+    final = [blade(0, "k0", "1", "FAIL"), blade(1, "k0", "2", "PASS"), blade(2, "k1", "1", "PASS"), blade(3, "k1", "2", "PASS")]
+    refine = [{**r, "id": f"functional_refine:{r['id'].split(':')[1]}", "refines": r["id"], "band90_verdict": "PASS", "functional": "PASS"} for r in final[:2]]
+    refine += [{**blade(9, "k0mid", b, "FAIL"), "id": f"functional_refine:mid:k0mid:{b}"} for b in ("1", "2")]   # a midpoint: no final pair
+    monkeypatch.setattr(fr, "load", lambda name: refine)
+    monkeypatch.setattr(fr, "expected_runs", lambda name: len(refine))
+    prs = fr.pairs(final)
+    merged, n = fr.with_refined(prs, final)
+    assert n == 1 and merged["p|k0"]["band90"] == "PASS" and merged["p|k1"]["band90"] == "PASS" and set(merged) == set(prs)
+    monkeypatch.setattr(fr, "expected_runs", lambda name: len(refine) + 1)    # a refine set still being written: not applied
+    assert fr.with_refined(prs, final) == (prs, 0)
+    monkeypatch.setattr(fr, "expected_runs", lambda name: len(refine))
+    refine[0]["pair_id"] = "p|k1"                                           # rows of another final grid: an error, not a silent merge
+    with pytest.raises(SystemExit):
+        fr.with_refined(prs, final)

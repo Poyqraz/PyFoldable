@@ -228,8 +228,8 @@ def functional(res, phases):
         return out
     t, th = s["t_s"], s["theta_rad"]
     end = obs_end if obs_end is not None else float(t[-1])              # the dwell's own sample at its end belongs to it (the restart
-    if tz > end:                                                         # begins there; the angle is continuous at that knot)
-        out["functional_note"] = "no dwell follows the stop within the observation"
+    if end - tz <= 1e-12:                                                # begins there; the angle is continuous at that knot); a stop at
+        out["functional_note"] = "no dwell follows the stop within the observation"     # the end leaves nothing to judge (UNRESOLVED)
         return out
     pts = [(float(a), float(b)) for a, b in zip(t, th) if shut - 1e-12 <= a <= end + 1e-12]
     pts += [(e["t_s"], e["theta_rad"]) for e in ev if shut - 1e-12 <= e["t_s"] <= end + 1e-12 and "theta_rad" in e]   # every integrator event has one

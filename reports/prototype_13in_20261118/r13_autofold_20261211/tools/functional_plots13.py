@@ -45,7 +45,7 @@ def short(pol):
     return pol.replace(", stop only", " (stop only)").replace("gentle 0.3 s then 0.05 s below", "gentle 0.3 s -> 0.05 s below")
 
 
-def pass_by_tilt(prs, finalists, which):
+def pass_by_tilt(prs, finalists, which, refined=0):
     fig, axes = plt.subplots(1, len(finalists), figsize=(6.2 * len(finalists), 4.6), sharey=True, squeeze=False)
     for ax, pol in zip(axes[0], finalists):
         ps = [p for p in prs.values() if p["policy"] == pol]
@@ -66,13 +66,13 @@ def pass_by_tilt(prs, finalists, which):
     axes[0][0].set_ylabel("pairs (both blades judged; no average)")
     handles, labels = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.93))
-    fig.suptitle(f"90-95° band from the zero-speed stop through the 2 s dwell: pairs per tilt ({which} grid{', refined verdicts' if which == 'final' else ''})", color=TEXT)
+    fig.suptitle(f"90-95° band from the zero-speed stop through the 2 s dwell: pairs per tilt ({which} grid{', refined verdicts' if refined else ''})", color=TEXT)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
     fig.savefig(OUT / "fig_pass_by_tilt.png", dpi=130)
     plt.close(fig)
 
 
-def pass_by_friction(prs, pol, which):
+def pass_by_friction(prs, pol, which, refined=0):
     levels, contacts = ("low", "mid", "high"), ("centred", "bore_edges", "faces")
     share = np.zeros((3, 3))
     count = np.zeros((3, 3), int)
@@ -94,7 +94,7 @@ def pass_by_friction(prs, pol, which):
     ax.set_xlabel("contact state")
     ax.set_ylabel("friction level")
     ax.grid(False)
-    ax.set_title(f"Pairs passing at 15° by friction state\n{short(pol)} ({which} grid)", fontsize=10, color=TEXT)
+    ax.set_title(f"Pairs passing at 15° by friction state\n{short(pol)} ({which} grid{', refined verdicts' if refined else ''})", fontsize=10, color=TEXT)
     fig.tight_layout()
     fig.savefig(OUT / "fig_pass_by_friction_15.png", dpi=130)
     plt.close(fig)
@@ -200,13 +200,12 @@ def main(argv):
     OUT.mkdir(exist_ok=True)
     rows = fr.load(f"functional_{which}.jsonl")
     fin = json.loads((m13.PRIV / "functional_finalists.json").read_text(encoding="utf-8"))["finalists"]
-    prs = fr.pairs(rows, strict=False)
-    ref = fr.load("functional_refine.jsonl") if which == "final" else None
-    if ref:                                                              # the refined verdicts replace the borderline pairs (as in the report)
-        prs.update({k: v for k, v in fr.pairs(ref, strict=False).items() if k in prs})
+    prs, refined = fr.pairs(rows, strict=False), 0
+    if which == "final":                                                 # the refined verdicts replace the borderline pairs, as in the report
+        prs, refined = fr.with_refined(prs, rows)
     pols = [p for p in fin if any(q["policy"] == p for q in prs.values())] or sorted({q["policy"] for q in prs.values()})[:2]
-    pass_by_tilt(prs, pols, which)
-    pass_by_friction(prs, pols[0], which)
+    pass_by_tilt(prs, pols, which, refined)
+    pass_by_friction(prs, pols[0], which, refined)
     drive_laws()
     pick = cases_and_histories(rows, which, pols[0])
     (OUT / "figure_cases.json").write_text(json.dumps({"set": which, "policy": pols[0], "cases": pick,

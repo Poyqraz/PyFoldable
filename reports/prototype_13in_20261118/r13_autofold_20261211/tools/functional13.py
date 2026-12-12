@@ -28,6 +28,7 @@ Sets (each a separate grid; none repeats another's cases to inflate a count):
             static and kinetic friction apart, contact states, motor inertia with the brake hardware held, drag, the
             aerodynamic bounds, a brake delay, interrupted stops, a longer dwell).
 """
+import hashlib
 import json
 import os
 import sys
@@ -230,29 +231,51 @@ def run_case(case):
     return s13.run_case(case)
 
 
+HERE = Path(__file__).resolve().parent
+SOURCES = (HERE / "functional13.py", HERE / "stops13.py", HERE / "cycle13.py", HERE / "model13.py", m13.REPO / "pyfoldable/dynamics/skew_hinge_cycle.py")
+
+
+def code_fingerprint():
+    """The code that decides a row (this study's tools and the hinge cycle), so a resumed file never mixes two versions."""
+    h = hashlib.sha256()
+    for p in SOURCES:
+        h.update(Path(p).read_bytes())
+    return h.hexdigest()[:16]
+
+
+def resumable(out, todo, fp):
+    """The lines of an interrupted run to keep: its complete rows, each written by this code (``fp``) for this set's case in
+    the same place (id, pair, blade, policy, case key). A partial last line is dropped; anything else stops the resume."""
+    lines = []
+    for x in out.read_text(encoding="utf-8").split("\n"):
+        if not x.strip():
+            continue
+        try:
+            lines.append((x, json.loads(x)))
+        except json.JSONDecodeError:
+            break
+    same = ("id", "pair_id", "blade", "policy", "case_key")
+    if len(lines) > len(todo) or any(r.get("code") != fp or any(r.get(k) != c.get(k) for k in same) for (_, r), c in zip(lines, todo)):
+        raise SystemExit(f"{out.name}: the existing rows are not this code's first cases of the set, in order; not resumed")
+    return [x for x, _ in lines]
+
+
 def main(argv):
     opt = lambda k, d: argv[argv.index(k) + 1] if k in argv else d                      # noqa: E731
     which, workers = opt("--set", "matched"), int(opt("--workers", 16))
     todo = cases(which)
     out = Path(os.environ.get("FUNCTIONAL_OUT_DIR", str(m13.PRIV))) / f"functional_{which}.jsonl"   # outside the repo while the suite runs
     keep = None if "--full-rows" in argv else KEEP
+    fp = code_fingerprint()
     mode, done = "w", 0
-    if "--resume" in argv and out.exists():                             # an interrupted run: keep its complete rows if they are this set's first cases
-        lines = []
-        for x in out.read_text(encoding="utf-8").split("\n"):
-            if not x.strip():
-                continue
-            try:
-                lines.append((x, json.loads(x)["id"]))
-            except json.JSONDecodeError:                                # a partial last line is dropped
-                break
-        if [i for _, i in lines] != [c["id"] for c in todo[:len(lines)]]:
-            raise SystemExit(f"{out.name}: the existing rows are not this set's first cases in order; not resumed")
-        out.write_text("".join(x + "\n" for x, _ in lines), encoding="utf-8")
-        mode, done = "a", len(lines)
+    if "--resume" in argv and out.exists():                             # an interrupted run of the same code
+        kept = resumable(out, todo, fp)
+        out.write_text("".join(x + "\n" for x in kept), encoding="utf-8")
+        mode, done = "a", len(kept)
         print(f"resumed after {done} runs", flush=True)
     with ProcessPoolExecutor(max_workers=workers) as pool, out.open(mode, encoding="utf-8") as f:
         for i, row in enumerate(pool.map(run_case, todo[done:], chunksize=4), start=done):
+            row["code"] = fp
             f.write(json.dumps(row if keep is None else {k: row.get(k) for k in keep}, default=float) + "\n")
             if (i + 1) % 500 == 0:
                 f.flush()
@@ -274,7 +297,7 @@ KEEP = ("id", "group", "policy", "cut", "case_key", "pair_id", "blade", "variant
         "band94_verdict_1rpm", "most_folded_after_shutdown_deg", "largest_reopening_after_band_entry_deg",
         "last_event_rel_stop_s", "exact_seat_zero_verdict", "f_deploy", "f_hold", "f_restart", "f_band90", "f_band92", "f_band93", "f_band94",
         "f_exact_zero", "f_energy", "functional", "functional_class", "stop_s", "reduction_s", "impact_energy_peak_j", "shaft_torque_peak_nm",
-        "max_step_s", "seconds", "step_scale", "n_knots", "refines")
+        "max_step_s", "seconds", "step_scale", "n_knots", "refines", "code")
 
 
 if __name__ == "__main__":

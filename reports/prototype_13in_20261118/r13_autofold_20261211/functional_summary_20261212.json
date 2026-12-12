@@ -1095,12 +1095,12 @@
    "band90_pass": 22,
    "unresolved": 0
   },
-  "bounded 0.05 s to 0.8 N\u00b7m, stop only (final grid, same cases)": {
+  "bounded 0.05 s to 0.8 N\u00b7m, stop only (final grid, same cases and settings, unrefined)": {
    "pairs": 216,
    "band90_pass": 95,
    "unresolved": 2
   },
-  "gentle 0.3 s then 0.05 s below 1000 rpm, stop only (final grid, same cases)": {
+  "gentle 0.3 s then 0.05 s below 1000 rpm, stop only (final grid, same cases and settings, unrefined)": {
    "pairs": 216,
    "band90_pass": 93,
    "unresolved": 0

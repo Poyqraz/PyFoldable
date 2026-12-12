@@ -122,6 +122,21 @@ def counts(prs, key="band90", by="beta_deg"):
     return {k: dict(v) for k, v in sorted(c.items(), key=lambda kv: str(kv[0]))}
 
 
+def with_refined(prs, final_rows):
+    """The final grid's pairs with the refined verdicts in place of its borderline pairs, and how many were replaced. Only a
+    complete refine set is applied (a partial one is not); one built from other final rows is an error, not a silent merge."""
+    ref = load("functional_refine.jsonl")
+    if not ref or len(ref) != expected_runs("refine"):
+        return prs, 0
+    by_id = {r["id"]: r for r in final_rows}
+    stale = [r["id"] for r in ref if r.get("refines") and
+             (by_id.get(r["refines"], {}).get("pair_id"), by_id.get(r["refines"], {}).get("blade")) != (r.get("pair_id"), r.get("blade"))]
+    if stale:
+        raise SystemExit(f"functional_refine.jsonl does not refine these final rows ({len(stale)}, first {stale[0]}): run the refine set again")
+    rp = {k: v for k, v in pairs(ref).items() if k in prs}               # midpoints have no final pair: they feed the midpoint table only
+    return {**prs, **rp}, len(rp)
+
+
 def old_reference():
     """The earlier main set's pairs: [pairs, requirement PASS, diagnostic YES] per tilt (the owner's table)."""
     old = json.loads((m13.PRIV / "stops_main_pairs.json").read_text(encoding="utf-8"))
@@ -346,10 +361,8 @@ def main(argv):
         expected = expected_runs(name)
         prs = pairs(rows, strict=complete[name])
         refined = 0
-        if name == "final" and complete["refine"]:                       # the refined verdicts replace the borderline pairs
-            rp = pairs(load("functional_refine.jsonl"))
-            refined = sum(k in prs for k in rp)
-            prs.update({k: v for k, v in rp.items() if k in prs})
+        if name == "final":                                              # the refined verdicts replace the borderline pairs
+            prs, refined = with_refined(prs, rows)
         write_csv(OUT / f"pairs_{name}.csv", prs)
         summ = {"runs": len(rows), "runs_expected": expected, "complete": complete[name], "pairs": len(prs), "refined_pairs": refined,
                 "solver": dict(Counter(r.get("solver_status") for r in rows))}
@@ -367,7 +380,7 @@ def main(argv):
             table[pol] = {"pairs": len(ps), "band90_pass": sum(p["band90"] == "PASS" for p in ps), "unresolved": sum(p["band90"] == "UNRESOLVED" for p in ps)}
         for pol in sorted({p["policy"] for p in fp.values()}):
             ps = [p for p in fp.values() if p["policy"] == pol and p["case_key"] in keys]
-            table[f"{pol} (final grid, same cases)"] = {"pairs": len(ps), "band90_pass": sum(p["band90"] == "PASS" for p in ps),
+            table[f"{pol} (final grid, same cases and settings, unrefined)"] = {"pairs": len(ps), "band90_pass": sum(p["band90"] == "PASS" for p in ps),
                                                        "unresolved": sum(p["band90"] == "UNRESOLVED" for p in ps)}
         report["optimization_15deg"] = table
     ref_rows = load("functional_refine.jsonl")

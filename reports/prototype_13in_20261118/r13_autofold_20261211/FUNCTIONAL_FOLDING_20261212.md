@@ -78,8 +78,10 @@ settling times, moments, margins, utilisations, drive demand, clearances and par
 - **CAD:** SolidWorks 2023 shows no overlapping volume in five configurations (open, 95°, 90°, 92°, and 95°/90° unequal),
   and the assembly reopens clean from Pack and Go. An OCC fold sweep finds no connector contact with the moving blade.
 - **Print files:** a fit-first plate, the bodies (R13.3-OP1 bytes unchanged) and a connector plate with every variant, per
-  material (PLA and ASA, P1S 0.4), plus an optional motorless stand. Every project reloads alone in a fresh slicer process
-  with the same model toolpaths.
+  material (PLA and ASA, P1S 0.4), plus an optional motorless stand. Reloaded alone in a fresh slicer process, the new projects
+  (fit plate, connectors, stand) slice to identical toolpaths. The unchanged body projects reproduce every model path except
+  one floating vertical shell per material, re-segmented at one layer (length and extrusion equal within 0.5 %); their support
+  routing can also take the other of the two solutions R13.3 documented (in one of four re-slices, PLA).
 - **Operator archive:** `R13B_PRINT_FIT_P01.rar` (owner-private), SHA-256 `f50959e1ca5502eaa37e4e3358ae8711a6e957a55fc37db1ce6445ebdf4a9fa4`. Decision: PLA and ASA **READY FOR
   ALL-PRINTED FIT TRIAL**, gated by the fit-first plate. Literal printed M3 threads are included only as a trial, expected
   not to work.
