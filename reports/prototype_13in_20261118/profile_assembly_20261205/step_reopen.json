@@ -1,0 +1,88 @@
+{
+ "schema": "pyfoldable.prototype.step_reopen/1",
+ "physical_qualification": false,
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+ "key": "A1",
+ "kernel": "OCC through build123d",
+ "parts": {
+  "ic_kanat.step": {
+   "sha256": "53fe694f237d5af9fa29d257241a190cd719a8da8bfc27c40572311cdff0ab0e",
+   "bytes": 6463619,
+   "solids": 1,
+   "valid": true,
+   "volume_mm3": 48225.75007853185,
+   "size_mm": "private: a blade part's extents (compared with the record, difference beside this)",
+   "recorded_volume_mm3": 48229.55255443585,
+   "volume_difference_mm3": -3.802475904005405,
+   "same_bytes_as_recorded": true,
+   "size_difference_mm": [
+    -2.9274360713316128e-12,
+    -3.268496584496461e-12,
+    -3.9968028886505635e-12
+   ],
+   "ok": true
+  },
+  "dis_kanat.step": {
+   "sha256": "309bebf8cf29593375ceb95728573d82ed016aa6d9d29ccaeb2fa347fc0e11aa",
+   "bytes": 5308756,
+   "solids": 1,
+   "valid": true,
+   "volume_mm3": 8174.874920618335,
+   "size_mm": "private: a blade part's extents (compared with the record, difference beside this)",
+   "recorded_volume_mm3": 8174.877422960358,
+   "volume_difference_mm3": -0.002502342023035453,
+   "same_bytes_as_recorded": true,
+   "size_difference_mm": [
+    1.9696244635269977e-11,
+    9.265477274311706e-12,
+    8.473222123939195e-13
+   ],
+   "ok": true
+  },
+  "gobek.step": {
+   "sha256": "79ba7866a98a5096b4812961cb6120c56b2fec71b738a486ff7564d0712f4956",
+   "bytes": 9263,
+   "solids": 1,
+   "valid": true,
+   "volume_mm3": 67387.16241950104,
+   "size_mm": "private: a blade part's extents (compared with the record, difference beside this)",
+   "recorded_volume_mm3": 67387.16241950104,
+   "volume_difference_mm3": 0.0,
+   "same_bytes_as_recorded": true,
+   "size_difference_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ok": true
+  }
+ },
+ "assemblies": {
+  "rotor_acik.step": {
+   "sha256": "9bd0281d706bf0ea4f607feafc1b500ad5b8e090cb2bbb5bfb94211a439313d3",
+   "bytes": 12435809,
+   "solids": 15,
+   "valid": true,
+   "volume_mm3": 181979.76768618354,
+   "size_mm": "private: the extents of the open and packed rotor give the source blade's chord at the joint back",
+   "expected_solids": 15,
+   "expected_volume_mm3": 182007.4760648619,
+   "volume_difference_mm3": -27.70837867836235,
+   "ok": true,
+   "length_minus_rotor_diameter_mm": 2.0000004496978363e-07
+  },
+  "rotor_katli.step": {
+   "sha256": "77eb0b47c7eb2425eb4c0958f634996e74da72cede3058a934f428d8328b6143",
+   "bytes": 12435812,
+   "solids": 15,
+   "valid": true,
+   "volume_mm3": 181979.76768618354,
+   "size_mm": "private: the extents of the open and packed rotor give the source blade's chord at the joint back",
+   "expected_solids": 15,
+   "expected_volume_mm3": 182007.4760648619,
+   "volume_difference_mm3": -27.70837867836235,
+   "ok": true
+  }
+ },
+ "all_ok": true
+}

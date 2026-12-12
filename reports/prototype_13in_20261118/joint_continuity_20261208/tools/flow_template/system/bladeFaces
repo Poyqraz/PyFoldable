@@ -1,0 +1,18 @@
+FoamFile { format ascii; class dictionary; object bladeFaces; }
+// run.sh sample: the wall faces of the joint window with their corners (legacy VTK), for the force by the side a face looks to
+type            surfaces;
+libs            ("libsampling.so");
+writeControl    writeTime;
+surfaceFormat   vtk;
+writeFormat     ascii;
+interpolationScheme cell;
+fields          (p wallShearStress);
+surfaces
+(
+    window
+    {
+        type        patch;
+        patches     ("skin_window.*");      // the window's skin and, where a case has one, the fairing on it
+        interpolate false;
+    }
+);

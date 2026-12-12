@@ -22,6 +22,10 @@ dev = ["pytest>=7.0"]
 neuralfoil = ["neuralfoil>=0.3.3,<0.4"]
 plot = ["matplotlib>=3.4"]
 ui = ["streamlit>=1.40,<2", "plotly>=5.24,<7"]
+# Manufacturing geometry (pyfoldable/prototype): versions verified on Python 3.10; see THIRD_PARTY_NOTICES.md
+# ocpsvg 0.7 (Python >= 3.11 only) imports OCP.collections, which cadquery-ocp 7.8 does not have: build123d 0.9.1 then
+# fails to import and every real-CAD test is skipped as "not installed". build123d itself asks only for ocpsvg >= 0.4.
+cad = ["build123d==0.9.1", "cadquery-ocp==7.8.1.1.post1", "ocpsvg>=0.4,<0.7"]
 
 [tool.setuptools.packages.find]
 where = ["."]

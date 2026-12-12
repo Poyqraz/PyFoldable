@@ -1,0 +1,117 @@
+{
+ "schema": "pyfoldable.prototype.tip_coverage/1",
+ "physical_qualification": false,
+ "what": "which thin places of the C1 distal tip sample are expected closing layers and which are thin sections, read from the toolpaths sliced for C1; shares, ratios and yes/no only",
+ "context": "The tip taper is reconstructed from the supplied station data with a manufacturing end chord; it is not a measured manufacturer surface. Reference slicing only: nothing was printed, nothing was measured; no aerodynamic statement.",
+ "inputs": {
+  "tip_sample_stl_sha256": "742c517ff00875f0a0c0641190c1deb41dffba566ef54348a5d9fce714417e43",
+  "upright_project_sha256": "6b10a7410101e0c6eccdd9ed898dd425c8907bf42d5a3de6b4704c3c7d77f6dd",
+  "flat_project_sha256": "b6f29dc0562b3f6cb607a60f212dfb3421882b9dca6ce52713de9b0b480c096a",
+  "new_slicing": false
+ },
+ "slicer_settings": {
+  "layer_height_mm": 0.2,
+  "nozzle_mm": 0.4,
+  "outer_wall_line_width_mm": 0.42,
+  "wall_generator": "arachne",
+  "wall_loops": 3,
+  "min_bead_width_mm": 0.34,
+  "min_feature_size_mm": 0.1
+ },
+ "design_print_rule_thickness_floor_mm": 1.2,
+ "definitions": {
+  "slot": "one printed layer at one station of the radius where the drawn section exists at the layer's mid height; upright pose (chord upright): the probe runs through the thickness",
+  "lines": "bead centrelines of the model crossed by the probe",
+  "covered": "0.9 or more of the drawn length under the probe lies within half a line width of a bead centreline",
+  "classes_of_slots_with_one_or_zero_lines": {
+   "expected_closing": "the layer's own outline ends within one extrusion width beyond the station, or the drawn thickness is under one extrusion width",
+   "thin_band_filled_by_one_line": "drawn thickness from one to under two extrusion widths, covered by one line of variable width: thin, not under-filled",
+   "wider_than_one_width_under_filled": "drawn thickness of one extrusion width or more, away from a layer end, not covered",
+   "two_widths_or_more_filled_one_line": "two widths or more, covered, one line or none crossed: listed, not judged"
+  },
+  "end_region": "the last 3 mm of the radius without the zone within one extrusion width of the end face, where every layer turns"
+ },
+ "reviewer_figure": {
+  "share_with_one_or_zero_lines_at_the_station_of_the_C1_record": 0.276,
+  "recomputed_equal_to_the_C1_record": true,
+  "of_those_slots": {
+   "share_expected_closing": 0.5,
+   "share_thin_band_filled_by_one_line": 0.5,
+   "share_wider_than_one_width_under_filled": 0.0,
+   "share_two_widths_or_more_filled_one_line": 0.0
+  },
+  "expected_closing_sits_at": "the trailing-edge run-out and the top of the tapering leading edge",
+  "thin_band_sits_at": "the trailing-edge side of the section",
+  "any_slot_wider_than_one_width_and_under_filled": false
+ },
+ "under_fill_wider_than_one_extrusion": {
+  "found": true,
+  "among_the_slots_with_one_or_zero_lines_of_the_reviewer_figure": false,
+  "where": "slots with two outer lines and an uncovered core: the leading-edge side of the taper, in the last stretch before a layer's own end, where the inner wall stops and the two outer walls run on alone; no gap fill is laid",
+  "widest_uncovered_core_over_one_extrusion_width": 1.091,
+  "share_of_the_end_region_slots": 0.077,
+  "share_of_the_whole_sample_slots": 0.014
+ },
+ "upright_end_region": {
+  "share_with_one_or_zero_lines": 0.193,
+  "share_expected_closing": 0.073,
+  "share_thin_band_filled_by_one_line": 0.119,
+  "share_wider_than_one_width_under_filled": 0.001,
+  "share_two_widths_or_more_filled_one_line": 0.0,
+  "share_two_or_more_lines_with_an_uncovered_core": 0.077,
+  "share_of_slots_thinner_than_the_print_rule_floor": 0.959,
+  "share_with_two_lines": 0.654,
+  "share_with_three_lines_or_more": 0.153,
+  "share_of_slots_covered": 0.878,
+  "share_covered_among_slots_of_one_width_or_more_along_the_layer": 0.911
+ },
+ "upright_whole_sample": {
+  "share_with_one_or_zero_lines": 0.032,
+  "share_expected_closing": 0.015,
+  "share_thin_band_filled_by_one_line": 0.017,
+  "share_wider_than_one_width_under_filled": 0.0,
+  "share_two_widths_or_more_filled_one_line": 0.0,
+  "share_two_or_more_lines_with_an_uncovered_core": 0.014,
+  "share_of_slots_thinner_than_the_print_rule_floor": 0.396,
+  "share_with_two_lines": 0.306,
+  "share_with_three_lines_or_more": 0.662,
+  "share_of_slots_covered": 0.975,
+  "share_covered_among_slots_of_one_width_or_more_along_the_layer": 0.985
+ },
+ "tip_end": {
+  "upright": {
+   "chord_built_by_layers_ratio_min_over_the_end_stations": 0.964,
+   "lines_along_the_chord": "none: the beads run along the radius; the chord is built by layers",
+   "share_of_layers_with_two_lines_or_more_across_the_thickness_end_region": 0.807,
+   "share_of_layers_with_three_lines_or_more_across_the_thickness_end_region": 0.153
+  },
+  "flat": {
+   "printed_layers_times_layer_height_over_drawn_thickness_median": 1.003,
+   "share_of_the_chord_with_no_printed_layer": 0.003,
+   "share_of_layer_probes_along_the_chord_covered": 0.929,
+   "share_of_the_probes_not_covered_whose_drawn_chord_is_under_one_extrusion_width": 0.773,
+   "share_of_layer_probes_with_an_uncovered_run_over_half_an_extrusion_width": 0.066,
+   "more_than_three_extrusion_widths_side_by_side_along_the_chord": true
+  },
+  "largest_drawn_thickness_reaches_the_print_rule_floor_at_the_end_face": true,
+  "largest_drawn_thickness_reaches_the_print_rule_floor_at_every_station_of_the_last_3mm": false
+ },
+ "what_limits_the_tip": {
+  "lines_follow_the_drawn_thickness": true,
+  "most_of_the_end_region_is_thinner_than_the_rule_floor": true,
+  "three_lines_in_under_half_of_the_end_region": true,
+  "chord_built_in_full_upright": true,
+  "chord_covered_in_the_flat_pose": true,
+  "count_of_one_or_zero_line_layers_follows_the_chord": false,
+  "thickness_against_the_extrusion_width_limits_the_tip": true,
+  "the_end_chord_alone_limits_the_tip": false,
+  "three_lines_first_appear_at_drawn_thickness_over_the_print_rule_floor": 0.902,
+  "read_from": "the toolpaths of the C1 projects, every slot of the sample"
+ },
+ "limits": [
+  "slicer toolpaths only: nothing printed, no measurement of a bead",
+  "bead bodies are taken at the G-code line width with round ends",
+  "the upright pose turns the sample about its span axis without the blade's twist",
+  "mm lengths, layer counts and the per-slot rows are in the private record"
+ ]
+}

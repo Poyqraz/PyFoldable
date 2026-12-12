@@ -1,0 +1,138 @@
+{
+ "schema": "pyfoldable.prototype.specimen_correspondence/1",
+ "physical_qualification": false,
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+ "key": "A1",
+ "region": "a cylinder about the pin axis, 1 mm wider than the joint's wall radius and 40 mm long: the knuckle; fixtures and cut ends lie outside",
+ "specimen_files": {
+  "catal": {
+   "file": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_catal_hinge.step",
+   "sha256": "66c7ae86d1bb8d0a21b91d65aa8e1904daf85ffb34b990478028a49d7f1c590f"
+  },
+  "dil": {
+   "file": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36_dil_hinge.step",
+   "sha256": "3c81ac9743f6c3f29aaed38429746b3eed60cfc10d84c17fcac636f55ebf1c16"
+  }
+ },
+ "rotor_files": {
+  "catal": {
+   "sha256": "53fe694f237d5af9fa29d257241a190cd719a8da8bfc27c40572311cdff0ab0e",
+   "bytes": 6463619,
+   "volume_mm3": 48229.55255443585,
+   "solids": 1
+  },
+  "dil": {
+   "sha256": "309bebf8cf29593375ceb95728573d82ed016aa6d9d29ccaeb2fa347fc0e11aa",
+   "bytes": 5308756,
+   "volume_mm3": 8174.877422960358,
+   "solids": 1
+  }
+ },
+ "specimen_against_full_rotor": {
+  "catal": {
+   "volume_a_mm3": 8076.809047562507,
+   "volume_b_mm3": 8152.849435657677,
+   "tolerance_mm": 0.01,
+   "a_on_b": {
+    "points": 1200,
+    "within_tolerance_share": 1.0,
+    "largest_mm": 0.0025771101307226845,
+    "p99_mm": 0.0013725318898042183,
+    "far_points": 0,
+    "far_points_all_beyond_the_print_flat": null,
+    "far_points_beyond_the_print_flat_mm": null
+   },
+   "b_on_a": {
+    "points": 1200,
+    "within_tolerance_share": 0.9441666666666667,
+    "largest_mm": 4.43929254966395,
+    "p99_mm": 4.254847402636838,
+    "far_points": 67,
+    "far_points_all_beyond_the_print_flat": true,
+    "far_points_beyond_the_print_flat_mm": 4.439292549777882
+   }
+  },
+  "dil": {
+   "volume_a_mm3": 4221.519650904888,
+   "volume_b_mm3": 4224.01612270353,
+   "tolerance_mm": 0.01,
+   "a_on_b": {
+    "points": 1200,
+    "within_tolerance_share": 1.0,
+    "largest_mm": 0.005550959294146326,
+    "p99_mm": 0.0022306495643635346,
+    "far_points": 0,
+    "far_points_all_beyond_the_print_flat": null,
+    "far_points_beyond_the_print_flat_mm": null
+   },
+   "b_on_a": {
+    "points": 1200,
+    "within_tolerance_share": 0.9916666666666667,
+    "largest_mm": 1.150980414106808,
+    "p99_mm": 0.0055201528346134204,
+    "far_points": 10,
+    "far_points_all_beyond_the_print_flat": true,
+    "far_points_beyond_the_print_flat_mm": 1.1509804141020652
+   }
+  }
+ },
+ "reference_specimen_files": {
+  "catal": {
+   "file": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_catal_hinge.step",
+   "sha256": "240f4e67be5902391ed17d92f9a22f4a0c5a4f5055672ca1b3596ddf1d2ec8d5"
+  },
+  "dil": {
+   "file": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13_dil_hinge.step",
+   "sha256": "f9aca1fe30937880c5dbd697f760fb62848a2f37a0dbd0a476ad7d0c489af685"
+  }
+ },
+ "specimen_against_reference_specimen": {
+  "catal": {
+   "volume_a_mm3": 8076.809047562507,
+   "volume_b_mm3": 8073.5996503520255,
+   "tolerance_mm": 0.01,
+   "a_on_b": {
+    "points": 1200,
+    "within_tolerance_share": 0.9708333333333333,
+    "largest_mm": 0.03123629841955568,
+    "p99_mm": 0.02479288116087236,
+    "far_points": 35,
+    "far_points_all_beyond_the_print_flat": null,
+    "far_points_beyond_the_print_flat_mm": null
+   },
+   "b_on_a": {
+    "points": 1200,
+    "within_tolerance_share": 0.9683333333333334,
+    "largest_mm": 0.028095768408411083,
+    "p99_mm": 0.023064535853894706,
+    "far_points": 38,
+    "far_points_all_beyond_the_print_flat": null,
+    "far_points_beyond_the_print_flat_mm": null
+   }
+  },
+  "dil": {
+   "volume_a_mm3": 4221.519650904888,
+   "volume_b_mm3": 4221.78110460681,
+   "tolerance_mm": 0.01,
+   "a_on_b": {
+    "points": 1200,
+    "within_tolerance_share": 0.9825,
+    "largest_mm": 0.02256449484119651,
+    "p99_mm": 0.011603305726283012,
+    "far_points": 21,
+    "far_points_all_beyond_the_print_flat": null,
+    "far_points_beyond_the_print_flat_mm": null
+   },
+   "b_on_a": {
+    "points": 1200,
+    "within_tolerance_share": 0.9608333333333333,
+    "largest_mm": 0.02032766074162364,
+    "p99_mm": 0.015922958331238128,
+    "far_points": 47,
+    "far_points_all_beyond_the_print_flat": null,
+    "far_points_beyond_the_print_flat_mm": null
+   }
+  }
+ },
+ "reference": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13"
+}

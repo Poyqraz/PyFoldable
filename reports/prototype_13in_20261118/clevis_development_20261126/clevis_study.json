@@ -1,0 +1,5234 @@
+{
+ "reference": {
+  "design_sha256": "a63583a90205923f6040b5cf14e4a08aaa70a97e770add49ed7cc046717fa5a1",
+  "params": {
+   "planform.twist_scale": 0.86
+  },
+  "profile": "NACA2412",
+  "stations": [
+   [
+    33.02,
+    36.9824,
+    26.66
+   ],
+   [
+    66.04,
+    34.3408,
+    20.64
+   ],
+   [
+    99.06,
+    30.3784,
+    14.62
+   ],
+   [
+    132.08,
+    22.4536,
+    8.6
+   ],
+   [
+    161.798,
+    10.5664,
+    4.3
+   ]
+  ],
+  "tip_radius_mm": 165.1,
+  "material": "PLA",
+  "safety_factor": 2.0
+ },
+ "law_grid": {
+  "candidates": 672,
+  "meeting_every_criterion": 0,
+  "note": "criteria: 140 deg travel, seated by the centrifugal load, lap disc no wider than 1.5 chords"
+ },
+ "finalists": {
+  "CT1": {
+   "spec": {
+    "name": "CT1",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "fold": 1,
+    "lap_radius_mm": 18.5,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 11.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CT1",
+    "fold": "ileri",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "lap_radius_mm": 18.5,
+    "tilt_deg": 14.630938824954573,
+    "chord_mm": 30.3856,
+    "edge_distance_mm": 12.084813469327662,
+    "travel_deg": 99.99676624308972,
+    "lap_radius_for_target_mm": 35.333630796770365,
+    "outer_mass_g": 3.4791388783744908,
+    "outer_length_mm": 66.1,
+    "cf_force_n": 168.453839431518,
+    "cf_about_axis_nmm": -108.90977469257325,
+    "seating_moment_nmm": 108.90977469257325,
+    "cf_float_deg": -1.9954109751567444,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.2300886778579494,
+    "folded": {
+     "fold_deg": 99.99676624308972,
+     "tip_radius_mm": 109.07916773355039,
+     "circumscribed_diameter_mm": 235.0,
+     "length_mm": 235.0,
+     "width_mm": 130.19288038704516,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 100\u00b0 < hedef 140\u00b0 (gerekli R \u2248 35.3 mm)"
+   },
+   "identity": "03bb91cae7414f7ad13beb7eae350643dfd324c8e18279c915d19a48707a241a",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 103.75,
+    "first_contact_deg": 104.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 111.99676624308972,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 20.178754291633417,
+    "stop_contact_psi_deg": 257.4998850270207,
+    "stop_overlap_at_1deg_mm3": 2.2769453605402,
+    "law_travel_deg": 99.99676624308972
+   },
+   "sweep_rows": [
+    [
+     -3.0,
+     6.830836081620537
+    ],
+    [
+     -2.0,
+     4.553890721080336
+    ],
+    [
+     -1.0,
+     2.2769453605402
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0
+    ],
+    [
+     34.0,
+     0.0
+    ],
+    [
+     36.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     46.0,
+     0.0
+    ],
+    [
+     48.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     58.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     62.0,
+     0.0
+    ],
+    [
+     64.0,
+     0.0
+    ],
+    [
+     66.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     72.0,
+     0.0
+    ],
+    [
+     74.0,
+     0.0
+    ],
+    [
+     76.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0
+    ],
+    [
+     82.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0
+    ],
+    [
+     86.0,
+     0.0
+    ],
+    [
+     88.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     92.0,
+     0.0
+    ],
+    [
+     94.0,
+     0.0
+    ],
+    [
+     96.0,
+     0.0
+    ],
+    [
+     98.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     102.0,
+     0.0
+    ],
+    [
+     104.0,
+     0.014237553891303647
+    ],
+    [
+     106.0,
+     0.1949851065944308
+    ],
+    [
+     108.0,
+     0.7355042033726261
+    ],
+    [
+     110.0,
+     1.8028753605632024
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 187.99337830232963,
+    "cf_about_axis_nmm": -94.11502341309222,
+    "moment_about_axis_nmm": -94.11502341309222,
+    "seating_moment_nmm": 94.11502341309222,
+    "seated": true,
+    "stop_force_n": 4.705751170654611,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -12.122025207349411,
+     -187.840950075749,
+     1.1886344845966004
+    ],
+    "pin_force_inplane_n": 188.22572555677783,
+    "pin_axial_force_n": -1.911834472480027,
+    "pin_couple_nmm": 23.043483561119025,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.896761917055913,
+     "allowable_mpa": 120.0,
+     "margin": 6.5980510277773865,
+     "rpm_screening": 16538.737466928542
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 26.548312234925707,
+     "allowable_mpa": 200.0,
+     "margin": 2.766717790385361,
+     "rpm_screening": 11644.820327247346
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 19.60684641216436,
+     "allowable_mpa": 40.0,
+     "margin": 0.020051852275015714,
+     "rpm_screening": 6059.856985267934
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 15.505255766106567,
+     "allowable_mpa": 40.0,
+     "margin": 0.28988520419757524,
+     "rpm_screening": 6814.38679200944
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 3.4846756071508276,
+     "allowable_mpa": 40.0,
+     "margin": 4.739415157886843,
+     "rpm_screening": 14374.2459170534
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 4.406032901609968,
+     "allowable_mpa": 40.0,
+     "margin": 3.53923074262382,
+     "rpm_screening": 12783.282314587968
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 4.406032901609968,
+     "allowable_mpa": 20.0,
+     "margin": 1.26961537131191,
+     "rpm_screening": 9039.145610467216
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.2811390557711695,
+     "allowable_mpa": 40.0,
+     "margin": 7.767549680674216,
+     "rpm_screening": 17766.029058410095
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 3.70662359495301,
+     "allowable_mpa": 40.0,
+     "margin": 4.395746152167239,
+     "rpm_screening": 13937.247270462723
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 0.7261961683108966,
+     "allowable_mpa": 55.0,
+     "margin": 36.868555632789835,
+     "rpm_screening": 36922.45932735839
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 5.060673221142863,
+     "allowable_mpa": 40.0,
+     "margin": 2.9520433598522997,
+     "rpm_screening": 11927.848127582896
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.42866312544161705,
+     "allowable_mpa": 20.0,
+     "margin": 22.328342016117684,
+     "rpm_screening": 28979.65342408768
+    }
+   ],
+   "lowest_screening": {
+    "key": "bearing_tongue",
+    "rpm": 6059.856985267934
+   },
+   "volumes_mm3": {
+    "inner": 10535.674562930797,
+    "outer": 3256.2681157552406
+   },
+   "reason": "",
+   "seconds": 13.2
+  },
+  "CT1-shaft": {
+   "spec": {
+    "name": "CT1-shaft",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "shaft",
+    "fold": 1,
+    "lap_radius_mm": 18.5,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 11.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CT1-shaft",
+    "fold": "ileri",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "shaft",
+    "lap_radius_mm": 18.5,
+    "tilt_deg": 0.0,
+    "chord_mm": 30.3856,
+    "edge_distance_mm": 11.850070898290603,
+    "travel_deg": 101.85209796595873,
+    "lap_radius_for_target_mm": 34.64728943466662,
+    "outer_mass_g": 3.4791388783744908,
+    "outer_length_mm": 66.1,
+    "cf_force_n": 168.453839431518,
+    "cf_about_axis_nmm": -111.63622169929786,
+    "seating_moment_nmm": 111.63622169929786,
+    "cf_float_deg": -1.9954109751567444,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.2300886778579494,
+    "folded": {
+     "fold_deg": 101.85209796595873,
+     "tip_radius_mm": 107.1548350786357,
+     "circumscribed_diameter_mm": 235.0,
+     "length_mm": 235.0,
+     "width_mm": 129.38163345427066,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 102\u00b0 < hedef 140\u00b0 (gerekli R \u2248 34.6 mm)"
+   },
+   "identity": "f0bc2052058eb437418fa91503f12cda171a621182c1d301e07fd6da336bc3d1",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 106.5,
+    "first_contact_deg": 108.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 113.85209796595873,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 20.178754291633407,
+    "stop_contact_psi_deg": 257.4998850270207,
+    "stop_overlap_at_1deg_mm3": 2.276945360540255,
+    "law_travel_deg": 101.85209796595873
+   },
+   "sweep_rows": [
+    [
+     -3.0,
+     6.830836081620497
+    ],
+    [
+     -2.0,
+     4.553890721080349
+    ],
+    [
+     -1.0,
+     2.276945360540255
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0
+    ],
+    [
+     34.0,
+     0.0
+    ],
+    [
+     36.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     46.0,
+     0.0
+    ],
+    [
+     48.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     58.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     62.0,
+     0.0
+    ],
+    [
+     64.0,
+     0.0
+    ],
+    [
+     66.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     72.0,
+     0.0
+    ],
+    [
+     74.0,
+     0.0
+    ],
+    [
+     76.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0
+    ],
+    [
+     82.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0
+    ],
+    [
+     86.0,
+     0.0
+    ],
+    [
+     88.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     92.0,
+     0.0
+    ],
+    [
+     94.0,
+     0.0
+    ],
+    [
+     96.0,
+     0.0
+    ],
+    [
+     98.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     102.0,
+     0.0
+    ],
+    [
+     104.0,
+     0.0
+    ],
+    [
+     106.0,
+     0.0006804980126189196
+    ],
+    [
+     108.0,
+     0.10947372255571239
+    ],
+    [
+     110.0,
+     0.5786836712928669
+    ],
+    [
+     112.0,
+     1.5746621971174153
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 3.666413565400751,
+    "outer_cg_mm": [
+     4.28566380539185,
+     118.81074827915974,
+     -0.42543568419028516
+    ],
+    "cf_force_n": 172.0835174805277,
+    "cf_about_axis_nmm": -159.75077925865975,
+    "moment_about_axis_nmm": -159.75077925865975,
+    "seating_moment_nmm": 159.75077925865975,
+    "seated": true,
+    "stop_force_n": 7.987538962932987,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -14.190789003241395,
+     -171.971674055376,
+     -0.0
+    ],
+    "pin_force_inplane_n": 172.55617975008315,
+    "pin_axial_force_n": 0.0,
+    "pin_couple_nmm": 23.058517525979905,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.273556358139925,
+     "allowable_mpa": 120.0,
+     "margin": 7.24905961343838,
+     "rpm_screening": 17232.70570989308
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 24.49205292114586,
+     "allowable_mpa": 200.0,
+     "margin": 3.082957044146445,
+     "rpm_screening": 12123.796995548548
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 17.974602057300327,
+     "allowable_mpa": 40.0,
+     "margin": 0.11268110060200542,
+     "rpm_screening": 6329.022011470034
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 14.281594512627324,
+     "allowable_mpa": 40.0,
+     "margin": 0.40040385422766667,
+     "rpm_screening": 7100.319623242041
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 5.42366508324702,
+     "allowable_mpa": 40.0,
+     "margin": 2.687543329653105,
+     "rpm_screening": 11521.786314088271
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 4.03923641737086,
+     "allowable_mpa": 40.0,
+     "margin": 3.9514308976789243,
+     "rpm_screening": 13351.08655939438
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 4.03923641737086,
+     "allowable_mpa": 20.0,
+     "margin": 1.4757154488394622,
+     "rpm_screening": 9440.643842356338
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.165491869021073,
+     "allowable_mpa": 40.0,
+     "margin": 8.235777001112062,
+     "rpm_screening": 18234.252714055332
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 3.6521504654821597,
+     "allowable_mpa": 40.0,
+     "margin": 4.476225634465908,
+     "rpm_screening": 14040.802072558841
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 1.2326449016871894,
+     "allowable_mpa": 55.0,
+     "margin": 21.309750328224474,
+     "rpm_screening": 28339.919050979683
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 8.589983419571057,
+     "allowable_mpa": 40.0,
+     "margin": 1.3282932018742715,
+     "rpm_screening": 9155.247417053992
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.7276125090909225,
+     "allowable_mpa": 20.0,
+     "margin": 12.743578999890998,
+     "rpm_screening": 22243.400009802368
+    }
+   ],
+   "lowest_screening": {
+    "key": "bearing_tongue",
+    "rpm": 6329.022011470034
+   },
+   "volumes_mm3": {
+    "inner": 10702.094840851763,
+    "outer": 2956.7851333877024
+   },
+   "reason": "",
+   "seconds": 10.5
+  },
+  "CT-R22": {
+   "spec": {
+    "name": "CT-R22",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "fold": 1,
+    "lap_radius_mm": 22.0,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 11.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CT-R22",
+    "fold": "ileri",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "lap_radius_mm": 22.0,
+    "tilt_deg": 14.630938824954573,
+    "chord_mm": 30.3856,
+    "edge_distance_mm": 12.084813469327662,
+    "travel_deg": 114.37114056346591,
+    "lap_radius_for_target_mm": 35.333630796770365,
+    "outer_mass_g": 3.4791388783744908,
+    "outer_length_mm": 66.1,
+    "cf_force_n": 168.453839431518,
+    "cf_about_axis_nmm": -108.90977469257325,
+    "seating_moment_nmm": 108.90977469257325,
+    "cf_float_deg": -1.9954109751567444,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.2300886778579494,
+    "folded": {
+     "fold_deg": 114.37114056346591,
+     "tip_radius_mm": 93.64606750077239,
+     "circumscribed_diameter_mm": 242.0,
+     "length_mm": 242.0,
+     "width_mm": 120.41987252735868,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 114\u00b0 < hedef 140\u00b0 (gerekli R \u2248 35.3 mm)"
+   },
+   "identity": "dbf13cabbd412ac7979abfeb482ff6a95218e916a9aa01148af11db6fd48cacc",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 118.0,
+    "first_contact_deg": 120.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 126.37114056346591,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 23.67407071332348,
+    "stop_contact_psi_deg": 257.499868712692,
+    "stop_overlap_at_1deg_mm3": 2.6720938587467242,
+    "law_travel_deg": 114.37114056346591
+   },
+   "sweep_rows": [
+    [
+     -3.0,
+     8.01628157624026
+    ],
+    [
+     -2.0,
+     5.344187717493508
+    ],
+    [
+     -1.0,
+     2.6720938587467242
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0
+    ],
+    [
+     34.0,
+     0.0
+    ],
+    [
+     36.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     46.0,
+     0.0
+    ],
+    [
+     48.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     58.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     62.0,
+     0.0
+    ],
+    [
+     64.0,
+     0.0
+    ],
+    [
+     66.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     72.0,
+     0.0
+    ],
+    [
+     74.0,
+     0.0
+    ],
+    [
+     76.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0
+    ],
+    [
+     82.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0
+    ],
+    [
+     86.0,
+     0.0
+    ],
+    [
+     88.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     92.0,
+     0.0
+    ],
+    [
+     94.0,
+     0.0
+    ],
+    [
+     96.0,
+     0.0
+    ],
+    [
+     98.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     102.0,
+     0.0
+    ],
+    [
+     104.0,
+     0.0
+    ],
+    [
+     106.0,
+     0.0
+    ],
+    [
+     108.0,
+     0.0
+    ],
+    [
+     110.0,
+     0.0
+    ],
+    [
+     112.0,
+     0.0
+    ],
+    [
+     114.0,
+     0.0
+    ],
+    [
+     116.0,
+     0.0
+    ],
+    [
+     118.0,
+     0.0050178398418957906
+    ],
+    [
+     120.0,
+     0.24531827900729902
+    ],
+    [
+     122.0,
+     1.1998098245356936
+    ],
+    [
+     124.0,
+     3.2278657700411744
+    ],
+    [
+     126.0,
+     6.6096577375712
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.096574628370942,
+    "outer_cg_mm": [
+     4.763604212859464,
+     116.78724257811042,
+     -0.545448538999484
+    ],
+    "cf_force_n": 189.03272044500872,
+    "cf_about_axis_nmm": -85.45674508870324,
+    "moment_about_axis_nmm": -85.45674508870324,
+    "seating_moment_nmm": 85.45674508870324,
+    "seated": true,
+    "stop_force_n": 3.6364572378171593,
+    "stop_lever_mm": 23.5,
+    "pin_force_n": [
+     -11.22253760752703,
+     -188.8756675215055,
+     0.918539531283608
+    ],
+    "pin_force_inplane_n": 189.20100437449378,
+    "pin_axial_force_n": -1.9459677797852066,
+    "pin_couple_nmm": 21.94833241578171,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.916200503993082,
+     "allowable_mpa": 120.0,
+     "margin": 6.579393671210685,
+     "rpm_screening": 16518.419178710312
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 26.589219742723266,
+     "allowable_mpa": 200.0,
+     "margin": 2.760922696024852,
+     "rpm_screening": 11635.859102657383
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 19.708437955676438,
+     "allowable_mpa": 40.0,
+     "margin": 0.014793767267567093,
+     "rpm_screening": 6044.218363165945
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 15.543423342305303,
+     "allowable_mpa": 40.0,
+     "margin": 0.28671783297344877,
+     "rpm_screening": 6806.015132736935
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 3.648140921233096,
+     "allowable_mpa": 40.0,
+     "margin": 4.482244362764327,
+     "rpm_screening": 14048.515831201377
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 4.428862461949761,
+     "allowable_mpa": 40.0,
+     "margin": 3.5158322643406743,
+     "rpm_screening": 12750.292605123392
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 4.428862461949761,
+     "allowable_mpa": 20.0,
+     "margin": 1.2579161321703372,
+     "rpm_screening": 9015.818363195442
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.2929586229147003,
+     "allowable_mpa": 40.0,
+     "margin": 7.722355388418196,
+     "rpm_screening": 17720.18041621064
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 3.6420822526366994,
+     "allowable_mpa": 40.0,
+     "margin": 4.491364173755528,
+     "rpm_screening": 14060.195953655802
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 0.561181672502648,
+     "allowable_mpa": 55.0,
+     "margin": 48.003738624180095,
+     "rpm_screening": 42001.60223694429
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 5.431569293222377,
+     "allowable_mpa": 40.0,
+     "margin": 2.682177087376278,
+     "rpm_screening": 11513.3998082906
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.331257448293988,
+     "allowable_mpa": 20.0,
+     "margin": 29.188000455540216,
+     "rpm_screening": 32966.16472080803
+    }
+   ],
+   "lowest_screening": {
+    "key": "bearing_tongue",
+    "rpm": 6044.218363165945
+   },
+   "volumes_mm3": {
+    "inner": 11097.87840997615,
+    "outer": 3303.689216428179
+   },
+   "reason": "",
+   "seconds": 12.5
+  },
+  "CT-r82": {
+   "spec": {
+    "name": "CT-r82",
+    "hinge_radius_mm": 82.5,
+    "pin_x_mm": 5.0,
+    "axis": "chord_normal",
+    "fold": 1,
+    "lap_radius_mm": 22.6,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 11.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CT-r82",
+    "fold": "ileri",
+    "hinge_radius_mm": 82.5,
+    "pin_x_mm": 5.0,
+    "axis": "chord_normal",
+    "lap_radius_mm": 22.6,
+    "tilt_deg": 17.639115687462144,
+    "chord_mm": 32.3656,
+    "edge_distance_mm": 13.1258030563975,
+    "travel_deg": 110.05556395623768,
+    "lap_radius_for_target_mm": 38.37728073196911,
+    "outer_mass_g": 5.209222706387556,
+    "outer_length_mm": 82.6,
+    "cf_force_n": 230.43505401097136,
+    "cf_about_axis_nmm": -280.8133750644959,
+    "seating_moment_nmm": 280.8133750644959,
+    "cf_float_deg": -3.2161615599514497,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.0919290994037503,
+    "folded": {
+     "fold_deg": 110.05556395623768,
+     "tip_radius_mm": 94.63191690183498,
+     "circumscribed_diameter_mm": 210.2,
+     "length_mm": 210.2,
+     "width_mm": 155.1823540596784,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 110\u00b0 < hedef 140\u00b0 (gerekli R \u2248 38.4 mm)"
+   },
+   "identity": "46d2e488c0eb3b92a3df773d969013c283a3b3b90401c90c0136956196eff59e",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 112.5,
+    "first_contact_deg": 114.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 122.05556395623768,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 24.273397127313757,
+    "stop_contact_psi_deg": 257.499865910685,
+    "stop_overlap_at_1deg_mm3": 2.739823138910516,
+    "law_travel_deg": 110.05556395623768
+   },
+   "sweep_rows": [
+    [
+     -3.0,
+     8.219469416731467
+    ],
+    [
+     -2.0,
+     5.479646277820963
+    ],
+    [
+     -1.0,
+     2.739823138910516
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0
+    ],
+    [
+     34.0,
+     0.0
+    ],
+    [
+     36.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     46.0,
+     0.0
+    ],
+    [
+     48.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     58.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     62.0,
+     0.0
+    ],
+    [
+     64.0,
+     0.0
+    ],
+    [
+     66.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     72.0,
+     0.0
+    ],
+    [
+     74.0,
+     0.0
+    ],
+    [
+     76.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0
+    ],
+    [
+     82.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0
+    ],
+    [
+     86.0,
+     0.0
+    ],
+    [
+     88.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     92.0,
+     0.0
+    ],
+    [
+     94.0,
+     0.0
+    ],
+    [
+     96.0,
+     0.0
+    ],
+    [
+     98.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     102.0,
+     0.0
+    ],
+    [
+     104.0,
+     0.0
+    ],
+    [
+     106.0,
+     0.0
+    ],
+    [
+     108.0,
+     0.0
+    ],
+    [
+     110.0,
+     0.0
+    ],
+    [
+     112.0,
+     0.0005463749902778225
+    ],
+    [
+     114.0,
+     0.16593936908298204
+    ],
+    [
+     116.0,
+     0.9885910320275044
+    ],
+    [
+     118.0,
+     2.8477239080469574
+    ],
+    [
+     120.0,
+     6.024786864984192
+    ],
+    [
+     122.0,
+     10.777902835319164
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 5.65453325481205,
+    "outer_cg_mm": [
+     5.1518819017889905,
+     107.7832313015165,
+     -0.7908892603596683
+    ],
+    "cf_force_n": 240.8813904283131,
+    "cf_about_axis_nmm": -255.26835309285664,
+    "moment_about_axis_nmm": -255.26835309285664,
+    "seating_moment_nmm": 255.26835309285664,
+    "seated": true,
+    "stop_force_n": 10.592047846176623,
+    "stop_lever_mm": 24.1,
+    "pin_force_n": [
+     -21.59470262541794,
+     -240.60669005088698,
+     3.209608282138573
+    ],
+    "pin_force_inplane_n": 241.57000497265025,
+    "pin_axial_force_n": -3.484933509025015,
+    "pin_couple_nmm": 42.56058086728083,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 10.364401412520545,
+     "allowable_mpa": 120.0,
+     "margin": 4.78904633387877,
+     "rpm_screening": 14436.26225931199
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 35.105688238103134,
+     "allowable_mpa": 200.0,
+     "margin": 1.8485412199229199,
+     "rpm_screening": 10126.573157649389
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 25.163542184651067,
+     "allowable_mpa": 40.0,
+     "margin": -0.20519933746850072,
+     "rpm_screening": 5349.0956105807245
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 20.350454585268885,
+     "allowable_mpa": 40.0,
+     "margin": -0.017220970853524253,
+     "rpm_screening": 5948.112730040775
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 4.002292609556193,
+     "allowable_mpa": 40.0,
+     "margin": 3.9971358796321903,
+     "rpm_screening": 13412.564693851764
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 5.654728580820465,
+     "allowable_mpa": 40.0,
+     "margin": 2.5368629482651714,
+     "rpm_screening": 11283.929552135027
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 5.654728580820465,
+     "allowable_mpa": 20.0,
+     "margin": 0.7684314741325857,
+     "rpm_screening": 7978.943104745959
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.718854501755885,
+     "allowable_mpa": 40.0,
+     "margin": 6.356039091861533,
+     "rpm_screening": 16273.211339714579
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 5.402019164793456,
+     "allowable_mpa": 40.0,
+     "margin": 2.702319334656542,
+     "rpm_screening": 11544.847164325542
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 1.6345752849037998,
+     "allowable_mpa": 55.0,
+     "margin": 15.823942129786005,
+     "rpm_screening": 24610.199443976395
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 16.580134757157612,
+     "allowable_mpa": 40.0,
+     "margin": 0.20626281347719666,
+     "rpm_screening": 6589.799790978408
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.9648662179342575,
+     "allowable_mpa": 20.0,
+     "margin": 9.364131124219092,
+     "rpm_screening": 19316.02237708083
+    }
+   ],
+   "lowest_screening": {
+    "key": "bearing_tongue",
+    "rpm": 5349.0956105807245
+   },
+   "volumes_mm3": {
+    "inner": 9740.723592405007,
+    "outer": 4560.107463558105
+   },
+   "reason": "",
+   "seconds": 11.2
+  },
+  "CT1-tab7": {
+   "spec": {
+    "name": "CT1-tab7",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "fold": 1,
+    "lap_radius_mm": 18.5,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 7.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CT1-tab7",
+    "fold": "ileri",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "lap_radius_mm": 18.5,
+    "tilt_deg": 14.630938824954573,
+    "chord_mm": 30.3856,
+    "edge_distance_mm": 12.084813469327662,
+    "travel_deg": 99.99676624308972,
+    "lap_radius_for_target_mm": 35.333630796770365,
+    "outer_mass_g": 3.4791388783744908,
+    "outer_length_mm": 66.1,
+    "cf_force_n": 168.453839431518,
+    "cf_about_axis_nmm": -108.90977469257325,
+    "seating_moment_nmm": 108.90977469257325,
+    "cf_float_deg": -1.9954109751567444,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.2300886778579494,
+    "folded": {
+     "fold_deg": 99.99676624308972,
+     "tip_radius_mm": 109.07916773355039,
+     "circumscribed_diameter_mm": 235.0,
+     "length_mm": 235.0,
+     "width_mm": 130.19288038704516,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 100\u00b0 < hedef 140\u00b0 (gerekli R \u2248 35.3 mm)"
+   },
+   "identity": "00c75abba42b2c6e2909f06810ec9f0a9165020c983d928c64761c5d4c763213",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 103.75,
+    "first_contact_deg": 104.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 111.99676624308972,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 20.178754291633446,
+    "stop_contact_psi_deg": 257.4998850270207,
+    "stop_overlap_at_1deg_mm3": 2.276945360540157,
+    "law_travel_deg": 99.99676624308972
+   },
+   "sweep_rows": [
+    [
+     -3.0,
+     6.830836081620493
+    ],
+    [
+     -2.0,
+     4.553890721080341
+    ],
+    [
+     -1.0,
+     2.276945360540157
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0
+    ],
+    [
+     34.0,
+     0.0
+    ],
+    [
+     36.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     46.0,
+     0.0
+    ],
+    [
+     48.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     58.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     62.0,
+     0.0
+    ],
+    [
+     64.0,
+     0.0
+    ],
+    [
+     66.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     72.0,
+     0.0
+    ],
+    [
+     74.0,
+     0.0
+    ],
+    [
+     76.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0
+    ],
+    [
+     82.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0
+    ],
+    [
+     86.0,
+     0.0
+    ],
+    [
+     88.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     92.0,
+     0.0
+    ],
+    [
+     94.0,
+     0.0
+    ],
+    [
+     96.0,
+     0.0
+    ],
+    [
+     98.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0
+    ],
+    [
+     102.0,
+     0.0
+    ],
+    [
+     104.0,
+     0.01423754695726811
+    ],
+    [
+     106.0,
+     0.19498510023450355
+    ],
+    [
+     108.0,
+     0.7355042693236934
+    ],
+    [
+     110.0,
+     1.8028754001677754
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 3.7317217804630616,
+    "outer_cg_mm": [
+     4.769680380197263,
+     119.77939154330213,
+     -0.5440680189779079
+    ],
+    "cf_force_n": 176.60180946587374,
+    "cf_about_axis_nmm": -96.41285258235135,
+    "moment_about_axis_nmm": -96.41285258235135,
+    "seating_moment_nmm": 96.41285258235135,
+    "seated": true,
+    "stop_force_n": 4.820642629117567,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -11.691134232048704,
+     -176.4619591696039,
+     1.217655132854904
+    ],
+    "pin_force_inplane_n": 176.84410652670311,
+    "pin_axial_force_n": -1.7749153223133927,
+    "pin_couple_nmm": 23.099310972829176,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.444888930192252,
+     "allowable_mpa": 120.0,
+     "margin": 7.059220300342426,
+     "rpm_screening": 17033.259547494934
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 25.058316072746784,
+     "allowable_mpa": 200.0,
+     "margin": 2.990691142600726,
+     "rpm_screening": 11986.028580544355
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 18.421261096531577,
+     "allowable_mpa": 40.0,
+     "margin": 0.08570199918428356,
+     "rpm_screening": 6251.821492224023
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 14.61800523117747,
+     "allowable_mpa": 40.0,
+     "margin": 0.3681757314837828,
+     "rpm_screening": 7018.142655533313
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 3.273964504369151,
+     "allowable_mpa": 40.0,
+     "margin": 5.108801721371664,
+     "rpm_screening": 14829.594126926735
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 7.51888208021697,
+     "allowable_mpa": 40.0,
+     "margin": 1.6599698980014947,
+     "rpm_screening": 9785.648487864963
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 7.51888208021697,
+     "allowable_mpa": 20.0,
+     "margin": 0.3299849490007474,
+     "rpm_screening": 6919.498404077199
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.1432033107468786,
+     "allowable_mpa": 40.0,
+     "margin": 8.331825823388757,
+     "rpm_screening": 18328.822374664316
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 3.5922357303819226,
+     "allowable_mpa": 40.0,
+     "margin": 4.567563350825426,
+     "rpm_screening": 14157.410802463683
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 0.7439263316539455,
+     "allowable_mpa": 55.0,
+     "margin": 35.966025841376265,
+     "rpm_screening": 36479.81538179087
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 18.491596403869853,
+     "allowable_mpa": 40.0,
+     "margin": 0.08157238364852448,
+     "rpm_screening": 6239.920336939156
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.6900598338394168,
+     "allowable_mpa": 20.0,
+     "margin": 13.491496982748732,
+     "rpm_screening": 22840.619330021556
+    }
+   ],
+   "lowest_screening": {
+    "key": "stop_tail_bending",
+    "rpm": 6239.920336939156
+   },
+   "volumes_mm3": {
+    "inner": 10535.674562930797,
+    "outer": 3009.4530487605334
+   },
+   "reason": "",
+   "seconds": 12.0
+  },
+  "CB-R24": {
+   "spec": {
+    "name": "CB-R24",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 3.0,
+    "axis": "chord_normal",
+    "fold": -1,
+    "lap_radius_mm": 24.0,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 11.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CB-R24",
+    "fold": "geri",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 3.0,
+    "axis": "chord_normal",
+    "lap_radius_mm": 24.0,
+    "tilt_deg": 14.630938824954573,
+    "chord_mm": 30.3856,
+    "edge_distance_mm": 19.845816686307888,
+    "travel_deg": 70.48834036855953,
+    "lap_radius_for_target_mm": 58.025286152257024,
+    "outer_mass_g": 3.4791388783744908,
+    "outer_length_mm": 66.1,
+    "cf_force_n": 168.453839431518,
+    "cf_about_axis_nmm": 151.16124877739753,
+    "seating_moment_nmm": 151.16124877739753,
+    "cf_float_deg": 2.5126338347058423,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.1911871463693688,
+    "folded": {
+     "fold_deg": 70.48834036855953,
+     "tip_radius_mm": 136.16724242442726,
+     "circumscribed_diameter_mm": 272.3344848488545,
+     "length_mm": 246.0,
+     "width_mm": 124.6082222823167,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 70\u00b0 < hedef 140\u00b0 (gerekli R \u2248 58.0 mm) \u00b7 bindirme diski \u00e7ap\u0131 kordun 1,5 kat\u0131n\u0131 ge\u00e7iyor (49 / 30 mm)"
+   },
+   "identity": "67ed1346a2aa98732bc5f36999923d01290515a1f217865bf237334563d2c7f5",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 84.25,
+    "first_contact_deg": 86.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 142.48834036855953,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 25.67194105213583,
+    "stop_contact_psi_deg": 282.5001406321504,
+    "stop_overlap_at_1deg_mm3": 2.8978462175523703,
+    "law_travel_deg": 70.48834036855953
+   },
+   "sweep_rows": [
+    [
+     3.0,
+     8.693538652657017
+    ],
+    [
+     2.0,
+     5.7956924351046855
+    ],
+    [
+     1.0,
+     2.8978462175523703
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     -4.0,
+     0.0
+    ],
+    [
+     -6.0,
+     0.0
+    ],
+    [
+     -8.0,
+     0.0
+    ],
+    [
+     -10.0,
+     0.0
+    ],
+    [
+     -12.0,
+     0.0
+    ],
+    [
+     -14.0,
+     0.0
+    ],
+    [
+     -16.0,
+     0.0
+    ],
+    [
+     -18.0,
+     0.0
+    ],
+    [
+     -20.0,
+     0.0
+    ],
+    [
+     -22.0,
+     0.0
+    ],
+    [
+     -24.0,
+     0.0
+    ],
+    [
+     -26.0,
+     0.0
+    ],
+    [
+     -28.0,
+     0.0
+    ],
+    [
+     -30.0,
+     0.0
+    ],
+    [
+     -32.0,
+     0.0
+    ],
+    [
+     -34.0,
+     0.0
+    ],
+    [
+     -36.0,
+     0.0
+    ],
+    [
+     -38.0,
+     0.0
+    ],
+    [
+     -40.0,
+     0.0
+    ],
+    [
+     -42.0,
+     0.0
+    ],
+    [
+     -44.0,
+     0.0
+    ],
+    [
+     -46.0,
+     0.0
+    ],
+    [
+     -48.0,
+     0.0
+    ],
+    [
+     -50.0,
+     0.0
+    ],
+    [
+     -52.0,
+     0.0
+    ],
+    [
+     -54.0,
+     0.0
+    ],
+    [
+     -56.0,
+     0.0
+    ],
+    [
+     -58.0,
+     0.0
+    ],
+    [
+     -60.0,
+     0.0
+    ],
+    [
+     -62.0,
+     0.0
+    ],
+    [
+     -64.0,
+     0.0
+    ],
+    [
+     -66.0,
+     0.0
+    ],
+    [
+     -68.0,
+     0.0
+    ],
+    [
+     -70.0,
+     0.0
+    ],
+    [
+     -72.0,
+     0.0
+    ],
+    [
+     -74.0,
+     0.0
+    ],
+    [
+     -76.0,
+     0.0
+    ],
+    [
+     -78.0,
+     0.0
+    ],
+    [
+     -80.0,
+     0.0
+    ],
+    [
+     -82.0,
+     0.0
+    ],
+    [
+     -84.0,
+     0.003203267386227013
+    ],
+    [
+     -86.0,
+     0.15613763649404955
+    ],
+    [
+     -88.0,
+     0.5674782498637307
+    ],
+    [
+     -90.0,
+     1.280569442984494
+    ],
+    [
+     -92.0,
+     2.3428690109467025
+    ],
+    [
+     -94.0,
+     3.806848818296851
+    ],
+    [
+     -96.0,
+     5.7302789618081915
+    ],
+    [
+     -98.0,
+     8.176768309389239
+    ],
+    [
+     -100.0,
+     11.216167526102558
+    ],
+    [
+     -102.0,
+     14.925295457408634
+    ],
+    [
+     -104.0,
+     19.388556749147977
+    ],
+    [
+     -106.0,
+     24.698779372052797
+    ],
+    [
+     -108.0,
+     30.958826404327453
+    ],
+    [
+     -110.0,
+     38.28259606499195
+    ],
+    [
+     -112.0,
+     46.797631652162536
+    ],
+    [
+     -114.0,
+     56.64579840014222
+    ],
+    [
+     -116.0,
+     67.98514684978888
+    ],
+    [
+     -118.0,
+     80.99398633998103
+    ],
+    [
+     -120.0,
+     95.89577053289824
+    ],
+    [
+     -122.0,
+     112.93010471115564
+    ],
+    [
+     -124.0,
+     132.3053300064187
+    ],
+    [
+     -126.0,
+     154.15055464235127
+    ],
+    [
+     -128.0,
+     178.30662210302555
+    ],
+    [
+     -130.0,
+     204.2028391359967
+    ],
+    [
+     -132.0,
+     230.0356682047926
+    ],
+    [
+     -134.0,
+     255.70702416545097
+    ],
+    [
+     -136.0,
+     281.57179639301313
+    ],
+    [
+     -138.0,
+     307.50351303718764
+    ],
+    [
+     -140.0,
+     333.23653519358743
+    ],
+    [
+     -142.0,
+     358.3737152599047
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.143868074722862,
+    "outer_cg_mm": [
+     4.387128036193187,
+     116.0186219867319,
+     -0.4554941384838493
+    ],
+    "cf_force_n": 189.9344033853521,
+    "cf_about_axis_nmm": 150.01587089391657,
+    "moment_about_axis_nmm": 150.01587089391657,
+    "seating_moment_nmm": 150.01587089391657,
+    "seated": true,
+    "stop_force_n": 5.882975329173199,
+    "stop_lever_mm": 25.5,
+    "pin_force_n": [
+     -1.4848423207181156,
+     -189.79875538021915,
+     -1.4859917353669923
+    ],
+    "pin_force_inplane_n": 189.8017228438865,
+    "pin_axial_force_n": -1.8128644537692369,
+    "pin_couple_nmm": 21.810895683818732,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.937671917417438,
+     "allowable_mpa": 120.0,
+     "margin": 6.558891400933752,
+     "rpm_screening": 16496.062876747746
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 26.657158908989736,
+     "allowable_mpa": 200.0,
+     "margin": 2.7513375052986784,
+     "rpm_screening": 11621.021908195184
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 19.77101279623818,
+     "allowable_mpa": 40.0,
+     "margin": 0.011581966291852819,
+     "rpm_screening": 6034.645870845008
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 15.585582363977892,
+     "allowable_mpa": 40.0,
+     "margin": 0.28323725947032385,
+     "rpm_screening": 6796.803759189437
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 3.820709700298635,
+     "allowable_mpa": 40.0,
+     "margin": 4.234629576394343,
+     "rpm_screening": 13727.587725095635
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 4.442924223873748,
+     "allowable_mpa": 40.0,
+     "margin": 3.501539749998745,
+     "rpm_screening": 12730.099410450604
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 4.442924223873748,
+     "allowable_mpa": 20.0,
+     "margin": 1.2507698749993725,
+     "rpm_screening": 9001.539618308492
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.300238830537762,
+     "allowable_mpa": 40.0,
+     "margin": 7.694749316671738,
+     "rpm_screening": 17692.1161933835
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 3.6415169184903435,
+     "allowable_mpa": 40.0,
+     "margin": 4.492216690919937,
+     "rpm_screening": 14061.287312089094
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 0.9078665631440122,
+     "allowable_mpa": 55.0,
+     "margin": 29.290795053367063,
+     "rpm_screening": 33022.244350153036
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 10.192996048287688,
+     "allowable_mpa": 40.0,
+     "margin": 0.9621316348258353,
+     "rpm_screening": 8404.566547641234
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.5359005395834611,
+     "allowable_mpa": 20.0,
+     "margin": 17.660179009658567,
+     "rpm_screening": 25918.45759970505
+    }
+   ],
+   "lowest_screening": {
+    "key": "bearing_tongue",
+    "rpm": 6034.645870845008
+   },
+   "volumes_mm3": {
+    "inner": 12442.326981258324,
+    "outer": 3341.829092518437
+   },
+   "reason": "",
+   "seconds": 11.3
+  },
+  "CT-R16": {
+   "spec": {
+    "name": "CT-R16",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "fold": 1,
+    "lap_radius_mm": 16.0,
+    "radial_gap_mm": 0.3,
+    "tongue_mm": 2.4,
+    "cheek_mm": 1.6,
+    "axial_gap_mm": 0.25,
+    "pin_diameter_mm": 4.0,
+    "hole_clearance_mm": 0.2,
+    "root_length_mm": 8.0,
+    "face_gap_mm": 0.3,
+    "edge_clip_mm": 0.4,
+    "tab_radius_mm": 11.0,
+    "tail_reach_mm": 3.0,
+    "tail_half_angle_deg": 12.0,
+    "thickness_mm": 6.1
+   },
+   "law": {
+    "name": "CT-R16",
+    "fold": "ileri",
+    "hinge_radius_mm": 99.0,
+    "pin_x_mm": 4.5,
+    "axis": "chord_normal",
+    "lap_radius_mm": 16.0,
+    "tilt_deg": 14.630938824954573,
+    "chord_mm": 30.3856,
+    "edge_distance_mm": 12.084813469327662,
+    "travel_deg": 84.29844635701028,
+    "lap_radius_for_target_mm": 35.333630796770365,
+    "outer_mass_g": 3.4791388783744908,
+    "outer_length_mm": 66.1,
+    "cf_force_n": 168.453839431518,
+    "cf_about_axis_nmm": -108.90977469257325,
+    "seating_moment_nmm": 108.90977469257325,
+    "cf_float_deg": -1.9954109751567444,
+    "seated": true,
+    "knuckle_thickness_mm": 6.1,
+    "bump_each_side_mm": 1.2300886778579494,
+    "folded": {
+     "fold_deg": 84.29844635701028,
+     "tip_radius_mm": 124.38022413830748,
+     "circumscribed_diameter_mm": 248.76044827661497,
+     "length_mm": 230.0,
+     "width_mm": 131.54599026307244,
+     "deployed_diameter_mm": 330.2
+    },
+    "reason": "katlanma 84\u00b0 < hedef 140\u00b0 (gerekli R \u2248 35.3 mm)"
+   },
+   "identity": "630b2dfc6efd307077675c8faebc6426d496d439940bcf63beab5ff232e6b4bd",
+   "sweep": {
+    "names": [
+     "inner"
+    ],
+    "failed_poses_deg": [],
+    "step_deg": 2.0,
+    "open_overlap_mm3": 0.0,
+    "clear_to_deg": 88.25,
+    "first_contact_deg": 90.0,
+    "first_blocked_unresolved": false,
+    "limit_checked_deg": 96.29844635701028,
+    "stop_engages": true,
+    "stop_contact_radius_mm": 17.68318304653761,
+    "stop_contact_psi_deg": 257.4998966370713,
+    "stop_overlap_at_1deg_mm3": 1.9946326382133164,
+    "law_travel_deg": 84.29844635701028
+   },
+   "sweep_rows": [
+    [
+     -3.0,
+     5.983897914639861
+    ],
+    [
+     -2.0,
+     3.9892652764265777
+    ],
+    [
+     -1.0,
+     1.9946326382133164
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0
+    ],
+    [
+     16.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     22.0,
+     0.0
+    ],
+    [
+     24.0,
+     0.0
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     28.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0
+    ],
+    [
+     34.0,
+     0.0
+    ],
+    [
+     36.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0
+    ],
+    [
+     46.0,
+     0.0
+    ],
+    [
+     48.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0
+    ],
+    [
+     58.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     62.0,
+     0.0
+    ],
+    [
+     64.0,
+     0.0
+    ],
+    [
+     66.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     72.0,
+     0.0
+    ],
+    [
+     74.0,
+     0.0
+    ],
+    [
+     76.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0
+    ],
+    [
+     82.0,
+     0.0
+    ],
+    [
+     84.0,
+     0.0
+    ],
+    [
+     86.0,
+     0.0
+    ],
+    [
+     88.0,
+     0.004429342045819999
+    ],
+    [
+     90.0,
+     0.08442958534815476
+    ],
+    [
+     92.0,
+     0.32148707381742814
+    ],
+    [
+     94.0,
+     0.7991401500059779
+    ],
+    [
+     96.0,
+     1.5874344316411901
+    ]
+   ],
+   "loads_6000": {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.007686351247663,
+    "outer_cg_mm": [
+     4.730255800354071,
+     118.43234777003217,
+     -0.5372603118274322
+    ],
+    "cf_force_n": 187.5296438923175,
+    "cf_about_axis_nmm": -100.41317328441855,
+    "moment_about_axis_nmm": -100.41317328441855,
+    "seating_moment_nmm": 100.41317328441855,
+    "seated": true,
+    "stop_force_n": 5.737895616252488,
+    "stop_lever_mm": 17.5,
+    "pin_force_n": [
+     -13.035906670956223,
+     -187.38024434441877,
+     1.4493457794846836
+    ],
+    "pin_force_inplane_n": 187.8292249961764,
+    "pin_axial_force_n": -1.8904163118783575,
+    "pin_couple_nmm": 23.793165743641108,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   "strength_6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.894242952693674,
+     "allowable_mpa": 120.0,
+     "margin": 6.600475480619303,
+     "rpm_screening": 16541.375919260612
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 26.555908402543157,
+     "allowable_mpa": 200.0,
+     "margin": 2.7656403420348967,
+     "rpm_screening": 11643.154740587117
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 19.565544270435044,
+     "allowable_mpa": 40.0,
+     "margin": 0.022205144081856698,
+     "rpm_screening": 6066.2496805643295
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 15.500309791147153,
+     "allowable_mpa": 40.0,
+     "margin": 0.29029679209526504,
+     "rpm_screening": 6815.473902483198
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 3.3892311900614565,
+     "allowable_mpa": 40.0,
+     "margin": 4.901043298152034,
+     "rpm_screening": 14575.237861986103
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 4.3967515214460775,
+     "allowable_mpa": 40.0,
+     "margin": 3.5488128911642622,
+     "rpm_screening": 12796.767720089065
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 4.3967515214460775,
+     "allowable_mpa": 20.0,
+     "margin": 1.2744064455821311,
+     "rpm_screening": 9048.681232144092
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.499344220381646,
+     "allowable_mpa": 40.0,
+     "margin": 7.002099045383204,
+     "rpm_screening": 16972.788976293654
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 4.062310356207708,
+     "allowable_mpa": 40.0,
+     "margin": 3.9233067506616157,
+     "rpm_screening": 13313.115451456813
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 0.8854777185574827,
+     "allowable_mpa": 55.0,
+     "margin": 30.056682086591408,
+     "rpm_screening": 33437.113438771754
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 4.456591487637904,
+     "allowable_mpa": 40.0,
+     "margin": 3.4877346410317855,
+     "rpm_screening": 12710.564388615647
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.5226847275008784,
+     "allowable_mpa": 20.0,
+     "margin": 18.13199195203804,
+     "rpm_screening": 26244.079528026305
+    }
+   ],
+   "lowest_screening": {
+    "key": "bearing_tongue",
+    "rpm": 6066.2496805643295
+   },
+   "volumes_mm3": {
+    "inner": 10238.05728216977,
+    "outer": 3232.005121973921
+   },
+   "reason": "",
+   "seconds": 28.3
+  }
+ },
+ "selected": {
+  "identity": "03bb91cae7414f7ad13beb7eae350643dfd324c8e18279c915d19a48707a241a",
+  "spec": {
+   "name": "CT1",
+   "hinge_radius_mm": 99.0,
+   "pin_x_mm": 4.5,
+   "axis": "chord_normal",
+   "fold": 1,
+   "lap_radius_mm": 18.5,
+   "radial_gap_mm": 0.3,
+   "tongue_mm": 2.4,
+   "cheek_mm": 1.6,
+   "axial_gap_mm": 0.25,
+   "pin_diameter_mm": 4.0,
+   "hole_clearance_mm": 0.2,
+   "root_length_mm": 8.0,
+   "face_gap_mm": 0.3,
+   "edge_clip_mm": 0.4,
+   "tab_radius_mm": 11.0,
+   "tail_reach_mm": 3.0,
+   "tail_half_angle_deg": 12.0,
+   "thickness_mm": 6.1
+  },
+  "frame": {
+   "P": [
+    4.5,
+    99.0,
+    -0.531827679915372
+   ],
+   "e1": [
+    0.9675729158931341,
+    0.0,
+    -0.25259186928731103
+   ],
+   "e2": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "n": [
+    0.25259186928731103,
+    0.0,
+    0.9675729158931341
+   ],
+   "tilt_deg": 14.630938824954573,
+   "chord_mm": 30.3856,
+   "twist_deg": 14.630938824954573,
+   "to_le_mm": 12.084813469327662,
+   "to_te_mm": 18.30078653067234,
+   "blade_thickness_at_pin_mm": 3.639822644284101
+  },
+  "play": {
+   "axial_float_mm": 0.5,
+   "rocking_deg": 0.7742672907173287,
+   "radial_float_mm": 0.1,
+   "basis": "yaln\u0131z bo\u015fluklardan (yuva bo\u015flu\u011fu / dil \u00e7ap\u0131); pim\u2013delik uyumu \u00f6l\u00e7\u00fclmedi"
+  },
+  "sweep": {
+   "names": [
+    "inner"
+   ],
+   "failed_poses_deg": [],
+   "step_deg": 1.0,
+   "open_overlap_mm3": 0.0,
+   "clear_to_deg": 103.75,
+   "first_contact_deg": 104.0,
+   "first_blocked_unresolved": false,
+   "limit_checked_deg": 111.99676624308972,
+   "stop_engages": true,
+   "stop_contact_radius_mm": 20.178754291633417,
+   "stop_contact_psi_deg": 257.4998850270207,
+   "stop_overlap_at_1deg_mm3": 2.2769453605402,
+   "law_travel_deg": 99.99676624308972
+  },
+  "sweep_rows": [
+   [
+    -3.0,
+    6.830836081620537
+   ],
+   [
+    -2.0,
+    4.553890721080336
+   ],
+   [
+    -1.0,
+    2.2769453605402
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    2.0,
+    0.0
+   ],
+   [
+    3.0,
+    0.0
+   ],
+   [
+    4.0,
+    0.0
+   ],
+   [
+    5.0,
+    0.0
+   ],
+   [
+    6.0,
+    0.0
+   ],
+   [
+    7.0,
+    0.0
+   ],
+   [
+    8.0,
+    0.0
+   ],
+   [
+    9.0,
+    0.0
+   ],
+   [
+    10.0,
+    0.0
+   ],
+   [
+    11.0,
+    0.0
+   ],
+   [
+    12.0,
+    0.0
+   ],
+   [
+    13.0,
+    0.0
+   ],
+   [
+    14.0,
+    0.0
+   ],
+   [
+    15.0,
+    0.0
+   ],
+   [
+    16.0,
+    0.0
+   ],
+   [
+    17.0,
+    0.0
+   ],
+   [
+    18.0,
+    0.0
+   ],
+   [
+    19.0,
+    0.0
+   ],
+   [
+    20.0,
+    0.0
+   ],
+   [
+    21.0,
+    0.0
+   ],
+   [
+    22.0,
+    0.0
+   ],
+   [
+    23.0,
+    0.0
+   ],
+   [
+    24.0,
+    0.0
+   ],
+   [
+    25.0,
+    0.0
+   ],
+   [
+    26.0,
+    0.0
+   ],
+   [
+    27.0,
+    0.0
+   ],
+   [
+    28.0,
+    0.0
+   ],
+   [
+    29.0,
+    0.0
+   ],
+   [
+    30.0,
+    0.0
+   ],
+   [
+    31.0,
+    0.0
+   ],
+   [
+    32.0,
+    0.0
+   ],
+   [
+    33.0,
+    0.0
+   ],
+   [
+    34.0,
+    0.0
+   ],
+   [
+    35.0,
+    0.0
+   ],
+   [
+    36.0,
+    0.0
+   ],
+   [
+    37.0,
+    0.0
+   ],
+   [
+    38.0,
+    0.0
+   ],
+   [
+    39.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    41.0,
+    0.0
+   ],
+   [
+    42.0,
+    0.0
+   ],
+   [
+    43.0,
+    0.0
+   ],
+   [
+    44.0,
+    0.0
+   ],
+   [
+    45.0,
+    0.0
+   ],
+   [
+    46.0,
+    0.0
+   ],
+   [
+    47.0,
+    0.0
+   ],
+   [
+    48.0,
+    0.0
+   ],
+   [
+    49.0,
+    0.0
+   ],
+   [
+    50.0,
+    0.0
+   ],
+   [
+    51.0,
+    0.0
+   ],
+   [
+    52.0,
+    0.0
+   ],
+   [
+    53.0,
+    0.0
+   ],
+   [
+    54.0,
+    0.0
+   ],
+   [
+    55.0,
+    0.0
+   ],
+   [
+    56.0,
+    0.0
+   ],
+   [
+    57.0,
+    0.0
+   ],
+   [
+    58.0,
+    0.0
+   ],
+   [
+    59.0,
+    0.0
+   ],
+   [
+    60.0,
+    0.0
+   ],
+   [
+    61.0,
+    0.0
+   ],
+   [
+    62.0,
+    0.0
+   ],
+   [
+    63.0,
+    0.0
+   ],
+   [
+    64.0,
+    0.0
+   ],
+   [
+    65.0,
+    0.0
+   ],
+   [
+    66.0,
+    0.0
+   ],
+   [
+    67.0,
+    0.0
+   ],
+   [
+    68.0,
+    0.0
+   ],
+   [
+    69.0,
+    0.0
+   ],
+   [
+    70.0,
+    0.0
+   ],
+   [
+    71.0,
+    0.0
+   ],
+   [
+    72.0,
+    0.0
+   ],
+   [
+    73.0,
+    0.0
+   ],
+   [
+    74.0,
+    0.0
+   ],
+   [
+    75.0,
+    0.0
+   ],
+   [
+    76.0,
+    0.0
+   ],
+   [
+    77.0,
+    0.0
+   ],
+   [
+    78.0,
+    0.0
+   ],
+   [
+    79.0,
+    0.0
+   ],
+   [
+    80.0,
+    0.0
+   ],
+   [
+    81.0,
+    0.0
+   ],
+   [
+    82.0,
+    0.0
+   ],
+   [
+    83.0,
+    0.0
+   ],
+   [
+    84.0,
+    0.0
+   ],
+   [
+    85.0,
+    0.0
+   ],
+   [
+    86.0,
+    0.0
+   ],
+   [
+    87.0,
+    0.0
+   ],
+   [
+    88.0,
+    0.0
+   ],
+   [
+    89.0,
+    0.0
+   ],
+   [
+    90.0,
+    0.0
+   ],
+   [
+    91.0,
+    0.0
+   ],
+   [
+    92.0,
+    0.0
+   ],
+   [
+    93.0,
+    0.0
+   ],
+   [
+    94.0,
+    0.0
+   ],
+   [
+    95.0,
+    0.0
+   ],
+   [
+    96.0,
+    0.0
+   ],
+   [
+    97.0,
+    0.0
+   ],
+   [
+    98.0,
+    0.0
+   ],
+   [
+    99.0,
+    0.0
+   ],
+   [
+    100.0,
+    0.0
+   ],
+   [
+    101.0,
+    0.0
+   ],
+   [
+    102.0,
+    0.0
+   ],
+   [
+    103.0,
+    6.15509515166976e-05
+   ],
+   [
+    104.0,
+    0.014237553891303647
+   ],
+   [
+    105.0,
+    0.07240192242627698
+   ],
+   [
+    106.0,
+    0.1949851065944308
+   ],
+   [
+    107.0,
+    0.4084484530764326
+   ],
+   [
+    108.0,
+    0.7355042033726261
+   ],
+   [
+    109.0,
+    1.1948033707113863
+   ],
+   [
+    110.0,
+    1.8028753605632024
+   ],
+   [
+    111.0,
+    2.5758277847534563
+   ]
+  ],
+  "rotor_sweep": {
+   "names": [
+    "inner",
+    "hub",
+    "opposite inner blade"
+   ],
+   "rows": [
+    [
+     -3.0,
+     6.830836081620537,
+     0.0,
+     0.0
+    ],
+    [
+     -2.0,
+     4.553890721080336,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     2.2769453605402,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     15.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     25.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     35.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     45.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     55.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     65.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     75.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     85.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     90.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     95.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     100.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "failed_poses_deg": [],
+   "clear": true
+  },
+  "body_clearance": {
+   "nominal": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.201021939632184,
+     "at_mm": [
+      18.843365391347426,
+      115.6592831687456,
+      -4.276978414997497
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.542223007111446,
+     "at_mm": [
+      16.460433929359954,
+      117.56029252498467,
+      -3.654897016810202
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.49792794638571,
+     "at_mm": [
+      -14.304694698954563,
+      110.39009456297735,
+      3.3354000357520954
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.3848545814105,
+     "at_mm": [
+      -16.955258451321402,
+      103.14607271555946,
+      4.027540564766528
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.53422986918301,
+     "at_mm": [
+      -17.0486099218593,
+      95.401995578302,
+      4.052539406027088
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.160877866545032,
+     "at_mm": [
+      -14.57331996824432,
+      88.09197648321222,
+      3.4082721004854206
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.690205775423851,
+     "at_mm": [
+      -12.028988058526188,
+      84.36005483382732,
+      2.7480619471730834
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.927183223735314,
+     "at_mm": [
+      -11.524502446923055,
+      83.78208808155455,
+      2.617879495910696
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ],
+   "rock +u": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.210455506125385,
+     "at_mm": [
+      18.898136194376562,
+      115.6595793313257,
+      -4.0658569095868655
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.550939682157573,
+     "at_mm": [
+      16.515167985145386,
+      117.56053948433298,
+      -3.4437659182672844
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.491037600857236,
+     "at_mm": [
+      -14.238602661159073,
+      110.389423696986,
+      3.5901480187651402
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.37629739367915,
+     "at_mm": [
+      -16.888942948572186,
+      103.14530149916108,
+      4.282144454184418
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.52253070840639,
+     "at_mm": [
+      -16.982096000100054,
+      95.40120340731838,
+      4.306812903832172
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.14123382428703,
+     "at_mm": [
+      -14.50673024817286,
+      88.09120491102205,
+      3.661635534885753
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.655964737058763,
+     "at_mm": [
+      -11.962552164846953,
+      84.35915805448661,
+      2.9994594344981507
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.887862210908494,
+     "at_mm": [
+      -11.458088941440662,
+      83.78111882475376,
+      2.868698794814859
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ],
+   "rock -u": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.193972503712626,
+     "at_mm": [
+      18.787995595963153,
+      115.65958256945287,
+      -4.487744681176708
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.535720151344655,
+     "at_mm": [
+      16.405026984952503,
+      117.56054218448077,
+      -3.8656535849697047
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.507307465520082,
+     "at_mm": [
+      -14.370391602889372,
+      110.39106997632683,
+      3.081447791869897
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.3964960561152,
+     "at_mm": [
+      -17.021294057411335,
+      103.14719329226273,
+      3.773745760950342
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.55012249160875,
+     "at_mm": [
+      -17.114978574507386,
+      95.40314299066011,
+      3.7990508757037955
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.187481809490404,
+     "at_mm": [
+      -14.639937222602367,
+      88.09307848314818,
+      3.1555349807630644
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.7363146204933715,
+     "at_mm": [
+      -12.095670953393507,
+      84.36129118621368,
+      2.4968854435596772
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.98000280439361,
+     "at_mm": [
+      -11.591205635412626,
+      83.78343524416239,
+      2.367344005138801
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ],
+   "rock +v": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.19575680673546,
+     "at_mm": [
+      18.789126063592544,
+      115.66085505444765,
+      -4.477752306252371
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.537393493441144,
+     "at_mm": [
+      16.40599956670212,
+      117.56160324276377,
+      -3.8556199928008077
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.483156320894256,
+     "at_mm": [
+      -14.274906270356206,
+      110.37718690208891,
+      3.4798437705312772
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.36751474105975,
+     "at_mm": [
+      -16.92075225219703,
+      103.13132129953452,
+      4.170750073472936
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.513804351418315,
+     "at_mm": [
+      -17.009066365311345,
+      95.38717470729374,
+      4.194401806140142
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.134885840207696,
+     "at_mm": [
+      -14.529029031143876,
+      88.07885440146607,
+      3.5487754292019082
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.655192063391152,
+     "at_mm": [
+      -11.982298361384505,
+      84.3486119768704,
+      2.887458663031384
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.8891020164493275,
+     "at_mm": [
+      -11.47744695225512,
+      83.77094480839348,
+      2.7569174986435057
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ],
+   "rock -v": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.21146825300888,
+     "at_mm": [
+      18.89424997241074,
+      115.66083699184549,
+      -4.075147327478214
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.551900399806776,
+     "at_mm": [
+      16.51112571665408,
+      117.56158818155102,
+      -3.4530155990907367
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.515082387130366,
+     "at_mm": [
+      -14.332980928013743,
+      110.40502737992367,
+      3.191893042142722
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.40499551000677,
+     "at_mm": [
+      -16.988993908835994,
+      103.1631450911694,
+      3.885497263205741
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.557965428576804,
+     "at_mm": [
+      -17.088151247155707,
+      95.41915804693724,
+      3.9121538153832325
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.191088833035783,
+     "at_mm": [
+      -14.618299091675418,
+      88.10719561996777,
+      3.269734956468684
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.730800069688207,
+     "at_mm": [
+      -12.076689848628277,
+      84.37337554179081,
+      2.6111954630528618
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.9712659986477,
+     "at_mm": [
+      -11.572625233214445,
+      83.7950782335109,
+      2.481513568633319
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ],
+   "axial +": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.211580449000788,
+     "at_mm": [
+      18.906513358669258,
+      115.65928316874559,
+      -4.035085186024216
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.551972427438404,
+     "at_mm": [
+      16.52358189668178,
+      117.56029252498467,
+      -3.413003787836918
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.491867393523226,
+     "at_mm": [
+      -14.241707995264687,
+      110.39007747126954,
+      3.576715726601832
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.377277712124666,
+     "at_mm": [
+      -16.89227945689626,
+      103.14604955617249,
+      4.2688038746555375
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.523706693590082,
+     "at_mm": [
+      -16.985666324079578,
+      95.40195796341975,
+      4.2936254345836655
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.142789128601763,
+     "at_mm": [
+      -14.510475958678445,
+      88.09188561915174,
+      3.648799277517989
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.658139258150933,
+     "at_mm": [
+      -11.966287537647435,
+      84.3597949876387,
+      2.9873460599657586
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.890243770080392,
+     "at_mm": [
+      -11.461832799987386,
+      83.78174415148375,
+      2.8566695600210936
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ],
+   "axial -": [
+    {
+     "fold_deg": 2.0,
+     "distance_mm": 28.192676450610136,
+     "at_mm": [
+      18.780217424025594,
+      115.6592831687456,
+      -4.518871643970781
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 10.0,
+     "distance_mm": 30.53451740613068,
+     "at_mm": [
+      16.397285962038136,
+      117.56029252498465,
+      -3.896790245783489
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 30.0,
+     "distance_mm": 30.506025794072873,
+     "at_mm": [
+      -14.367678120447147,
+      110.3901174121903,
+      3.0940833712467586
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 50.0,
+     "distance_mm": 24.394977091374336,
+     "at_mm": [
+      -17.018233405443006,
+      103.1461041704937,
+      3.7862865125111966
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 70.0,
+     "distance_mm": 17.548283555743158,
+     "at_mm": [
+      -17.111551206052777,
+      95.40204694525421,
+      3.811471132591305
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 90.0,
+     "distance_mm": 10.184999984623673,
+     "at_mm": [
+      -14.636170084213328,
+      88.09210236126613,
+      3.1677992421252306
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 101.75,
+     "distance_mm": 5.7327619675319665,
+     "at_mm": [
+      -12.091738891261691,
+      84.36042313533078,
+      2.5089586359917497
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    },
+    {
+     "fold_deg": 103.75,
+     "distance_mm": 4.976091358988222,
+     "at_mm": [
+      -11.587246431734254,
+      83.78258360320393,
+      2.379364707729175
+     ],
+     "overlap_mm3": 0.0,
+     "outside_radius_mm": 22.3
+    }
+   ]
+  },
+  "play_limit": {
+   "nominal": {
+    "clear_to_deg": 103.75,
+    "rows": [
+     [
+      103.75,
+      0.007470600402615619
+     ]
+    ]
+   },
+   "rock +u": {
+    "clear_to_deg": 102.25,
+    "rows": [
+     [
+      103.75,
+      0.023692369683078827
+     ],
+     [
+      103.25,
+      null
+     ],
+     [
+      102.75,
+      null
+     ],
+     [
+      102.25,
+      0.0
+     ]
+    ]
+   },
+   "rock -u": {
+    "clear_to_deg": 103.75,
+    "rows": [
+     [
+      103.75,
+      0.00029487171723229
+     ]
+    ]
+   },
+   "rock +v": {
+    "clear_to_deg": 103.25,
+    "rows": [
+     [
+      103.75,
+      0.019782696068071235
+     ],
+     [
+      103.25,
+      0.005191722833087812
+     ]
+    ]
+   },
+   "rock -v": {
+    "clear_to_deg": 103.75,
+    "rows": [
+     [
+      103.75,
+      0.0011516553508390901
+     ]
+    ]
+   },
+   "axial +": {
+    "clear_to_deg": 103.25,
+    "rows": [
+     [
+      103.75,
+      0.026474777715277724
+     ],
+     [
+      103.25,
+      0.008523343676538848
+     ]
+    ]
+   },
+   "axial -": {
+    "clear_to_deg": 103.75,
+    "rows": [
+     [
+      103.75,
+      2.06871454434229e-05
+     ]
+    ]
+   }
+  },
+  "mass": {
+   "inner": {
+    "mass_g": 13.064236458034188,
+    "cg_mm": [
+     6.503527436686002,
+     65.6434064894867,
+     -1.6977812492370938
+    ],
+    "inertia_about_cg_gmm2": [
+     [
+      9727.090976965692,
+      -171.30765162585928,
+      288.5060922187575
+     ],
+     [
+      -171.30765162585928,
+      992.9993140090343,
+      -152.68682813117667
+     ],
+     [
+      288.5060922187575,
+      -152.68682813117667,
+      10420.704198467252
+     ]
+    ]
+   },
+   "outer": {
+    "mass_g": 4.037772463536498,
+    "cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "inertia_about_cg_gmm2": [
+     [
+      1622.6085937120506,
+      50.9326197382781,
+      31.275948384513693
+     ],
+     [
+      50.9326197382781,
+      153.87666269185183,
+      -17.051123332436095
+     ],
+     [
+      31.275948384513693,
+      -17.051123332436095,
+      1758.8812177314658
+     ]
+    ]
+   }
+  },
+  "loads_by_rpm": [
+   {
+    "rpm": 3000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 46.99834457558241,
+    "cf_about_axis_nmm": -23.528755853273054,
+    "moment_about_axis_nmm": -23.528755853273054,
+    "seating_moment_nmm": 23.528755853273054,
+    "seated": true,
+    "stop_force_n": 1.1764377926636527,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -3.030506301837353,
+     -46.96023751893725,
+     0.2971586211491501
+    ],
+    "pin_force_inplane_n": 47.05643138919446,
+    "pin_axial_force_n": -0.47795861812000673,
+    "pin_couple_nmm": 5.760870890279756,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   {
+    "rpm": 4000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 83.55261257881314,
+    "cf_about_axis_nmm": -41.82889929470765,
+    "moment_about_axis_nmm": -41.82889929470765,
+    "seating_moment_nmm": 41.82889929470765,
+    "seated": true,
+    "stop_force_n": 2.0914449647353823,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -5.38756675882196,
+     -83.48486670033286,
+     0.5282819931540446
+    ],
+    "pin_force_inplane_n": 83.65587802523457,
+    "pin_axial_force_n": -0.8497042099911228,
+    "pin_couple_nmm": 10.241548249386232,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   {
+    "rpm": 5000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 130.55095715439555,
+    "cf_about_axis_nmm": -65.35765514798072,
+    "moment_about_axis_nmm": -65.35765514798072,
+    "seating_moment_nmm": 65.35765514798072,
+    "seated": true,
+    "stop_force_n": 3.267882757399036,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -8.418073060659314,
+     -130.44510421927012,
+     0.8254406143031949
+    ],
+    "pin_force_inplane_n": 130.71230941442903,
+    "pin_axial_force_n": -1.3276628281111296,
+    "pin_couple_nmm": 16.002419139665992,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   {
+    "rpm": 6000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 187.99337830232963,
+    "cf_about_axis_nmm": -94.11502341309222,
+    "moment_about_axis_nmm": -94.11502341309222,
+    "seating_moment_nmm": 94.11502341309222,
+    "seated": true,
+    "stop_force_n": 4.705751170654611,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -12.122025207349411,
+     -187.840950075749,
+     1.1886344845966004
+    ],
+    "pin_force_inplane_n": 188.22572555677783,
+    "pin_axial_force_n": -1.911834472480027,
+    "pin_couple_nmm": 23.043483561119025,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   {
+    "rpm": 7000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 255.87987602261524,
+    "cf_about_axis_nmm": -128.10100409004215,
+    "moment_about_axis_nmm": -128.10100409004215,
+    "seating_moment_nmm": 128.10100409004215,
+    "seated": true,
+    "stop_force_n": 6.405050204502108,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -16.49942319889225,
+     -255.67240426976937,
+     1.6178636040342613
+    ],
+    "pin_force_inplane_n": 256.19612645228085,
+    "pin_axial_force_n": -2.6022191430978134,
+    "pin_couple_nmm": 31.36474151374533,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   },
+   {
+    "rpm": 8000.0,
+    "aero_included": false,
+    "outer_mass_g": 4.037772463536498,
+    "outer_cg_mm": [
+     4.748203705489386,
+     117.8389048048703,
+     -0.5410959721967094
+    ],
+    "cf_force_n": 334.21045031525256,
+    "cf_about_axis_nmm": -167.3155971788306,
+    "moment_about_axis_nmm": -167.3155971788306,
+    "seating_moment_nmm": 167.3155971788306,
+    "seated": true,
+    "stop_force_n": 8.36577985894153,
+    "stop_lever_mm": 20.0,
+    "pin_force_n": [
+     -21.55026703528784,
+     -333.93946680133143,
+     2.1131279726161782
+    ],
+    "pin_force_inplane_n": 334.6235121009383,
+    "pin_axial_force_n": -3.3988168399644914,
+    "pin_couple_nmm": 40.96619299754493,
+    "thrust_n": 0.0,
+    "drag_n": 0.0
+   }
+  ],
+  "strength_by_rpm": {
+   "6000": [
+    {
+     "key": "pin_shear",
+     "label": "Pim \u00e7ift kesme",
+     "stress_mpa": 7.896761917055913,
+     "allowable_mpa": 120.0,
+     "margin": 6.5980510277773865,
+     "rpm_screening": 16538.737466928542
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim e\u011filmesi (\u00e7atal kiri\u015fi)",
+     "stress_mpa": 26.548312234925707,
+     "allowable_mpa": 200.0,
+     "margin": 2.766717790385361,
+     "rpm_screening": 11644.820327247346
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak bas\u0131nc\u0131 (dil)",
+     "stress_mpa": 19.60684641216436,
+     "allowable_mpa": 40.0,
+     "margin": 0.020051852275015714,
+     "rpm_screening": 6059.856985267934
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak bas\u0131nc\u0131 (iki yanak + pim \u00e7ifti)",
+     "stress_mpa": 15.505255766106567,
+     "allowable_mpa": 40.0,
+     "margin": 0.28988520419757524,
+     "rpm_screening": 6814.38679200944
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz aras\u0131 en k\u00fc\u00e7\u00fck kesit)",
+     "stress_mpa": 3.4846756071508276,
+     "allowable_mpa": 40.0,
+     "margin": 4.739415157886843,
+     "rpm_screening": 14374.2459170534
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablas\u0131, deli\u011fin iki yan\u0131)",
+     "stress_mpa": 4.406032901609968,
+     "allowable_mpa": 40.0,
+     "margin": 3.53923074262382,
+     "rpm_screening": 12783.282314587968
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar y\u0131rt\u0131lmas\u0131 (dil tablas\u0131)",
+     "stress_mpa": 4.406032901609968,
+     "allowable_mpa": 20.0,
+     "margin": 1.26961537131191,
+     "rpm_screening": 9039.145610467216
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.2811390557711695,
+     "allowable_mpa": 40.0,
+     "margin": 7.767549680674216,
+     "rpm_screening": 17766.029058410095
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak k\u00f6k\u00fc (\u00e7ekme + y\u00fcz temas\u0131yla e\u011filme)",
+     "stress_mpa": 3.70662359495301,
+     "allowable_mpa": 40.0,
+     "margin": 4.395746152167239,
+     "rpm_screening": 13937.247270462723
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop y\u00fcz\u00fc bas\u0131nc\u0131",
+     "stress_mpa": 0.7261961683108966,
+     "allowable_mpa": 55.0,
+     "margin": 36.868555632789835,
+     "rpm_screening": 36922.45932735839
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyru\u011fu k\u00f6k e\u011filmesi",
+     "stress_mpa": 5.060673221142863,
+     "allowable_mpa": 40.0,
+     "margin": 2.9520433598522997,
+     "rpm_screening": 11927.848127582896
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyru\u011fu k\u00f6k kesmesi",
+     "stress_mpa": 0.42866312544161705,
+     "allowable_mpa": 20.0,
+     "margin": 22.328342016117684,
+     "rpm_screening": 28979.65342408768
+    }
+   ]
+  },
+  "aero_sensitivity_6000": [
+   {
+    "thrust_n": 0.0,
+    "drag_n": 0.0,
+    "seating_moment_nmm": 94.11502341309222,
+    "stop_force_n": 4.705751170654611,
+    "pin_force_n": 188.22572555677783,
+    "pin_couple_nmm": 23.043483561119025,
+    "worst": [
+     "bearing_tongue",
+     0.49017116030410895
+    ]
+   },
+   {
+    "thrust_n": 1.0,
+    "drag_n": 0.0,
+    "seating_moment_nmm": 87.84443025803473,
+    "stop_force_n": 4.392221512901736,
+    "pin_force_n": 188.19039374107277,
+    "pin_couple_nmm": 44.14735681896706,
+    "worst": [
+     "bearing_tongue",
+     0.49007915036737704
+    ]
+   },
+   {
+    "thrust_n": 2.0,
+    "drag_n": 0.0,
+    "seating_moment_nmm": 81.57383710297724,
+    "stop_force_n": 4.078691855148862,
+    "pin_force_n": 188.1567586312841,
+    "pin_couple_nmm": 67.53811269600538,
+    "worst": [
+     "bearing_tongue",
+     0.48999155893563573
+    ]
+   },
+   {
+    "thrust_n": 3.0,
+    "drag_n": 0.0,
+    "seating_moment_nmm": 75.30324394791974,
+    "stop_force_n": 3.765162197395987,
+    "pin_force_n": 188.1248211374814,
+    "pin_couple_nmm": 91.47800168315298,
+    "worst": [
+     "bearing_tongue",
+     0.48990838837885786
+    ]
+   },
+   {
+    "thrust_n": 0.0,
+    "drag_n": 0.3,
+    "seating_moment_nmm": 101.32102270420633,
+    "stop_force_n": 5.066051135210317,
+    "pin_force_n": 188.26842194085697,
+    "pin_couple_nmm": 24.649022743315136,
+    "worst": [
+     "bearing_tongue",
+     0.49028234880431504
+    ]
+   },
+   {
+    "thrust_n": 0.0,
+    "drag_n": 0.6,
+    "seating_moment_nmm": 108.52702199532044,
+    "stop_force_n": 5.426351099766022,
+    "pin_force_n": 188.31335620784282,
+    "pin_couple_nmm": 26.29114243813488,
+    "worst": [
+     "bearing_tongue",
+     0.4903993651245907
+    ]
+   },
+   {
+    "thrust_n": 2.0,
+    "drag_n": 0.4,
+    "seating_moment_nmm": 91.18183615779606,
+    "stop_force_n": 4.559091807889803,
+    "pin_force_n": 188.20898729177077,
+    "pin_couple_nmm": 70.04325194191536,
+    "worst": [
+     "bearing_tongue",
+     0.49012757107231975
+    ]
+   },
+   {
+    "thrust_n": 3.0,
+    "drag_n": 0.6,
+    "seating_moment_nmm": 89.71524253014796,
+    "stop_force_n": 4.485762126507398,
+    "pin_force_n": 188.200757331681,
+    "pin_couple_nmm": 95.24010450422756,
+    "worst": [
+     "bearing_tongue",
+     0.4901061388845859
+    ]
+   }
+  ],
+  "seating_vs_pin_error": [
+   {
+    "pin_error_mm": -0.6,
+    "seating_moment_nmm_strip": 4.743513129236247
+   },
+   {
+    "pin_error_mm": -0.3,
+    "seating_moment_nmm_strip": 56.82664391090475
+   },
+   {
+    "pin_error_mm": 0.0,
+    "seating_moment_nmm_strip": 108.90977469257325
+   },
+   {
+    "pin_error_mm": 0.3,
+    "seating_moment_nmm_strip": 161.0543205445907
+   },
+   {
+    "pin_error_mm": 0.6,
+    "seating_moment_nmm_strip": 213.2035509943542
+   }
+  ],
+  "folded": {
+   "fold_deg": 103.75,
+   "tip_radius_mm": 105.16379880174314,
+   "circumscribed_diameter_mm": 235.0,
+   "length_mm": 235.0,
+   "width_mm": 128.41142162931314,
+   "deployed_diameter_mm": 330.2
+  },
+  "fe_screening": {
+   "run": "fine, reference load",
+   "run_force_n": 177.0,
+   "h_hole_mm": 0.35,
+   "friction": 0.2,
+   "s1_at_run_mpa": 25.264175684429365,
+   "reference_pin_force_n": 188.22572555677783,
+   "s1_at_reference_mpa": 26.866484738958313,
+   "allowable_mpa": 40.0,
+   "safety_factor": 2.0,
+   "rpm_screening": 5176.793304252286,
+   "mesh_change_fine_vs_coarse": 0.039841357372241815,
+   "note": "local peak at the tongue hole against the section allowable; isotropic exploratory PLA, zero pin clearance"
+  },
+  "matched": {
+   "pin_force_n": 200.0,
+   "pin_couple_nmm": 100.0,
+   "stop_moment_nmm": 100.0,
+   "note": "the same pin force, pin couple and stop moment through each joint's own hand rows; the joints carry the couple differently (F1: lug bending; clevis: pin pair and face contact), so rows are comparable by load path, not one to one",
+   "clevis": {
+    "pin_shear": 9.726135411171382,
+    "pin_bending": 34.2183127647575,
+    "bearing_tongue": 20.833333333333336,
+    "bearing_cheeks": 19.09722222222222,
+    "neck_tongue": 3.702656049637257,
+    "net_tongue": 4.681647940074907,
+    "shear_out_tongue": 4.681647940074907,
+    "net_cheeks": 2.423833457433606,
+    "cheek_root": 9.656962181674041,
+    "stop_face": 0.7716049382716049,
+    "stop_tail_bending": 5.377115191195798,
+    "stop_tail_root": 0.45546726749470934
+   },
+   "f1s_r1": {
+    "pin_shear": 15.915494309189533,
+    "pin_bending": 88.62186469409525,
+    "bearing_proksimal": 11.907448420145114,
+    "net_proksimal": 7.354600494795513,
+    "shear_out_proksimal": 5.698488920161905,
+    "fe_peak_proksimal": 19.596082895153256,
+    "bearing_distal": 11.331158858306182,
+    "net_distal": 6.998656941894994,
+    "shear_out_distal": 5.4717272101294006,
+    "fe_peak_distal": 18.816289983469648,
+    "stop_seat": 0.5491632043502368,
+    "stop_nose_root": 8.527716771646194,
+    "stop_pad_root": 1.8692851075913475
+   }
+  },
+  "f1s_r1_own": {
+   "distal_mass_g": 3.550450620682466,
+   "cf_force_n": 168.8999397767723,
+   "seating_moment_nmm": 441.18699099318206,
+   "stop_force_n": 53.537885651766,
+   "pin_force_n": 222.42367213499017,
+   "pin_couple_nmm": 320.5547984370971,
+   "strength_6000": {
+    "pin_shear": {
+     "stress_mpa": 17.699913440467373,
+     "allowable_mpa": 120.0,
+     "rpm": 11046.92242657681
+    },
+    "pin_bending": {
+     "stress_mpa": 98.5580028835545,
+     "allowable_mpa": 200.0,
+     "rpm": 6043.733462437888
+    },
+    "bearing_proksimal": {
+     "stress_mpa": 18.85565406618813,
+     "allowable_mpa": 40.0,
+     "rpm": 6179.387745878736
+    },
+    "net_proksimal": {
+     "stress_mpa": 11.646139276175024,
+     "allowable_mpa": 40.0,
+     "rpm": 7862.764323888088
+    },
+    "shear_out_proksimal": {
+     "stress_mpa": 6.337394156214828,
+     "allowable_mpa": 20.0,
+     "rpm": 7536.954454569067
+    },
+    "fe_peak_proksimal": {
+     "stress_mpa": 21.793163585008283,
+     "allowable_mpa": 40.0,
+     "rpm": 5747.859037722734
+    },
+    "bearing_distal": {
+     "stress_mpa": 17.776907802072184,
+     "allowable_mpa": 40.0,
+     "rpm": 6364.116750217286
+    },
+    "net_distal": {
+     "stress_mpa": 10.979854818926938,
+     "allowable_mpa": 40.0,
+     "rpm": 8097.816837928696
+    },
+    "shear_out_distal": {
+     "stress_mpa": 6.085208294989631,
+     "allowable_mpa": 20.0,
+     "rpm": 7691.543951953423
+    },
+    "fe_peak_distal": {
+     "stress_mpa": 20.925941570400763,
+     "allowable_mpa": 40.0,
+     "rpm": 5865.75263055721
+    },
+    "stop_seat": {
+     "stress_mpa": 2.422836616914549,
+     "allowable_mpa": 55.0,
+     "rpm": 20214.152276107114
+    },
+    "stop_nose_root": {
+     "stress_mpa": 41.7835308881384,
+     "allowable_mpa": 40.0,
+     "rpm": 4151.10462699663
+    },
+    "stop_pad_root": {
+     "stress_mpa": 7.601506323915423,
+     "allowable_mpa": 40.0,
+     "rpm": 9732.320840128661
+    }
+   }
+  }
+ }
+}

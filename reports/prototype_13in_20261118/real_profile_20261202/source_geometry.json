@@ -1,0 +1,405 @@
+{
+ "schema": "pyfoldable.prototype.source_geometry/1",
+ "physical_qualification": false,
+ "source": {
+  "file": "13x55MR-PERF.PE0 (owner upload; private, not redistributed)",
+  "sha256": "2972e1b99215f2eb052e586e48cc59730cbfd4f08c6627ea7461a8afa150c30f",
+  "title": "13x5.5MR                          (13x55MR.dat)",
+  "version": "v2025-1001",
+  "simulation_date": "2026-02-24",
+  "stations_in_file": 51,
+  "importer": "pyfoldable.core.apc_pe0.parse_apc_pe0 (this tree)",
+  "declared": {
+   "blades": 2,
+   "radius_in": 6.47,
+   "last_station_in": 6.475,
+   "hub_radius_in": 0.32,
+   "hub_transition_in": 1.02,
+   "sections": [
+    {
+     "id": "E63",
+     "transition_r_over_R": 0.5714
+    },
+    {
+     "id": "APC12",
+     "transition_r_over_R": 0.9266
+    }
+   ],
+   "notes": [
+    "AIRFOILS ARE SCALED BASED ON THICKNESS RATIO IN TABLE ABOVE.",
+    "NOTE: APC12 airfoil is equivalent to NACA 4412"
+   ]
+  }
+ },
+ "sections_used": {
+  "first": {
+   "id": "E63",
+   "source": "https://m-selig.ae.illinois.edu/ads/coord/e63.dat",
+   "file_sha256": "eb90138d5e0b2476c99e431651475e3a6b058872b368e0793e3b5e0383988f9d",
+   "coordinate_sha256": "87e28637ac162d9deeb1dcb2ae90acae067c4b3081d100caddf1841947e3ecb1",
+   "note": "public UIUC coordinate file, fetched 2026-12-02; kept outside the repository (private folder), pinned by hash"
+  },
+  "second": {
+   "id": "NACA4412",
+   "source": "project catalog (pyfoldable/data/airfoils)",
+   "coordinate_sha256": "54c4b6e87914cd036e3a7674c043ebd670596b064b014623aaaf6fadfbfc1fee",
+   "note": "the file's own note names APC12 as equivalent to NACA 4412; the manufacturer's engineering page describes its sections as modified forms of familiar airfoils, so this is an equivalent, not the vendor's coordinates"
+  }
+ },
+ "conventions": {
+  "units": "file in inches and degrees; designs in mm, scaled by one factor to the requested diameter",
+  "radial_reference": "the table's last station is the tip (the RADIUS line is that value rounded; the nominal 6.5 in is not used)",
+  "span_used_r_over_R": [
+   0.1575,
+   0.98
+  ],
+  "chord_and_twist": "chord between the mould's leading- and trailing-edge parting lines; twist is that line's angle, the section is turned about its leading edge (trailing edge lower)",
+  "stacking": "leading-edge parting line at x = -SWEEP (project x is + toward the trailing edge), z = RAKE",
+  "thickness_rule": "thickness distribution scaled about the camber line to the table's ratio; camber line unchanged",
+  "blend_law": "linear in radius between the file's transition start and end (assumed: the file names no law)"
+ },
+ "check_against_file": {
+  "stations": 36,
+  "thickness_rule": "thickness distribution scaled about the camber line to the table's ratio; camber line unchanged",
+  "blend_law": "linear in radius between the file's transition start and end (assumed: the file names no law)",
+  "zones": {
+   "first_section": {
+    "max_thickness_error_mm": {
+     "mean": 0.00029417962499997397,
+     "min": -0.0018287999999997417,
+     "max": 0.0019509740000005493,
+     "stations": 16
+    },
+    "area_ratio": {
+     "mean": 1.0299401078694626,
+     "min": 1.0126699944342037,
+     "max": 1.0495109631301942,
+     "stations": 16
+    },
+    "zhigh_error_mm": {
+     "mean": 0.30477499750808734,
+     "min": 0.15967398099323749,
+     "max": 0.5496312720074368,
+     "stations": 16
+    },
+    "zhigh_error_camber_scaled_mm": {
+     "mean": 1.198034977694899,
+     "min": 0.9627731393014862,
+     "max": 2.034873371843922,
+     "stations": 16
+    },
+    "cg_fore_aft_error_mm": {
+     "mean": 0.5049776564327928,
+     "min": 0.4395034266901572,
+     "max": 0.5561455222663447,
+     "stations": 16
+    },
+    "cg_fore_aft_error_if_sweep_reversed_mm": {
+     "mean": -0.9240776564327928,
+     "min": -3.845357111891104,
+     "max": 0.32777447773365515,
+     "stations": 16
+    },
+    "cg_elevation_error_mm": {
+     "mean": 0.2133549717944634,
+     "min": 0.1484225844388849,
+     "max": 0.36272746601716577,
+     "stations": 16
+    }
+   },
+   "blend": {
+    "max_thickness_error_mm": {
+     "mean": 0.00013153571428574967,
+     "min": -0.0019433539999997862,
+     "max": 0.0021341079999999124,
+     "stations": 14
+    },
+    "area_ratio": {
+     "mean": 0.9056057612936986,
+     "min": 0.8076391227866813,
+     "max": 1.0105901581038834,
+     "stations": 14
+    },
+    "zhigh_error_mm": {
+     "mean": -0.028569246510033404,
+     "min": -0.11583432614988198,
+     "max": 0.13893980190777722,
+     "stations": 14
+    },
+    "zhigh_error_camber_scaled_mm": {
+     "mean": 0.2286422288220362,
+     "min": -0.2233478437132561,
+     "max": 0.9157343441305148,
+     "stations": 14
+    },
+    "cg_fore_aft_error_mm": {
+     "mean": 0.653009620541555,
+     "min": 0.5242915992011317,
+     "max": 0.7645565418969036,
+     "stations": 14
+    },
+    "cg_fore_aft_error_if_sweep_reversed_mm": {
+     "mean": 3.0245475223155873,
+     "min": 0.48676402198074353,
+     "max": 5.786707446621547,
+     "stations": 14
+    },
+    "cg_elevation_error_mm": {
+     "mean": 0.10259178875376526,
+     "min": 0.06674443058220861,
+     "max": 0.13581859805009788,
+     "stations": 14
+    }
+   },
+   "second_section": {
+    "max_thickness_error_mm": {
+     "mean": 0.0003154680000000039,
+     "min": -0.0003103880000000503,
+     "max": 0.0011302999999998065,
+     "stations": 6
+    },
+    "area_ratio": {
+     "mean": 0.7986585851507629,
+     "min": 0.7948169747487863,
+     "max": 0.8018825988222413,
+     "stations": 6
+    },
+    "zhigh_error_mm": {
+     "mean": -0.022811105392777017,
+     "min": -0.06818663086326027,
+     "max": 0.02137976198372607,
+     "stations": 6
+    },
+    "zhigh_error_camber_scaled_mm": {
+     "mean": -0.11812263309677322,
+     "min": -0.1728091962835422,
+     "max": -0.062175396943339095,
+     "stations": 6
+    },
+    "cg_fore_aft_error_mm": {
+     "mean": 0.518092984392415,
+     "min": 0.46985486472466453,
+     "max": 0.5541994461945232,
+     "stations": 6
+    },
+    "cg_fore_aft_error_if_sweep_reversed_mm": {
+     "mean": 6.75054034894092,
+     "min": 6.161560553805478,
+     "max": 7.698785135275335,
+     "stations": 6
+    },
+    "cg_elevation_error_mm": {
+     "mean": 0.1312152567349358,
+     "min": 0.09482174192066875,
+     "max": 0.16482833073137337,
+     "stations": 6
+    }
+   }
+  }
+ },
+ "check_reading": "max thickness is met by construction. The highest point of the top surface separates the two readings of the scaling rule: with the camber line kept (used here) it is closer to the file than with every ordinate scaled. The area ratio falls below 1 toward the tip in the second section's zone: the file's sections are fuller than the scaled NACA 4412 there, which a finite moulded trailing edge or a thicker aft region would explain; the file does not say which, and the reconstruction does not add either",
+ "baselines": {
+  "src-asis": {
+   "what": "the reconstruction at its own size, no print change: the source-derived nonfolding baseline",
+   "diameter_mm": 328.92999999999995,
+   "design_sha256": "85a2af2c5df00f2092f7575eaa79f36f7c470c44ce4ebc094ce06cd1b5f458a5"
+  },
+  "printable": {
+   "what": "one printable nonfolding parent per rotor size",
+   "print_rule": {
+    "te_mm": 0.8,
+    "te_fraction_of_thickness": 0.4,
+    "min_thickness_mm": 1.2,
+    "te_blend_start": 0.5
+   },
+   "manufacturing_changes": [
+    "scaled by one factor to the family's diameter (twist and normalised source sections unchanged)",
+    "sections thinner than 1.2 mm (three extrusion widths of the declared 0.4 mm nozzle) thickened to it about the camber line",
+    "trailing edge opened to 0.8 mm, but to no more than 40% of the local section thickness, from x/c 0.5 on, symmetric about the camber line",
+    "stations end at 0.98 R and that section is carried to R (the source tip runs out to a point)",
+    "placeholder hub cylinder and root taper inboard of the hub transition (no motor interface is declared)"
+   ],
+   "note": "the rule's sizes are absolute, so each rotor size has its own sections and its own polar set; the earlier template study scaled the trailing edge with the blade instead",
+   "sizes": [
+    {
+     "design": "src-R165.1-print",
+     "tip_radius_mm": 165.1,
+     "diameter_mm": 330.2,
+     "design_sha256": "a6866a3449c2f85661dfb8b53b9a4816f2dcfebb568c0c050e72a7ac44db51ca",
+     "span_fraction_thickened_to_floor": 0.13333333333333333,
+     "span_fraction_edge_below_rule": 0.4,
+     "thickness_gain_at_tip_station": 1.746732116505254,
+     "edge_mm_at_tip_station": 0.480000010133072,
+     "edge_over_thickness_band": [
+      0.21,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R206.4-print",
+     "tip_radius_mm": 206.37499999999997,
+     "diameter_mm": 412.74999999999994,
+     "design_sha256": "7d1c662b58fd905b1f9238cacbd10ee063a3088fed30ef0aac12648b1ddee71a",
+     "span_fraction_thickened_to_floor": 0.08333333333333333,
+     "span_fraction_edge_below_rule": 0.26666666666666666,
+     "thickness_gain_at_tip_station": 1.3973856857778946,
+     "edge_mm_at_tip_station": 0.48000000588153013,
+     "edge_over_thickness_band": [
+      0.17,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R220.1-print",
+     "tip_radius_mm": 220.13333333333335,
+     "diameter_mm": 440.2666666666667,
+     "design_sha256": "95d31edc0cca6fe4aef1dcbd11d8f300ac2ba28d9180a4269e976a6b496f9bab",
+     "span_fraction_thickened_to_floor": 0.03333333333333333,
+     "span_fraction_edge_below_rule": 0.23333333333333334,
+     "thickness_gain_at_tip_station": 1.3100490508293199,
+     "edge_mm_at_tip_station": 0.48000000863983283,
+     "edge_over_thickness_band": [
+      0.16,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R235.9-print",
+     "tip_radius_mm": 235.85714285714286,
+     "diameter_mm": 471.7142857142857,
+     "design_sha256": "ec163d290dda7943e287b75e1541e21e5049aeb5e7520468ef39541957286160",
+     "span_fraction_thickened_to_floor": 0.03333333333333333,
+     "span_fraction_edge_below_rule": 0.2,
+     "thickness_gain_at_tip_station": 1.2227124766028081,
+     "edge_mm_at_tip_station": 0.47999998112191194,
+     "edge_over_thickness_band": [
+      0.15,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R254.0-print",
+     "tip_radius_mm": 253.99999999999997,
+     "diameter_mm": 507.99999999999994,
+     "design_sha256": "b83ee86a22fe25a3975585b3fbdeb09fed9262e2e5cdf0ee6684e22f8446346f",
+     "span_fraction_thickened_to_floor": 0.016666666666666666,
+     "span_fraction_edge_below_rule": 0.16666666666666666,
+     "thickness_gain_at_tip_station": 1.1353758658266733,
+     "edge_mm_at_tip_station": 0.4799999821141901,
+     "edge_over_thickness_band": [
+      0.14,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R275.2-print",
+     "tip_radius_mm": 275.1666666666667,
+     "diameter_mm": 550.3333333333334,
+     "design_sha256": "092e315c900dc407f9a2876432fcb2ffad5cbd32489c365d6c7f15076e6798ca",
+     "span_fraction_thickened_to_floor": 0.016666666666666666,
+     "span_fraction_edge_below_rule": 0.13333333333333333,
+     "thickness_gain_at_tip_station": 1.0480392674277175,
+     "edge_mm_at_tip_station": 0.48000000455919606,
+     "edge_over_thickness_band": [
+      0.13,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R300.2-print",
+     "tip_radius_mm": 300.18181818181813,
+     "diameter_mm": 600.3636363636363,
+     "design_sha256": "e8e1b0db63e41160c975d0f4e486bd55cb596179980c9cda7d07fc5efbf8bfb1",
+     "span_fraction_thickened_to_floor": 0.0,
+     "span_fraction_edge_below_rule": 0.1,
+     "thickness_gain_at_tip_station": 0.9999999998515541,
+     "edge_mm_at_tip_station": 0.49963430314355795,
+     "edge_over_thickness_band": [
+      0.12,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R330.2-print",
+     "tip_radius_mm": 330.2,
+     "diameter_mm": 660.4,
+     "design_sha256": "8ff358768791822d315f91ca7ae84d410de6d7d31087f17a1f98edb5afceacd3",
+     "span_fraction_thickened_to_floor": 0.0,
+     "span_fraction_edge_below_rule": 0.08333333333333333,
+     "thickness_gain_at_tip_station": 1.0,
+     "edge_mm_at_tip_station": 0.549597720355518,
+     "edge_over_thickness_band": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R412.7-print",
+     "tip_radius_mm": 412.74999999999994,
+     "diameter_mm": 825.4999999999999,
+     "design_sha256": "8289993adab7284a7b90d623efb2ab89765fbcc244c7cd29049f8a04bd70c14e",
+     "span_fraction_thickened_to_floor": 0.0,
+     "span_fraction_edge_below_rule": 0.016666666666666666,
+     "thickness_gain_at_tip_station": 1.0,
+     "edge_mm_at_tip_station": 0.6869971585237878,
+     "edge_over_thickness_band": [
+      0.08,
+      0.4
+     ]
+    },
+    {
+     "design": "src-R471.7-print",
+     "tip_radius_mm": 471.7142857142857,
+     "diameter_mm": 943.4285714285714,
+     "design_sha256": "4245aa6bb15fc9e3415c35b9b660452cbb58fa53dcd933336dda85581d545c67",
+     "span_fraction_thickened_to_floor": 0.0,
+     "span_fraction_edge_below_rule": 0.016666666666666666,
+     "thickness_gain_at_tip_station": 1.0,
+     "edge_mm_at_tip_station": 0.78513962359185,
+     "edge_over_thickness_band": [
+      0.07,
+      0.4
+     ]
+    }
+   ]
+  }
+ },
+ "against_project_template_13in_0p20_to_0p98R": {
+  "chord_ratio": [
+   0.7,
+   0.94
+  ],
+  "twist_difference_deg": [
+   -2.49,
+   6.1
+  ],
+  "thickness_ratio_source": [
+   0.08,
+   0.13
+  ],
+  "thickness_ratio_template": 0.12,
+  "quarter_chord_x_mm": [
+   -5.52,
+   2.51
+  ],
+  "quarter_chord_z_mm": [
+   -0.53,
+   5.66
+  ]
+ },
+ "polar_anchors_r_over_R": [
+  0.1575,
+  0.2,
+  0.25,
+  0.3,
+  0.4,
+  0.5,
+  0.5714,
+  0.65,
+  0.75,
+  0.85,
+  0.9266,
+  0.98
+ ],
+ "private_outputs": "outputs/private/source/ (designs with the station table, section coordinates, polar tables, solids): not committed"
+}

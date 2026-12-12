@@ -1,0 +1,224 @@
+{
+ "schema": "pyfoldable.prototype.joint_openings/1",
+ "physical_qualification": false,
+ "what": "the deployed short joint against the continuous loft it is cut from; rays along the pin axis on a square grid; a side is open where the first printed material lies more than the threshold below the skin; shares are of the joint window's plan area",
+ "designs": {
+  "R13": {
+   "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+   "outer_blade_moved": false,
+   "open_share_by_class": {
+    "plus_w": {
+     "floor 0.1 to 0.5 mm below the skin": 0.04969121683440073,
+     "floor 0.5 to 1 mm below the skin": 0.0379631747483989,
+     "floor 1 to 2 mm below the skin": 0.005643870082342178,
+     "floor deeper than 2 mm": 0.00045745654162854526,
+     "nothing on the ray (through)": 0.028545288197621223
+    },
+    "minus_w": {
+     "floor 0.1 to 0.5 mm below the skin": 0.1663540713632205,
+     "floor 0.5 to 1 mm below the skin": 0.07039684354986277,
+     "floor 1 to 2 mm below the skin": 0.006198536139066788,
+     "floor deeper than 2 mm": 0.0009377859103385178,
+     "nothing on the ray (through)": 0.028545288197621223
+    }
+   },
+   "grid_mm": 0.1,
+   "open_threshold_mm": 0.1,
+   "plus_w_is": "the side the pin axis points to; with the rotor's thrust along +z it is the suction side",
+   "rays_with_an_odd_number_of_crossings": 0,
+   "open_share_of_the_window": {
+    "plus_w": 0.12226097895699907,
+    "minus_w": 0.2723924977127173
+   },
+   "through_share_of_the_window": 0.028545288197621223,
+   "pivot_hardware_closes_part_of_the_through_area": true,
+   "regions": {
+    "pocket channel beyond the tail (the tail's swept path, empty when deployed)": {
+     "plus_w_open_share": 0.004483074107959744,
+     "minus_w_open_share": 0.0,
+     "through_share": 0.0,
+     "mean_fill_of_the_section": 0.8573019553317662
+    },
+    "tail and its two flanks": {
+     "plus_w_open_share": 0.0016868709972552606,
+     "minus_w_open_share": 0.01916171088746569,
+     "through_share": 0.0,
+     "mean_fill_of_the_section": 0.8295781996883125
+    },
+    "inside the wall circle, inboard of the split (cheeks, slot, tab)": {
+     "plus_w_open_share": 0.05727355901189387,
+     "minus_w_open_share": 0.1341605672461116,
+     "through_share": 0.018664226898444648,
+     "mean_fill_of_the_section": 0.7168404356004238
+    },
+    "inside the wall circle, outboard of the split (the tongue's layer)": {
+     "plus_w_open_share": 0.05539226898444648,
+     "minus_w_open_share": 0.0970722781335773,
+     "through_share": 0.007782479414455626,
+     "mean_fill_of_the_section": 0.7408680302229167
+    },
+    "split line outside the wall circle": null,
+    "bite, pad and facet at the fold-side corner": {
+     "plus_w_open_share": 0.0035166971637694416,
+     "minus_w_open_share": 0.00307067703568161,
+     "through_share": 0.0028876944190301917,
+     "mean_fill_of_the_section": 0.8793350299602717
+    },
+    "elsewhere": {
+     "plus_w_open_share": 0.0009492223238792315,
+     "minus_w_open_share": 0.01991651418115279,
+     "through_share": 2.2872827081427262e-05,
+     "mean_fill_of_the_section": 1.0018367793278575
+    }
+   }
+  },
+  "R13@0,0,0.24": {
+   "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+   "outer_blade_moved": true,
+   "open_share_by_class": {
+    "plus_w": {
+     "floor 0.1 to 0.5 mm below the skin": 0.05732502287282708,
+     "floor 0.5 to 1 mm below the skin": 0.01280306495882891,
+     "floor 1 to 2 mm below the skin": 0.004894784995425435,
+     "floor deeper than 2 mm": 0.00045745654162854526,
+     "nothing on the ray (through)": 0.028545288197621223
+    },
+    "minus_w": {
+     "floor 0.1 to 0.5 mm below the skin": 0.28599611161939614,
+     "floor 0.5 to 1 mm below the skin": 0.047666971637694414,
+     "floor 1 to 2 mm below the skin": 0.038077538883806036,
+     "floor deeper than 2 mm": 0.0012294144556267155,
+     "nothing on the ray (through)": 0.028545288197621223
+    }
+   },
+   "grid_mm": 0.1,
+   "open_threshold_mm": 0.1,
+   "plus_w_is": "the side the pin axis points to; with the rotor's thrust along +z it is the suction side",
+   "rays_with_an_odd_number_of_crossings": 0,
+   "open_share_of_the_window": {
+    "plus_w": 0.1039855901189387,
+    "minus_w": 0.401475297346752
+   },
+   "through_share_of_the_window": 0.028545288197621223,
+   "pivot_hardware_closes_part_of_the_through_area": true,
+   "regions": {
+    "pocket channel beyond the tail (the tail's swept path, empty when deployed)": {
+     "plus_w_open_share": 0.004483074107959744,
+     "minus_w_open_share": 0.0,
+     "through_share": 0.0,
+     "mean_fill_of_the_section": 0.8573019553317665
+    },
+    "tail and its two flanks": {
+     "plus_w_open_share": 0.0009835315645013725,
+     "minus_w_open_share": 0.01916171088746569,
+     "through_share": 0.0,
+     "mean_fill_of_the_section": 0.8295781996883125
+    },
+    "inside the wall circle, inboard of the split (cheeks, slot, tab)": {
+     "plus_w_open_share": 0.05290484903934126,
+     "minus_w_open_share": 0.1341605672461116,
+     "through_share": 0.018664226898444648,
+     "mean_fill_of_the_section": 0.7168404356004237
+    },
+    "inside the wall circle, outboard of the split (the tongue's layer)": {
+     "plus_w_open_share": 0.04288655077767612,
+     "minus_w_open_share": 0.0970722781335773,
+     "through_share": 0.007782479414455626,
+     "mean_fill_of_the_section": 0.7408680302229163
+    },
+    "split line outside the wall circle": null,
+    "bite, pad and facet at the fold-side corner": {
+     "plus_w_open_share": 0.0034881061299176577,
+     "minus_w_open_share": 0.01366651418115279,
+     "through_share": 0.0028876944190301917,
+     "mean_fill_of_the_section": 0.8793568894399689
+    },
+    "elsewhere": {
+     "plus_w_open_share": 0.0002573193046660567,
+     "minus_w_open_share": 0.13840347666971636,
+     "through_share": 2.2872827081427262e-05,
+     "mean_fill_of_the_section": 1.0016801299461808
+    }
+   }
+  },
+  "R13@0,0,-0.24": {
+   "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+   "outer_blade_moved": true,
+   "open_share_by_class": {
+    "plus_w": {
+     "floor 0.1 to 0.5 mm below the skin": 0.2980329368709972,
+     "floor 0.5 to 1 mm below the skin": 0.056930466605672456,
+     "floor 1 to 2 mm below the skin": 0.006524473924977126,
+     "floor deeper than 2 mm": 0.00045745654162854526,
+     "nothing on the ray (through)": 0.028545288197621223
+    },
+    "minus_w": {
+     "floor 0.1 to 0.5 mm below the skin": 0.18452653247941445,
+     "floor 0.5 to 1 mm below the skin": 0.04566559926806953,
+     "floor 1 to 2 mm below the skin": 0.0011550777676120768,
+     "floor deeper than 2 mm": 0.0006575937785910338,
+     "nothing on the ray (through)": 0.028545288197621223
+    }
+   },
+   "grid_mm": 0.1,
+   "open_threshold_mm": 0.1,
+   "plus_w_is": "the side the pin axis points to; with the rotor's thrust along +z it is the suction side",
+   "rays_with_an_odd_number_of_crossings": 0,
+   "open_share_of_the_window": {
+    "plus_w": 0.3904505946935041,
+    "minus_w": 0.2605100640439158
+   },
+   "through_share_of_the_window": 0.028545288197621223,
+   "pivot_hardware_closes_part_of_the_through_area": true,
+   "regions": {
+    "pocket channel beyond the tail (the tail's swept path, empty when deployed)": {
+     "plus_w_open_share": 0.006335773101555352,
+     "minus_w_open_share": 0.0,
+     "through_share": 0.0,
+     "mean_fill_of_the_section": 0.8573019553317665
+    },
+    "tail and its two flanks": {
+     "plus_w_open_share": 0.004551692589204025,
+     "minus_w_open_share": 0.01916171088746569,
+     "through_share": 0.0,
+     "mean_fill_of_the_section": 0.8295781996883127
+    },
+    "inside the wall circle, inboard of the split (cheeks, slot, tab)": {
+     "plus_w_open_share": 0.10227584629460201,
+     "minus_w_open_share": 0.1341605672461116,
+     "through_share": 0.018664226898444648,
+     "mean_fill_of_the_section": 0.7168425986135497
+    },
+    "inside the wall circle, outboard of the split (the tongue's layer)": {
+     "plus_w_open_share": 0.11341491308325709,
+     "minus_w_open_share": 0.0970722781335773,
+     "through_share": 0.007782479414455626,
+     "mean_fill_of_the_section": 0.7408680302229164
+    },
+    "split line outside the wall circle": null,
+    "bite, pad and facet at the fold-side corner": {
+     "plus_w_open_share": 0.014198307410795974,
+     "minus_w_open_share": 0.00307067703568161,
+     "through_share": 0.0028876944190301917,
+     "mean_fill_of_the_section": 0.8793295777474992
+    },
+    "elsewhere": {
+     "plus_w_open_share": 0.15076052150045743,
+     "minus_w_open_share": 0.008034080512351327,
+     "through_share": 2.2872827081427262e-05,
+     "mean_fill_of_the_section": 1.0017113160382147
+    }
+   }
+  }
+ },
+ "limits": [
+  "nominal CAD at one grid resolution: a seam narrower than the grid can fall between rays",
+  "a view along the pin axis: walls along it are seen by the neighbouring rays only",
+  "no flow statement",
+  "lengths, depths and maps are in the owner-private record",
+  "the named regions overlap where the tail's ring crosses the wall circle: their shares are not a partition and do not add up to the totals",
+  "a region without a ray in the window is null (on this joint the wall circle spans the chord, so there is no split line outside it)",
+  "a ray whose envelope is thinner than the open threshold and holds nothing counts as through; the mean fill counts material that stands proud",
+  "a key with '@' is the nominal outer blade moved rigidly by that offset (hinge frame, mm): a tolerance position, not a pose under load"
+ ]
+}

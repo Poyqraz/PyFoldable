@@ -1,0 +1,141 @@
+{
+ "schema": "pyfoldable.prototype.hub_root/1",
+ "physical_qualification": false,
+ "key": "B3",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+ "layout": "collared round root shank on each inner blade, clamped in a hub split on the plane through both shank axes",
+ "why_modular": "hub and both inner blades in one piece would be 462 mm long; the declared bed is 256 mm",
+ "shank": {
+  "diameter_mm": 16.0,
+  "from_radius_mm": 8.0,
+  "socket_to_radius_mm": 28.0,
+  "spar_to_radius_mm": 50.0,
+  "spar_tip_diameter_mm": 6.0
+ },
+ "collar": {
+  "diameter_mm": 22.0,
+  "length_mm": 5.0,
+  "flat_depth_mm": 1.5,
+  "shoulder_area_mm2": 159.27078125461819
+ },
+ "hub": {
+  "diameter_mm": 66.0,
+  "height_mm": 24.0,
+  "split": "on the plane through the two shank axes",
+  "socket_clearance_on_radius_mm": 0.15,
+  "clamp": {
+   "bolt": "M4",
+   "count": 4,
+   "circle_mm": 54.0,
+   "hole_mm": 4.3,
+   "angle_deg": 60.0
+  }
+ },
+ "motor_interface": {
+  "shaft_bore_mm": 8.0,
+  "bolt_circle_mm": 25.0,
+  "bolts": "4 x M3",
+  "bolt_hole_mm": 3.2,
+  "angle_deg": 70.0,
+  "status": "PARAMETERS, not a design: the motor's shaft and bolt pattern are not known; no shaft fit is qualified"
+ },
+ "files": {
+  "ic_kanat_kok.step": {
+   "sha256": "031c561afd0c3efbf808074db6f20ec53180ecccf1f3bb4d7baf8570f03e40a9",
+   "bytes": 6353422,
+   "volume_mm3": 53911.6835318939,
+   "solids": 1
+  },
+  "gobek_alt.step": {
+   "sha256": "2738c453c1cbdc59cc361f3ebe4fc5abc5690307e07df655748188dc484079eb",
+   "bytes": 3928434,
+   "volume_mm3": 33369.82132177418,
+   "solids": 1
+  },
+  "gobek_ust.step": {
+   "sha256": "7291fb416b9b4ea174aa5832e85da7fbca11b4b7d0c0e68fa6204c89d92b5103",
+   "bytes": 1974323,
+   "volume_mm3": 33611.00515327702,
+   "solids": 1
+  }
+ },
+ "mass_g": {
+  "inner_blade_with_root": 66.78116150999604,
+  "inner_blade_before": 59.197525486409475,
+  "hub_lower": 41.383159659889486,
+  "hub_upper": 41.67772041672567,
+  "placeholder_hub_before": 83.56008140018132
+ },
+ "overlap_mm3": {
+  "root shank and blade 1 against the hub": 0.0,
+  "blade 2 against the hub": 0.0,
+  "the two root shanks against each other": 0.0
+ },
+ "holes_against_the_roots_mm3": {
+  "what": "a cylinder of each hole's diameter through the hub's height against both blade roots (0: a screw passes clear of them)",
+  "motor": {
+   "70 deg": 0.0,
+   "160 deg": 0.0,
+   "250 deg": 0.0,
+   "340 deg": 0.0
+  },
+  "clamp": {
+   "60 deg": 0.0,
+   "150 deg": 0.0,
+   "240 deg": 0.0,
+   "330 deg": 0.0
+  },
+  "verdict": "the clamp holes pass clear of the roots; the motor holes pass clear of the roots"
+ },
+ "hand_checks": {
+  "candidate's own speed": {
+   "rpm": 1750.633870312758,
+   "blade_mass_g": 84.02419777507649,
+   "blade_cg_radius_mm": 146.5737439929822,
+   "centrifugal_force_n": 413.9124078416639,
+   "collar_shoulder_bearing_mpa": 2.5987968702179147,
+   "shank_tension_mpa": 2.0586314285959184,
+   "shank_bending_moment_nmm": 698.8722433666807,
+   "shank_bending_mpa": 1.7379526893988952,
+   "shank_combined_mpa": 3.7965841179948137,
+   "utilisation_in_plane_with_safety_factor": 0.18982920589974067,
+   "utilisation_across_layers_with_safety_factor": 0.37965841179948134,
+   "clamp_bolts": "the collar's shoulder pushes the two halves apart only through the socket's cone-free cylinder: the 4 x M4 bolts hold the halves together and carry no centrifugal load in this layout; their preload is not assessed"
+  },
+  "parent reference speed": {
+   "rpm": 1802.352267565112,
+   "blade_mass_g": 84.02419777507649,
+   "blade_cg_radius_mm": 146.5737439929822,
+   "centrifugal_force_n": 438.72981253743,
+   "collar_shoulder_bearing_mpa": 2.754615812652132,
+   "shank_tension_mpa": 2.182063073347268,
+   "shank_bending_moment_nmm": 697.161834120481,
+   "shank_bending_mpa": 1.733699250551352,
+   "shank_combined_mpa": 3.91576232389862,
+   "utilisation_in_plane_with_safety_factor": 0.195788116194931,
+   "utilisation_across_layers_with_safety_factor": 0.391576232389862,
+   "clamp_bolts": "the collar's shoulder pushes the two halves apart only through the socket's cone-free cylinder: the 4 x M4 bolts hold the halves together and carry no centrifugal load in this layout; their preload is not assessed"
+  },
+  "allowance speed (knuckle span without thrust, Cd 1)": {
+   "rpm": 2097.3858818347007,
+   "blade_mass_g": 84.02419777507649,
+   "blade_cg_radius_mm": 146.5737439929822,
+   "centrifugal_force_n": 594.1204107442038,
+   "collar_shoulder_bearing_mpa": 3.730253635124784,
+   "shank_tension_mpa": 2.954912505053976,
+   "shank_bending_moment_nmm": 1269.5691999899436,
+   "shank_bending_mpa": 3.1571595902441025,
+   "shank_combined_mpa": 6.112072095298078,
+   "utilisation_in_plane_with_safety_factor": 0.3056036047649039,
+   "utilisation_across_layers_with_safety_factor": 0.6112072095298078,
+   "clamp_bolts": "the collar's shoulder pushes the two halves apart only through the socket's cone-free cylinder: the 4 x M4 bolts hold the halves together and carry no centrifugal load in this layout; their preload is not assessed"
+  }
+ },
+ "safety_factor": 2.0,
+ "limits": [
+  "hand values on plain sections: no stress concentration at the collar's fillet (none is modelled: the collar meets the shank at a sharp corner)",
+  "the stored aerodynamic moments are those of the reference candidate at its first blade station, moved inboard with the outer blade's thrust only",
+  "print orientation of the root decides which ratio applies: with the blade on its edge the shank's axis lies in the layer plane",
+  "the socket fit, the bolts' preload and the motor interface are not assessed; nothing is printed"
+ ]
+}

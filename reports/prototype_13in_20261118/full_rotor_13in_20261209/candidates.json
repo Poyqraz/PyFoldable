@@ -1,0 +1,451 @@
+{
+ "schema": "pyfoldable.prototype.full_rotor_13in/1",
+ "physical_qualification": false,
+ "diameter_mm": 330.2,
+ "speeds": "exploratory: 3000, 4500, 6000 rpm, centrifugal only; no motor, thrust or operating point is known",
+ "candidates": [
+  {
+   "key": "A70",
+   "what": "hinge at 0.70 R, the geometrically similar station of S95R: the reference",
+   "design": "SA-h116-p45-t16-c12-fwd55-r73-r13-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+   "joint_sha256": "9b303626c326bedd2c257aff0d8021643403a6a63470bb00bf634f79872a61d3",
+   "parent_design_sha256": "0c6da1932f6708bffe32b1d9a08af5ce4dd23ff7ff91c1fa2085d5de7191eebe",
+   "hinge_r_over_R": 0.7,
+   "fold": "forward",
+   "stack_pin_tongue_cheek_mm": [
+    4.5,
+    1.6,
+    1.2
+   ],
+   "knuckle_mm": 4.5,
+   "pivot": "S3C",
+   "fills_mm": {
+    "cheek": 0.8,
+    "tongue": 0.8,
+    "tongue_flush": true
+   },
+   "fold_stop_deg": 95.0,
+   "fold_stop_root_mm": 0.8,
+   "tip_chord_floor_mm": 4.0,
+   "solids": {
+    "built": true,
+    "checks_passed_in_the_build": [
+     "tongue tab inboard of the split (at least half its ring)",
+     "stop tail beyond the lap radius",
+     "a section between the pin and the shoulder",
+     "both cheeks at the pin",
+     "every fill piece joined to the tongue",
+     "the bite removes material and stays a bounded corner"
+    ],
+    "loft_skin_check_largest_mm": 0.022,
+    "nominal_fold_full_blades": {
+     "clear_to_deg": 95.0,
+     "first_contact_deg": 96.0,
+     "failed_poses_deg": [],
+     "stop_engages": true
+    },
+    "short_joint": {
+     "clear_to_deg": 95.0,
+     "first_contact_deg": 96.0,
+     "failed_poses_deg": []
+    },
+    "rotor_reach_flags": {
+     "hub": true,
+     "opposite inner blade": true,
+     "opposite sleeve": true,
+     "opposite washer_head": true,
+     "opposite washer_nut": true,
+     "opposite screw_head": true,
+     "opposite nut": true,
+     "opposite outer blade (any fold angle of either)": true
+    },
+    "mass_g": {
+     "inner_g": 8.87,
+     "outer_g": 2.1,
+     "pivot_total_g": 1.62,
+     "blade_half_g": 12.59,
+     "rotor_g": 35.4
+    },
+    "mass_note": "placeholder hub cylinder in rotor_g here; the fitted hub and the root are in hub_<KEY>.json and the print manifest",
+    "loads_centrifugal_only": {
+     "3000 rpm, exploratory": {
+      "rpm": 3000.0,
+      "cf_force_n": 26.28,
+      "pin_force_inplane_n": 26.34,
+      "seated": true,
+      "stop_force_n": 1.94,
+      "largest_hand_utilisation": 0.189,
+      "governing_hand_row": "bearing_cheeks"
+     },
+     "4500 rpm, exploratory": {
+      "rpm": 4500.0,
+      "cf_force_n": 59.13,
+      "pin_force_inplane_n": 59.27,
+      "seated": true,
+      "stop_force_n": 4.37,
+      "largest_hand_utilisation": 0.426,
+      "governing_hand_row": "bearing_cheeks"
+     },
+     "6000 rpm, exploratory": {
+      "rpm": 6000.0,
+      "cf_force_n": 105.11,
+      "pin_force_inplane_n": 105.37,
+      "seated": true,
+      "stop_force_n": 7.76,
+      "largest_hand_utilisation": 0.757,
+      "governing_hand_row": "bearing_cheeks"
+     }
+    }
+   },
+   "fold_end": {
+    "designed_deg": 95.0,
+    "last_clear_deg": 95.0,
+    "first_contact_deg": 95.0001,
+    "contact_pieces_just_past": 1,
+    "incidental_contact_later_than_the_stop": true,
+    "stop_before_the_clearance_limit": true,
+    "kernel_failures_deg": [],
+    "record": "fold_end_A70.json"
+   },
+   "features_on_the_full_blades": {
+    "tab_ring_inboard_share": 0.991,
+    "stop_tail_share": 1.0,
+    "tab_cut_to": "inner loft",
+    "tongue_fill_arms": 1,
+    "cheek_fill_adds_material": true,
+    "tongue_fill_adds_material": true,
+    "bite_removes_material": true,
+    "facet_cut": true,
+    "bite_arc_deg": 7.26,
+    "outer_and_inner_single_solids": true
+   },
+   "thickened_section_within_the_screens_25_percent": false,
+   "hand_screen_centrifugal_only": {
+    "3000": {
+     "couple_pin_path": 0.129,
+     "couple_face_path": 0.162,
+     "seating_over_friction_lever": 2.66,
+     "reasons": [
+      "mafsal bölgesinde kalınlık oranı sınırın (%25) üstünde: kesit polarları geçerli değil",
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    },
+    "4500": {
+     "couple_pin_path": 0.29,
+     "couple_face_path": 0.364,
+     "seating_over_friction_lever": 2.66,
+     "reasons": [
+      "mafsal bölgesinde kalınlık oranı sınırın (%25) üstünde: kesit polarları geçerli değil",
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    },
+    "6000": {
+     "couple_pin_path": 0.516,
+     "couple_face_path": 0.646,
+     "seating_over_friction_lever": 2.66,
+     "reasons": [
+      "mafsal bölgesinde kalınlık oranı sınırın (%25) üstünde: kesit polarları geçerli değil",
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    }
+   }
+  },
+  {
+   "key": "A60",
+   "what": "hinge at 0.60 R: a wider and thicker section for the same knuckle",
+   "design": "SA-h99-p45-t16-c12-fwd55-r73-r13-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+   "joint_sha256": "da17e53cdd851b7fa1fcf9dccbbcc9e2a10f7deb843c25fe5562ad23da68252f",
+   "parent_design_sha256": "0c6da1932f6708bffe32b1d9a08af5ce4dd23ff7ff91c1fa2085d5de7191eebe",
+   "hinge_r_over_R": 0.6,
+   "fold": "forward",
+   "stack_pin_tongue_cheek_mm": [
+    4.5,
+    1.6,
+    1.2
+   ],
+   "knuckle_mm": 4.5,
+   "pivot": "S3C",
+   "fills_mm": {
+    "cheek": 0.8,
+    "tongue": 0.8,
+    "tongue_flush": true
+   },
+   "fold_stop_deg": 95.0,
+   "fold_stop_root_mm": 0.8,
+   "tip_chord_floor_mm": 4.0,
+   "solids": {
+    "built": true,
+    "checks_passed_in_the_build": [
+     "tongue tab inboard of the split (at least half its ring)",
+     "stop tail beyond the lap radius",
+     "a section between the pin and the shoulder",
+     "both cheeks at the pin",
+     "every fill piece joined to the tongue",
+     "the bite removes material and stays a bounded corner"
+    ],
+    "loft_skin_check_largest_mm": 0.039,
+    "nominal_fold_full_blades": {
+     "clear_to_deg": 95.0,
+     "first_contact_deg": 96.0,
+     "failed_poses_deg": [],
+     "stop_engages": true
+    },
+    "short_joint": {
+     "clear_to_deg": 95.0,
+     "first_contact_deg": 96.0,
+     "failed_poses_deg": []
+    },
+    "rotor_reach_flags": {
+     "hub": true,
+     "opposite inner blade": true,
+     "opposite sleeve": true,
+     "opposite washer_head": true,
+     "opposite washer_nut": true,
+     "opposite screw_head": true,
+     "opposite nut": true,
+     "opposite outer blade (any fold angle of either)": true
+    },
+    "mass_g": {
+     "inner_g": 9.1,
+     "outer_g": 3.13,
+     "pivot_total_g": 1.62,
+     "blade_half_g": 13.85,
+     "rotor_g": 37.92
+    },
+    "mass_note": "placeholder hub cylinder in rotor_g here; the fitted hub and the root are in hub_<KEY>.json and the print manifest",
+    "loads_centrifugal_only": {
+     "3000 rpm, exploratory": {
+      "rpm": 3000.0,
+      "cf_force_n": 35.56,
+      "pin_force_inplane_n": 35.71,
+      "seated": true,
+      "stop_force_n": 3.09,
+      "largest_hand_utilisation": 0.297,
+      "governing_hand_row": "bearing_cheeks"
+     },
+     "4500 rpm, exploratory": {
+      "rpm": 4500.0,
+      "cf_force_n": 80.01,
+      "pin_force_inplane_n": 80.36,
+      "seated": true,
+      "stop_force_n": 6.95,
+      "largest_hand_utilisation": 0.669,
+      "governing_hand_row": "bearing_cheeks"
+     },
+     "6000 rpm, exploratory": {
+      "rpm": 6000.0,
+      "cf_force_n": 142.25,
+      "pin_force_inplane_n": 142.86,
+      "seated": true,
+      "stop_force_n": 12.36,
+      "largest_hand_utilisation": 1.19,
+      "governing_hand_row": "bearing_cheeks"
+     }
+    }
+   },
+   "fold_end": {
+    "designed_deg": 95.0,
+    "last_clear_deg": 95.0,
+    "first_contact_deg": 95.0001,
+    "contact_pieces_just_past": 1,
+    "incidental_contact_later_than_the_stop": true,
+    "stop_before_the_clearance_limit": true,
+    "kernel_failures_deg": [],
+    "record": "fold_end_A60.json"
+   },
+   "features_on_the_full_blades": {
+    "tab_ring_inboard_share": 0.987,
+    "stop_tail_share": 0.99,
+    "tab_cut_to": "inner loft",
+    "tongue_fill_arms": 1,
+    "cheek_fill_adds_material": true,
+    "tongue_fill_adds_material": true,
+    "bite_removes_material": true,
+    "facet_cut": true,
+    "bite_arc_deg": 7.23,
+    "outer_and_inner_single_solids": true
+   },
+   "thickened_section_within_the_screens_25_percent": true,
+   "hand_screen_centrifugal_only": {
+    "3000": {
+     "couple_pin_path": 0.228,
+     "couple_face_path": 0.239,
+     "seating_over_friction_lever": 3.27,
+     "reasons": [
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    },
+    "4500": {
+     "couple_pin_path": 0.512,
+     "couple_face_path": 0.538,
+     "seating_over_friction_lever": 3.27,
+     "reasons": [
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    },
+    "6000": {
+     "couple_pin_path": 0.91,
+     "couple_face_path": 0.957,
+     "seating_over_friction_lever": 3.27,
+     "reasons": [
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    }
+   }
+  },
+  {
+   "key": "R13",
+   "what": "the selected design: A60's joint and blade, the outer blade's tip trimmed to the 165.1 mm circle for the print",
+   "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+   "joint_sha256": "01350ebbaf24fc546b8dd64cf43d7672193d7324246eaa9dfc78e7cde5f78f26",
+   "parent_design_sha256": "0c6da1932f6708bffe32b1d9a08af5ce4dd23ff7ff91c1fa2085d5de7191eebe",
+   "hinge_r_over_R": 0.6,
+   "fold": "forward",
+   "stack_pin_tongue_cheek_mm": [
+    4.5,
+    1.6,
+    1.2
+   ],
+   "knuckle_mm": 4.5,
+   "pivot": "S3C",
+   "fills_mm": {
+    "cheek": 0.8,
+    "tongue": 0.8,
+    "tongue_flush": true
+   },
+   "fold_stop_deg": 95.0,
+   "fold_stop_root_mm": 0.8,
+   "tip_chord_floor_mm": 4.0,
+   "solids": {
+    "built": true,
+    "checks_passed_in_the_build": [
+     "tongue tab inboard of the split (at least half its ring)",
+     "stop tail beyond the lap radius",
+     "a section between the pin and the shoulder",
+     "both cheeks at the pin",
+     "every fill piece joined to the tongue",
+     "the bite removes material and stays a bounded corner"
+    ],
+    "loft_skin_check_largest_mm": 0.039,
+    "nominal_fold_full_blades": {
+     "clear_to_deg": 95.0,
+     "first_contact_deg": 96.0,
+     "failed_poses_deg": [],
+     "stop_engages": true
+    },
+    "short_joint": {
+     "clear_to_deg": 95.0,
+     "first_contact_deg": 96.0,
+     "failed_poses_deg": []
+    },
+    "rotor_reach_flags": {
+     "hub": true,
+     "opposite inner blade": true,
+     "opposite sleeve": true,
+     "opposite washer_head": true,
+     "opposite washer_nut": true,
+     "opposite screw_head": true,
+     "opposite nut": true,
+     "opposite outer blade (any fold angle of either)": true
+    },
+    "mass_g": {
+     "inner_g": 9.1,
+     "outer_g": 3.13,
+     "pivot_total_g": 1.62,
+     "blade_half_g": 13.85,
+     "rotor_g": 37.92
+    },
+    "mass_note": "placeholder hub cylinder in rotor_g here; the fitted hub and the root are in hub_<KEY>.json and the print manifest",
+    "loads_centrifugal_only": {
+     "3000 rpm, exploratory": {
+      "rpm": 3000.0,
+      "cf_force_n": 35.56,
+      "pin_force_inplane_n": 35.71,
+      "seated": true,
+      "stop_force_n": 3.09,
+      "largest_hand_utilisation": 0.297,
+      "governing_hand_row": "bearing_cheeks"
+     },
+     "4500 rpm, exploratory": {
+      "rpm": 4500.0,
+      "cf_force_n": 80.01,
+      "pin_force_inplane_n": 80.36,
+      "seated": true,
+      "stop_force_n": 6.95,
+      "largest_hand_utilisation": 0.669,
+      "governing_hand_row": "bearing_cheeks"
+     },
+     "6000 rpm, exploratory": {
+      "rpm": 6000.0,
+      "cf_force_n": 142.25,
+      "pin_force_inplane_n": 142.86,
+      "seated": true,
+      "stop_force_n": 12.36,
+      "largest_hand_utilisation": 1.19,
+      "governing_hand_row": "bearing_cheeks"
+     }
+    }
+   },
+   "fold_end": {
+    "designed_deg": 95.0,
+    "last_clear_deg": 95.0,
+    "first_contact_deg": 95.0001,
+    "contact_pieces_just_past": 1,
+    "incidental_contact_later_than_the_stop": true,
+    "stop_before_the_clearance_limit": true,
+    "kernel_failures_deg": [],
+    "record": "fold_end_R13.json"
+   },
+   "features_on_the_full_blades": {
+    "tab_ring_inboard_share": 0.987,
+    "stop_tail_share": 0.99,
+    "tab_cut_to": "inner loft",
+    "tongue_fill_arms": 1,
+    "cheek_fill_adds_material": true,
+    "tongue_fill_adds_material": true,
+    "bite_removes_material": true,
+    "facet_cut": true,
+    "bite_arc_deg": 7.23,
+    "outer_and_inner_single_solids": true
+   },
+   "thickened_section_within_the_screens_25_percent": true,
+   "hand_screen_centrifugal_only": {
+    "3000": {
+     "couple_pin_path": 0.228,
+     "couple_face_path": 0.239,
+     "seating_over_friction_lever": 3.27,
+     "reasons": [
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    },
+    "4500": {
+     "couple_pin_path": 0.512,
+     "couple_face_path": 0.538,
+     "seating_over_friction_lever": 3.27,
+     "reasons": [
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    },
+    "6000": {
+     "couple_pin_path": 0.91,
+     "couple_face_path": 0.957,
+     "seating_over_friction_lever": 3.27,
+     "reasons": [
+      "yanak < 3 veya dil < 5 ekstrüzyon genişliği (0,4 mm nozul)"
+     ]
+    }
+   }
+  }
+ ],
+ "selection": {
+  "selected": "R13 (A60's joint and blade under its own name and identity)",
+  "why": [
+   "both A70 and A60 build as valid single solids with the tab, the tail, both fills, the pad and the facet present, fold to the designed stop at 95 deg on the full blades and the short joint, and meet the stop before any incidental contact",
+   "A70's thickened section exceeds the family screen's 25 % thickness ratio (the section polars are not attached-flow data there) and its knuckle stands higher over its own section than A60's (thickness order: A60 first): the deployed surface governs this print",
+   "A60 carries more load per speed (lighter outer blade at A70): its exploratory hand rows reach 1 near 5500 rpm against A70's 0.76 at 6000 rpm; both are centrifugal-only exploratory numbers, not an operating limit, and the print is unpowered"
+  ],
+  "not_built": "A55: only if A70 and A60 both failed (neither did)",
+  "tip": "the stations end at 165.1 mm and the tip's chord lies off the span axis, so the built tip reaches beyond 165.1 mm; R13's printed outer blade is trimmed to the 165.1 mm circle (print manifest). Stations placed so that the tip ends at 165.1 mm gave an invalid outer body"
+ },
+ "withheld": "chord-scaled joint lengths, part extents, places in the joint, the knuckle-to-section thickness ratio and the thickened section's ratios: beside the published knuckle they give the source blade's chord and thickness back (owner-private records)"
+}

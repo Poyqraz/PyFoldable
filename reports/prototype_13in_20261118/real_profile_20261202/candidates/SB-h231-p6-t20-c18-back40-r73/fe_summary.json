@@ -1,0 +1,1098 @@
+{
+ "kind": "pyfoldable.prototype.candidate_contact_summary/1",
+ "physical_qualification": false,
+ "name": "SB-h231-p6-t20-c18-back40-r73",
+ "joint_sha256": "28080eedcd1960e6f3787411f984cb69eddfaac947e9d7a6a198d13bdf996847",
+ "specimen_sha256": "ac33e9e4d5d225caaa35c9f90b04e973a7e6b7755e06ab0d752e18fbe9225504",
+ "solver": "ANSYS MAPDL 25.1 (PyMAPDL 0.69), SOLID187, CONTA174/TARGE170, COMBIN14, RBE3; mesh: gmsh 4.13 tet10",
+ "model": "the specimen's own solids, pin at its real diameter (clearance kept), frictional contact between pin and holes, tongue faces and cheeks, stop tail and wall; clamp block fixed; load on the tab hole. Second contact model of ct4_test_readiness_20261127/tools/fe_cases.py, unchanged",
+ "reference_loads": {
+  "load_point": "candidate's own speed",
+  "rpm": 1764.120015073509,
+  "pin_force_n": 84.05167482396807,
+  "seating_moment_nmm": 265.6784190611163,
+  "pin_couple_nmm": 242.71269522439695,
+  "pin_axial_force_n": -6.494449083245071,
+  "pin_couple_about_span_nmm_not_applied": 35.666679290579964,
+  "outer_mass_g": 9.548747210819991,
+  "aero_included": true
+ },
+ "print_frames": {
+  "clevis": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": 90.0
+  },
+  "tongue": {
+   "axis": 0,
+   "bed_normal_hinge": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "turn_about_v_deg": 90.0
+  },
+  "pin": {
+   "axis": 2,
+   "bed_normal_hinge": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "turn_about_v_deg": 0.0
+  }
+ },
+ "material": {
+  "stiffness": "isotropic PLA and steel unless the run is labelled _ortho (across-layer E and G x 0.7, exploratory)",
+  "stress_axes": "print-derived material axes of each body (layer axis from the print transform)",
+  "reading": "material-axis stress screening on an isotropic solution; not a validated orthotropic print model",
+  "allowables_mpa": {
+   "in_plane_mpa": 40.0,
+   "interlayer_mpa": 20.0
+  },
+  "safety_factor": 2.0,
+  "allowables_source": "exploratory screening values declared by the solution file"
+ },
+ "runs": [
+  {
+   "label": "pull",
+   "note": "pin force 84.1 N along the span; metal pin Ø6 (nominal fit in Ø6.2)",
+   "converged": true,
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "radial_clearance_mm": 0.1
+   },
+   "friction": 0.2,
+   "h_contact_mm": 0.6,
+   "nodes": 155155,
+   "seconds": 1788.8,
+   "error": null,
+   "applied": {
+    "pin_force_n": 84.052,
+    "seating_moment_nmm": 0.0,
+    "couple_about_chord_axis_nmm": 0.0,
+    "along_pin_n": 0.0
+   },
+   "residual_force_ratio": 1.9457e-07,
+   "residual_moment_ratio": 2.133e-05,
+   "closed_contacts": [
+    "pin_cheek_neg",
+    "pin_cheek_pos",
+    "pin_tongue",
+    "stop"
+   ],
+   "quantities": {
+    "tab_along_load_mm": 0.30005,
+    "pin_tongue_pressure_max_mpa": 20.348,
+    "pin_cheek_pressure_max_mpa": 15.598,
+    "stop_pressure_max_mpa": 1.1875,
+    "tongue_hole_seqv_mpa": 16.761,
+    "tongue_hole_side_s1_mpa": 9.6589,
+    "cheek_hole_seqv_mpa": 13.243,
+    "cheek_root_s1_mpa": 2.9876,
+    "tail_root_s1_mpa": 3.8815,
+    "pin_bending_szz_max_mpa": 4.4343,
+    "stop_force_n": 0.28687,
+    "tilt_about_x_deg": -0.10683,
+    "rotation_about_z_deg": -0.12629,
+    "demand_in_plane_tension_mpa": 8.7777,
+    "demand_across_layer_tension_mpa": 5.4233,
+    "demand_interlayer_shear_mpa": 5.8282,
+    "governing_ratio_to_allowable": 0.271165
+   },
+   "governing": {
+    "criterion": "across_layer_tension",
+    "mpa": 5.4233,
+    "allowable_mpa": 20.0,
+    "ratio_to_allowable": 0.271165,
+    "zone": "stop_wall"
+   },
+   "utilisation_with_safety_factor": 0.54233,
+   "layer_axis": {
+    "clevis": 0,
+    "tongue": 0,
+    "pin": 2
+   }
+  },
+  {
+   "label": "stop",
+   "note": "seating moment 265.7 N.mm about the pin, as a tab force along the chord; metal pin Ø6 (nominal fit in Ø6.2)",
+   "converged": true,
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "radial_clearance_mm": 0.1
+   },
+   "friction": 0.2,
+   "h_contact_mm": 0.6,
+   "nodes": 155155,
+   "seconds": 708.6,
+   "error": null,
+   "applied": {
+    "pin_force_n": 0.0,
+    "seating_moment_nmm": 265.67761818310345,
+    "couple_about_chord_axis_nmm": 0.0,
+    "along_pin_n": 0.0
+   },
+   "residual_force_ratio": 2.4243e-07,
+   "residual_moment_ratio": 3.8911e-05,
+   "closed_contacts": [
+    "pin_cheek_neg",
+    "pin_cheek_pos",
+    "pin_tongue",
+    "stop"
+   ],
+   "quantities": {
+    "tab_along_load_mm": 0.67785,
+    "pin_tongue_pressure_max_mpa": 4.9948,
+    "pin_cheek_pressure_max_mpa": 3.6568,
+    "stop_pressure_max_mpa": 6.164,
+    "tongue_hole_seqv_mpa": 4.5906,
+    "tongue_hole_side_s1_mpa": 1.2951,
+    "cheek_hole_seqv_mpa": 3.6502,
+    "cheek_root_s1_mpa": 1.6263,
+    "tail_root_s1_mpa": 7.4193,
+    "pin_bending_szz_max_mpa": 0.63678,
+    "stop_force_n": 7.1337,
+    "tilt_about_x_deg": 0.045588,
+    "rotation_about_z_deg": 0.39658,
+    "demand_in_plane_tension_mpa": 6.8282,
+    "demand_across_layer_tension_mpa": 5.5796,
+    "demand_interlayer_shear_mpa": 1.7227,
+    "governing_ratio_to_allowable": 0.27898
+   },
+   "governing": {
+    "criterion": "across_layer_tension",
+    "mpa": 5.5796,
+    "allowable_mpa": 20.0,
+    "ratio_to_allowable": 0.27898,
+    "zone": "stop_wall"
+   },
+   "utilisation_with_safety_factor": 0.55796,
+   "layer_axis": {
+    "clevis": 0,
+    "tongue": 0,
+    "pin": 2
+   }
+  },
+  {
+   "label": "combined",
+   "note": "84.1 N, 265.7 N.mm seating, 242.7 N.mm about the chord axis as a tab force of 4.21 N along the pin (the candidate's own force along the pin, -6.49 N, is not applied separately; moments by tab forces: 5.5 % of the pull is added as shear at the pin); metal pin Ø6 (nominal fit in Ø6.2)",
+   "converged": true,
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "radial_clearance_mm": 0.1
+   },
+   "friction": 0.2,
+   "h_contact_mm": 0.6,
+   "nodes": 155155,
+   "seconds": 488.8,
+   "error": null,
+   "applied": {
+    "pin_force_n": 84.052,
+    "seating_moment_nmm": 265.67761818310345,
+    "couple_about_chord_axis_nmm": 242.71476500868653,
+    "along_pin_n": 4.2121
+   },
+   "residual_force_ratio": 4.1682e-07,
+   "residual_moment_ratio": 4.1699e-05,
+   "closed_contacts": [
+    "face_neg",
+    "face_pos",
+    "pin_cheek_neg",
+    "pin_cheek_pos",
+    "pin_tongue",
+    "stop"
+   ],
+   "quantities": {
+    "tab_along_load_mm": 0.33972,
+    "pin_tongue_pressure_max_mpa": 27.674,
+    "pin_cheek_pressure_max_mpa": 22.839,
+    "stop_pressure_max_mpa": 8.9712,
+    "tongue_hole_seqv_mpa": 28.277,
+    "tongue_hole_side_s1_mpa": 15.741,
+    "cheek_hole_seqv_mpa": 22.19,
+    "cheek_root_s1_mpa": 4.0563,
+    "tail_root_s1_mpa": 11.72,
+    "pin_bending_szz_max_mpa": 10.549,
+    "stop_force_n": 6.2707,
+    "tilt_about_x_deg": 0.66592,
+    "rotation_about_z_deg": -0.0082297,
+    "demand_in_plane_tension_mpa": 14.671,
+    "demand_across_layer_tension_mpa": 8.9603,
+    "demand_interlayer_shear_mpa": 6.3959,
+    "governing_ratio_to_allowable": 0.448015
+   },
+   "governing": {
+    "criterion": "across_layer_tension",
+    "mpa": 8.9603,
+    "allowable_mpa": 20.0,
+    "ratio_to_allowable": 0.448015,
+    "zone": "stop_wall"
+   },
+   "utilisation_with_safety_factor": 0.89603,
+   "layer_axis": {
+    "clevis": 0,
+    "tongue": 0,
+    "pin": 2
+   }
+  },
+  {
+   "label": "combined_mu005",
+   "note": "84.1 N, 265.7 N.mm seating, 242.7 N.mm about the chord axis as a tab force of 4.21 N along the pin (the candidate's own force along the pin, -6.49 N, is not applied separately; moments by tab forces: 5.5 % of the pull is added as shear at the pin); metal pin Ø6 (nominal fit in Ø6.2), friction 0.05",
+   "converged": true,
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "radial_clearance_mm": 0.1
+   },
+   "friction": 0.05,
+   "h_contact_mm": 0.6,
+   "nodes": 155155,
+   "seconds": 1474.4,
+   "error": null,
+   "applied": {
+    "pin_force_n": 84.052,
+    "seating_moment_nmm": 265.67761818310345,
+    "couple_about_chord_axis_nmm": 242.71476500868653,
+    "along_pin_n": 4.2121
+   },
+   "residual_force_ratio": 1.3219e-07,
+   "residual_moment_ratio": 4.4444e-05,
+   "closed_contacts": [
+    "face_neg",
+    "face_pos",
+    "pin_cheek_neg",
+    "pin_cheek_pos",
+    "pin_tongue",
+    "stop"
+   ],
+   "quantities": {
+    "tab_along_load_mm": 0.34149,
+    "pin_tongue_pressure_max_mpa": 28.351,
+    "pin_cheek_pressure_max_mpa": 22.463,
+    "stop_pressure_max_mpa": 7.3227,
+    "tongue_hole_seqv_mpa": 30.383,
+    "tongue_hole_side_s1_mpa": 14.675,
+    "cheek_hole_seqv_mpa": 21.9,
+    "cheek_root_s1_mpa": 3.7922,
+    "tail_root_s1_mpa": 11.988,
+    "pin_bending_szz_max_mpa": 10.335,
+    "stop_force_n": 6.9202,
+    "tilt_about_x_deg": 0.76034,
+    "rotation_about_z_deg": 0.0019515,
+    "demand_in_plane_tension_mpa": 13.796,
+    "demand_across_layer_tension_mpa": 8.8911,
+    "demand_interlayer_shear_mpa": 6.5737,
+    "governing_ratio_to_allowable": 0.444555
+   },
+   "governing": {
+    "criterion": "across_layer_tension",
+    "mpa": 8.8911,
+    "allowable_mpa": 20.0,
+    "ratio_to_allowable": 0.444555,
+    "zone": "stop_wall"
+   },
+   "utilisation_with_safety_factor": 0.88911,
+   "layer_axis": {
+    "clevis": 0,
+    "tongue": 0,
+    "pin": 2
+   }
+  },
+  {
+   "label": "pla570_combined",
+   "note": "84.1 N, 265.7 N.mm seating, 242.7 N.mm about the chord axis as a tab force of 4.21 N along the pin (the candidate's own force along the pin, -6.49 N, is not applied separately; moments by tab forces: 5.5 % of the pull is added as shear at the pin); printed PLA pin Ø5.7",
+   "converged": true,
+   "pin": {
+    "material": "pla",
+    "diameter_mm": 5.7,
+    "radial_clearance_mm": 0.25
+   },
+   "friction": 0.2,
+   "h_contact_mm": 0.6,
+   "nodes": 154322,
+   "seconds": 1096.2,
+   "error": null,
+   "applied": {
+    "pin_force_n": 84.052,
+    "seating_moment_nmm": 265.67761818310345,
+    "couple_about_chord_axis_nmm": 242.71476500868653,
+    "along_pin_n": 4.2121
+   },
+   "printed_pin": {
+    "verdict": "none",
+    "peak_mpa": 10.022,
+    "at_mm": [
+     0.22,
+     -0.12,
+     -4.05
+    ],
+    "axial_restraint_force_n": 5.1647,
+    "why": "the pin's peak tension sits on its axis at the end face, at the single node that holds it along the axis: a point-support stress, not bending (bending is zero on the axis)"
+   },
+   "residual_force_ratio": 3.2211e-07,
+   "residual_moment_ratio": 4.2988e-05,
+   "closed_contacts": [
+    "face_pos",
+    "pin_cheek_neg",
+    "pin_cheek_pos",
+    "pin_tongue",
+    "stop"
+   ],
+   "quantities": {
+    "tab_along_load_mm": 0.65412,
+    "pin_tongue_pressure_max_mpa": 37.656,
+    "pin_cheek_pressure_max_mpa": 29.122,
+    "stop_pressure_max_mpa": 14.25,
+    "tongue_hole_seqv_mpa": 40.152,
+    "tongue_hole_side_s1_mpa": 15.699,
+    "cheek_hole_seqv_mpa": 28.61,
+    "cheek_root_s1_mpa": 3.9471,
+    "tail_root_s1_mpa": 13.237,
+    "pin_bending_szz_max_mpa": 10.022,
+    "stop_force_n": 7.3734,
+    "tilt_about_x_deg": 0.71379,
+    "rotation_about_z_deg": -0.11253,
+    "demand_in_plane_tension_mpa": 14.675,
+    "demand_across_layer_tension_mpa": 9.0865,
+    "demand_interlayer_shear_mpa": 8.4132,
+    "governing_ratio_to_allowable": 0.454325
+   },
+   "governing": {
+    "criterion": "across_layer_tension",
+    "mpa": 9.0865,
+    "allowable_mpa": 20.0,
+    "ratio_to_allowable": 0.454325,
+    "zone": "stop_wall"
+   },
+   "utilisation_with_safety_factor": 0.90865,
+   "layer_axis": {
+    "clevis": 0,
+    "tongue": 0,
+    "pin": 2
+   }
+  },
+  {
+   "label": "combined_fine",
+   "note": "84.1 N, 265.7 N.mm seating, 242.7 N.mm about the chord axis as a tab force of 4.21 N along the pin (the candidate's own force along the pin, -6.49 N, is not applied separately; moments by tab forces: 5.5 % of the pull is added as shear at the pin); metal pin Ø6 (nominal fit in Ø6.2), mesh check",
+   "converged": true,
+   "pin": {
+    "material": "steel",
+    "diameter_mm": 6.0,
+    "radial_clearance_mm": 0.1
+   },
+   "friction": 0.2,
+   "h_contact_mm": 0.5,
+   "nodes": 221156,
+   "seconds": 1278.2,
+   "error": null,
+   "applied": {
+    "pin_force_n": 84.052,
+    "seating_moment_nmm": 265.67761818310345,
+    "couple_about_chord_axis_nmm": 242.71476500868653,
+    "along_pin_n": 4.2121
+   },
+   "residual_force_ratio": 5.0046e-08,
+   "residual_moment_ratio": 4.1242e-05,
+   "closed_contacts": [
+    "face_pos",
+    "pin_cheek_neg",
+    "pin_cheek_pos",
+    "pin_tongue",
+    "stop"
+   ],
+   "quantities": {
+    "tab_along_load_mm": 0.34026,
+    "pin_tongue_pressure_max_mpa": 28.829,
+    "pin_cheek_pressure_max_mpa": 23.137,
+    "stop_pressure_max_mpa": 10.777,
+    "tongue_hole_seqv_mpa": 28.289,
+    "tongue_hole_side_s1_mpa": 15.715,
+    "cheek_hole_seqv_mpa": 21.833,
+    "cheek_root_s1_mpa": 3.7841,
+    "tail_root_s1_mpa": 12.57,
+    "pin_bending_szz_max_mpa": 32.466,
+    "stop_force_n": 6.3235,
+    "tilt_about_x_deg": 0.64673,
+    "rotation_about_z_deg": -0.010098,
+    "demand_in_plane_tension_mpa": 14.729,
+    "demand_across_layer_tension_mpa": 8.287,
+    "demand_interlayer_shear_mpa": 7.1452,
+    "governing_ratio_to_allowable": 0.41435000000000005
+   },
+   "governing": {
+    "criterion": "across_layer_tension",
+    "mpa": 8.287,
+    "allowable_mpa": 20.0,
+    "ratio_to_allowable": 0.41435000000000005,
+    "zone": "stop_wall"
+   },
+   "utilisation_with_safety_factor": 0.8287000000000001,
+   "layer_axis": {
+    "clevis": 0,
+    "tongue": 0,
+    "pin": 2
+   }
+  }
+ ],
+ "mesh_study": {
+  "pull": {
+   "complete": false,
+   "levels": [
+    "pull"
+   ],
+   "h_contact_mm": [
+    0.6
+   ],
+   "nodes": [
+    155155
+   ],
+   "unresolved_levels": [
+    "pull_fine"
+   ],
+   "quantities": {
+    "tab_along_load_mm": {
+     "values": [
+      0.30005
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "pin_tongue_pressure_max_mpa": {
+     "values": [
+      20.348
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "pin_cheek_pressure_max_mpa": {
+     "values": [
+      15.598
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "stop_pressure_max_mpa": {
+     "values": [
+      1.1875
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tongue_hole_seqv_mpa": {
+     "values": [
+      16.761
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tongue_hole_side_s1_mpa": {
+     "values": [
+      9.6589
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "cheek_hole_seqv_mpa": {
+     "values": [
+      13.243
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "cheek_root_s1_mpa": {
+     "values": [
+      2.9876
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tail_root_s1_mpa": {
+     "values": [
+      3.8815
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "pin_bending_szz_max_mpa": {
+     "values": [
+      4.4343
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "stop_force_n": {
+     "values": [
+      0.28687
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tilt_about_x_deg": {
+     "values": [
+      -0.10683
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "rotation_about_z_deg": {
+     "values": [
+      -0.12629
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "demand_in_plane_tension_mpa": {
+     "values": [
+      8.7777
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "demand_across_layer_tension_mpa": {
+     "values": [
+      5.4233
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "demand_interlayer_shear_mpa": {
+     "values": [
+      5.8282
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "governing_ratio_to_allowable": {
+     "values": [
+      0.271165
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    }
+   }
+  },
+  "stop": {
+   "complete": false,
+   "levels": [
+    "stop"
+   ],
+   "h_contact_mm": [
+    0.6
+   ],
+   "nodes": [
+    155155
+   ],
+   "unresolved_levels": [
+    "stop_fine"
+   ],
+   "quantities": {
+    "tab_along_load_mm": {
+     "values": [
+      0.67785
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "pin_tongue_pressure_max_mpa": {
+     "values": [
+      4.9948
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "pin_cheek_pressure_max_mpa": {
+     "values": [
+      3.6568
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "stop_pressure_max_mpa": {
+     "values": [
+      6.164
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tongue_hole_seqv_mpa": {
+     "values": [
+      4.5906
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tongue_hole_side_s1_mpa": {
+     "values": [
+      1.2951
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "cheek_hole_seqv_mpa": {
+     "values": [
+      3.6502
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "cheek_root_s1_mpa": {
+     "values": [
+      1.6263
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tail_root_s1_mpa": {
+     "values": [
+      7.4193
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "pin_bending_szz_max_mpa": {
+     "values": [
+      0.63678
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "stop_force_n": {
+     "values": [
+      7.1337
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "tilt_about_x_deg": {
+     "values": [
+      0.045588
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "rotation_about_z_deg": {
+     "values": [
+      0.39658
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "demand_in_plane_tension_mpa": {
+     "values": [
+      6.8282
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "demand_across_layer_tension_mpa": {
+     "values": [
+      5.5796
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "demand_interlayer_shear_mpa": {
+     "values": [
+      1.7227
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    },
+    "governing_ratio_to_allowable": {
+     "values": [
+      0.27898
+     ],
+     "last_step_percent": null,
+     "verdict": "one mesh only: no statement"
+    }
+   }
+  },
+  "combined": {
+   "complete": false,
+   "levels": [
+    "combined",
+    "combined_fine"
+   ],
+   "h_contact_mm": [
+    0.6,
+    0.5
+   ],
+   "nodes": [
+    155155,
+    221156
+   ],
+   "unresolved_levels": [],
+   "quantities": {
+    "tab_along_load_mm": {
+     "values": [
+      0.33972,
+      0.34026
+     ],
+     "last_step_percent": 0.15895443306251764,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "pin_tongue_pressure_max_mpa": {
+     "values": [
+      27.674,
+      28.829
+     ],
+     "last_step_percent": 4.173592541735929,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "pin_cheek_pressure_max_mpa": {
+     "values": [
+      22.839,
+      23.137
+     ],
+     "last_step_percent": 1.3047856736284507,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "stop_pressure_max_mpa": {
+     "values": [
+      8.9712,
+      10.777
+     ],
+     "last_step_percent": 20.128856786160153,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "tongue_hole_seqv_mpa": {
+     "values": [
+      28.277,
+      28.289
+     ],
+     "last_step_percent": 0.042437316547018614,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "tongue_hole_side_s1_mpa": {
+     "values": [
+      15.741,
+      15.715
+     ],
+     "last_step_percent": -0.1651737500794092,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "cheek_hole_seqv_mpa": {
+     "values": [
+      22.19,
+      21.833
+     ],
+     "last_step_percent": -1.6088328075709908,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "cheek_root_s1_mpa": {
+     "values": [
+      4.0563,
+      3.7841
+     ],
+     "last_step_percent": -6.710549022508202,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "tail_root_s1_mpa": {
+     "values": [
+      11.72,
+      12.57
+     ],
+     "last_step_percent": 7.252559726962454,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "pin_bending_szz_max_mpa": {
+     "values": [
+      10.549,
+      32.466
+     ],
+     "last_step_percent": 207.76376907763773,
+     "verdict": "not the pin's bending: the peak is at the node that holds the pin along its axis (a point support)"
+    },
+    "stop_force_n": {
+     "values": [
+      6.2707,
+      6.3235
+     ],
+     "last_step_percent": 0.8420112587111551,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "tilt_about_x_deg": {
+     "values": [
+      0.66592,
+      0.64673
+     ],
+     "last_step_percent": -2.8817275348390092,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "rotation_about_z_deg": {
+     "values": [
+      -0.0082297,
+      -0.010098
+     ],
+     "last_step_percent": -22.701921090683744,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "demand_in_plane_tension_mpa": {
+     "values": [
+      14.671,
+      14.729
+     ],
+     "last_step_percent": 0.3953377411219401,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "demand_across_layer_tension_mpa": {
+     "values": [
+      8.9603,
+      8.287
+     ],
+     "last_step_percent": -7.51425733513386,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "demand_interlayer_shear_mpa": {
+     "values": [
+      6.3959,
+      7.1452
+     ],
+     "last_step_percent": 11.71531762535374,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    },
+    "governing_ratio_to_allowable": {
+     "values": [
+      0.448015,
+      0.41435000000000005
+     ],
+     "last_step_percent": -7.514257335133856,
+     "verdict": "mesh study incomplete (not every level was run): no verdict"
+    }
+   }
+  }
+ },
+ "converged_rule_percent": 5.0,
+ "friction": {
+  "pull": {
+   "0.05": {
+    "unresolved": [
+     "pull_mu005"
+    ]
+   },
+   "0.4": {
+    "unresolved": [
+     "pull_mu04"
+    ]
+   }
+  },
+  "combined": {
+   "0.05": {
+    "tab_along_load_mm": {
+     "combined": 0.33972,
+     "combined_mu005": 0.34149,
+     "change_percent": 0.5210173083715983
+    },
+    "pin_tongue_pressure_max_mpa": {
+     "combined": 27.674,
+     "combined_mu005": 28.351,
+     "change_percent": 2.4463395244633936
+    },
+    "pin_cheek_pressure_max_mpa": {
+     "combined": 22.839,
+     "combined_mu005": 22.463,
+     "change_percent": -1.646306755987555
+    },
+    "stop_pressure_max_mpa": {
+     "combined": 8.9712,
+     "combined_mu005": 7.3227,
+     "change_percent": -18.375468164794
+    },
+    "tongue_hole_seqv_mpa": {
+     "combined": 28.277,
+     "combined_mu005": 30.383,
+     "change_percent": 7.447749054001478
+    },
+    "tongue_hole_side_s1_mpa": {
+     "combined": 15.741,
+     "combined_mu005": 14.675,
+     "change_percent": -6.772123753255822
+    },
+    "cheek_hole_seqv_mpa": {
+     "combined": 22.19,
+     "combined_mu005": 21.9,
+     "change_percent": -1.3068949977467448
+    },
+    "cheek_root_s1_mpa": {
+     "combined": 4.0563,
+     "combined_mu005": 3.7922,
+     "change_percent": -6.510859650420345
+    },
+    "tail_root_s1_mpa": {
+     "combined": 11.72,
+     "combined_mu005": 11.988,
+     "change_percent": 2.2866894197952123
+    },
+    "pin_bending_szz_max_mpa": {
+     "combined": 10.549,
+     "combined_mu005": 10.335,
+     "change_percent": -2.028628306000556
+    },
+    "stop_force_n": {
+     "combined": 6.2707,
+     "combined_mu005": 6.9202,
+     "change_percent": 10.357695313122948
+    },
+    "tilt_about_x_deg": {
+     "combined": 0.66592,
+     "combined_mu005": 0.76034,
+     "change_percent": 14.178880345987515
+    },
+    "rotation_about_z_deg": {
+     "combined": -0.0082297,
+     "combined_mu005": 0.0019515,
+     "change_percent": 123.7128935441146
+    },
+    "demand_in_plane_tension_mpa": {
+     "combined": 14.671,
+     "combined_mu005": 13.796,
+     "change_percent": -5.96414695658101
+    },
+    "demand_across_layer_tension_mpa": {
+     "combined": 8.9603,
+     "combined_mu005": 8.8911,
+     "change_percent": -0.7722955704608147
+    },
+    "demand_interlayer_shear_mpa": {
+     "combined": 6.3959,
+     "combined_mu005": 6.5737,
+     "change_percent": 2.7799058772025753
+    },
+    "governing_ratio_to_allowable": {
+     "combined": 0.448015,
+     "combined_mu005": 0.444555,
+     "change_percent": -0.7722955704608147
+    }
+   },
+   "0.4": {
+    "unresolved": [
+     "combined_mu04"
+    ]
+   }
+  }
+ },
+ "load_stepping_x3": {
+  "unresolved": [
+   "combined_substeps3"
+  ]
+ },
+ "orthotropic_stiffness": {
+  "unresolved": [
+   "combined_ortho"
+  ]
+ },
+ "printed_pins_against_metal": {
+  "pla570_combined": {
+   "tab_along_load_mm": {
+    "combined": 0.33972,
+    "pla570_combined": 0.65412,
+    "change_percent": 92.54680324973508
+   },
+   "pin_tongue_pressure_max_mpa": {
+    "combined": 27.674,
+    "pla570_combined": 37.656,
+    "change_percent": 36.06995736069957
+   },
+   "pin_cheek_pressure_max_mpa": {
+    "combined": 22.839,
+    "pla570_combined": 29.122,
+    "change_percent": 27.509961031568817
+   },
+   "stop_pressure_max_mpa": {
+    "combined": 8.9712,
+    "pla570_combined": 14.25,
+    "change_percent": 58.84162653825575
+   },
+   "tongue_hole_seqv_mpa": {
+    "combined": 28.277,
+    "pla570_combined": 40.152,
+    "change_percent": 41.99526116631891
+   },
+   "tongue_hole_side_s1_mpa": {
+    "combined": 15.741,
+    "pla570_combined": 15.699,
+    "change_percent": -0.26681913474366187
+   },
+   "cheek_hole_seqv_mpa": {
+    "combined": 22.19,
+    "pla570_combined": 28.61,
+    "change_percent": 28.93195132942766
+   },
+   "cheek_root_s1_mpa": {
+    "combined": 4.0563,
+    "pla570_combined": 3.9471,
+    "change_percent": -2.6921085718512043
+   },
+   "tail_root_s1_mpa": {
+    "combined": 11.72,
+    "pla570_combined": 13.237,
+    "change_percent": 12.943686006825931
+   },
+   "pin_bending_szz_max_mpa": {
+    "combined": 10.549,
+    "pla570_combined": 10.022,
+    "change_percent": -4.995734192814478
+   },
+   "stop_force_n": {
+    "combined": 6.2707,
+    "pla570_combined": 7.3734,
+    "change_percent": 17.584958617060302
+   },
+   "tilt_about_x_deg": {
+    "combined": 0.66592,
+    "pla570_combined": 0.71379,
+    "change_percent": 7.188551177318609
+   },
+   "rotation_about_z_deg": {
+    "combined": -0.0082297,
+    "pla570_combined": -0.11253,
+    "change_percent": -1267.3645454876853
+   },
+   "demand_in_plane_tension_mpa": {
+    "combined": 14.671,
+    "pla570_combined": 14.675,
+    "change_percent": 0.027264671801522297
+   },
+   "demand_across_layer_tension_mpa": {
+    "combined": 8.9603,
+    "pla570_combined": 9.0865,
+    "change_percent": 1.408434985435744
+   },
+   "demand_interlayer_shear_mpa": {
+    "combined": 6.3959,
+    "pla570_combined": 8.4132,
+    "change_percent": 31.540518144436273
+   },
+   "governing_ratio_to_allowable": {
+    "combined": 0.448015,
+    "pla570_combined": 0.454325,
+    "change_percent": 1.4084349854357516
+   }
+  }
+ },
+ "unresolved": {
+  "runs": [],
+  "torsion_about_span_nmm_not_applied": 35.666679290579964,
+  "notes": [
+   "a couple about the span axis cannot be applied by the specimen's single load tab: not in any case",
+   "moments are realised by tab forces, which adds shear at the pin (stated in each case's note)",
+   "no measured material property; no fatigue, creep or temperature",
+   "sharp re-entrant edges of the design model: a mesh-sensitive peak there is a geometry statement, not a strength"
+  ]
+ },
+ "withheld": {
+  "keys": [
+   "runs[].governing.at_mm"
+  ],
+  "reason": "the place of a governing peak at the tail root or the stop wall lies on the joint's tab or wall circle, a chord-scaled radius: it gives the source blade's chord at the hinge back. A printed pin's peak on the pin axis is hardware and stays",
+  "full_record": "fe_cases.json and fe_geometry.json beside the private run files (not committed)"
+ }
+}

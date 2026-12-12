@@ -1,0 +1,27 @@
+{
+ "kind": "pyfoldable.prototype.stopped_runs/1",
+ "physical_qualification": false,
+ "what": "solves of 2026-12-04/05 that were stopped by hand before they ended. None stored a record and none is counted or summarised anywhere else. The state is the last one in the solver's own output when it was stopped; that output is flushed late, so a run may have been somewhat further. A stopped run is not a failed run and not a result.",
+ "runs": [
+  {"specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13 (first build, pocket still with a wall)", "label": "rotor", "coupling": "beam spider", "solver_settings": "as the earlier record",
+   "minutes": 25, "load_step": 2, "time": 1.576, "time_increment": 0.0047, "bisections_seen": 2,
+   "observation": "the largest degree-of-freedom increment repeated in a cycle of three iterations (-0.035, -0.0055, +0.0047) at a time increment of 0.003: a chatter that a smaller increment does not remove",
+   "why_stopped": "at that increment the load step needed about an hour more; the geometry was then changed (cove)"},
+  {"specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2 (earlier record, issued seat)", "label": "rotor", "coupling": "beam spider", "solver_settings": "contact stiffness updated at every iteration",
+   "minutes": 51, "load_step": 2, "time": 1.677, "time_increment": 0.0054, "bisections_seen": 3,
+   "observation": "the run that ended as 'not converged' at time 1.64 in the earlier record got past that time with the update, at increments of 0.0024 to 0.0054",
+   "why_stopped": "the setting did not remove the chatter"},
+  {"specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13", "label": "rotor_contact_600", "coupling": "beam spider", "solver_settings": "contact stiffness updated at every iteration",
+   "minutes": 29, "load_step": 2, "time": 1.558, "time_increment": 0.0137, "bisections_seen": 1,
+   "observation": "the increment was cut in the same part of the load step",
+   "why_stopped": "the series was moved to the linear coupling"},
+  {"specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13", "label": "rotor", "coupling": "beam spider", "solver_settings": "unsymmetric Newton matrix",
+   "minutes": 72, "load_step": 2, "time": 1.997, "time_increment": 0.0086, "bisections_seen": 2,
+   "observation": "close to the end of the second load step after 72 minutes; the linear-coupling run of the same model had finished all four load steps in 21 minutes",
+   "why_stopped": "it held a solver slot that the comparison runs needed"},
+  {"specimen": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-ls56", "label": "rotor", "coupling": "linear (RBE3)", "solver_settings": "as the earlier record",
+   "minutes": 41, "load_step": 1, "time": 0.309, "time_increment": 0.007, "bisections_seen": null,
+   "observation": "the first load step (in-plane load, hold nodes fixed) advanced at increments of about 0.005 on the 56 mm stub; the 15 mm stub's run passed that step in 15 increments",
+   "why_stopped": "at that pace the run needed several hours; the 28 mm stub's run had taken 99 minutes"}
+ ]
+}

@@ -1,0 +1,2244 @@
+{
+ "schema": "pyfoldable.prototype.stop_sensitivity/2",
+ "physical_qualification": false,
+ "keys": ["T95", "C1", "S2", "S3", "S95R"],
+ "levels": {
+  "patch": "the contact patch alone: a block of the patch's area compressed over a depth equal to the patch's size (the stiffest of the three; not an upper bound)",
+  "member": "the patch in series with the member behind it. Deployed stop: the stop tail as a short cantilever plate (bending and shear) from the tab's rim. Folded stop: no closed form for the bitten corner and the nose, so the deployed stop's ratio of member to patch is used (an assumption, labelled)",
+  "soft": "a tenth of the member level, chosen and not derived: what the blade's own bending, the pin's float and the cheeks might add (not modelled)"
+ },
+ "damping": {
+  "zeta": 0.1,
+  "what": "the spring force's first peak with a viscous damper in parallel, without drive; the damper's own force is not added",
+  "first_peak_factor_without_drive": 0.8626004
+ },
+ "modulus_mpa": 3000.0,
+ "modulus_ratio_across_layers": 0.7,
+ "exploratory_allowables_mpa": {
+  "in_plane": 40.0,
+  "interlayer": 20.0
+ },
+ "withheld": {
+  "keys": ["torques at the stops and at arrival", "peak forces", "stiffnesses", "patch areas", "levers", "half periods", "bearing stress and its ratio to the exploratory values", "peak force over the static seating force"],
+  "why": "beside the public modulus, inertia, mass and speed each of them gives the stop's lever or the centre of mass's lever back; they are in the owner-private dynamics_private.json"
+ },
+ "limits": ["prescribed speed histories (a real motor may not deliver the shaft torque they demand; no motor model)", "assumed friction ranges and contact states; no measured friction", "rigid bodies: no flexibility, no clearance motion, stop and spring as pure couples", "impact with a declared restitution (0, capture, unless a run states its own); impact stress unresolved", "aerodynamic hinge moment only as the reference candidate's forward-flight value with declared folded bounds; still air and windmilling are without data; the aerodynamic force is not in the pin reaction (friction capacity)", "mass properties from the drawn solid at the declared density; nothing weighed", "the stop model is a sensitivity model: one degree of freedom, a linear spring at the stop, the torque at arrival held constant during the contact", "three chosen stiffness levels, not a proven bracket; nothing is fitted to a measurement and no stopping distance is assumed", "a rigid blade: its bending during the impact, the pin's float and the cheeks' compliance are in series and not modelled", "bearing stress on the patch only: the stress at the tail's root, the bitten corner, the facet and the pin hole during the impact is not resolved", "the folded stop's patch area is an upper estimate, so its bearing stress is a lower one; its member stiffness borrows the deployed stop's ratio", "the exploratory values are screening numbers for static load; no impact, fatigue or creep value exists for the print", "of several impacts at one stop in a run the one with the largest energy is read", "no spring, latch or damper is designed; the earlier record's spring windows are B3's"],
+ "designs": {
+  "T95": {
+   "fold_end_deg": 95.00006,
+   "fold_end_basis": "fold_end_T95.json (bisection on the solids)",
+   "outer_mass_g": 9.948932,
+   "hinge_inertia_g_mm2": 18790.17,
+   "reference_rpm": 1750.634,
+   "runs": [
+    {
+     "case": "rise0.3_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 105.0303,
+      "arrival_energy_mj": 103.6407,
+      "rotor_rpm": 337.4469,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.78806,
+      "arrival_energy_mj": 14.13503,
+      "rotor_rpm": 30.83837,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.859176e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 105.396,
+      "arrival_energy_mj": 104.3635,
+      "rotor_rpm": 343.816,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 36.91634,
+      "arrival_energy_mj": 12.80377,
+      "rotor_rpm": 21.78102,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.206624e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 104.6033,
+      "arrival_energy_mj": 102.7997,
+      "rotor_rpm": 373.1782,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.5395,
+      "arrival_energy_mj": 7.652324,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.953445e-14
+    },
+    {
+     "case": "rise1_fall1_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 57.74632,
+      "arrival_energy_mj": 31.3292,
+      "rotor_rpm": 183.4092,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 21.22737,
+      "arrival_energy_mj": 4.233436,
+      "rotor_rpm": 13.67332,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.616685e-15
+    },
+    {
+     "case": "rise1_fall1_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 57.91343,
+      "arrival_energy_mj": 31.51079,
+      "rotor_rpm": 186.455,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 20.17884,
+      "arrival_energy_mj": 3.825544,
+      "rotor_rpm": 8.70049,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.971504e-14
+    },
+    {
+     "case": "rise1_fall1_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 57.38388,
+      "arrival_energy_mj": 30.93717,
+      "rotor_rpm": 194.7878,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 14.30336,
+      "arrival_energy_mj": 1.922104,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.579086e-15
+    },
+    {
+     "case": "rise3_fall3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 33.96986,
+      "arrival_energy_mj": 10.84147,
+      "rotor_rpm": 105.799,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 12.00078,
+      "arrival_energy_mj": 1.353069,
+      "rotor_rpm": 2.015323,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.466025e-14
+    },
+    {
+     "case": "rise3_fall3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 34.47554,
+      "arrival_energy_mj": 11.16665,
+      "rotor_rpm": 109.4379,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 11.20356,
+      "arrival_energy_mj": 1.179269,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.439807e-14
+    },
+    {
+     "case": "rise3_fall3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 37.37493,
+      "arrival_energy_mj": 13.12386,
+      "rotor_rpm": 126.0565,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "stuck",
+     "energy_relative_residual": 5.405827e-15
+    },
+    {
+     "case": "rise10_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 19.76445,
+      "arrival_energy_mj": 3.670035,
+      "rotor_rpm": 58.38608,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.608622,
+      "arrival_energy_mj": 0.199546,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 6.755081e-14
+    },
+    {
+     "case": "rise10_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 20.23055,
+      "arrival_energy_mj": 3.845176,
+      "rotor_rpm": 62.34041,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 3.307685,
+      "arrival_energy_mj": 0.1027895,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.172283e-14
+    },
+    {
+     "case": "rise10_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 23.03442,
+      "arrival_energy_mj": 4.984884,
+      "rotor_rpm": 88.88568,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 5.219726e-14
+    },
+    {
+     "case": "rise0.3_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 105.0303,
+      "arrival_energy_mj": 103.6407,
+      "rotor_rpm": 337.4469,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.608622,
+      "arrival_energy_mj": 0.199546,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.934308e-14
+    },
+    {
+     "case": "rise0.3_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 105.396,
+      "arrival_energy_mj": 104.3635,
+      "rotor_rpm": 343.816,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 3.307685,
+      "arrival_energy_mj": 0.1027895,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.261149e-14
+    },
+    {
+     "case": "rise0.3_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 104.6033,
+      "arrival_energy_mj": 102.7997,
+      "rotor_rpm": 373.1782,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 2.901672e-14
+    },
+    {
+     "case": "rise10_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 19.76445,
+      "arrival_energy_mj": 3.670035,
+      "rotor_rpm": 58.38608,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.78806,
+      "arrival_energy_mj": 14.13503,
+      "rotor_rpm": 30.83837,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.622762e-12
+    },
+    {
+     "case": "rise10_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 20.23055,
+      "arrival_energy_mj": 3.845176,
+      "rotor_rpm": 62.34041,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 36.91634,
+      "arrival_energy_mj": 12.80377,
+      "rotor_rpm": 21.78102,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.034784e-12
+    },
+    {
+     "case": "rise10_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 23.03442,
+      "arrival_energy_mj": 4.984884,
+      "rotor_rpm": 88.88568,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.5395,
+      "arrival_energy_mj": 7.652324,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.976334e-12
+    }
+   ],
+   "stop_sensitivity": {
+    "open_patch": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical", "rise3_fall3_high_bore_edges_shaft_vertical", "rise3_fall3_low_centred_shaft_vertical", "rise3_fall3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 18
+    },
+    "open_member": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 12
+    },
+    "open_soft": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 6
+    },
+    "folded_patch": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise10_fall0.3_low_centred_shaft_vertical", "rise10_fall0.3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 8
+    },
+    "folded_member": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 2
+    },
+    "folded_soft": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    }
+   }
+  },
+  "C1": {
+   "fold_end_deg": 100.0001,
+   "fold_end_basis": "fold_end_C1.json (bisection on the solids)",
+   "outer_mass_g": 9.895593,
+   "hinge_inertia_g_mm2": 18718.5,
+   "reference_rpm": 1750.634,
+   "runs": [
+    {
+     "case": "rise0.3_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 113.6937,
+      "arrival_energy_mj": 120.9801,
+      "rotor_rpm": 364.0248,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.83143,
+      "arrival_energy_mj": 14.11262,
+      "rotor_rpm": 18.80813,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 6.754518e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 113.7416,
+      "arrival_energy_mj": 121.082,
+      "rotor_rpm": 369.2248,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 36.96216,
+      "arrival_energy_mj": 12.78662,
+      "rotor_rpm": 8.36508,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.114334e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 110.9742,
+      "arrival_energy_mj": 115.2617,
+      "rotor_rpm": 392.3699,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.2766,
+      "arrival_energy_mj": 7.483338,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.922854e-14
+    },
+    {
+     "case": "rise1_fall1_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 62.5673,
+      "arrival_energy_mj": 36.63835,
+      "rotor_rpm": 198.5158,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 21.25702,
+      "arrival_energy_mj": 4.229077,
+      "rotor_rpm": 7.043144,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 9.595544e-15
+    },
+    {
+     "case": "rise1_fall1_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 62.59325,
+      "arrival_energy_mj": 36.66874,
+      "rotor_rpm": 201.0593,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 20.17883,
+      "arrival_energy_mj": 3.810946,
+      "rotor_rpm": 1.293291,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.412358e-14
+    },
+    {
+     "case": "rise1_fall1_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 61.15994,
+      "arrival_energy_mj": 35.00863,
+      "rotor_rpm": 207.2371,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 13.7849,
+      "arrival_energy_mj": 1.778476,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.391913e-15
+    },
+    {
+     "case": "rise3_fall3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 36.86261,
+      "arrival_energy_mj": 12.71783,
+      "rotor_rpm": 115.0332,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 12.02677,
+      "arrival_energy_mj": 1.353752,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 6.684219e-15
+    },
+    {
+     "case": "rise3_fall3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 37.04317,
+      "arrival_energy_mj": 12.84273,
+      "rotor_rpm": 117.3393,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 11.15929,
+      "arrival_energy_mj": 1.165504,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.158573e-14
+    },
+    {
+     "case": "rise3_fall3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 39.71384,
+      "arrival_energy_mj": 14.76131,
+      "rotor_rpm": 131.451,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "stuck",
+     "energy_relative_residual": 1.988373e-14
+    },
+    {
+     "case": "rise10_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.38361,
+      "arrival_energy_mj": 4.279599,
+      "rotor_rpm": 63.91557,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.427492,
+      "arrival_energy_mj": 0.1834664,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 9.199276e-14
+    },
+    {
+     "case": "rise10_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.61624,
+      "arrival_energy_mj": 4.373221,
+      "rotor_rpm": 66.71142,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 2.953635,
+      "arrival_energy_mj": 0.0816497,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.097416e-14
+    },
+    {
+     "case": "rise10_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 24.52116,
+      "arrival_energy_mj": 5.627597,
+      "rotor_rpm": 91.58321,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 3.366589e-14
+    },
+    {
+     "case": "rise0.3_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 113.6937,
+      "arrival_energy_mj": 120.9801,
+      "rotor_rpm": 364.0248,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.427492,
+      "arrival_energy_mj": 0.1834664,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.667986e-14
+    },
+    {
+     "case": "rise0.3_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 113.7416,
+      "arrival_energy_mj": 121.082,
+      "rotor_rpm": 369.2248,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 2.953635,
+      "arrival_energy_mj": 0.0816497,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.437375e-14
+    },
+    {
+     "case": "rise0.3_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 110.9742,
+      "arrival_energy_mj": 115.2617,
+      "rotor_rpm": 392.3699,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 4.050184e-14
+    },
+    {
+     "case": "rise10_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.38361,
+      "arrival_energy_mj": 4.279599,
+      "rotor_rpm": 63.91557,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.83143,
+      "arrival_energy_mj": 14.11262,
+      "rotor_rpm": 18.80813,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.597133e-12
+    },
+    {
+     "case": "rise10_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.61624,
+      "arrival_energy_mj": 4.373221,
+      "rotor_rpm": 66.71142,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 36.96216,
+      "arrival_energy_mj": 12.78662,
+      "rotor_rpm": 8.36508,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.051292e-12
+    },
+    {
+     "case": "rise10_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 24.52116,
+      "arrival_energy_mj": 5.627597,
+      "rotor_rpm": 91.58321,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.2766,
+      "arrival_energy_mj": 7.483338,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.933164e-12
+    }
+   ],
+   "stop_sensitivity": {
+    "open_patch": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise10_fall0.3_high_bore_edges_shaft_vertical", "rise10_fall10_high_bore_edges_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical", "rise3_fall3_high_bore_edges_shaft_vertical", "rise3_fall3_low_centred_shaft_vertical", "rise3_fall3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 18
+    },
+    "open_member": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 12
+    },
+    "open_soft": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 6
+    },
+    "folded_patch": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise10_fall0.3_low_centred_shaft_vertical", "rise10_fall0.3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 8
+    },
+    "folded_member": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    },
+    "folded_soft": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    }
+   }
+  },
+  "S2": {
+   "fold_end_deg": 100.0001,
+   "fold_end_basis": "fold_end_S2.json (bisection on the solids)",
+   "outer_mass_g": 10.39455,
+   "hinge_inertia_g_mm2": 19028.48,
+   "reference_rpm": 1750.634,
+   "runs": [
+    {
+     "case": "rise0.3_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 112.3456,
+      "arrival_energy_mj": 120.0843,
+      "rotor_rpm": 368.1452,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.11372,
+      "arrival_energy_mj": 13.82092,
+      "rotor_rpm": 13.91212,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.399772e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 112.3998,
+      "arrival_energy_mj": 120.2003,
+      "rotor_rpm": 373.7713,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 35.82022,
+      "arrival_energy_mj": 12.20761,
+      "rotor_rpm": 7.028446,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.002817e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 109.5994,
+      "arrival_energy_mj": 114.2854,
+      "rotor_rpm": 397.2753,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.15928,
+      "arrival_energy_mj": 7.544269,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.029122e-15
+    },
+    {
+     "case": "rise1_fall1_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 61.82354,
+      "arrival_energy_mj": 36.36486,
+      "rotor_rpm": 200.7843,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 20.82888,
+      "arrival_energy_mj": 4.127682,
+      "rotor_rpm": 4.521344,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.036436e-14
+    },
+    {
+     "case": "rise1_fall1_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 61.85132,
+      "arrival_energy_mj": 36.39755,
+      "rotor_rpm": 203.5359,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 19.59275,
+      "arrival_energy_mj": 3.652289,
+      "rotor_rpm": 0.6413274,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.451286e-15
+    },
+    {
+     "case": "rise1_fall1_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 60.40171,
+      "arrival_energy_mj": 34.71145,
+      "rotor_rpm": 209.9882,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 13.52169,
+      "arrival_energy_mj": 1.739548,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 7.998879e-15
+    },
+    {
+     "case": "rise3_fall3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 36.44062,
+      "arrival_energy_mj": 12.63414,
+      "rotor_rpm": 116.4939,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 11.72248,
+      "arrival_energy_mj": 1.307414,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.410623e-14
+    },
+    {
+     "case": "rise3_fall3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 36.62724,
+      "arrival_energy_mj": 12.76388,
+      "rotor_rpm": 118.9638,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 10.95804,
+      "arrival_energy_mj": 1.142457,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.384385e-15
+    },
+    {
+     "case": "rise3_fall3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 39.27372,
+      "arrival_energy_mj": 14.675,
+      "rotor_rpm": 133.1125,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "stuck",
+     "energy_relative_residual": 9.930699e-15
+    },
+    {
+     "case": "rise10_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.1505,
+      "arrival_energy_mj": 4.256135,
+      "rotor_rpm": 64.96636,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.538514,
+      "arrival_energy_mj": 0.1959754,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.380274e-14
+    },
+    {
+     "case": "rise10_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.38778,
+      "arrival_energy_mj": 4.352167,
+      "rotor_rpm": 67.91617,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 2.754654,
+      "arrival_energy_mj": 0.0721952,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.47731e-14
+    },
+    {
+     "case": "rise10_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 24.30286,
+      "arrival_energy_mj": 5.619385,
+      "rotor_rpm": 92.73149,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 4.24078e-14
+    },
+    {
+     "case": "rise0.3_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 112.3456,
+      "arrival_energy_mj": 120.0843,
+      "rotor_rpm": 368.1452,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.538514,
+      "arrival_energy_mj": 0.1959754,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.844682e-15
+    },
+    {
+     "case": "rise0.3_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 112.3998,
+      "arrival_energy_mj": 120.2003,
+      "rotor_rpm": 373.7713,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 2.754654,
+      "arrival_energy_mj": 0.0721952,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.125302e-14
+    },
+    {
+     "case": "rise0.3_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 109.5994,
+      "arrival_energy_mj": 114.2854,
+      "rotor_rpm": 397.2753,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 8.373879e-15
+    },
+    {
+     "case": "rise10_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.1505,
+      "arrival_energy_mj": 4.256135,
+      "rotor_rpm": 64.96636,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.11372,
+      "arrival_energy_mj": 13.82092,
+      "rotor_rpm": 13.91212,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.495678e-12
+    },
+    {
+     "case": "rise10_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.38778,
+      "arrival_energy_mj": 4.352167,
+      "rotor_rpm": 67.91617,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 35.82022,
+      "arrival_energy_mj": 12.20761,
+      "rotor_rpm": 7.028446,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.08164e-12
+    },
+    {
+     "case": "rise10_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 24.30286,
+      "arrival_energy_mj": 5.619385,
+      "rotor_rpm": 92.73149,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.15928,
+      "arrival_energy_mj": 7.544269,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.953211e-12
+    }
+   ],
+   "stop_sensitivity": {
+    "open_patch": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise10_fall0.3_high_bore_edges_shaft_vertical", "rise10_fall10_high_bore_edges_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical", "rise3_fall3_high_bore_edges_shaft_vertical", "rise3_fall3_low_centred_shaft_vertical", "rise3_fall3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 18
+    },
+    "open_member": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 12
+    },
+    "open_soft": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 6
+    },
+    "folded_patch": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise10_fall0.3_low_centred_shaft_vertical", "rise10_fall0.3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 8
+    },
+    "folded_member": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    },
+    "folded_soft": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    }
+   }
+  },
+  "S3": {
+   "fold_end_deg": 100.0001,
+   "fold_end_basis": "fold_end_S3.json (bisection on the solids)",
+   "outer_mass_g": 10.43466,
+   "hinge_inertia_g_mm2": 19062.2,
+   "reference_rpm": 1750.634,
+   "runs": [
+    {
+     "case": "rise0.3_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 111.985,
+      "arrival_energy_mj": 119.526,
+      "rotor_rpm": 368.0919,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.18607,
+      "arrival_energy_mj": 13.89802,
+      "rotor_rpm": 14.15401,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.96762e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 112.0514,
+      "arrival_energy_mj": 119.668,
+      "rotor_rpm": 373.8111,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 35.87889,
+      "arrival_energy_mj": 12.26933,
+      "rotor_rpm": 7.026986,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.605038e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 109.2612,
+      "arrival_energy_mj": 113.7824,
+      "rotor_rpm": 397.4558,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.17187,
+      "arrival_energy_mj": 7.564396,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.0871e-14
+    },
+    {
+     "case": "rise1_fall1_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 61.62305,
+      "arrival_energy_mj": 36.1934,
+      "rotor_rpm": 200.7403,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 20.87037,
+      "arrival_energy_mj": 4.151482,
+      "rotor_rpm": 4.632263,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.614206e-14
+    },
+    {
+     "case": "rise1_fall1_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 61.65787,
+      "arrival_energy_mj": 36.23432,
+      "rotor_rpm": 203.5412,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 19.62617,
+      "arrival_energy_mj": 3.671252,
+      "rotor_rpm": 0.6229166,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.688373e-16
+    },
+    {
+     "case": "rise1_fall1_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 60.21353,
+      "arrival_energy_mj": 34.55661,
+      "rotor_rpm": 210.0536,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 13.53639,
+      "arrival_energy_mj": 1.74642,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.462923e-14
+    },
+    {
+     "case": "rise3_fall3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 36.32573,
+      "arrival_energy_mj": 12.57684,
+      "rotor_rpm": 116.4812,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 11.74336,
+      "arrival_energy_mj": 1.314401,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.309516e-14
+    },
+    {
+     "case": "rise3_fall3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 36.51683,
+      "arrival_energy_mj": 12.70952,
+      "rotor_rpm": 118.9888,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 10.96168,
+      "arrival_energy_mj": 1.145243,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.25689e-14
+    },
+    {
+     "case": "rise3_fall3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 39.16218,
+      "arrival_energy_mj": 14.61762,
+      "rotor_rpm": 133.1886,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "stuck",
+     "energy_relative_residual": 1.577834e-14
+    },
+    {
+     "case": "rise10_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.08659,
+      "arrival_energy_mj": 4.237948,
+      "rotor_rpm": 64.97374,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.518021,
+      "arrival_energy_mj": 0.1945537,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 6.452997e-14
+    },
+    {
+     "case": "rise10_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.32632,
+      "arrival_energy_mj": 4.33486,
+      "rotor_rpm": 67.95673,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 2.728178,
+      "arrival_energy_mj": 0.07093953,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 7.683047e-14
+    },
+    {
+     "case": "rise10_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 24.23298,
+      "arrival_energy_mj": 5.597019,
+      "rotor_rpm": 92.8021,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 3.672023e-14
+    },
+    {
+     "case": "rise0.3_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 111.985,
+      "arrival_energy_mj": 119.526,
+      "rotor_rpm": 368.0919,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.518021,
+      "arrival_energy_mj": 0.1945537,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.110229e-14
+    },
+    {
+     "case": "rise0.3_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 112.0514,
+      "arrival_energy_mj": 119.668,
+      "rotor_rpm": 373.8111,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 2.728178,
+      "arrival_energy_mj": 0.07093953,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.403499e-14
+    },
+    {
+     "case": "rise0.3_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 109.2612,
+      "arrival_energy_mj": 113.7824,
+      "rotor_rpm": 397.4558,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 6.332087e-15
+    },
+    {
+     "case": "rise10_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.08659,
+      "arrival_energy_mj": 4.237948,
+      "rotor_rpm": 64.97374,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.18607,
+      "arrival_energy_mj": 13.89802,
+      "rotor_rpm": 14.15401,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.609188e-12
+    },
+    {
+     "case": "rise10_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 21.32632,
+      "arrival_energy_mj": 4.33486,
+      "rotor_rpm": 67.95673,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 35.87889,
+      "arrival_energy_mj": 12.26933,
+      "rotor_rpm": 7.026986,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.053758e-12
+    },
+    {
+     "case": "rise10_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 24.23298,
+      "arrival_energy_mj": 5.597019,
+      "rotor_rpm": 92.8021,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.17187,
+      "arrival_energy_mj": 7.564396,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.005638e-12
+    }
+   ],
+   "stop_sensitivity": {
+    "open_patch": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise10_fall0.3_high_bore_edges_shaft_vertical", "rise10_fall10_high_bore_edges_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical", "rise3_fall3_high_bore_edges_shaft_vertical", "rise3_fall3_low_centred_shaft_vertical", "rise3_fall3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 18
+    },
+    "open_member": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 12
+    },
+    "open_soft": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 6
+    },
+    "folded_patch": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise10_fall0.3_low_centred_shaft_vertical", "rise10_fall0.3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 8
+    },
+    "folded_member": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    },
+    "folded_soft": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    }
+   }
+  },
+  "S95R": {
+   "fold_end_deg": 95.00006,
+   "fold_end_basis": "fold_end_S95R.json (bisection on the solids)",
+   "outer_mass_g": 10.47931,
+   "hinge_inertia_g_mm2": 19121.86,
+   "reference_rpm": 1750.634,
+   "runs": [
+    {
+     "case": "rise0.3_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 103.4156,
+      "arrival_energy_mj": 102.252,
+      "rotor_rpm": 341.402,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.06536,
+      "arrival_energy_mj": 13.85351,
+      "rotor_rpm": 26.91831,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 5.745178e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 103.7782,
+      "arrival_energy_mj": 102.9704,
+      "rotor_rpm": 348.2426,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 35.90095,
+      "arrival_energy_mj": 12.32287,
+      "rotor_rpm": 21.2493,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.419696e-14
+    },
+    {
+     "case": "rise0.3_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 102.9659,
+      "arrival_energy_mj": 101.3647,
+      "rotor_rpm": 378.1975,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.49225,
+      "arrival_energy_mj": 7.761642,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.731003e-14
+    },
+    {
+     "case": "rise1_fall1_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 56.86104,
+      "arrival_energy_mj": 30.91219,
+      "rotor_rpm": 185.597,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 20.81056,
+      "arrival_energy_mj": 4.140641,
+      "rotor_rpm": 11.68045,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.410412e-14
+    },
+    {
+     "case": "rise1_fall1_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 57.02623,
+      "arrival_energy_mj": 31.09206,
+      "rotor_rpm": 188.8724,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 19.66337,
+      "arrival_energy_mj": 3.696715,
+      "rotor_rpm": 8.437718,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.841404e-14
+    },
+    {
+     "case": "rise1_fall1_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 56.48477,
+      "arrival_energy_mj": 30.50443,
+      "rotor_rpm": 197.5815,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 14.08074,
+      "arrival_energy_mj": 1.895619,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.497823e-15
+    },
+    {
+     "case": "rise3_fall3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 33.46704,
+      "arrival_energy_mj": 10.70865,
+      "rotor_rpm": 107.2479,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 11.73147,
+      "arrival_energy_mj": 1.315846,
+      "rotor_rpm": 1.349405,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.0727e-14
+    },
+    {
+     "case": "rise3_fall3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 33.99633,
+      "arrival_energy_mj": 11.05005,
+      "rotor_rpm": 111.1581,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 11.04088,
+      "arrival_energy_mj": 1.165487,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.024155e-14
+    },
+    {
+     "case": "rise3_fall3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 36.8564,
+      "arrival_energy_mj": 12.98751,
+      "rotor_rpm": 127.7385,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "stuck",
+     "energy_relative_residual": 1.411045e-14
+    },
+    {
+     "case": "rise10_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 19.52569,
+      "arrival_energy_mj": 3.645131,
+      "rotor_rpm": 59.63746,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.685601,
+      "arrival_energy_mj": 0.2099088,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 4.020965e-14
+    },
+    {
+     "case": "rise10_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 19.96696,
+      "arrival_energy_mj": 3.811748,
+      "rotor_rpm": 63.661,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 3.082682,
+      "arrival_energy_mj": 0.09085685,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 1.356454e-14
+    },
+    {
+     "case": "rise10_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 22.74894,
+      "arrival_energy_mj": 4.947919,
+      "rotor_rpm": 90.05568,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 9.634916e-15
+    },
+    {
+     "case": "rise0.3_fall10_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 103.4156,
+      "arrival_energy_mj": 102.252,
+      "rotor_rpm": 341.402,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 4.685601,
+      "arrival_energy_mj": 0.2099088,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.958227e-14
+    },
+    {
+     "case": "rise0.3_fall10_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 103.7782,
+      "arrival_energy_mj": 102.9704,
+      "rotor_rpm": 348.2426,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 3.082682,
+      "arrival_energy_mj": 0.09085685,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.039387e-14
+    },
+    {
+     "case": "rise0.3_fall10_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 102.9659,
+      "arrival_energy_mj": 101.3647,
+      "rotor_rpm": 378.1975,
+      "impacts": 1
+     },
+     "folded": null,
+     "closed": false,
+     "final_state": "seated_open",
+     "energy_relative_residual": 2.811008e-15
+    },
+    {
+     "case": "rise10_fall0.3_low_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 19.52569,
+      "arrival_energy_mj": 3.645131,
+      "rotor_rpm": 59.63746,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 38.06536,
+      "arrival_energy_mj": 13.85351,
+      "rotor_rpm": 26.91831,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.710231e-12
+    },
+    {
+     "case": "rise10_fall0.3_mid_centred_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 19.96696,
+      "arrival_energy_mj": 3.811748,
+      "rotor_rpm": 63.661,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 35.90095,
+      "arrival_energy_mj": 12.32287,
+      "rotor_rpm": 21.2493,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 3.175227e-12
+    },
+    {
+     "case": "rise10_fall0.3_high_bore_edges_shaft_vertical",
+     "open": {
+      "arrival_speed_rad_s": 22.74894,
+      "arrival_energy_mj": 4.947919,
+      "rotor_rpm": 90.05568,
+      "impacts": 1
+     },
+     "folded": {
+      "arrival_speed_rad_s": 28.49225,
+      "arrival_energy_mj": 7.761642,
+      "rotor_rpm": 0.0,
+      "impacts": 1
+     },
+     "closed": true,
+     "final_state": "seated_folded",
+     "energy_relative_residual": 2.052702e-12
+    }
+   ],
+   "stop_sensitivity": {
+    "open_patch": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical", "rise3_fall3_high_bore_edges_shaft_vertical", "rise3_fall3_low_centred_shaft_vertical", "rise3_fall3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 18
+    },
+    "open_member": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_high_bore_edges_shaft_vertical", "rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise0.3_fall10_high_bore_edges_shaft_vertical", "rise0.3_fall10_low_centred_shaft_vertical", "rise0.3_fall10_mid_centred_shaft_vertical", "rise1_fall1_high_bore_edges_shaft_vertical", "rise1_fall1_low_centred_shaft_vertical", "rise1_fall1_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 12
+    },
+    "open_soft": {
+     "cases": 18,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 6
+    },
+    "folded_patch": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": ["rise0.3_fall0.3_low_centred_shaft_vertical", "rise0.3_fall0.3_mid_centred_shaft_vertical", "rise10_fall0.3_low_centred_shaft_vertical", "rise10_fall0.3_mid_centred_shaft_vertical"],
+     "cases_over_the_interlayer_exploratory_value": 8
+    },
+    "folded_member": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    },
+    "folded_soft": {
+     "cases": 15,
+     "cases_over_the_in_plane_exploratory_value": [],
+     "cases_over_the_interlayer_exploratory_value": 0
+    }
+   }
+  }
+ },
+ "ratios_to_T95": {
+  "C1": {
+   "outer_mass": 0.9946386,
+   "hinge_inertia": 0.9961857,
+   "seating_torque_open_at_reference_speed_nmm": 0.9691876,
+   "opening_torque_at_the_fold_end_nmm": 0.9712475,
+   "work_of_the_opening_torque_over_the_fold_mj": 1.061123,
+   "arrival_energy_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical": {
+     "open": 1.167303,
+     "folded": 0.9984145
+    },
+    "rise0.3_fall0.3_mid_centred_shaft_vertical": {
+     "open": 1.160195,
+     "folded": 0.9986601
+    },
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 1.121227,
+     "folded": 0.977917
+    },
+    "rise1_fall1_low_centred_shaft_vertical": {
+     "open": 1.169463,
+     "folded": 0.9989702
+    },
+    "rise1_fall1_mid_centred_shaft_vertical": {
+     "open": 1.163688,
+     "folded": 0.9961841
+    },
+    "rise1_fall1_high_bore_edges_shaft_vertical": {
+     "open": 1.131604,
+     "folded": 0.9252754
+    },
+    "rise3_fall3_low_centred_shaft_vertical": {
+     "open": 1.173072,
+     "folded": 1.000505
+    },
+    "rise3_fall3_mid_centred_shaft_vertical": {
+     "open": 1.150097,
+     "folded": 0.9883277
+    },
+    "rise3_fall3_high_bore_edges_shaft_vertical": {
+     "open": 1.124769,
+     "folded": null
+    },
+    "rise10_fall10_low_centred_shaft_vertical": {
+     "open": 1.166092,
+     "folded": 0.9194193
+    },
+    "rise10_fall10_mid_centred_shaft_vertical": {
+     "open": 1.137327,
+     "folded": 0.7943386
+    },
+    "rise10_fall10_high_bore_edges_shaft_vertical": {
+     "open": 1.128932,
+     "folded": null
+    },
+    "rise0.3_fall10_low_centred_shaft_vertical": {
+     "open": 1.167303,
+     "folded": 0.9194193
+    },
+    "rise0.3_fall10_mid_centred_shaft_vertical": {
+     "open": 1.160195,
+     "folded": 0.7943386
+    },
+    "rise0.3_fall10_high_bore_edges_shaft_vertical": {
+     "open": 1.121227,
+     "folded": null
+    },
+    "rise10_fall0.3_low_centred_shaft_vertical": {
+     "open": 1.166092,
+     "folded": 0.9984145
+    },
+    "rise10_fall0.3_mid_centred_shaft_vertical": {
+     "open": 1.137327,
+     "folded": 0.9986601
+    },
+    "rise10_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 1.128932,
+     "folded": 0.977917
+    }
+   },
+   "peak_force_member_level_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical open": 1.080193,
+    "rise0.3_fall0.3_low_centred_shaft_vertical folded": 1.001454,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical open": 1.076906,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical folded": 1.001491,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical open": 1.058699,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical folded": 0.9913337,
+    "rise1_fall1_low_centred_shaft_vertical open": 1.081291,
+    "rise1_fall1_low_centred_shaft_vertical folded": 1.001821,
+    "rise1_fall1_mid_centred_shaft_vertical open": 1.078621,
+    "rise1_fall1_mid_centred_shaft_vertical folded": 1.000388,
+    "rise1_fall1_high_bore_edges_shaft_vertical open": 1.063666,
+    "rise1_fall1_high_bore_edges_shaft_vertical folded": 0.9642748,
+    "rise3_fall3_low_centred_shaft_vertical open": 1.083007,
+    "rise3_fall3_low_centred_shaft_vertical folded": 1.002636,
+    "rise3_fall3_mid_centred_shaft_vertical open": 1.072357,
+    "rise3_fall3_mid_centred_shaft_vertical folded": 0.9965834,
+    "rise3_fall3_high_bore_edges_shaft_vertical open": 1.06049,
+    "rise10_fall10_low_centred_shaft_vertical open": 1.079811,
+    "rise10_fall10_low_centred_shaft_vertical folded": 0.9611847,
+    "rise10_fall10_mid_centred_shaft_vertical open": 1.066415,
+    "rise10_fall10_mid_centred_shaft_vertical folded": 0.893398,
+    "rise10_fall10_high_bore_edges_shaft_vertical open": 1.06247,
+    "rise0.3_fall10_low_centred_shaft_vertical open": 1.080193,
+    "rise0.3_fall10_low_centred_shaft_vertical folded": 0.9611847,
+    "rise0.3_fall10_mid_centred_shaft_vertical open": 1.076906,
+    "rise0.3_fall10_mid_centred_shaft_vertical folded": 0.893398,
+    "rise0.3_fall10_high_bore_edges_shaft_vertical open": 1.058699,
+    "rise10_fall0.3_low_centred_shaft_vertical open": 1.079811,
+    "rise10_fall0.3_low_centred_shaft_vertical folded": 1.001454,
+    "rise10_fall0.3_mid_centred_shaft_vertical open": 1.066415,
+    "rise10_fall0.3_mid_centred_shaft_vertical folded": 1.001491,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical open": 1.06247,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical folded": 0.9913337
+   }
+  },
+  "S2": {
+   "outer_mass": 1.04479,
+   "hinge_inertia": 1.012683,
+   "seating_torque_open_at_reference_speed_nmm": 1.026041,
+   "opening_torque_at_the_fold_end_nmm": 0.9425983,
+   "work_of_the_opening_torque_over_the_fold_mj": 1.040174,
+   "arrival_energy_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical": {
+     "open": 1.15866,
+     "folded": 0.9777777
+    },
+    "rise0.3_fall0.3_mid_centred_shaft_vertical": {
+     "open": 1.151747,
+     "folded": 0.9534385
+    },
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 1.111729,
+     "folded": 0.9858794
+    },
+    "rise1_fall1_low_centred_shaft_vertical": {
+     "open": 1.160734,
+     "folded": 0.9750193
+    },
+    "rise1_fall1_mid_centred_shaft_vertical": {
+     "open": 1.155082,
+     "folded": 0.954711
+    },
+    "rise1_fall1_high_bore_edges_shaft_vertical": {
+     "open": 1.121998,
+     "folded": 0.9050226
+    },
+    "rise3_fall3_low_centred_shaft_vertical": {
+     "open": 1.165353,
+     "folded": 0.9662583
+    },
+    "rise3_fall3_mid_centred_shaft_vertical": {
+     "open": 1.143036,
+     "folded": 0.9687842
+    },
+    "rise3_fall3_high_bore_edges_shaft_vertical": {
+     "open": 1.118193,
+     "folded": null
+    },
+    "rise10_fall10_low_centred_shaft_vertical": {
+     "open": 1.159699,
+     "folded": 0.9821066
+    },
+    "rise10_fall10_mid_centred_shaft_vertical": {
+     "open": 1.131851,
+     "folded": 0.7023594
+    },
+    "rise10_fall10_high_bore_edges_shaft_vertical": {
+     "open": 1.127285,
+     "folded": null
+    },
+    "rise0.3_fall10_low_centred_shaft_vertical": {
+     "open": 1.15866,
+     "folded": 0.9821066
+    },
+    "rise0.3_fall10_mid_centred_shaft_vertical": {
+     "open": 1.151747,
+     "folded": 0.7023594
+    },
+    "rise0.3_fall10_high_bore_edges_shaft_vertical": {
+     "open": 1.111729,
+     "folded": null
+    },
+    "rise10_fall0.3_low_centred_shaft_vertical": {
+     "open": 1.159699,
+     "folded": 0.9777777
+    },
+    "rise10_fall0.3_mid_centred_shaft_vertical": {
+     "open": 1.131851,
+     "folded": 0.9534385
+    },
+    "rise10_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 1.127285,
+     "folded": 0.9858794
+    }
+   },
+   "peak_force_member_level_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical open": 1.076201,
+    "rise0.3_fall0.3_low_centred_shaft_vertical folded": 0.9910179,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical open": 1.072995,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical folded": 0.9785337,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical open": 1.054233,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical folded": 0.9953603,
+    "rise1_fall1_low_centred_shaft_vertical open": 1.077255,
+    "rise1_fall1_low_centred_shaft_vertical folded": 0.9897236,
+    "rise1_fall1_mid_centred_shaft_vertical open": 1.074633,
+    "rise1_fall1_mid_centred_shaft_vertical folded": 0.9793313,
+    "rise1_fall1_high_bore_edges_shaft_vertical open": 1.059154,
+    "rise1_fall1_high_bore_edges_shaft_vertical folded": 0.9536611,
+    "rise3_fall3_low_centred_shaft_vertical open": 1.079441,
+    "rise3_fall3_low_centred_shaft_vertical folded": 0.9853246,
+    "rise3_fall3_mid_centred_shaft_vertical open": 1.069063,
+    "rise3_fall3_mid_centred_shaft_vertical folded": 0.986678,
+    "rise3_fall3_high_bore_edges_shaft_vertical open": 1.057392,
+    "rise10_fall10_low_centred_shaft_vertical open": 1.076847,
+    "rise10_fall10_low_centred_shaft_vertical folded": 0.9934045,
+    "rise10_fall10_mid_centred_shaft_vertical open": 1.063846,
+    "rise10_fall10_mid_centred_shaft_vertical folded": 0.8400745,
+    "rise10_fall10_high_bore_edges_shaft_vertical open": 1.0617,
+    "rise0.3_fall10_low_centred_shaft_vertical open": 1.076201,
+    "rise0.3_fall10_low_centred_shaft_vertical folded": 0.9934045,
+    "rise0.3_fall10_mid_centred_shaft_vertical open": 1.072995,
+    "rise0.3_fall10_mid_centred_shaft_vertical folded": 0.8400745,
+    "rise0.3_fall10_high_bore_edges_shaft_vertical open": 1.054233,
+    "rise10_fall0.3_low_centred_shaft_vertical open": 1.076847,
+    "rise10_fall0.3_low_centred_shaft_vertical folded": 0.9910179,
+    "rise10_fall0.3_mid_centred_shaft_vertical open": 1.063846,
+    "rise10_fall0.3_mid_centred_shaft_vertical folded": 0.9785337,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical open": 1.0617,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical folded": 0.9953603
+   }
+  },
+  "S3": {
+   "outer_mass": 1.048822,
+   "hinge_inertia": 1.014477,
+   "seating_torque_open_at_reference_speed_nmm": 1.011069,
+   "opening_torque_at_the_fold_end_nmm": 0.9392289,
+   "work_of_the_opening_torque_over_the_fold_mj": 1.03514,
+   "arrival_energy_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical": {
+     "open": 1.153274,
+     "folded": 0.9832324
+    },
+    "rise0.3_fall0.3_mid_centred_shaft_vertical": {
+     "open": 1.146646,
+     "folded": 0.9582591
+    },
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 1.106836,
+     "folded": 0.9885096
+    },
+    "rise1_fall1_low_centred_shaft_vertical": {
+     "open": 1.155261,
+     "folded": 0.9806412
+    },
+    "rise1_fall1_mid_centred_shaft_vertical": {
+     "open": 1.149902,
+     "folded": 0.959668
+    },
+    "rise1_fall1_high_bore_edges_shaft_vertical": {
+     "open": 1.116994,
+     "folded": 0.9085981
+    },
+    "rise3_fall3_low_centred_shaft_vertical": {
+     "open": 1.160068,
+     "folded": 0.9714219
+    },
+    "rise3_fall3_mid_centred_shaft_vertical": {
+     "open": 1.138168,
+     "folded": 0.9711464
+    },
+    "rise3_fall3_high_bore_edges_shaft_vertical": {
+     "open": 1.113821,
+     "folded": null
+    },
+    "rise10_fall10_low_centred_shaft_vertical": {
+     "open": 1.154743,
+     "folded": 0.9749818
+    },
+    "rise10_fall10_mid_centred_shaft_vertical": {
+     "open": 1.12735,
+     "folded": 0.6901435
+    },
+    "rise10_fall10_high_bore_edges_shaft_vertical": {
+     "open": 1.122798,
+     "folded": null
+    },
+    "rise0.3_fall10_low_centred_shaft_vertical": {
+     "open": 1.153274,
+     "folded": 0.9749818
+    },
+    "rise0.3_fall10_mid_centred_shaft_vertical": {
+     "open": 1.146646,
+     "folded": 0.6901435
+    },
+    "rise0.3_fall10_high_bore_edges_shaft_vertical": {
+     "open": 1.106836,
+     "folded": null
+    },
+    "rise10_fall0.3_low_centred_shaft_vertical": {
+     "open": 1.154743,
+     "folded": 0.9832324
+    },
+    "rise10_fall0.3_mid_centred_shaft_vertical": {
+     "open": 1.12735,
+     "folded": 0.9582591
+    },
+    "rise10_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 1.122798,
+     "folded": 0.9885096
+    }
+   },
+   "peak_force_member_level_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical open": 1.073687,
+    "rise0.3_fall0.3_low_centred_shaft_vertical folded": 0.993763,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical open": 1.070607,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical folded": 0.9809878,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical open": 1.0519,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical folded": 0.9966873,
+    "rise1_fall1_low_centred_shaft_vertical open": 1.074707,
+    "rise1_fall1_low_centred_shaft_vertical folded": 0.9925645,
+    "rise1_fall1_mid_centred_shaft_vertical open": 1.072216,
+    "rise1_fall1_mid_centred_shaft_vertical folded": 0.9818616,
+    "rise1_fall1_high_bore_edges_shaft_vertical open": 1.056784,
+    "rise1_fall1_high_bore_edges_shaft_vertical folded": 0.9555433,
+    "rise3_fall3_low_centred_shaft_vertical open": 1.076987,
+    "rise3_fall3_low_centred_shaft_vertical folded": 0.987954,
+    "rise3_fall3_mid_centred_shaft_vertical open": 1.066782,
+    "rise3_fall3_mid_centred_shaft_vertical folded": 0.9878806,
+    "rise3_fall3_high_bore_edges_shaft_vertical open": 1.05532,
+    "rise10_fall10_low_centred_shaft_vertical open": 1.074541,
+    "rise10_fall10_low_centred_shaft_vertical folded": 0.9897953,
+    "rise10_fall10_mid_centred_shaft_vertical open": 1.061726,
+    "rise10_fall10_mid_centred_shaft_vertical folded": 0.8327382,
+    "rise10_fall10_high_bore_edges_shaft_vertical open": 1.059582,
+    "rise0.3_fall10_low_centred_shaft_vertical open": 1.073687,
+    "rise0.3_fall10_low_centred_shaft_vertical folded": 0.9897953,
+    "rise0.3_fall10_mid_centred_shaft_vertical open": 1.070607,
+    "rise0.3_fall10_mid_centred_shaft_vertical folded": 0.8327382,
+    "rise0.3_fall10_high_bore_edges_shaft_vertical open": 1.0519,
+    "rise10_fall0.3_low_centred_shaft_vertical open": 1.074541,
+    "rise10_fall0.3_low_centred_shaft_vertical folded": 0.993763,
+    "rise10_fall0.3_mid_centred_shaft_vertical open": 1.061726,
+    "rise10_fall0.3_mid_centred_shaft_vertical folded": 0.9809878,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical open": 1.059582,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical folded": 0.9966873
+   }
+  },
+  "S95R": {
+   "outer_mass": 1.05331,
+   "hinge_inertia": 1.017652,
+   "seating_torque_open_at_reference_speed_nmm": 1.036168,
+   "opening_torque_at_the_fold_end_nmm": 0.9669492,
+   "work_of_the_opening_torque_over_the_fold_mj": 0.9746659,
+   "arrival_energy_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical": {
+     "open": 0.9866017,
+     "folded": 0.9800834
+    },
+    "rise0.3_fall0.3_mid_centred_shaft_vertical": {
+     "open": 0.9866514,
+     "folded": 0.9624407
+    },
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 0.986041,
+     "folded": 1.014286
+    },
+    "rise1_fall1_low_centred_shaft_vertical": {
+     "open": 0.9866894,
+     "folded": 0.9780803
+    },
+    "rise1_fall1_mid_centred_shaft_vertical": {
+     "open": 0.9867114,
+     "folded": 0.966324
+    },
+    "rise1_fall1_high_bore_edges_shaft_vertical": {
+     "open": 0.9860123,
+     "folded": 0.9862207
+    },
+    "rise3_fall3_low_centred_shaft_vertical": {
+     "open": 0.9877485,
+     "folded": 0.9724903
+    },
+    "rise3_fall3_mid_centred_shaft_vertical": {
+     "open": 0.9895582,
+     "folded": 0.9883132
+    },
+    "rise3_fall3_high_bore_edges_shaft_vertical": {
+     "open": 0.9896108,
+     "folded": null
+    },
+    "rise10_fall10_low_centred_shaft_vertical": {
+     "open": 0.9932141,
+     "folded": 1.051932
+    },
+    "rise10_fall10_mid_centred_shaft_vertical": {
+     "open": 0.9913066,
+     "folded": 0.8839114
+    },
+    "rise10_fall10_high_bore_edges_shaft_vertical": {
+     "open": 0.9925845,
+     "folded": null
+    },
+    "rise0.3_fall10_low_centred_shaft_vertical": {
+     "open": 0.9866017,
+     "folded": 1.051932
+    },
+    "rise0.3_fall10_mid_centred_shaft_vertical": {
+     "open": 0.9866514,
+     "folded": 0.8839114
+    },
+    "rise0.3_fall10_high_bore_edges_shaft_vertical": {
+     "open": 0.986041,
+     "folded": null
+    },
+    "rise10_fall0.3_low_centred_shaft_vertical": {
+     "open": 0.9932141,
+     "folded": 0.9800834
+    },
+    "rise10_fall0.3_mid_centred_shaft_vertical": {
+     "open": 0.9913066,
+     "folded": 0.9624407
+    },
+    "rise10_fall0.3_high_bore_edges_shaft_vertical": {
+     "open": 0.9925845,
+     "folded": 1.014286
+    }
+   },
+   "peak_force_member_level_by_case": {
+    "rise0.3_fall0.3_low_centred_shaft_vertical open": 0.9932743,
+    "rise0.3_fall0.3_low_centred_shaft_vertical folded": 0.9900408,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical open": 0.9933021,
+    "rise0.3_fall0.3_mid_centred_shaft_vertical folded": 0.9810748,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical open": 0.9930041,
+    "rise0.3_fall0.3_high_bore_edges_shaft_vertical folded": 1.007116,
+    "rise1_fall1_low_centred_shaft_vertical open": 0.9933191,
+    "rise1_fall1_low_centred_shaft_vertical folded": 0.9890042,
+    "rise1_fall1_mid_centred_shaft_vertical open": 0.9933315,
+    "rise1_fall1_mid_centred_shaft_vertical folded": 0.9830365,
+    "rise1_fall1_high_bore_edges_shaft_vertical open": 0.9929832,
+    "rise1_fall1_high_bore_edges_shaft_vertical folded": 0.9930842,
+    "rise3_fall3_low_centred_shaft_vertical open": 0.993852,
+    "rise3_fall3_low_centred_shaft_vertical folded": 0.9861611,
+    "rise3_fall3_mid_centred_shaft_vertical open": 0.9947627,
+    "rise3_fall3_mid_centred_shaft_vertical folded": 0.9941366,
+    "rise3_fall3_high_bore_edges_shaft_vertical open": 0.9947922,
+    "rise10_fall10_low_centred_shaft_vertical open": 0.9965964,
+    "rise10_fall10_low_centred_shaft_vertical folded": 1.025628,
+    "rise10_fall10_mid_centred_shaft_vertical open": 0.9956408,
+    "rise10_fall10_mid_centred_shaft_vertical folded": 0.9401614,
+    "rise10_fall10_high_bore_edges_shaft_vertical open": 0.9962869,
+    "rise0.3_fall10_low_centred_shaft_vertical open": 0.9932743,
+    "rise0.3_fall10_low_centred_shaft_vertical folded": 1.025628,
+    "rise0.3_fall10_mid_centred_shaft_vertical open": 0.9933021,
+    "rise0.3_fall10_mid_centred_shaft_vertical folded": 0.9401614,
+    "rise0.3_fall10_high_bore_edges_shaft_vertical open": 0.9930041,
+    "rise10_fall0.3_low_centred_shaft_vertical open": 0.9965964,
+    "rise10_fall0.3_low_centred_shaft_vertical folded": 0.9900408,
+    "rise10_fall0.3_mid_centred_shaft_vertical open": 0.9956408,
+    "rise10_fall0.3_mid_centred_shaft_vertical folded": 0.9810748,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical open": 0.9962869,
+    "rise10_fall0.3_high_bore_edges_shaft_vertical folded": 1.007116
+   }
+  }
+ }
+}

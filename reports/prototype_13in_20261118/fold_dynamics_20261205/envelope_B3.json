@@ -1,0 +1,96 @@
+{
+ "schema": "pyfoldable.prototype.packed_envelope/1",
+ "physical_qualification": false,
+ "key": "B3",
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+ "what": "both outer blades folded by the same angle; extreme points on a tessellation (0.05 mm); placeholder hub",
+ "rows": [
+  {
+   "fold_deg": 0.0,
+   "beyond_first_contact": false,
+   "length_unchanged_from_87deg": false,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": true
+  },
+  {
+   "fold_deg": 60.0,
+   "beyond_first_contact": false,
+   "length_unchanged_from_87deg": false,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": false
+  },
+  {
+   "fold_deg": 80.0,
+   "beyond_first_contact": false,
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": false
+  },
+  {
+   "fold_deg": 87.0,
+   "beyond_first_contact": true,
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": false,
+   "against_87deg_percent": {
+    "length": 0.0,
+    "width": 0.0,
+    "height": 0.0,
+    "plan_area": 0.0
+   }
+  },
+  {
+   "fold_deg": 97.0,
+   "beyond_first_contact": true,
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": false,
+   "against_87deg_percent": {
+    "length": 0.0,
+    "width": 0.18,
+    "height": 2.37,
+    "plan_area": 0.0
+   }
+  },
+  {
+   "fold_deg": 107.0,
+   "beyond_first_contact": true,
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": false,
+   "against_87deg_percent": {
+    "length": 0.0,
+    "width": -2.0,
+    "height": 3.27,
+    "plan_area": 0.0
+   }
+  },
+  {
+   "fold_deg": 120.0,
+   "beyond_first_contact": true,
+   "length_unchanged_from_87deg": true,
+   "radius_unchanged_from_87deg": true,
+   "plan_area_smaller_than_at_87deg": true
+  },
+  {
+   "fold_deg": 140.0,
+   "beyond_first_contact": true,
+   "length_unchanged_from_87deg": false,
+   "radius_unchanged_from_87deg": false,
+   "plan_area_smaller_than_at_87deg": true
+  }
+ ],
+ "note": "angles beyond the checked fold are what-ifs with overlapping bodies: they say what a relief could buy, not that the fold is possible",
+ "withheld": {
+  "keys": [
+   "rows[].box_xyz_mm",
+   "rows[].plan_box_smallest_area_mm",
+   "rows[].plan_area_mm2",
+   "rows[].radius_about_axis_mm",
+   "rows[].box_volume_cm3",
+   "rows[].against_87deg (lengths in mm; every ratio for a fold outside 87 to 110 deg)"
+  ],
+  "reason": "extents of the open and packed rotor, and ratios from which they follow, give the source blade's chord at the joint back (packed length = twice hinge radius plus wall radius; the wall radius is a published fraction of the chord)",
+  "full_record": "envelope_B3_private.json in the owner's private engineering package (not committed)"
+ }
+}

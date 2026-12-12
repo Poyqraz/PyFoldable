@@ -1,0 +1,68 @@
+{
+ "kit_sha256": "3ac8b0072ebd1fd332a6af74a76b3369e85fca5e47f1eccabb2dfa54830db456",
+ "candidate": "CT3-t26",
+ "skin": "blended",
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "units": "mm",
+ "hole_diameter_mm": 5.2,
+ "pin_diameter_mm": 5.0,
+ "tongue_mm": 2.6,
+ "cheek_mm": 1.7,
+ "axial_gap_mm": 0.25,
+ "thickness_mm": 6.5,
+ "lap_radius_mm": 18.5,
+ "wall_radius_mm": 18.8,
+ "root_length_mm": 8.0,
+ "tab_radius_mm": 11.0,
+ "tail_reach_mm": 4.0,
+ "tail_half_angle_deg": 16.0,
+ "radial_gap_mm": 0.3,
+ "tab_lever_mm": 40.3,
+ "clamp_hole_to_pin_mm": 48.8,
+ "clamp_from_v_mm": -38.8,
+ "tab_hole_mm": 3.2,
+ "stop_lever_mm": 20.5,
+ "cheek_band_uv_mm": [
+  [
+   -12.817841916170373,
+   -19.8
+  ],
+  [
+   6.45440031389939,
+   -19.8
+  ],
+  [
+   8.374361898494088,
+   0.0
+  ],
+  [
+   2.4980762655449205,
+   19.5
+  ],
+  [
+   -9.200281158001868,
+   19.5
+  ],
+  [
+   -11.501931530077341,
+   0.0
+  ]
+ ],
+ "printed_pin_diameters_mm": [
+  4.7,
+  4.8,
+  4.9
+ ],
+ "volumes_mm3": {
+  "catal": 8170.905523392069,
+  "dil": 3729.004598106055
+ },
+ "reference_case": {
+  "rpm": 6000.0,
+  "pin_force_n": 214.25427735155608,
+  "seating_moment_nmm": 338.8887991412542,
+  "pin_couple_nmm": 24.29526023866036,
+  "pin_axial_force_n": -2.4062066350534996,
+  "outer_mass_g": 4.637598381955757
+ }
+}

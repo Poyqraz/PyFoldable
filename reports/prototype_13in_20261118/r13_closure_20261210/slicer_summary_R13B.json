@@ -1,0 +1,669 @@
+{
+ "schema": "pyfoldable.prototype.slicer_summary_public/1",
+ "physical_qualification": false,
+ "key": "R13B",
+ "status": "reference slicing only: nothing printed, nothing measured, nothing sent to a printer or an operator",
+ "slicer": "Bambu Studio 02.09.02.62, Windows portable build, command line",
+ "profiles": {
+  "machine": "Bambu Lab P1S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL X1C",
+  "filament": {
+   "PLA": "Generic PLA",
+   "ASA": "Generic ASA"
+  },
+  "plate_type_assumed": "Textured PEI Plate",
+  "unknown": [
+   "filament brand and grade",
+   "build plate",
+   "dryness and lot of the filament",
+   "measured shrinkage/compensation"
+  ]
+ },
+ "declared_strategy": {
+  "wall_loops": "3",
+  "wall_generator": "arachne",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag",
+  "xy_hole_compensation": "0",
+  "xy_contour_compensation": "0",
+  "brim_type": "outer_only",
+  "brim_width": "8",
+  "enable_support": "1",
+  "support_type": "normal(auto)",
+  "support_on_build_plate_only": "1",
+  "support_remove_small_overhang": "0",
+  "independent_support_layer_height": "0"
+ },
+ "plate_count": 1,
+ "parts": {
+  "ic_kanat_kok": {
+   "copies": 2,
+   "pose": "on edge, leading edge down, pin axis horizontal, turned -4.3 deg about the pin axis",
+   "scale": 1.0,
+   "object_settings": {
+    "raft_layers": "3"
+   },
+   "height_ranges": [
+    {
+     "layer_height_mm": 0.1,
+     "where": "a short range of 0.1 mm layers at the stop facet's height"
+    }
+   ],
+   "modifier_volumes": []
+  },
+  "dis_kanat": {
+   "copies": 2,
+   "pose": "on edge, leading edge down, pin axis horizontal, turned -9.3 deg about the pin axis",
+   "scale": 1.0,
+   "object_settings": {},
+   "height_ranges": [],
+   "modifier_volumes": [
+    {
+     "name": "tip_modifier_wall_width_0p5",
+     "subtype": "modifier_part",
+     "settings": {
+      "outer_wall_line_width": "0.5",
+      "inner_wall_line_width": "0.5"
+     }
+    }
+   ]
+  },
+  "gobek_alt": {
+   "copies": 1,
+   "pose": "flat as drawn: outer face on the bed, split face (relieved) up, 4 hex nut traps open at the bed",
+   "scale": 1.0,
+   "object_settings": {
+    "enable_support": "0",
+    "counterbore_hole_bridging": "sacrificiallayer"
+   },
+   "height_ranges": [],
+   "modifier_volumes": []
+  },
+  "gobek_ust": {
+   "copies": 1,
+   "pose": "turned over: outer face on the bed, split face (relieved) up, 4 counterbores open at the bed",
+   "scale": 1.0,
+   "object_settings": {
+    "enable_support": "0",
+    "counterbore_hole_bridging": "sacrificiallayer"
+   },
+   "height_ranges": [],
+   "modifier_volumes": []
+  }
+ },
+ "supersedes": [
+  "the slicing with R13's blade meshes (they sag up to about 0.16 mm against the exact solid); kept privately as evidence",
+  "before it, the first full slicing with the first hub halves (their airfoil cavity blocked straight assembly); kept privately as evidence"
+ ],
+ "blade_meshes": {
+  "method": "exact closest-triangle search on area-weighted samples (print meshes at every triangle's vertices, edge midpoints and centroid) against a reference export of the same STEP at 0.003 mm / 0.015 rad, whose own sag against the exact solid was sampled at under 0.015 mm",
+  "blade_meshes": "the R13B print kit's: R13's unchanged solids exported at 0.005 mm / 0.05 rad; they replace R13's 0.01 mm / 0.1 rad meshes",
+  "functional_surfaces": "slot faces, stop facet, pin bores, root shank and collar",
+  "inner_blade_print_mesh_against_its_step": {
+   "within_0.05mm_everywhere": false,
+   "within_0.1mm_everywhere": true,
+   "within_0.25mm_everywhere": true,
+   "within_0.05mm_on_99_percent_of_the_surface": true,
+   "within_0.15mm_on_99_percent_of_the_surface": true,
+   "functional_surfaces_within_0.05mm": true,
+   "slot_face_outline_within_0.05mm": true
+  },
+  "outer_blade_print_mesh_against_its_step": {
+   "within_0.05mm_everywhere": false,
+   "within_0.1mm_everywhere": true,
+   "within_0.25mm_everywhere": true,
+   "within_0.05mm_on_99_percent_of_the_surface": true,
+   "within_0.15mm_on_99_percent_of_the_surface": true
+  },
+  "replaced_R13_meshes_against_the_step": {
+   "inner": {
+    "within_0.05mm_everywhere": false,
+    "within_0.1mm_everywhere": false,
+    "within_0.25mm_everywhere": true,
+    "within_0.05mm_on_99_percent_of_the_surface": false,
+    "within_0.15mm_on_99_percent_of_the_surface": true,
+    "functional_surfaces_within_0.05mm": false,
+    "slot_face_outline_within_0.05mm": false
+   },
+   "outer": {
+    "within_0.05mm_everywhere": false,
+    "within_0.1mm_everywhere": false,
+    "within_0.25mm_everywhere": true,
+    "within_0.05mm_on_99_percent_of_the_surface": false,
+    "within_0.15mm_on_99_percent_of_the_surface": true
+   }
+  },
+  "reference_note": "the earlier summary measured R13's meshes against a coarser tessellation of the STEP; against this reference its verdicts hold"
+ },
+ "against_the_previous_slicing": {
+  "same_poses_aids_and_settings": true,
+  "blade_meshes_replaced": true,
+  "hub_meshes_unchanged": true,
+  "placements_moved_less_than_0.05mm": true,
+  "PLA": {
+   "model_bead_points_farther_than_0.05mm_share_max_both_ways": 0.2694,
+   "support_bead_points_farther_than_0.05mm_share_max_both_ways": 0.0614,
+   "hub_model_bead_points_farther_than_0.05mm_share_max_both_ways": 0.0003,
+   "hub_readings_that_differ": 79,
+   "hub_readings_compared": 814
+  },
+  "ASA": {
+   "model_bead_points_farther_than_0.05mm_share_max_both_ways": 0.2694,
+   "support_bead_points_farther_than_0.05mm_share_max_both_ways": 0.0143,
+   "hub_model_bead_points_farther_than_0.05mm_share_max_both_ways": 0.0003,
+   "hub_readings_that_differ": 79,
+   "hub_readings_compared": 814
+  },
+  "this_run_pla_against_asa_support_bead_points_farther_than_0.05mm_share_max_both_ways": 0.0596
+ },
+ "materials": {
+  "PLA": {
+   "filament_profile": "Generic PLA",
+   "project": "R13B_PLA_P1S04_plate1.3mf",
+   "project_sha256": "b65233c845e275dcc16e3dda19bb470f8f50891400137c5bd9907805eeb86167",
+   "slicer_warning": "none",
+   "estimate_time": "1h 42m 52s; total estimated time: 1h 49m 8s",
+   "estimate_filament_mass_g": 42.75,
+   "estimate_support_and_raft_mass_g": 4.4086,
+   "reopen": {
+    "fresh_slicer_process": true,
+    "settings_keys_that_differ": 0,
+    "time_estimate_equal": true,
+    "filament_estimate_change_share": 0.0,
+    "same_toolpaths": false,
+    "mesh_moved": false,
+    "model_bead_points_farther_than_0.05mm_share_max_per_object": 0.0,
+    "support_bead_points_farther_than_0.05mm_share_max_per_object": 0.0,
+    "reopened_project_sha256": "4d39c425ab76ab736960eaac2da90c7eaae891c53067266ea31a6a9ca475d1c9"
+   }
+  },
+  "ASA": {
+   "filament_profile": "Generic ASA",
+   "project": "R13B_ASA_P1S04_plate1.3mf",
+   "project_sha256": "eff2cf958b8cffc5c1172376742b173db5f251ed84b1c6ef489e42094dc0b28c",
+   "slicer_warning": "none",
+   "estimate_time": "1h 40m 46s; total estimated time: 1h 47m 2s",
+   "estimate_filament_mass_g": 34.77,
+   "estimate_support_and_raft_mass_g": 3.5947,
+   "reopen": {
+    "fresh_slicer_process": true,
+    "settings_keys_that_differ": 0,
+    "time_estimate_equal": false,
+    "filament_estimate_change_share": 0.0003,
+    "same_toolpaths": false,
+    "mesh_moved": false,
+    "model_bead_points_farther_than_0.05mm_share_max_per_object": 0.0,
+    "support_bead_points_farther_than_0.05mm_share_max_per_object": 0.0596,
+    "reopened_project_sha256": "9dac4e6cc137d262190326c2b23eede3cdfc8ed2d376658c7ffcf9d0e2410bf4"
+   }
+  }
+ },
+ "island_fix": {
+  "chosen": "3-layer raft under the two inner blades only (per-object raft_layers 3; the blades' layers stay on the plate's 0.2 mm grid)",
+  "compared": {
+   "TI_base": {
+    "what": "R13 as issued: normal support, 8 mm brim (reference)",
+    "islands_joined_to_brim_bead_bodies_touching": false,
+    "raft_one_piece": null,
+    "blade_beads_printed_on_the_brim": true,
+    "support_and_raft_mass_g_on_the_trial_plate": 0.9866,
+    "estimate_time_s_on_the_trial_plate": 2134.3
+   },
+   "TI_hr": {
+    "what": "facet height range only (two 0.1 mm layers at the stop facet)",
+    "islands_joined_to_brim_bead_bodies_touching": false,
+    "raft_one_piece": null,
+    "blade_beads_printed_on_the_brim": true,
+    "support_and_raft_mass_g_on_the_trial_plate": 0.9962,
+    "estimate_time_s_on_the_trial_plate": 2141.9
+   },
+   "TI_fl1": {
+    "what": "+ support_object_first_layer_gap 1 mm (inner blade object)",
+    "islands_joined_to_brim_bead_bodies_touching": false,
+    "raft_one_piece": null,
+    "blade_beads_printed_on_the_brim": true,
+    "support_and_raft_mass_g_on_the_trial_plate": 0.9928,
+    "estimate_time_s_on_the_trial_plate": 2141.6
+   },
+   "TI_fl2": {
+    "what": "+ support_object_first_layer_gap 2 mm (inner blade object)",
+    "islands_joined_to_brim_bead_bodies_touching": false,
+    "raft_one_piece": null,
+    "blade_beads_printed_on_the_brim": true,
+    "support_and_raft_mass_g_on_the_trial_plate": 0.9948,
+    "estimate_time_s_on_the_trial_plate": 2142.2
+   },
+   "TI_blk": {
+    "what": "+ support blocker around the islands (z < 0.7 mm) so the brim reaches them",
+    "islands_joined_to_brim_bead_bodies_touching": true,
+    "raft_one_piece": null,
+    "blade_beads_printed_on_the_brim": true,
+    "support_and_raft_mass_g_on_the_trial_plate": 1.0097,
+    "estimate_time_s_on_the_trial_plate": 2160.6
+   },
+   "TI_tree": {
+    "what": "+ tree(auto) support for the inner blade object",
+    "islands_joined_to_brim_bead_bodies_touching": false,
+    "raft_one_piece": null,
+    "blade_beads_printed_on_the_brim": true,
+    "support_and_raft_mass_g_on_the_trial_plate": 1.2749,
+    "estimate_time_s_on_the_trial_plate": 2407.7
+   },
+   "TI_raft": {
+    "what": "+ raft, 2 layers (inner blade object)",
+    "islands_joined_to_brim_bead_bodies_touching": null,
+    "raft_one_piece": true,
+    "blade_beads_printed_on_the_brim": false,
+    "support_and_raft_mass_g_on_the_trial_plate": 1.4168,
+    "estimate_time_s_on_the_trial_plate": 2219.4
+   },
+   "TP_r3": {
+    "what": "+ raft, 3 layers (inner blade object; read on a plate with one outer blade) - CHOSEN",
+    "islands_joined_to_brim_bead_bodies_touching": null,
+    "raft_one_piece": true,
+    "blade_beads_printed_on_the_brim": false,
+    "support_and_raft_mass_g_on_the_trial_plate": 2.2081,
+    "estimate_time_s_on_the_trial_plate": 2775.2
+   }
+  },
+  "raft_3_layers_per_inner_blade_against_no_raft": {
+   "support_and_raft_filament_g": 0.5129,
+   "estimate_time_s": 93.9
+  },
+  "in_plane_turns_geometry_only": "turns of -3 to +3 deg about the pin axis keep 1-2 small islands, move them into the leading edge and tilt the stop facet by up to 3.2 deg: rejected",
+  "modelled_feet": "not built: no non-aerodynamic, non-functional zone lies beside the islands (the whole bed contact is the leading edge)",
+  "finding_on_R13": "the R13 8 mm brim already lies under the inner blades' leading edge (blade beads printed on brim beads); the raft removes that contact",
+  "raft_removal": "the raft touches the blade only at the leading-edge nose islands (through the 0.2 mm interface gap) and through the support columns; peel after the support; the nose strip then has a support-side finish instead of a plate finish (dress lightly, no roughness value claimed)"
+ },
+ "stop_facet": {
+  "R13": "printed deeper than drawn, by part of one 0.2 mm layer (median under 0.1 mm)",
+  "R13B": {
+   "PLA": {
+    "printed_at_the_drawn_height_within_0.01mm_median_and_p95": true,
+    "share_formed_by_a_wall_bead": 1.0
+   },
+   "ASA": {
+    "printed_at_the_drawn_height_within_0.01mm_median_and_p95": true,
+    "share_formed_by_a_wall_bead": 1.0
+   }
+  }
+ },
+ "tip": {
+  "R13_core_gap_last_10mm_and_end_region": [
+   0.0067,
+   0.0372
+  ],
+  "R13B": {
+   "PLA": {
+    "last_10mm": {
+     "filled_by_deposited_lines": 0.9805,
+     "intended_closing": 0.0182,
+     "genuine_unfilled_core_gap_between_perimeter_lines": 0.0,
+     "under_filled_one_line_or_none": 0.0013
+    },
+    "end_region_0.45_to_3mm": {
+     "filled_by_deposited_lines": 0.97,
+     "intended_closing": 0.03,
+     "genuine_unfilled_core_gap_between_perimeter_lines": 0.0,
+     "under_filled_one_line_or_none": 0.0
+    },
+    "last_3mm": {
+     "filled_by_deposited_lines": 0.9531,
+     "intended_closing": 0.0469,
+     "genuine_unfilled_core_gap_between_perimeter_lines": 0.0,
+     "under_filled_one_line_or_none": 0.0
+    }
+   },
+   "ASA": {
+    "last_10mm": {
+     "filled_by_deposited_lines": 0.9805,
+     "intended_closing": 0.0182,
+     "genuine_unfilled_core_gap_between_perimeter_lines": 0.0,
+     "under_filled_one_line_or_none": 0.0013
+    },
+    "end_region_0.45_to_3mm": {
+     "filled_by_deposited_lines": 0.97,
+     "intended_closing": 0.03,
+     "genuine_unfilled_core_gap_between_perimeter_lines": 0.0,
+     "under_filled_one_line_or_none": 0.0
+    },
+    "last_3mm": {
+     "filled_by_deposited_lines": 0.9531,
+     "intended_closing": 0.0469,
+     "genuine_unfilled_core_gap_between_perimeter_lines": 0.0,
+     "under_filled_one_line_or_none": 0.0
+    }
+   }
+  },
+  "side_effect": "the tip modifier's inboard face is a region boundary: a pair of internal outer walls crosses the blade there, with a seam line on the skin; coverage across it equals the unmodified blade"
+ },
+ "tongue_1_6_mm": {
+  "probes_with_4_wall_lines_share": 0.8336,
+  "features_crossed": [
+   "Inner wall",
+   "Outer wall",
+   "Overhang wall"
+  ],
+  "covered_0.9_share": 0.9963,
+  "note": "toolpath occupancy only; no strength is claimed from it"
+ },
+ "joint_toolpaths": "tongue, cheeks, bores and sliding faces keep R13's pose and its layers above the facet",
+ "joint_faces_wall_formed_share_change_max_against_the_previous_slicing": 0.001,
+ "hub_halves": {
+  "gobek_alt": {
+   "PLA": {
+    "pocket": "hex trap",
+    "pockets": 4,
+    "support_path_mm": 0.0,
+    "first_layer_opening_printed_minus_drawn_mm_min_max": [
+     0.17,
+     0.37
+    ],
+    "opening_above_the_first_layer_printed_minus_drawn_mm_min_max": [
+     -0.1,
+     0.02
+    ],
+    "ceiling_first_layer_bridge_covered_share_min": 1.0,
+    "ceiling_first_layer_features": [
+     "Bridge"
+    ],
+    "socket_printed_minus_drawn_mm_p05_median_p95": {
+     "shank_socket": [
+      -0.08,
+      0.0,
+      0.07
+     ],
+     "collar_pocket": [
+      -0.06,
+      0.01,
+      0.09
+     ],
+     "collar_pocket_end_faces": [
+      -0.07,
+      0.0,
+      0.01
+     ],
+     "flat_faces": [
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    "collar_pocket_axial_clearance_per_side_mm_median": 0.1,
+    "printed_height_equals_drawn": true,
+    "layers": 33,
+    "rim_wall_lines_across": [
+     "0",
+     "2",
+     "3",
+     "5",
+     "6",
+     "7"
+    ],
+    "rim_wall_share_covered_min": 0.9324,
+    "cover_under_collar_layers": {
+     "1": 8,
+     "-1": 8
+    },
+    "cover_features": [
+     "Bottom surface",
+     "Floating vertical shell",
+     "Internal solid infill",
+     "Top surface"
+    ],
+    "cover_min_covered_share": 0.9942,
+    "slivers_under_0.15mm_printed_share": 0.0,
+    "small_separate_bead_islands": 2,
+    "pockets_with_a_sacrificial_membrane": 4,
+    "rim_wall_longest_uncovered_run_mm_max": 0.395,
+    "overhanging_faces_outside_the_pocket_ceilings": false,
+    "support_in_the_pockets_sockets_or_root_cavity": false,
+    "root_cavity_mouth_in_the_rim": {
+     "feather_edges_under_0.15mm_printed_share": 0.0131,
+     "bead_islands_apart_from_the_layer": 10,
+     "bead_islands_share_on_the_layer_below_min": 0.9228,
+     "extrusion_runs_under_1mm": 4,
+     "extrusion_runs_under_1mm_all_under_0.5mm": true
+    }
+   },
+   "ASA": {
+    "pocket": "hex trap",
+    "pockets": 4,
+    "support_path_mm": 0.0,
+    "first_layer_opening_printed_minus_drawn_mm_min_max": [
+     0.17,
+     0.37
+    ],
+    "opening_above_the_first_layer_printed_minus_drawn_mm_min_max": [
+     -0.1,
+     0.02
+    ],
+    "ceiling_first_layer_bridge_covered_share_min": 1.0,
+    "ceiling_first_layer_features": [
+     "Bridge"
+    ],
+    "socket_printed_minus_drawn_mm_p05_median_p95": {
+     "shank_socket": [
+      -0.08,
+      0.0,
+      0.07
+     ],
+     "collar_pocket": [
+      -0.06,
+      0.01,
+      0.09
+     ],
+     "collar_pocket_end_faces": [
+      -0.07,
+      0.0,
+      0.01
+     ],
+     "flat_faces": [
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    "collar_pocket_axial_clearance_per_side_mm_median": 0.1,
+    "printed_height_equals_drawn": true,
+    "layers": 33,
+    "rim_wall_lines_across": [
+     "0",
+     "2",
+     "3",
+     "5",
+     "6",
+     "7"
+    ],
+    "rim_wall_share_covered_min": 0.9324,
+    "cover_under_collar_layers": {
+     "1": 8,
+     "-1": 8
+    },
+    "cover_features": [
+     "Bottom surface",
+     "Floating vertical shell",
+     "Internal solid infill",
+     "Top surface"
+    ],
+    "cover_min_covered_share": 0.9942,
+    "slivers_under_0.15mm_printed_share": 0.0,
+    "small_separate_bead_islands": 2,
+    "pockets_with_a_sacrificial_membrane": 4,
+    "rim_wall_longest_uncovered_run_mm_max": 0.395,
+    "overhanging_faces_outside_the_pocket_ceilings": false,
+    "support_in_the_pockets_sockets_or_root_cavity": false,
+    "root_cavity_mouth_in_the_rim": {
+     "feather_edges_under_0.15mm_printed_share": 0.0131,
+     "bead_islands_apart_from_the_layer": 10,
+     "bead_islands_share_on_the_layer_below_min": 0.9228,
+     "extrusion_runs_under_1mm": 4,
+     "extrusion_runs_under_1mm_all_under_0.5mm": true
+    }
+   }
+  },
+  "gobek_ust": {
+   "PLA": {
+    "pocket": "counterbore",
+    "pockets": 4,
+    "support_path_mm": 0.0,
+    "first_layer_opening_printed_minus_drawn_mm_min_max": [
+     0.06,
+     0.32
+    ],
+    "opening_above_the_first_layer_printed_minus_drawn_mm_min_max": [
+     -0.11,
+     0.02
+    ],
+    "ceiling_first_layer_bridge_covered_share_min": 0.9841,
+    "ceiling_first_layer_features": [
+     "Bridge",
+     "Inner wall",
+     "Overhang wall"
+    ],
+    "socket_printed_minus_drawn_mm_p05_median_p95": {
+     "shank_socket": [
+      -0.08,
+      0.0,
+      0.07
+     ],
+     "collar_pocket": [
+      -0.05,
+      0.0,
+      0.06
+     ],
+     "collar_pocket_end_faces": [
+      -0.08,
+      0.0,
+      0.01
+     ],
+     "flat_faces": [
+      -0.04,
+      -0.04,
+      0.0
+     ]
+    },
+    "collar_pocket_axial_clearance_per_side_mm_median": 0.1,
+    "printed_height_equals_drawn": true,
+    "layers": 33,
+    "rim_wall_lines_across": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rim_wall_share_covered_min": 1.0,
+    "cover_under_collar_layers": {
+     "1": 11,
+     "-1": 11
+    },
+    "cover_features": [
+     "Floating vertical shell",
+     "Internal solid infill",
+     "Sparse infill",
+     "Top surface"
+    ],
+    "cover_min_covered_share": 1.0,
+    "slivers_under_0.15mm_printed_share": 0.0,
+    "small_separate_bead_islands": 2,
+    "pockets_with_a_sacrificial_membrane": 2,
+    "rim_wall_longest_uncovered_run_mm_max": 0.01,
+    "overhanging_faces_outside_the_pocket_ceilings": false,
+    "support_in_the_pockets_sockets_or_root_cavity": false,
+    "root_cavity_mouth_in_the_rim": {
+     "feather_edges_under_0.15mm_printed_share": 0.0149,
+     "bead_islands_apart_from_the_layer": 2,
+     "bead_islands_share_on_the_layer_below_min": 1.0,
+     "extrusion_runs_under_1mm": 4,
+     "extrusion_runs_under_1mm_all_under_0.5mm": true
+    }
+   },
+   "ASA": {
+    "pocket": "counterbore",
+    "pockets": 4,
+    "support_path_mm": 0.0,
+    "first_layer_opening_printed_minus_drawn_mm_min_max": [
+     0.06,
+     0.32
+    ],
+    "opening_above_the_first_layer_printed_minus_drawn_mm_min_max": [
+     -0.11,
+     0.02
+    ],
+    "ceiling_first_layer_bridge_covered_share_min": 0.9841,
+    "ceiling_first_layer_features": [
+     "Bridge",
+     "Inner wall",
+     "Overhang wall"
+    ],
+    "socket_printed_minus_drawn_mm_p05_median_p95": {
+     "shank_socket": [
+      -0.08,
+      0.0,
+      0.07
+     ],
+     "collar_pocket": [
+      -0.05,
+      0.0,
+      0.06
+     ],
+     "collar_pocket_end_faces": [
+      -0.08,
+      0.0,
+      0.01
+     ],
+     "flat_faces": [
+      -0.04,
+      -0.04,
+      0.0
+     ]
+    },
+    "collar_pocket_axial_clearance_per_side_mm_median": 0.1,
+    "printed_height_equals_drawn": true,
+    "layers": 33,
+    "rim_wall_lines_across": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rim_wall_share_covered_min": 1.0,
+    "cover_under_collar_layers": {
+     "1": 11,
+     "-1": 11
+    },
+    "cover_features": [
+     "Floating vertical shell",
+     "Internal solid infill",
+     "Sparse infill",
+     "Top surface"
+    ],
+    "cover_min_covered_share": 1.0,
+    "slivers_under_0.15mm_printed_share": 0.0,
+    "small_separate_bead_islands": 2,
+    "pockets_with_a_sacrificial_membrane": 2,
+    "rim_wall_longest_uncovered_run_mm_max": 0.01,
+    "overhanging_faces_outside_the_pocket_ceilings": false,
+    "support_in_the_pockets_sockets_or_root_cavity": false,
+    "root_cavity_mouth_in_the_rim": {
+     "feather_edges_under_0.15mm_printed_share": 0.0149,
+     "bead_islands_apart_from_the_layer": 2,
+     "bead_islands_share_on_the_layer_below_min": 1.0,
+     "extrusion_runs_under_1mm": 4,
+     "extrusion_runs_under_1mm_all_under_0.5mm": true
+    }
+   }
+  }
+ },
+ "limits": [
+  "slicer estimates and toolpath readings, not measurements",
+  "build plate assumed (Textured PEI), filament grade unknown, generic profiles",
+  "no roughness, sag or shrinkage value is derived from G-code",
+  "the reopened projects slice to the same settings but not bit-identical toolpaths",
+  "nothing printed or sent"
+ ]
+}

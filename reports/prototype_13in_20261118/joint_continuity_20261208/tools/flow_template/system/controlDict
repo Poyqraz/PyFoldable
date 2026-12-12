@@ -1,0 +1,31 @@
+FoamFile { format ascii; class dictionary; object controlDict; }
+application     foamRun;
+solver          incompressibleFluid;
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         1500;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      1;
+writeFormat     binary;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+functions
+{
+    // forces in chord units with speed 1 and density 1: a coefficient is force / (0.5 * span of the slab)
+    forcesAll      { type forces; libs ("libforces.so"); patches (bladeGroup);    rho rhoInf; rhoInf 1; CofR (0 0 0); writeControl timeStep; writeInterval 1; log no; }
+    forcesWindow   { $forcesAll; patches ("skin_window.*"); }
+    forcesBlade    { $forcesAll; patches ("skin_blade.*"); }
+    forcesHardware { $forcesAll; patches ("hardware.*"); }
+    fluxInlet  { type surfaceFieldValue; libs ("libfieldFunctionObjects.so"); select patch; patch inlet; operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 50; log no; }
+    fluxOutlet { $fluxInlet; patch outlet; }
+    fluxTop    { $fluxInlet; patch top; }
+    fluxBottom { $fluxInlet; patch bottom; }
+    yPlus           { type yPlus; libs ("libfieldFunctionObjects.so"); executeControl writeTime; writeControl writeTime; }
+    wallShearStress { type wallShearStress; libs ("libfieldFunctionObjects.so"); executeControl writeTime; writeControl writeTime; }
+}

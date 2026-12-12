@@ -1,0 +1,4 @@
+FoamFile { format ascii; class dictionary; object physicalProperties; }
+#include "$FOAM_CASE/system/caseParameters"
+viscosityModel  constant;
+nu              [0 2 -1 0 0 0 0] $nu;      // 1 / Reynolds number: chord 1, speed 1

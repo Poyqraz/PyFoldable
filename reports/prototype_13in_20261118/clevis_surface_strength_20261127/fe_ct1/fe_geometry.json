@@ -1,0 +1,23 @@
+{
+ "kit_sha256": "03bb91cae7414f7ad13beb7eae350643dfd324c8e18279c915d19a48707a241a",
+ "frame": "hinge frame: x = u (chord, toward the trailing edge), y = v (span, outboard), z = w (pin axis)",
+ "units": "mm",
+ "hole_diameter_mm": 4.2,
+ "pin_diameter_mm": 4.0,
+ "tongue_mm": 2.4,
+ "cheek_mm": 1.6,
+ "axial_gap_mm": 0.25,
+ "thickness_mm": 6.1,
+ "lap_radius_mm": 18.5,
+ "wall_radius_mm": 18.8,
+ "root_length_mm": 8.0,
+ "tab_lever_mm": 40.3,
+ "clamp_hole_to_pin_mm": 48.8,
+ "clamp_from_v_mm": -38.8,
+ "tab_hole_mm": 3.2,
+ "stop_lever_mm": 20.0,
+ "volumes_mm3": {
+  "catal": 9336.028033196184,
+  "dil": 2842.882971457959
+ }
+}

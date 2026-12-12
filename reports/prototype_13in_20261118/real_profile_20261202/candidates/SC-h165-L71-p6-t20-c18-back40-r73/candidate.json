@@ -1,0 +1,2892 @@
+{
+ "kind": "pyfoldable.prototype.real_profile_candidate/1",
+ "physical_qualification": false,
+ "note": "rounded. For a source-derived blade the full record is private; left out here: chord, twist and section thickness, the zone's section list, section stresses from which an area follows. Kept: masses, centres of mass, loads, utilisations, the knuckle's own dimensions and motion. Not kept since 2026-12-08: see `withheld`",
+ "aero": {
+  "scope": "parent: the nonfolding printable source blade of this size. candidate: the same blade with the joint zone's own thickened sections (their own polars at their own Reynolds and Mach numbers). bound: an allowance, see its basis.",
+  "not_modelled": [
+   "slot openings at both edges",
+   "axial, radial and face gaps",
+   "pin head and clip",
+   "recess beside the cheeks",
+   "three-dimensional flow between thick and thin sections",
+   "sweep and rake in the strip model"
+  ],
+  "span_r_over_R": [
+   0.3,
+   0.98
+  ],
+  "root_cutout": "inboard of the span's start the blade gives no thrust and no torque in this model (sections outside the polars)",
+  "zone_polar_families": [
+   {
+    "complete_cells": 52,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 66,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 60,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 56,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 58,
+    "planned_cells": 80
+   },
+   {
+    "complete_cells": 50,
+    "planned_cells": 80
+   }
+  ],
+  "points": [
+   {
+    "speed_m_s": 4.0,
+    "thrust_n": 1.753,
+    "template_13in_rpm": 3000.0,
+    "parent": {
+     "speed_m_s": 4.0,
+     "target_thrust_n": 1.753,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (4/71 grid points usable)"
+    },
+    "candidate": {
+     "speed_m_s": 4.0,
+     "target_thrust_n": 1.753,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (0/71 grid points usable)"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested reynolds 49403.8 is outside [50000, 1e+06].",
+     "rpm_tried": 2100.0
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested reynolds 49403.8 is outside [50000, 1e+06].",
+     "rpm_tried": 2100.0
+    }
+   },
+   {
+    "speed_m_s": 6.0,
+    "thrust_n": 2.877,
+    "template_13in_rpm": 4000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 2078.334,
+     "J": 0.367,
+     "thrust_n": 2.877,
+     "torque_nm": 0.129,
+     "power_w": 28.073,
+     "eta": 0.615,
+     "reynolds_query": [
+      48332.465,
+      85548.89
+     ],
+     "mach_query": [
+      0.05,
+      0.148
+     ],
+     "tip_speed_m_s": 51.333
+    },
+    "candidate": {
+     "speed_m_s": 6.0,
+     "target_thrust_n": 2.877,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (5/71 grid points usable)"
+    },
+    "bound": {
+     "status": "ok",
+     "rpm": 2483.974,
+     "knuckle_thrust_share": 0.464,
+     "power_w": 88.289,
+     "torque_nm": 0.339,
+     "added_drag_power_w": 33.428,
+     "assumed_cd": 1.0,
+     "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested reynolds 48894.1 is outside [50000, 1e+06].",
+     "rpm_tried": 2078.334
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested reynolds 48894.1 is outside [50000, 1e+06].",
+     "rpm_tried": 2078.334
+    }
+   },
+   {
+    "speed_m_s": 8.0,
+    "thrust_n": 4.276,
+    "template_13in_rpm": 5000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 2605.297,
+     "J": 0.391,
+     "thrust_n": 4.276,
+     "torque_nm": 0.196,
+     "power_w": 53.511,
+     "eta": 0.639,
+     "reynolds_query": [
+      60644.192,
+      107450.633
+     ],
+     "mach_query": [
+      0.063,
+      0.185
+     ],
+     "tip_speed_m_s": 64.348
+    },
+    "candidate": {
+     "speed_m_s": 8.0,
+     "target_thrust_n": 4.276,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (28/71 grid points usable)"
+    },
+    "bound": {
+     "status": "ok",
+     "rpm": 3076.545,
+     "knuckle_thrust_share": 0.463,
+     "power_w": 166.444,
+     "torque_nm": 0.517,
+     "added_drag_power_w": 63.512,
+     "assumed_cd": 1.0,
+     "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 2605.297
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 2605.297
+    }
+   },
+   {
+    "speed_m_s": 8.0,
+    "thrust_n": 7.41,
+    "template_13in_rpm": 6000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 3013.082,
+     "J": 0.338,
+     "thrust_n": 7.41,
+     "torque_nm": 0.301,
+     "power_w": 95.125,
+     "eta": 0.623,
+     "reynolds_query": [
+      69965.56,
+      123738.795
+     ],
+     "mach_query": [
+      0.071,
+      0.214
+     ],
+     "tip_speed_m_s": 74.42
+    },
+    "candidate": {
+     "speed_m_s": 8.0,
+     "target_thrust_n": 7.41,
+     "status": "not covered",
+     "reason": "no usable bracket in J (0.2, 0.55) (28/71 grid points usable)"
+    },
+    "bound": {
+     "status": "ok",
+     "rpm": 3636.278,
+     "knuckle_thrust_share": 0.459,
+     "power_w": 293.689,
+     "torque_nm": 0.771,
+     "added_drag_power_w": 104.867,
+     "assumed_cd": 1.0,
+     "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 3013.082
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 3013.082
+    }
+   },
+   {
+    "speed_m_s": 10.0,
+    "thrust_n": 5.872,
+    "template_13in_rpm": 6000.0,
+    "parent": {
+     "status": "ok",
+     "rpm": 3126.789,
+     "J": 0.407,
+     "thrust_n": 5.872,
+     "torque_nm": 0.273,
+     "power_w": 89.543,
+     "eta": 0.656,
+     "reynolds_query": [
+      72832.996,
+      129152.216
+     ],
+     "mach_query": [
+      0.076,
+      0.222
+     ],
+     "tip_speed_m_s": 77.228
+    },
+    "candidate": {
+     "status": "ok",
+     "rpm": 3047.334,
+     "J": 0.417,
+     "thrust_n": 5.872,
+     "torque_nm": 0.277,
+     "power_w": 88.449,
+     "eta": 0.664,
+     "reynolds_query": [
+      71015.086,
+      125997.728
+     ],
+     "mach_query": [
+      0.074,
+      0.217
+     ],
+     "tip_speed_m_s": 75.266
+    },
+    "bound": {
+     "status": "ok",
+     "rpm": 3657.326,
+     "knuckle_thrust_share": 0.464,
+     "power_w": 277.101,
+     "torque_nm": 0.724,
+     "added_drag_power_w": 106.698,
+     "assumed_cd": 1.0,
+     "basis": "nonfolding parent's polars; the knuckle's span gives no thrust; that span adds drag with the assumed coefficient on the knuckle's thickness at the local rotational speed. An allowance (assumed Cd), not a model and not a proven bound"
+    },
+    "hover_parent": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 3126.789
+    },
+    "hover_candidate": {
+     "status": "not covered",
+     "reason": "BEMRotorElementError: Annulus 0 at r/R=0.3085 failed: Requested alpha_rad 0.413109 is outside [-0.0698132, 0.174533].",
+     "rpm_tried": 3126.789
+    },
+    "candidate_over_parent": {
+     "rpm": 0.975,
+     "power_w": 0.988,
+     "torque_nm": 1.014
+    }
+   }
+  ],
+  "polar_settings": {
+   "scenario_id": "real_profile_section_xfoil_v2",
+   "alpha_deg": [
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "reynolds": [
+    25000.0,
+    33000.0,
+    40000.0,
+    50000.0,
+    60000.0,
+    75000.0,
+    90000.0,
+    115000.0,
+    140000.0,
+    155000.0,
+    170000.0,
+    185000.0,
+    200000.0,
+    250000.0,
+    300000.0,
+    400000.0,
+    500000.0,
+    650000.0,
+    800000.0,
+    1000000.0
+   ],
+   "mach": [
+    0.0,
+    0.15,
+    0.3,
+    0.45
+   ],
+   "n_crit": 9.0,
+   "xtr_upper": 1.0,
+   "xtr_lower": 1.0,
+   "max_iterations": 160,
+   "timeout_s": 30.0,
+   "options": {
+    "repanel": true
+   },
+   "attempts_per_cell": 1,
+   "batch_policy": "one plan per Mach level, collect_all / complete_axes",
+   "reynolds_dense": [
+    25000.0,
+    28000.0,
+    33000.0,
+    40000.0,
+    45000.0,
+    50000.0,
+    55000.0,
+    60000.0,
+    65000.0,
+    70000.0,
+    75000.0,
+    80000.0,
+    90000.0,
+    100000.0,
+    115000.0,
+    125000.0,
+    140000.0,
+    155000.0,
+    170000.0,
+    185000.0,
+    200000.0,
+    250000.0,
+    300000.0,
+    400000.0,
+    500000.0,
+    650000.0,
+    800000.0,
+    1000000.0
+   ]
+  },
+  "polar_file_sha256": "66512e0578a67b26d6f84192147d5b7fa36d9f2ae1e8548b122b1f6d83ba868a"
+ },
+ "identity": {
+  "name": "SC-h165-L71-p6-t20-c18-back40-r73",
+  "candidate_sha256": "90b7c380d72fee3820fee35c49730ab38faa6f79b696c56cc04e50b72061d20e",
+  "joint_sha256": "df65bbab9850e2a46656e93f341e252e852a17078a817314ade41ee7bb7189fe",
+  "parent_design_sha256": "ec163d290dda7943e287b75e1541e21e5049aeb5e7520468ef39541957286160",
+  "parent": "src-R235.9-print",
+  "control": false,
+  "basis": "source-derived printable blade"
+ },
+ "dimensions": {
+  "family": "C",
+  "length_origin": "shaft",
+  "tip_radius_mm": 235.857,
+  "diameter_mm": 471.714,
+  "hinge_radius_mm": 165.1,
+  "hub_radius_mm": 21.429,
+  "outer_span_mm": 70.757,
+  "scale": 1.429
+ },
+ "mass": {
+  "inner_g": 21.64,
+  "outer_g": 4.52,
+  "hub_g": 30.25,
+  "printed_pin_g": 0.44,
+  "clip_g": 0.0633,
+  "outer_cg_mm": [
+   3.09,
+   182.01,
+   2.63
+  ],
+  "rotor_g": 83.58,
+  "rotor_cg_mm": [
+   -7.78e-15,
+   -7.5e-15,
+   3.47
+  ],
+  "rotor_polar_inertia_kg_m2": 0.000835,
+  "outer_inertia_about_pin_axis_g_mm2": 3945.76,
+  "method": "PLA ρ=1.24 g/cm³, doluluk 100%, duvar 1.2 mm",
+  "note": "two blades, placeholder hub, two printed pins and clips; design mass model, no print"
+ },
+ "loads": {
+  "parent reference speed": {
+   "rpm": 3013.08,
+   "centrifugal": {
+    "rpm": 3013.08,
+    "aero_included": false,
+    "outer_mass_g": 4.52,
+    "outer_cg_mm": [
+     3.09,
+     182.01,
+     2.63
+    ],
+    "cf_force_n": 81.95,
+    "cf_about_axis_nmm": 185.19,
+    "moment_about_axis_nmm": 185.19,
+    "seating_moment_nmm": 185.19,
+    "seated": true,
+    "stop_force_n": 7.12,
+    "pin_force_n": [
+     5.61,
+     -81.94,
+     -1.35
+    ],
+    "pin_force_inplane_n": 81.97,
+    "pin_axial_force_n": -5.34,
+    "pin_couple_nmm": 114.52,
+    "thrust_n": 0.0,
+    "drag_n": 0.0,
+    "friction_moment_nmm": 73.77,
+    "seating_over_friction": 2.51
+   },
+   "aero_resultant": {
+    "force_n": [
+     0.21,
+     0.0,
+     1.02
+    ],
+    "moment_about_point_nmm": [
+     45.11,
+     -5.39,
+     -9.2
+    ],
+    "thrust_n": 1.02,
+    "drag_n": 0.21,
+    "thrust_radius_mm": 209.52,
+    "drag_radius_mm": 209.32,
+    "pitching_moment_nmm": -5.79,
+    "annuli": 10,
+    "application": "each annulus at the quarter-chord point of its stacked section; pitching moment about the span axis"
+   },
+   "with_aero": {
+    "rpm": 3013.08,
+    "aero_included": true,
+    "outer_mass_g": 4.52,
+    "outer_cg_mm": [
+     3.09,
+     182.01,
+     2.63
+    ],
+    "cf_force_n": 81.95,
+    "cf_about_axis_nmm": 185.19,
+    "moment_about_axis_nmm": 184.38,
+    "seating_moment_nmm": 184.38,
+    "seated": true,
+    "stop_force_n": 7.09,
+    "pin_force_n": [
+     5.37,
+     -81.94,
+     -2.36
+    ],
+    "pin_force_inplane_n": 81.9,
+    "pin_axial_force_n": -6.38,
+    "pin_couple_nmm": 160.84,
+    "thrust_n": 1.02,
+    "drag_n": 0.21,
+    "cf_force_vector_n": [
+     1.39,
+     81.94,
+     0.0
+    ],
+    "cf_moment_about_pin_nmm": [
+     146.28,
+     -6.71,
+     161.14
+    ],
+    "aero_force_n": [
+     0.21,
+     0.0,
+     1.02
+    ],
+    "aero_moment_about_pin_nmm": [
+     45.11,
+     -5.39,
+     -9.2
+    ],
+    "stop_force_vector_n": [
+     -6.96,
+     -0.0,
+     1.35
+    ],
+    "pin_moment_nmm": [
+     -156.49,
+     23.53,
+     28.74
+    ],
+    "pin_couple_about_chord_nmm": -159.1,
+    "pin_couple_about_span_nmm": 23.58,
+    "pin_couple_about_pin_axis_nmm": 0.0,
+    "equilibrium_residual_force_n": 0.0,
+    "equilibrium_residual_moment_nmm": 3.35e-14,
+    "unbalanced_about_pin_axis_nmm": 0.0,
+    "friction_moment_nmm": 73.71,
+    "seating_over_friction": 2.5
+   },
+   "lumped_moment_about_pin_nmm": [
+    45.11,
+    0.85,
+    -9.24
+   ],
+   "moment_dropped_by_lumping_nmm": [
+    7.11e-15,
+    -6.23,
+    0.0402
+   ]
+  },
+  "allowance speed (knuckle span without thrust, Cd 1)": {
+   "rpm": 3636.28,
+   "centrifugal": {
+    "rpm": 3636.28,
+    "aero_included": false,
+    "outer_mass_g": 4.52,
+    "outer_cg_mm": [
+     3.09,
+     182.01,
+     2.63
+    ],
+    "cf_force_n": 119.36,
+    "cf_about_axis_nmm": 269.72,
+    "moment_about_axis_nmm": 269.72,
+    "seating_moment_nmm": 269.72,
+    "seated": true,
+    "stop_force_n": 10.38,
+    "pin_force_n": [
+     8.16,
+     -119.34,
+     -1.97
+    ],
+    "pin_force_inplane_n": 119.39,
+    "pin_axial_force_n": -7.78,
+    "pin_couple_nmm": 166.8,
+    "thrust_n": 0.0,
+    "drag_n": 0.0,
+    "friction_moment_nmm": 107.45,
+    "seating_over_friction": 2.51
+   },
+   "aero_resultant": {
+    "force_n": [
+     0.33,
+     0.0,
+     1.87
+    ],
+    "moment_about_point_nmm": [
+     83.04,
+     -8.21,
+     -14.79
+    ],
+    "thrust_n": 1.87,
+    "drag_n": 0.33,
+    "thrust_radius_mm": 209.6,
+    "drag_radius_mm": 209.32,
+    "pitching_moment_nmm": -9.1,
+    "annuli": 10,
+    "application": "each annulus at the quarter-chord point of its stacked section; pitching moment about the span axis"
+   },
+   "with_aero": {
+    "rpm": 3636.28,
+    "aero_included": true,
+    "outer_mass_g": 4.52,
+    "outer_cg_mm": [
+     3.09,
+     182.01,
+     2.63
+    ],
+    "cf_force_n": 119.36,
+    "cf_about_axis_nmm": 269.72,
+    "moment_about_axis_nmm": 270.44,
+    "seating_moment_nmm": 270.44,
+    "seated": true,
+    "stop_force_n": 10.4,
+    "pin_force_n": [
+     7.86,
+     -119.34,
+     -3.84
+    ],
+    "pin_force_inplane_n": 119.27,
+    "pin_axial_force_n": -9.68,
+    "pin_couple_nmm": 251.43,
+    "thrust_n": 1.87,
+    "drag_n": 0.33,
+    "cf_force_vector_n": [
+     2.02,
+     119.34,
+     0.0
+    ],
+    "cf_moment_about_pin_nmm": [
+     213.05,
+     -9.77,
+     234.69
+    ],
+    "aero_force_n": [
+     0.33,
+     0.0,
+     1.87
+    ],
+    "aero_moment_about_pin_nmm": [
+     83.04,
+     -8.21,
+     -14.79
+    ],
+    "stop_force_vector_n": [
+     -10.21,
+     -0.0,
+     1.97
+    ],
+    "pin_moment_nmm": [
+     -244.89,
+     34.75,
+     45.11
+    ],
+    "pin_couple_about_chord_nmm": -249.01,
+    "pin_couple_about_span_nmm": 34.82,
+    "pin_couple_about_pin_axis_nmm": 0.0,
+    "equilibrium_residual_force_n": 0.0,
+    "equilibrium_residual_moment_nmm": 1.71e-13,
+    "unbalanced_about_pin_axis_nmm": 0.0,
+    "friction_moment_nmm": 107.34,
+    "seating_over_friction": 2.52
+   },
+   "lumped_moment_about_pin_nmm": [
+    83.04,
+    1.55,
+    -14.88
+   ],
+   "moment_dropped_by_lumping_nmm": [
+    -8.53e-14,
+    -9.77,
+    0.0948
+   ]
+  }
+ },
+ "strength": {
+  "parent reference speed": {
+   "centrifugal": [
+    {
+     "key": "pin_shear",
+     "label": "Pim çift kesme",
+     "stress_mpa": 2.392,
+     "allowable_mpa": 120.0,
+     "utilisation_with_safety_factor": 0.04,
+     "pin": "metal"
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim eğilmesi (çatal kirişi)",
+     "stress_mpa": 5.889,
+     "allowable_mpa": 200.0,
+     "utilisation_with_safety_factor": 0.059,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak basıncı (dil)",
+     "stress_mpa": 6.831,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.342,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak basıncı (iki yanak + pim çifti)",
+     "stress_mpa": 6.261,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.313,
+     "pin": "metal"
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz arası en küçük kesit)",
+     "stress_mpa": 1.548,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.077,
+     "pin": "metal"
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablası, deliğin iki yanı)",
+     "stress_mpa": 2.218,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.111,
+     "pin": "metal"
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar yırtılması (dil tablası)",
+     "stress_mpa": 2.218,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.222,
+     "pin": "metal"
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 1.858,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.093,
+     "pin": "metal"
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+     "stress_mpa": 13.491,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.675,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop yüzü basıncı",
+     "stress_mpa": 1.833,
+     "allowable_mpa": 55.0,
+     "utilisation_with_safety_factor": 0.067,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyruğu kök eğilmesi",
+     "stress_mpa": 3.416,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.171,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyruğu kök kesmesi",
+     "stress_mpa": 0.385,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.039,
+     "pin": "metal"
+    },
+    {
+     "key": "printed_pin_bending_5.7",
+     "label": "printed_pin_bending_5.7",
+     "stress_mpa": 6.869,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.687,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_shear_5.7",
+     "label": "printed_pin_shear_5.7",
+     "stress_mpa": 2.65,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.265,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_bending_5.8",
+     "label": "printed_pin_bending_5.8",
+     "stress_mpa": 6.52,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.652,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_shear_5.8",
+     "label": "printed_pin_shear_5.8",
+     "stress_mpa": 2.559,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.256,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_bending_5.9",
+     "label": "printed_pin_bending_5.9",
+     "stress_mpa": 6.194,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.619,
+     "pin": "printed Ø5.9"
+    },
+    {
+     "key": "printed_pin_shear_5.9",
+     "label": "printed_pin_shear_5.9",
+     "stress_mpa": 2.473,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.247,
+     "pin": "printed Ø5.9"
+    }
+   ],
+   "with_aero": [
+    {
+     "key": "pin_shear",
+     "label": "Pim çift kesme",
+     "stress_mpa": 2.771,
+     "allowable_mpa": 120.0,
+     "utilisation_with_safety_factor": 0.046,
+     "pin": "metal"
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim eğilmesi (çatal kirişi)",
+     "stress_mpa": 6.979,
+     "allowable_mpa": 200.0,
+     "utilisation_with_safety_factor": 0.07,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak basıncı (dil)",
+     "stress_mpa": 6.825,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.341,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak basıncı (iki yanak + pim çifti)",
+     "stress_mpa": 7.255,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.363,
+     "pin": "metal"
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz arası en küçük kesit)",
+     "stress_mpa": 1.547,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.077,
+     "pin": "metal"
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablası, deliğin iki yanı)",
+     "stress_mpa": 2.216,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.111,
+     "pin": "metal"
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar yırtılması (dil tablası)",
+     "stress_mpa": 2.216,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.222,
+     "pin": "metal"
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 1.857,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.093,
+     "pin": "metal"
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+     "stress_mpa": 18.484,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.924,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop yüzü basıncı",
+     "stress_mpa": 1.825,
+     "allowable_mpa": 55.0,
+     "utilisation_with_safety_factor": 0.066,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyruğu kök eğilmesi",
+     "stress_mpa": 3.401,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.17,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyruğu kök kesmesi",
+     "stress_mpa": 0.384,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.038,
+     "pin": "metal"
+    },
+    {
+     "key": "printed_pin_bending_5.7",
+     "label": "printed_pin_bending_5.7",
+     "stress_mpa": 8.14,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.814,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_shear_5.7",
+     "label": "printed_pin_shear_5.7",
+     "stress_mpa": 3.071,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.307,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_bending_5.8",
+     "label": "printed_pin_bending_5.8",
+     "stress_mpa": 7.726,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.773,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_shear_5.8",
+     "label": "printed_pin_shear_5.8",
+     "stress_mpa": 2.966,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.297,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_bending_5.9",
+     "label": "printed_pin_bending_5.9",
+     "stress_mpa": 7.34,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.734,
+     "pin": "printed Ø5.9"
+    },
+    {
+     "key": "printed_pin_shear_5.9",
+     "label": "printed_pin_shear_5.9",
+     "stress_mpa": 2.866,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.287,
+     "pin": "printed Ø5.9"
+    }
+   ]
+  },
+  "allowance speed (knuckle span without thrust, Cd 1)": {
+   "centrifugal": [
+    {
+     "key": "pin_shear",
+     "label": "Pim çift kesme",
+     "stress_mpa": 3.483,
+     "allowable_mpa": 120.0,
+     "utilisation_with_safety_factor": 0.058,
+     "pin": "metal"
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim eğilmesi (çatal kirişi)",
+     "stress_mpa": 8.577,
+     "allowable_mpa": 200.0,
+     "utilisation_with_safety_factor": 0.086,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak basıncı (dil)",
+     "stress_mpa": 9.949,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.497,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak basıncı (iki yanak + pim çifti)",
+     "stress_mpa": 9.119,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.456,
+     "pin": "metal"
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz arası en küçük kesit)",
+     "stress_mpa": 2.255,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.113,
+     "pin": "metal"
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablası, deliğin iki yanı)",
+     "stress_mpa": 3.231,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.162,
+     "pin": "metal"
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar yırtılması (dil tablası)",
+     "stress_mpa": 3.231,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.323,
+     "pin": "metal"
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.707,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.135,
+     "pin": "metal"
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+     "stress_mpa": 19.649,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.982,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop yüzü basıncı",
+     "stress_mpa": 2.67,
+     "allowable_mpa": 55.0,
+     "utilisation_with_safety_factor": 0.097,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyruğu kök eğilmesi",
+     "stress_mpa": 4.975,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.249,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyruğu kök kesmesi",
+     "stress_mpa": 0.561,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.056,
+     "pin": "metal"
+    },
+    {
+     "key": "printed_pin_bending_5.7",
+     "label": "printed_pin_bending_5.7",
+     "stress_mpa": 10.004,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 1.0,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_shear_5.7",
+     "label": "printed_pin_shear_5.7",
+     "stress_mpa": 3.859,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.386,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_bending_5.8",
+     "label": "printed_pin_bending_5.8",
+     "stress_mpa": 9.496,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.95,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_shear_5.8",
+     "label": "printed_pin_shear_5.8",
+     "stress_mpa": 3.727,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.373,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_bending_5.9",
+     "label": "printed_pin_bending_5.9",
+     "stress_mpa": 9.021,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.902,
+     "pin": "printed Ø5.9"
+    },
+    {
+     "key": "printed_pin_shear_5.9",
+     "label": "printed_pin_shear_5.9",
+     "stress_mpa": 3.602,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.36,
+     "pin": "printed Ø5.9"
+    }
+   ],
+   "with_aero": [
+    {
+     "key": "pin_shear",
+     "label": "Pim çift kesme",
+     "stress_mpa": 4.177,
+     "allowable_mpa": 120.0,
+     "utilisation_with_safety_factor": 0.07,
+     "pin": "metal"
+    },
+    {
+     "key": "pin_bending",
+     "label": "Pim eğilmesi (çatal kirişi)",
+     "stress_mpa": 10.569,
+     "allowable_mpa": 200.0,
+     "utilisation_with_safety_factor": 0.106,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_tongue",
+     "label": "Yatak basıncı (dil)",
+     "stress_mpa": 9.939,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.497,
+     "pin": "metal"
+    },
+    {
+     "key": "bearing_cheeks",
+     "label": "Yatak basıncı (iki yanak + pim çifti)",
+     "stress_mpa": 10.936,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.547,
+     "pin": "metal"
+    },
+    {
+     "key": "neck_tongue",
+     "label": "Dil boynu (pim ile omuz arası en küçük kesit)",
+     "stress_mpa": 2.252,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.113,
+     "pin": "metal"
+    },
+    {
+     "key": "net_tongue",
+     "label": "Net kesit (dil tablası, deliğin iki yanı)",
+     "stress_mpa": 3.228,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.161,
+     "pin": "metal"
+    },
+    {
+     "key": "shear_out_tongue",
+     "label": "Kenar yırtılması (dil tablası)",
+     "stress_mpa": 3.228,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.323,
+     "pin": "metal"
+    },
+    {
+     "key": "net_cheeks",
+     "label": "Net kesit (iki yanak)",
+     "stress_mpa": 2.704,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.135,
+     "pin": "metal"
+    },
+    {
+     "key": "cheek_root",
+     "label": "Yanak kökü (çekme + yüz temasıyla eğilme)",
+     "stress_mpa": 28.773,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 1.439,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_face",
+     "label": "Stop yüzü basıncı",
+     "stress_mpa": 2.677,
+     "allowable_mpa": 55.0,
+     "utilisation_with_safety_factor": 0.097,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_bending",
+     "label": "Stop kuyruğu kök eğilmesi",
+     "stress_mpa": 4.988,
+     "allowable_mpa": 40.0,
+     "utilisation_with_safety_factor": 0.249,
+     "pin": "metal"
+    },
+    {
+     "key": "stop_tail_root",
+     "label": "Stop kuyruğu kök kesmesi",
+     "stress_mpa": 0.563,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.056,
+     "pin": "metal"
+    },
+    {
+     "key": "printed_pin_bending_5.7",
+     "label": "printed_pin_bending_5.7",
+     "stress_mpa": 12.327,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 1.233,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_shear_5.7",
+     "label": "printed_pin_shear_5.7",
+     "stress_mpa": 4.628,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.463,
+     "pin": "printed Ø5.7"
+    },
+    {
+     "key": "printed_pin_bending_5.8",
+     "label": "printed_pin_bending_5.8",
+     "stress_mpa": 11.7,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 1.17,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_shear_5.8",
+     "label": "printed_pin_shear_5.8",
+     "stress_mpa": 4.47,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.447,
+     "pin": "printed Ø5.8"
+    },
+    {
+     "key": "printed_pin_bending_5.9",
+     "label": "printed_pin_bending_5.9",
+     "stress_mpa": 11.115,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 1.112,
+     "pin": "printed Ø5.9"
+    },
+    {
+     "key": "printed_pin_shear_5.9",
+     "label": "printed_pin_shear_5.9",
+     "stress_mpa": 4.32,
+     "allowable_mpa": 20.0,
+     "utilisation_with_safety_factor": 0.432,
+     "pin": "printed Ø5.9"
+    }
+   ]
+  }
+ },
+ "screening": {
+  "load_point": "parent reference speed",
+  "centrifugal": {
+   "printed_bodies": {
+    "row": "cheek_root",
+    "utilisation": 0.675
+   },
+   "metal_pin_joint": {
+    "row": "cheek_root",
+    "utilisation": 0.675
+   },
+   "printed_pin": {
+    "row": "printed_pin_bending_5.7",
+    "utilisation": 0.687
+   },
+   "couple_paths": {
+    "bearing_cheeks": {
+     "utilisation": 0.313,
+     "path": "through the pin (force pair on the cheek holes)"
+    },
+    "cheek_root": {
+     "utilisation": 0.675,
+     "path": "by face contact (a cheek bent from its root)"
+    }
+   },
+   "couple_path_charged": "cheek_root",
+   "load_factor_to_hand_limit": 1.482,
+   "speed_ratio_to_hand_limit": 1.218
+  },
+  "with_aero": {
+   "printed_bodies": {
+    "row": "cheek_root",
+    "utilisation": 0.924
+   },
+   "metal_pin_joint": {
+    "row": "cheek_root",
+    "utilisation": 0.924
+   },
+   "printed_pin": {
+    "row": "printed_pin_bending_5.7",
+    "utilisation": 0.814
+   },
+   "couple_paths": {
+    "bearing_cheeks": {
+     "utilisation": 0.363,
+     "path": "through the pin (force pair on the cheek holes)"
+    },
+    "cheek_root": {
+     "utilisation": 0.924,
+     "path": "by face contact (a cheek bent from its root)"
+    }
+   },
+   "couple_path_charged": "cheek_root"
+  },
+  "basis": "hand rows with exploratory allowables and the design's safety factor at the named load point; the hinge couple is charged to the higher of its two paths (both listed); a centrifugal load grows with the speed squared, so a speed ratio r is a load factor r²; no row here is a verified reserve"
+ },
+ "sweep": {
+  "names": [
+   "inner"
+  ],
+  "failed_poses_deg": [],
+  "step_deg": 1.0,
+  "open_overlap_mm3": 0.0,
+  "clear_to_deg": 76.75,
+  "first_contact_deg": 77.0,
+  "first_blocked_unresolved": false,
+  "limit_checked_deg": 81.62,
+  "stop_engages": true,
+  "stop_contact_psi_deg": 292.5,
+  "stop_overlap_at_1deg_mm3": 1.77,
+  "law_travel_deg": 69.62,
+  "bodies": "the blade's own inner body; full blades"
+ },
+ "rotor_reach": {
+  "reach_from": "bounding-box corners (upper bound: a face could not be tessellated)",
+  "play_allowance_mm": 1.8,
+  "tilt_bound_deg": 0.841,
+  "pin_diameter_mm": 5.7,
+  "bodies": {
+   "hub": {
+    "out_of_reach": true
+   },
+   "opposite inner blade": {
+    "out_of_reach": true
+   },
+   "opposite pin": {
+    "out_of_reach": true
+   },
+   "opposite clip": {
+    "out_of_reach": true
+   },
+   "opposite outer blade (any fold angle of either)": {
+    "pin_points_apart_mm": 330.2,
+    "out_of_reach": true
+   }
+  },
+  "within_reach": [],
+  "basis": "two-bladed rotor, rigid bodies: distances from the pin point, so valid for every fold angle, equal or unequal, of both blades within the stated play allowance; a geometric exclusion, not a solid sweep"
+ },
+ "own_hardware": {
+  "outer_body_height_near_axis_mm": [
+   -1.0,
+   1.0
+  ],
+  "cheek_outer_faces_mm": [
+   -3.05,
+   3.05
+  ],
+  "clear": true,
+  "basis": "within the head radius + 3 mm of the fold axis the outer body lies between the cheeks' outer faces at every fold angle (the region is a cylinder about the fold axis), and the head and clip lie outside them; the pin shank's fit in the tongue hole is the play stage's"
+ },
+ "folded_envelope_planform": {
+  "fold_deg": 76.8,
+  "deployed_diameter_mm": 471.7
+ },
+ "folded_envelope_solids": {
+  "fold_deg": 76.8,
+  "deployed_diameter_mm": 471.7
+ },
+ "files": {
+  "where": "outputs/private/source/candidates/<name>/step (private)",
+  "files": {
+   "step/ic_kanat.step": {
+    "sha256": "5e4ac8aa39fb92bc96f42854937caf0d7bed93a1df76a1253d08d612d82b28d3",
+    "bytes": 5168554
+   },
+   "step/dis_kanat.step": {
+    "sha256": "b99cce82e8450b1e901ff96477efd9c8eaff891f9e46c092bf2dd6a1077dbfa3",
+    "bytes": 2464431
+   },
+   "step/gobek.step": {
+    "sha256": "2c2a1b02d8ffc0076c63cbf8a59c917ffb4d4d265844ac3572a3967bf7d05623",
+    "bytes": 9560
+   },
+   "step/pim.step": {
+    "sha256": "11f0fbe3c872b0b5899954cb2eead5727f627537781876b718079195f9a51695",
+    "bytes": 33052
+   },
+   "step/klips.step": {
+    "sha256": "22ae6aa7f1010a6e5fa3759331dcb08362934946520c8599c0fe68d4545aba2a",
+    "bytes": 41262
+   },
+   "step/rotor_acik.step": {
+    "sha256": "18a2fd69af5bd077675c4841d47cc4b46440a78fc5f71a49f3806f88bd42bd6a",
+    "bytes": 15672133
+   },
+   "step/rotor_katli.step": {
+    "sha256": "34afd1f9433c00627392b2479fbaa40d70fbc6424d60d5bbb08eb1ab4141c90e",
+    "bytes": 15684838
+   }
+  }
+ },
+ "print_fit": {
+  "bed_mm": [
+   256.0,
+   256.0,
+   256.0
+  ],
+  "brim_mm": 5.0,
+  "parts": {
+   "inner": {
+    "fits_axis_with_brim": true,
+    "fits_diagonal_with_brim": true
+   },
+   "outer": {
+    "fits_axis_with_brim": true,
+    "fits_diagonal_with_brim": true
+   },
+   "hub": {
+    "fits_axis_with_brim": true,
+    "fits_diagonal_with_brim": true
+   }
+  },
+  "note": "bounding boxes with a brim margin; supports and orientation of the full blade parts are not sliced"
+ },
+ "mass_sensitivity": {
+  "outer_span_section_area_file_over_model": 1.068,
+  "span_mm": [
+   165.1,
+   231.14
+  ],
+  "reading": "ratio of the file's section areas to the printable model's over the outer blade's span (joint features not included). Above 1: the real blade would be heavier and the centrifugal force, seating moment and hinge couple larger by about this factor; the hand utilisations of the centrifugal case scale with it. Not applied to any number in this record: stated so that the size of the uncertainty is known"
+ },
+ "play": {
+  "fits": {
+   "printed Ø5.7": {
+    "pin_diameter_mm": 5.7,
+    "hole_diameter_mm": 6.2,
+    "diametral_clearance_mm": 0.5,
+    "radial_clearance_per_interface_mm": 0.25,
+    "tongue_in_plane_float_mm": 0.5,
+    "pin_tilt_in_cheeks_deg": 4.686,
+    "tongue_tilt_on_pin_deg": 14.036,
+    "rocking_bound_by_faces_deg": 0.576,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   },
+   "printed Ø5.8": {
+    "pin_diameter_mm": 5.8,
+    "hole_diameter_mm": 6.2,
+    "diametral_clearance_mm": 0.4,
+    "radial_clearance_per_interface_mm": 0.2,
+    "tongue_in_plane_float_mm": 0.4,
+    "pin_tilt_in_cheeks_deg": 3.752,
+    "tongue_tilt_on_pin_deg": 11.31,
+    "rocking_bound_by_faces_deg": 0.576,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   },
+   "printed Ø5.9": {
+    "pin_diameter_mm": 5.9,
+    "hole_diameter_mm": 6.2,
+    "diametral_clearance_mm": 0.3,
+    "radial_clearance_per_interface_mm": 0.15,
+    "tongue_in_plane_float_mm": 0.3,
+    "pin_tilt_in_cheeks_deg": 2.816,
+    "tongue_tilt_on_pin_deg": 8.531,
+    "rocking_bound_by_faces_deg": 0.576,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   },
+   "metal Ø6": {
+    "pin_diameter_mm": 6.0,
+    "hole_diameter_mm": 6.2,
+    "diametral_clearance_mm": 0.2,
+    "radial_clearance_per_interface_mm": 0.1,
+    "tongue_in_plane_float_mm": 0.2,
+    "pin_tilt_in_cheeks_deg": 1.878,
+    "tongue_tilt_on_pin_deg": 5.711,
+    "rocking_bound_by_faces_deg": 0.576,
+    "axial_float_each_way_mm": 0.25,
+    "basis": "nominal dimensions of the design model; no measured hole or pin"
+   }
+  },
+  "stub_mm": [
+   12.0,
+   15.0
+  ],
+  "note": "solid checks on the short joint (the specimen's stubs): the joint's interior and the blade edges that close the fold; the full blades are covered nominally by the fold stage",
+  "stub_sweep": {
+   "names": [
+    "inner"
+   ],
+   "failed_poses_deg": [],
+   "step_deg": 1.0,
+   "open_overlap_mm3": 0.0,
+   "clear_to_deg": 76.75,
+   "first_contact_deg": 77.0,
+   "first_blocked_unresolved": false,
+   "limit_checked_deg": 81.619,
+   "stop_engages": true,
+   "stop_contact_psi_deg": 292.5,
+   "stop_overlap_at_1deg_mm3": 1.771,
+   "law_travel_deg": 69.619
+  },
+  "stub_matches_full_blades": true,
+  "in_plane_reach": {
+   "pin": "Ø5.7 (the loosest: the inner body's limit does not depend on the pin)",
+   "by_fold_deg": {
+    "0": {
+     "in-plane 000": {
+      "fraction": 0.0,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 1.866,
+      "at_radius_psi_w": [
+       26.233,
+       292.481,
+       7.88e-15
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 045": {
+      "fraction": 0.0,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 1.535,
+      "at_radius_psi_w": [
+       26.051,
+       292.481,
+       1.54e-14
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 090": {
+      "fraction": 0.0,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 0.534,
+      "at_radius_psi_w": [
+       25.924,
+       292.197,
+       5.16e-15
+      ],
+      "reachable_mm": 0.0
+     },
+     "in-plane 135": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 180": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 225": {
+      "fraction": 0.688,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 2.695,
+      "at_radius_psi_w": [
+       14.678,
+       254.554,
+       0.014
+      ],
+      "reachable_mm": 0.327
+     },
+     "in-plane 270": {
+      "fraction": 0.625,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 9.617,
+      "at_radius_psi_w": [
+       11.75,
+       270.254,
+       -0.089
+      ],
+      "reachable_mm": 0.297
+     },
+     "in-plane 315": {
+      "fraction": 0.0,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 3.504,
+      "at_radius_psi_w": [
+       17.671,
+       288.012,
+       -0.128
+      ],
+      "reachable_mm": 0.0
+     }
+    },
+    "0.25": {
+     "in-plane 000": {
+      "fraction": 0.25,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 1.382,
+      "at_radius_psi_w": [
+       26.229,
+       292.356,
+       2.55e-14
+      ],
+      "reachable_mm": 0.119
+     },
+     "in-plane 045": {
+      "fraction": 0.266,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 1.137,
+      "at_radius_psi_w": [
+       26.048,
+       292.356,
+       3.26e-14
+      ],
+      "reachable_mm": 0.126
+     },
+     "in-plane 090": {
+      "fraction": 0.641,
+      "limited_by": "stop tail on its wall",
+      "overlap_mm3": 0.195,
+      "at_radius_psi_w": [
+       25.912,
+       292.072,
+       9.66e-15
+      ],
+      "reachable_mm": 0.304
+     },
+     "in-plane 135": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 180": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 225": {
+      "fraction": 0.688,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 2.687,
+      "at_radius_psi_w": [
+       14.805,
+       254.298,
+       0.014
+      ],
+      "reachable_mm": 0.327
+     },
+     "in-plane 270": {
+      "fraction": 0.625,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 9.631,
+      "at_radius_psi_w": [
+       11.694,
+       269.886,
+       -0.093
+      ],
+      "reachable_mm": 0.297
+     },
+     "in-plane 315": {
+      "fraction": 0.625,
+      "limited_by": "inside the joint",
+      "overlap_mm3": 3.003,
+      "at_radius_psi_w": [
+       16.015,
+       286.654,
+       -0.154
+      ],
+      "reachable_mm": 0.297
+     }
+    },
+    "38": {
+     "in-plane 000": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 045": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 090": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 135": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 180": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 225": {
+      "fraction": 0.969,
+      "limited_by": "tongue rim or tail on the slot wall",
+      "overlap_mm3": 0.02,
+      "at_radius_psi_w": [
+       27.417,
+       235.485,
+       -0.365
+      ],
+      "reachable_mm": 0.46
+     },
+     "in-plane 270": {
+      "fraction": 0.625,
+      "limited_by": "tongue rim or tail on the slot wall",
+      "overlap_mm3": 2.869,
+      "at_radius_psi_w": [
+       27.376,
+       244.039,
+       -0.032
+      ],
+      "reachable_mm": 0.297
+     },
+     "in-plane 315": {
+      "fraction": 0.688,
+      "limited_by": "tongue rim or tail on the slot wall",
+      "overlap_mm3": 1.821,
+      "at_radius_psi_w": [
+       27.347,
+       246.154,
+       -0.015
+      ],
+      "reachable_mm": 0.327
+     }
+    },
+    "74.75": {
+     "in-plane 000": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 045": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 090": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 135": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 180": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 225": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 270": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     },
+     "in-plane 315": {
+      "fraction": 1.0,
+      "limited_by": null,
+      "reachable_mm": 0.475
+     }
+    }
+   },
+   "per_pin_mm": {
+    "printed Ø5.7": {
+     "0": {
+      "in-plane 000": 0.0,
+      "in-plane 045": 0.0,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.475,
+      "in-plane 180": 0.475,
+      "in-plane 225": 0.327,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.0
+     },
+     "0.25": {
+      "in-plane 000": 0.119,
+      "in-plane 045": 0.126,
+      "in-plane 090": 0.304,
+      "in-plane 135": 0.475,
+      "in-plane 180": 0.475,
+      "in-plane 225": 0.327,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.297
+     },
+     "38": {
+      "in-plane 000": 0.475,
+      "in-plane 045": 0.475,
+      "in-plane 090": 0.475,
+      "in-plane 135": 0.475,
+      "in-plane 180": 0.475,
+      "in-plane 225": 0.46,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.327
+     },
+     "74.75": {
+      "in-plane 000": 0.475,
+      "in-plane 045": 0.475,
+      "in-plane 090": 0.475,
+      "in-plane 135": 0.475,
+      "in-plane 180": 0.475,
+      "in-plane 225": 0.475,
+      "in-plane 270": 0.475,
+      "in-plane 315": 0.475
+     }
+    },
+    "printed Ø5.8": {
+     "0": {
+      "in-plane 000": 0.0,
+      "in-plane 045": 0.0,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.38,
+      "in-plane 180": 0.38,
+      "in-plane 225": 0.327,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.0
+     },
+     "0.25": {
+      "in-plane 000": 0.119,
+      "in-plane 045": 0.126,
+      "in-plane 090": 0.304,
+      "in-plane 135": 0.38,
+      "in-plane 180": 0.38,
+      "in-plane 225": 0.327,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.297
+     },
+     "38": {
+      "in-plane 000": 0.38,
+      "in-plane 045": 0.38,
+      "in-plane 090": 0.38,
+      "in-plane 135": 0.38,
+      "in-plane 180": 0.38,
+      "in-plane 225": 0.38,
+      "in-plane 270": 0.297,
+      "in-plane 315": 0.327
+     },
+     "74.75": {
+      "in-plane 000": 0.38,
+      "in-plane 045": 0.38,
+      "in-plane 090": 0.38,
+      "in-plane 135": 0.38,
+      "in-plane 180": 0.38,
+      "in-plane 225": 0.38,
+      "in-plane 270": 0.38,
+      "in-plane 315": 0.38
+     }
+    },
+    "printed Ø5.9": {
+     "0": {
+      "in-plane 000": 0.0,
+      "in-plane 045": 0.0,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.285,
+      "in-plane 180": 0.285,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.0
+     },
+     "0.25": {
+      "in-plane 000": 0.119,
+      "in-plane 045": 0.126,
+      "in-plane 090": 0.285,
+      "in-plane 135": 0.285,
+      "in-plane 180": 0.285,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     },
+     "38": {
+      "in-plane 000": 0.285,
+      "in-plane 045": 0.285,
+      "in-plane 090": 0.285,
+      "in-plane 135": 0.285,
+      "in-plane 180": 0.285,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     },
+     "74.75": {
+      "in-plane 000": 0.285,
+      "in-plane 045": 0.285,
+      "in-plane 090": 0.285,
+      "in-plane 135": 0.285,
+      "in-plane 180": 0.285,
+      "in-plane 225": 0.285,
+      "in-plane 270": 0.285,
+      "in-plane 315": 0.285
+     }
+    },
+    "metal Ø6": {
+     "0": {
+      "in-plane 000": 0.0,
+      "in-plane 045": 0.0,
+      "in-plane 090": 0.0,
+      "in-plane 135": 0.19,
+      "in-plane 180": 0.19,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.0
+     },
+     "0.25": {
+      "in-plane 000": 0.119,
+      "in-plane 045": 0.126,
+      "in-plane 090": 0.19,
+      "in-plane 135": 0.19,
+      "in-plane 180": 0.19,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     },
+     "38": {
+      "in-plane 000": 0.19,
+      "in-plane 045": 0.19,
+      "in-plane 090": 0.19,
+      "in-plane 135": 0.19,
+      "in-plane 180": 0.19,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     },
+     "74.75": {
+      "in-plane 000": 0.19,
+      "in-plane 045": 0.19,
+      "in-plane 090": 0.19,
+      "in-plane 135": 0.19,
+      "in-plane 180": 0.19,
+      "in-plane 225": 0.19,
+      "in-plane 270": 0.19,
+      "in-plane 315": 0.19
+     }
+    }
+   }
+  },
+  "seated_angle_shift_deg": {
+   "printed Ø5.7": 0.426,
+   "printed Ø5.8": 0.341,
+   "printed Ø5.9": 0.256,
+   "metal Ø6": 0.171
+  },
+  "seated_angle_note": "pulled outboard by its float, the tail's stop flank moves into its wall, so the blade seats turned forward by this angle (geometry of the nominal flank; it is a lead-lag offset of the deployed blade that depends on the pin fitted, not a clearance)",
+  "in_plane_directions_not_followed": [],
+  "path": {
+   "poses": {
+    "nominal": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.41e-05,
+      0.00167,
+      0.00822
+     ]
+    },
+    "w+1 rx+0 ry+0": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.237,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "w-1 rx+0 ry+0": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": -0.237,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000343,
+      0.00369,
+      0.014,
+      0.035,
+      0.071
+     ]
+    },
+    "w+0 rx+1 ry+0": {
+     "pose": {
+      "tilt": [
+       0.502,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000268
+     ]
+    },
+    "w+0 rx-1 ry+0": {
+     "pose": {
+      "tilt": [
+       -0.502,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000445,
+      0.0043,
+      0.015,
+      0.038
+     ]
+    },
+    "w+0 rx+0 ry+1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.658
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      9.71e-05,
+      0.00219,
+      0.00995,
+      0.027,
+      0.058
+     ]
+    },
+    "w+0 rx+0 ry-1": {
+     "pose": {
+      "tilt": [
+       0.0,
+       -0.658
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.9e-09
+     ]
+    },
+    "w+1 rx+1 ry+1": {
+     "pose": {
+      "tilt": [
+       0.209,
+       0.305
+      ],
+      "shift_w_mm": 0.091,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00035,
+      0.00352
+     ]
+    },
+    "w-1 rx-1 ry-1": {
+     "pose": {
+      "tilt": [
+       -0.209,
+       -0.305
+      ],
+      "shift_w_mm": -0.091,
+      "shift_uv_mm": [
+       0.0,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000532,
+      0.00457,
+      0.016
+     ]
+    },
+    "in-plane 000": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.119,
+       0.0
+      ],
+      "pin_shift_uv_mm": [
+       0.059,
+       0.0
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      1.58e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.27e-05,
+      0.00124,
+      0.00701
+     ]
+    },
+    "in-plane 045": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.089,
+       0.089
+      ],
+      "pin_shift_uv_mm": [
+       0.045,
+       0.045
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0091,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000512,
+      0.00442
+     ]
+    },
+    "in-plane 090": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       1.86e-17,
+       0.304
+      ],
+      "pin_shift_uv_mm": [
+       9.32e-18,
+       0.152
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.00395,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.68e-06,
+      0.000996
+     ]
+    },
+    "in-plane 135": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.336,
+       0.336
+      ],
+      "pin_shift_uv_mm": [
+       -0.168,
+       0.168
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      8.84e-06,
+      0.00113
+     ]
+    },
+    "in-plane 180": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.475,
+       5.82e-17
+      ],
+      "pin_shift_uv_mm": [
+       -0.237,
+       2.91e-17
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.6e-05
+     ]
+    },
+    "in-plane 225": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -0.231,
+       -0.231
+      ],
+      "pin_shift_uv_mm": [
+       -0.115,
+       -0.115
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.00123,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      8.07e-06,
+      0.00111
+     ]
+    },
+    "in-plane 270": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       -5.45e-17,
+       -0.297
+      ],
+      "pin_shift_uv_mm": [
+       -2.73e-17,
+       -0.148
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      5.6e-06,
+      0.0,
+      0.000123,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.54e-06,
+      0.000954,
+      0.00599
+     ]
+    },
+    "in-plane 315": {
+     "pose": {
+      "tilt": [
+       0.0,
+       0.0
+      ],
+      "shift_w_mm": 0.0,
+      "shift_uv_mm": [
+       0.21,
+       -0.21
+      ],
+      "pin_shift_uv_mm": [
+       0.105,
+       -0.105
+      ]
+     },
+     "angles_deg": [
+      0.25,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      70.75,
+      71.75,
+      72.75,
+      73.75,
+      74.75,
+      75.75,
+      76.75
+     ],
+     "overlap_mm3": [
+      0.00869,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.49e-09,
+      0.000629,
+      0.00487,
+      0.016
+     ]
+    }
+   },
+   "blocked": {
+    "w-1 rx+0 ry+0": {
+     "blocked_at_deg": [
+      74.75,
+      75.75,
+      76.75
+     ],
+     "unresolved_at_deg": []
+    },
+    "w+0 rx-1 ry+0": {
+     "blocked_at_deg": [
+      75.75,
+      76.75
+     ],
+     "unresolved_at_deg": []
+    },
+    "w+0 rx+0 ry+1": {
+     "blocked_at_deg": [
+      75.75,
+      76.75
+     ],
+     "unresolved_at_deg": []
+    },
+    "w-1 rx-1 ry-1": {
+     "blocked_at_deg": [
+      76.75
+     ],
+     "unresolved_at_deg": []
+    },
+    "in-plane 315": {
+     "blocked_at_deg": [
+      76.75
+     ],
+     "unresolved_at_deg": []
+    }
+   },
+   "angles_deg": [
+    0.25,
+    15.0,
+    30.0,
+    45.0,
+    60.0,
+    70.75,
+    71.75,
+    72.75,
+    73.75,
+    74.75,
+    75.75,
+    76.75
+   ],
+   "first_pose_deg": 0.25,
+   "note": "played poses start 0.25 deg off the stop: seated, the stop flank is a zero-gap contact, which a rocked pose shows as a sliver and which is the stop, not an obstruction. In-plane poses are at the magnitude the open pose allows (the stop or a cheek rim limits the rest); face-bounded poses are 95 % of the axial gap over the tongue's footprint"
+  },
+  "played_travel": {
+   "per_pose_deg": {
+    "nominal": 76.75,
+    "w+1 rx+0 ry+0": 76.75,
+    "w-1 rx+0 ry+0": 73.75,
+    "w+0 rx+1 ry+0": 76.75,
+    "w+0 rx-1 ry+0": 74.75,
+    "w+0 rx+0 ry+1": 74.75,
+    "w+0 rx+0 ry-1": 76.75,
+    "w+1 rx+1 ry+1": 76.75,
+    "w-1 rx-1 ry-1": 75.75,
+    "in-plane 000": 76.75,
+    "in-plane 045": 76.75,
+    "in-plane 090": 76.75,
+    "in-plane 135": 76.75,
+    "in-plane 180": 76.75,
+    "in-plane 225": 76.75,
+    "in-plane 270": 76.75,
+    "in-plane 315": 75.75
+   },
+   "min_deg": 73.75,
+   "limiting_pose": "w-1 rx+0 ry+0",
+   "resolution": "the checked angles (1 deg over the last span, the end of the nominal range included)",
+   "nominal_clear_to_deg": 76.75,
+   "sampling": "poses: the face-bounded extremes and the in-plane float at the magnitude the pose just off the stop allows; directions the stop blocks there are not followed along the fold (listed in in_plane_directions_not_followed), although the unseated blade could take them mid-fold. Angles: 15 deg apart up to 6 deg before the end, then 1 deg. A fold with play at these sampled poses, not a proof for every pose and angle"
+  }
+ },
+ "root": {
+  "parent reference speed": {
+   "blade_mass_g": 26.67,
+   "note": "rigid blade, no centrifugal stiffening, peak fibre stresses added as if they coincided (an upper hand value); spanwise stress is in the layer plane for a blade printed on its edge or flat, and across the layers only if printed standing: both ratios are given because no print orientation of a full blade is declared. The hub itself (placeholder cylinder, no motor interface) is not assessed",
+   "stations": [
+    {
+     "where": "first blade station (hub transition of the source)",
+     "centrifugal_force_n": 301.36,
+     "flap_moment_nmm": 456.42,
+     "lag_moment_nmm": 113.42,
+     "combined_mpa": 9.51,
+     "utilisation_in_plane": 0.48,
+     "utilisation_across_layers": 0.95
+    },
+    {
+     "where": "inboard end of the joint's blend zone",
+     "centrifugal_force_n": 203.93,
+     "flap_moment_nmm": 164.7,
+     "lag_moment_nmm": 36.62,
+     "combined_mpa": 6.25,
+     "utilisation_in_plane": 0.31,
+     "utilisation_across_layers": 0.62
+    }
+   ]
+  },
+  "allowance speed (knuckle span without thrust, Cd 1)": {
+   "blade_mass_g": 26.67,
+   "note": "rigid blade, no centrifugal stiffening, peak fibre stresses added as if they coincided (an upper hand value); spanwise stress is in the layer plane for a blade printed on its edge or flat, and across the layers only if printed standing: both ratios are given because no print orientation of a full blade is declared. The hub itself (placeholder cylinder, no motor interface) is not assessed",
+   "stations": [
+    {
+     "where": "first blade station (hub transition of the source)",
+     "centrifugal_force_n": 438.91,
+     "flap_moment_nmm": 839.16,
+     "lag_moment_nmm": 186.05,
+     "combined_mpa": 16.42,
+     "utilisation_in_plane": 0.82,
+     "utilisation_across_layers": 1.64
+    },
+    {
+     "where": "inboard end of the joint's blend zone",
+     "centrifugal_force_n": 297.02,
+     "flap_moment_nmm": 301.67,
+     "lag_moment_nmm": 59.29,
+     "combined_mpa": 10.69,
+     "utilisation_in_plane": 0.53,
+     "utilisation_across_layers": 1.07
+    }
+   ]
+  }
+ },
+ "surface": {
+  "skin": "blended",
+  "thickness_at_pin_mm": 6.1,
+  "baseline": "the printable source blade of the same size (its own thickness at the pin; private)",
+  "note": "smooth thickening of the section about its camber line; not an unchanged airfoil. The slot stays open at both edges, and beside the cheeks the surface drops to the tongue's face by the recess"
+ },
+ "spec": {
+  "name": "SC-h165-L71-p6-t20-c18-back40-r73",
+  "pin_diameter_mm": 6.0,
+  "hole_clearance_mm": 0.2,
+  "tongue_mm": 2.0,
+  "cheek_mm": 1.8,
+  "axial_gap_mm": 0.25,
+  "radial_gap_mm": 0.3,
+  "thickness_mm": 6.1,
+  "tail_half_angle_deg": 22.0,
+  "fold": -1,
+  "skin": "blended"
+ },
+ "withheld": {
+  "keys": [
+   "folded_envelope_planform.*",
+   "folded_envelope_solids.*",
+   "lap_radius_mm (at any depth)",
+   "tab_radius_mm (at any depth)",
+   "tail_reach_mm (at any depth)",
+   "stop_contact_radius_mm (at any depth)",
+   "stop_lever_mm (at any depth)",
+   "tab_lever_mm (at any depth)",
+   "zone_radius_mm (at any depth)",
+   "knuckle_span_mm (at any depth)",
+   "from_radius_mm (at any depth)",
+   "affected_span_mm (at any depth)",
+   "longest_mm (at any depth)",
+   "print_pose_size_mm (at any depth)",
+   "reach_mm (at any depth)",
+   "margin_mm (at any depth)",
+   "distance_from_pin_point_mm (at any depth)",
+   "max_thickness_ratio (at any depth)",
+   "smooth_deviation_mm (at any depth)",
+   "affected_span_fraction (at any depth)"
+  ],
+  "reason": "the packed envelope, the joint's radii and levers and a blade part's extent scale with the source blade's chord at the hinge and give it back (packed length = twice hinge radius plus wall radius; lap and wall radius are published fractions of the chord)",
+  "full_record": "candidate_full.json in the owner's private engineering package (not committed)"
+ }
+}

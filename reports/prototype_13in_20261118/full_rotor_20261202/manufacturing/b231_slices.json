@@ -1,0 +1,59 @@
+{
+ "note": "B-h231-interface specimen DRAFT in the issued on-edge pose; Bambu Studio 02.09.02.62, P1S 0.4, Generic PLA, 0.2 mm, 3 walls, 100 % zig-zag, 3 mm outer brim. Slicing statements only; nothing printed. Object 'catal' is the clevis, 'dil' the tongue.",
+ "cases": {
+  "b231_a_edge_nosupport": {
+   "warning": "It seems object b231_dil.stl has floating regions. Please re-orient the object or enable support generation.",
+   "filament_g": 43.45132064819336,
+   "time_total_s": 5254.3642578125,
+   "layers": 300,
+   "parts": {
+    "catal": {
+     "support_path_mm": 0.0,
+     "support_z_range_mm": null,
+     "support_path_between_same_part_walls_mm": 0.0,
+     "overhang_wall_path_mm": 304.9795057750693,
+     "bridge_path_mm": 46.545000000000115
+    },
+    "dil": {
+     "support_path_mm": 0.0,
+     "support_z_range_mm": null,
+     "support_path_between_same_part_walls_mm": 0.0,
+     "overhang_wall_path_mm": 185.4355578616904,
+     "bridge_path_mm": 0.0
+    }
+   },
+   "project_sha256": "99c5ec3f87bcda3d80d3a57b6adc7efb371c04c679ee3a41ff2149ec48b7fc04",
+   "project": "outputs/manufacturing/b231_a_edge_nosupport/b231_a_edge_nosupport.gcode.3mf"
+  },
+  "b231_e_edge_arachne_tree_plateonly": {
+   "warning": "",
+   "filament_g": 44.041900634765625,
+   "time_total_s": 5546.68505859375,
+   "layers": 300,
+   "parts": {
+    "catal": {
+     "support_path_mm": 2181.697590164868,
+     "support_z_range_mm": [
+      0.2,
+      6.0
+     ],
+     "support_path_between_same_part_walls_mm": 0.0,
+     "overhang_wall_path_mm": 270.2475355727111,
+     "bridge_path_mm": 46.50499999999994
+    },
+    "dil": {
+     "support_path_mm": 4176.160846540603,
+     "support_z_range_mm": [
+      0.2,
+      15.0
+     ],
+     "support_path_between_same_part_walls_mm": 0.0,
+     "overhang_wall_path_mm": 184.9657534617078,
+     "bridge_path_mm": 4.360000000000014
+    }
+   },
+   "project_sha256": "f146d46c0227b06d0cd0ab15c63a75b27b41e21114cde771df3e15f63276d3fd",
+   "project": "outputs/manufacturing/b231_e_edge_arachne_tree_plateonly/b231_e_edge_arachne_tree_plateonly.gcode.3mf"
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "schema": "pyfoldable.prototype.slicer_summary_public/1",
+ "physical_qualification": false,
+ "key": "R13",
+ "status": "reference slicing only: nothing printed, nothing measured, nothing sent to a printer or an operator",
+ "slicer": "Bambu Studio 02.09.02.62, Windows portable build, command line (outputs/tools/bambustudio_win/x/bambu-studio.exe)",
+ "profiles": {
+  "machine": "Bambu Lab P1S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL X1C",
+  "filament": {
+   "PLA": "Generic PLA",
+   "ASA": "Generic ASA"
+  },
+  "plate_type_assumed": "Textured PEI Plate",
+  "unknown": [
+   "filament brand and grade",
+   "build plate",
+   "dryness and lot of the filament"
+  ]
+ },
+ "declared_strategy": {
+  "wall_loops": "3",
+  "wall_generator": "arachne",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag",
+  "xy_hole_compensation": "0",
+  "xy_contour_compensation": "0",
+  "brim_type": "outer_only",
+  "brim_width": "8",
+  "enable_support": "1",
+  "support_type": "normal(auto)",
+  "support_on_build_plate_only": "1",
+  "support_remove_small_overhang": "0",
+  "independent_support_layer_height": "0"
+ },
+ "plate_count": 1,
+ "parts": {
+  "ic_kanat_kok": {
+   "copies": 2,
+   "orientation": true,
+   "why": "Sliding-face rule: the slot faces and the bore lie with the pin axis in the layer plane so the cheeks are vertical walls and the slot opens upward with no support inside; the turn of -4.3 deg about the pin puts the designed 0.3 mm stop facet flat on the bed (no flat added to the aero surface), and the length lies on the bed (warping rule).",
+   "scale": 1.0
+  },
+  "dis_kanat": {
+   "copies": 2,
+   "orientation": true,
+   "why": "Sliding-face rule: both tongue faces are vertical walls with the pin axis in the layer plane; the turn of -9.3 deg about the pin makes the stop pad a vertical wall instead of a down-facing face and lays the leading edge of the outboard blade near the bed, with the length on the bed (warping rule).",
+   "scale": 1.0
+  },
+  "gobek_alt": {
+   "copies": 1,
+   "orientation": true,
+   "why": "Bore rule: the clamp holes stand along the bed normal (round, layer hoops) and the full outer disc face is the designed flat on the bed, so the shank half-sockets in the split face open upward with no support.",
+   "scale": 1.0
+  },
+  "gobek_ust": {
+   "copies": 1,
+   "orientation": true,
+   "why": "Bore rule: turned over so the clamp holes stand along the bed normal and the full outer disc face is on the bed; the half-sockets and the recess in the split face open upward with no support.",
+   "scale": 1.0
+  }
+ },
+ "materials": {
+  "PLA": {
+   "filament_profile": "Generic PLA",
+   "brim_width_mm": 8.0,
+   "project": "R13_PLA_P1S04_plate1.3mf",
+   "project_sha256": "bfbbdf3f7db66fdaba7247bc9acd69c72bcdc8922224bb5cd1c4e2dde720277c",
+   "slicer_warning": "none",
+   "estimate_time": "1h 34m 16s; total estimated time: 1h 40m 32s",
+   "estimate_filament_length_mm": 13311.56,
+   "estimate_filament_mass_g": 39.7,
+   "layers": 164,
+   "reopen": {
+    "fresh_slicer_process": true,
+    "settings_keys_that_differ": 0,
+    "filament_length_mm": [
+     13311.56,
+     13310.2
+    ],
+    "same_toolpaths": false,
+    "reopened_project_sha256": "86133c948cddd4b43ace7f366779ed08b221885204ae3f2cb45fda2384d4fa51"
+   }
+  },
+  "ASA": {
+   "filament_profile": "Generic ASA",
+   "brim_width_mm": 8.0,
+   "project": "R13_ASA_P1S04_plate1.3mf",
+   "project_sha256": "20a10e3d753cf39ec2ed73085c73fd49e219e066ac123fadaf411053c22a8190",
+   "slicer_warning": "none",
+   "estimate_time": "1h 32m 17s; total estimated time: 1h 38m 33s",
+   "estimate_filament_length_mm": 12905.05,
+   "estimate_filament_mass_g": 32.28,
+   "layers": 164,
+   "reopen": {
+    "fresh_slicer_process": true,
+    "settings_keys_that_differ": 0,
+    "filament_length_mm": [
+     12905.05,
+     12903.72
+    ],
+    "same_toolpaths": false,
+    "reopened_project_sha256": "c40220bf6d57c2453f440cbd0f45104f3c6c73db3e255da2c96afa328751b603"
+   }
+  }
+ },
+ "brim_change": {
+  "change": "brim_width 8 mm for both materials (brim_type outer_only); every pose and every other setting unchanged (before: PLA 3 mm, ASA 5 mm)",
+  "adopted": true,
+  "reason": "the brim stays on the bed, clear of the excluded corner and of every sliding face, slot, pad, facet and bore; each outer blade and the hubs become one first-layer region; the inner blades are unchanged",
+  "not_met": "the inner blades stay two small first-layer islands: the slicer lays brim only where the plate support's base leaves room"
+ },
+ "inspection_verdicts": {
+  "tongue_1_6_mm": "4 wall lines across, no infill or gap fill; prints solid (below the old 2.0 mm rule)",
+  "hub_wall_1_3_mm": "3 wall lines at the clamp hole's angle, 96.7 % of probes covered",
+  "sliding_faces": "tongue and slot faces formed by wall lines on 99.4 to 99.96 % of samples, the cheeks' second level (bore rim) 98.3 %; no support on them",
+  "bores": "no support in any bore; crowns close as overhang wall over air",
+  "facet": "printed over support interface, about 0.1 mm deeper than drawn (open conflict)",
+  "tip_last_10_mm": "97.27 % filled, 1.89 % intended closing, 0.67 % core gap, 0.17 % under-filled (end region 0.45-3 mm: 3.72 % core gap)",
+  "two_copies": "model beads of the two copies of each blade within 0.12 mm",
+  "first_layer": "outer blades and hubs one brim region each; inner blades two small islands the brim cannot reach (plate support around them)"
+ },
+ "limits": [
+  "slicer estimates, not measurements",
+  "build plate assumed (Textured PEI), filament grade unknown, generic profiles",
+  "the reopened projects slice to the same settings but not bit-identical toolpaths",
+  "nothing printed or sent"
+ ]
+}

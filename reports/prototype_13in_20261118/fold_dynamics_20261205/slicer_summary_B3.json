@@ -1,0 +1,1585 @@
+{
+ "kind": "pyfoldable.prototype.print_pose_slicer_summary/2",
+ "name": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8",
+ "tag": "B3",
+ "status": "reference slicing only: nothing printed, nothing measured; not the operator's print; projects, poses, transforms, per-candidate inspection and renderings are kept in the owner-private package",
+ "physical_qualification": false,
+ "statements": "CAD statements (mesh) and slicing statements (G-code) only; there are no physical statements",
+ "slicer": {
+  "name": "Bambu Studio",
+  "version": "02.09.02.62",
+  "route": "command line of the Windows portable build; GUI not run",
+  "portable_zip_sha256": "e99a704660a25beadfe4fb6a0ca18f9e4ecabcf044e9a8da002ed9365921d343",
+  "local_copy_rehashed_and_equal": true,
+  "one_process_at_a_time": true
+ },
+ "profiles": {
+  "machine": "Bambu Lab P1S 0.4 nozzle",
+  "filament": "Generic PLA",
+  "process_parent": "0.20mm Standard @BBL X1C"
+ },
+ "reference_rule_set": {
+  "wall_loops": "3",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag",
+  "xy_hole_compensation": "0",
+  "xy_contour_compensation": "0",
+  "brim_type": "outer_only",
+  "brim_width": "3",
+  "wall_generator": "arachne",
+  "enable_support": "1",
+  "support_type": "tree(auto)",
+  "support_on_build_plate_only": "1"
+ },
+ "input_sha256": {
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_catal_hinge.step": "1474f9c4bbee762178d8ed8babb5f6f233fe1fefaa70e94e693fa162e2b613c2",
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_catal.stl": "8b9ff7cf0c95c385e84436f733fb5d95a975586c4c3f4f206e60b264d17e5871",
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_dil_hinge.step": "f0ded30fd7e74034c9298cd69204db56cca16e976f8394956f08d110f649cb6b",
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_dil.stl": "c5e75a92ddb5189c80dc0a5dff16b8a691d67b060accff05245326874af8de6a",
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_kenar_mastari_hinge.step": "d0256fa0f26454be7136d008ec88ad93801c558bad029349e030b4e3237a2626",
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_kenar_mastari.stl": "b807c99afea7887c1b6c18e59707fc6c96c988ebee819b2b158ea0e98a7f2fe3",
+  "specimen.json": "d50d00af0633dd36fe86b4039abfe3784ab3db58b214a891fc6aec2d1a668da5",
+  "fe_geometry.json": "d4da8ad5e38cfc51ee3ea882025f484ba4b48ed250e90a22c41624741c921aae"
+ },
+ "source_records_against_the_issued_pose": "consistent",
+ "issued_stl_pose": {
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_catal.stl": {
+   "pose": "edge_u_pos",
+   "seated_on_the_bed_corner": true
+  },
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_dil.stl": {
+   "pose": "edge_u_neg",
+   "seated_on_the_bed_corner": true
+  },
+  "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-env36-s14-fl8_kenar_mastari.stl": {
+   "pose": "flat_w_pos",
+   "seated_on_the_bed_corner": false
+  }
+ },
+ "candidates": {
+  "ids": {
+   "T1": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {},
+    "state": "inspected"
+   },
+   "T1x": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "enable_support": "0"
+    },
+    "state": "inspected"
+   },
+   "T1b0": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "brim_type": "no_brim"
+    },
+    "state": "inspected"
+   },
+   "T1ba": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "brim_type": "auto_brim"
+    },
+    "state": "inspected"
+   },
+   "T1n": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "support_type": "normal(auto)",
+     "support_remove_small_overhang": "0",
+     "independent_support_layer_height": "0"
+    },
+    "state": "inspected"
+   },
+   "T1t": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "support_threshold_angle": "15"
+    },
+    "state": "inspected"
+   },
+   "T1c": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "thick_bridges": "1"
+    },
+    "state": "inspected"
+   },
+   "T1f": {
+    "part": "tongue",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "layer_height": "0.12"
+    },
+    "state": "inspected"
+   },
+   "T0": {
+    "part": "tongue",
+    "pose": "edge_u_pos",
+    "layer_axis_hinge_frame": "+u",
+    "changes_against_the_reference_rule_set": {},
+    "state": "inspected"
+   },
+   "C0": {
+    "part": "clevis",
+    "pose": "edge_u_pos",
+    "layer_axis_hinge_frame": "+u",
+    "changes_against_the_reference_rule_set": {},
+    "state": "inspected"
+   },
+   "C0b0": {
+    "part": "clevis",
+    "pose": "edge_u_pos",
+    "layer_axis_hinge_frame": "+u",
+    "changes_against_the_reference_rule_set": {
+     "brim_type": "no_brim"
+    },
+    "state": "inspected"
+   },
+   "C0be": {
+    "part": "clevis",
+    "pose": "edge_u_pos",
+    "layer_axis_hinge_frame": "+u",
+    "changes_against_the_reference_rule_set": {
+     "brim_type": "brim_ears"
+    },
+    "state": "inspected"
+   },
+   "G0": {
+    "part": "gauge",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {},
+    "state": "inspected"
+   },
+   "G0p": {
+    "part": "gauge",
+    "pose": "edge_u_neg",
+    "layer_axis_hinge_frame": "-u",
+    "changes_against_the_reference_rule_set": {
+     "brim_type": "no_brim",
+     "enable_support": "0"
+    },
+    "state": "inspected"
+   }
+  },
+  "per_candidate_inspection": "not in this file: pose_comparison.json of the owner-private package (key 'candidates')"
+ },
+ "findings": {
+  "a_tongue_adhesion": {
+   "question": "tongue adhesion in the pose with the far-edge flat on the bed",
+   "first_layer_model_bead_area_share_of_the_cad_flat_percent": 88.5685,
+   "volume_centroid_inside_the_footprint_along_the_span": true,
+   "volume_centroid_inside_the_footprint_across": true,
+   "support_path_within_0.6mm_of_a_surface_mm": {
+    "T1": {
+     "stop flank, working (bearing band)": 0.0,
+     "tail root fillet, working-flank side": 0.0,
+     "stop flank, other (band radius)": 30.259,
+     "tail root fillet, other side": 3.725,
+     "face +w (slides in the slot)": 68.24,
+     "face -w (slides in the slot)": 83.955,
+     "hole wall": 3.253,
+     "tab hole wall": 21.214
+    },
+    "T1ba": {
+     "stop flank, working (bearing band)": 0.0,
+     "tail root fillet, working-flank side": 0.0,
+     "stop flank, other (band radius)": 30.259,
+     "tail root fillet, other side": 3.725,
+     "face +w (slides in the slot)": 68.24,
+     "face -w (slides in the slot)": 83.955,
+     "hole wall": 3.253,
+     "tab hole wall": 21.214
+    },
+    "T1b0": {
+     "stop flank, working (bearing band)": 0.0,
+     "tail root fillet, working-flank side": 0.0,
+     "stop flank, other (band radius)": 30.259,
+     "tail root fillet, other side": 3.725,
+     "face +w (slides in the slot)": 68.24,
+     "face -w (slides in the slot)": 83.955,
+     "hole wall": 3.253,
+     "tab hole wall": 21.214
+    },
+    "T1n": {
+     "stop flank, working (bearing band)": 0.0,
+     "tail root fillet, working-flank side": 0.0,
+     "stop flank, other (band radius)": 21.859,
+     "tail root fillet, other side": 25.631,
+     "face +w (slides in the slot)": 217.237,
+     "face -w (slides in the slot)": 224.7,
+     "hole wall": 0.0,
+     "tab hole wall": 0.0
+    },
+    "T1t": {
+     "stop flank, working (bearing band)": 0.0,
+     "tail root fillet, working-flank side": 0.0,
+     "stop flank, other (band radius)": 15.529,
+     "tail root fillet, other side": 4.194,
+     "face +w (slides in the slot)": 35.523,
+     "face -w (slides in the slot)": 55.927,
+     "hole wall": 14.783,
+     "tab hole wall": 21.224
+    }
+   },
+   "support_path_inside_the_pin_hole_mm": {
+    "T1": {
+     "support_path_inside_the_pin_hole_mm": 30.643,
+     "support_type": "tree(auto) (reference)"
+    },
+    "T1ba": {
+     "support_path_inside_the_pin_hole_mm": 30.643,
+     "support_type": "tree(auto) (reference)"
+    },
+    "T1b0": {
+     "support_path_inside_the_pin_hole_mm": 30.643,
+     "support_type": "tree(auto) (reference)"
+    },
+    "T1n": {
+     "support_path_inside_the_pin_hole_mm": 0.0,
+     "support_type": "normal(auto)"
+    },
+    "T1t": {
+     "support_path_inside_the_pin_hole_mm": 121.414,
+     "support_type": "tree(auto) (reference)"
+    },
+    "T1f": {
+     "support_path_inside_the_pin_hole_mm": 57.049,
+     "support_type": "tree(auto) (reference)"
+    }
+   },
+   "part_height_over_smaller_first_layer_footprint_side": 2.184,
+   "volume_centroid_over_the_first_layer_model_footprint": true,
+   "share_of_the_part_length_along_v_that_the_first_layer_covers": 0.719,
+   "without_support": {
+    "candidate": "T1x",
+    "sliced": true,
+    "slicer_warning": "It seems object dil_edge_u_neg.stl has floating regions. Please re-orient the object or enable support generation.",
+    "surfaces_then_over_air_percent_of_area": {
+     "stop flank, other (band radius)": 100.0,
+     "tail root fillet, other side": 83.0325
+    }
+   },
+   "brim_rules": {
+    "T1": {
+     "brim_type": "outer_only (reference)",
+     "brim_path_mm": 711.725,
+     "brim_path_within_0.6mm_mm": {
+      "face +w (slides in the slot)": 0.0,
+      "face -w (slides in the slot)": 34.557,
+      "tab hole wall": 0.0,
+      "stop flank, working (bearing band)": 0.0,
+      "stop flank, other (band radius)": 0.0,
+      "tail root fillet, working-flank side": 0.0,
+      "tail root fillet, other side": 0.0,
+      "hole wall": 0.0
+     },
+     "time_s_total": 2233.1,
+     "warning": "none"
+    },
+    "T1ba": {
+     "brim_type": "auto_brim",
+     "brim_path_mm": 3769.859,
+     "brim_path_within_0.6mm_mm": {
+      "face +w (slides in the slot)": 0.0,
+      "face -w (slides in the slot)": 34.52,
+      "tab hole wall": 0.0,
+      "stop flank, working (bearing band)": 0.0,
+      "stop flank, other (band radius)": 0.0,
+      "tail root fillet, working-flank side": 0.0,
+      "tail root fillet, other side": 0.0,
+      "hole wall": 0.0
+     },
+     "time_s_total": 2307.2,
+     "warning": "none"
+    },
+    "T1b0": {
+     "brim_type": "no_brim",
+     "brim_path_mm": 0.0,
+     "brim_path_within_0.6mm_mm": {
+      "face +w (slides in the slot)": 0.0,
+      "face -w (slides in the slot)": 0.0,
+      "tab hole wall": 0.0,
+      "stop flank, working (bearing band)": 0.0,
+      "stop flank, other (band radius)": 0.0,
+      "tail root fillet, working-flank side": 0.0,
+      "tail root fillet, other side": 0.0,
+      "hole wall": 0.0
+     },
+     "time_s_total": 2213.0,
+     "warning": "none"
+    }
+   }
+  },
+  "b_other_side_of_the_tail": {
+   "question": "what is under the tail root fillet and the flank of the side away from the working flank",
+   "candidates": {
+    "T1": {
+     "what": "far-edge flat on the bed (bed normal -u, working stop flank up), reference rule set",
+     "layer_axis_hinge_frame": "-u",
+     "under_first_layer": {
+      "stop flank, other (band radius)": "itf 19 base0 5 base 30 air 45; s 2",
+      "tail root fillet, other side": "own 17 itf 12 air 71",
+      "stop flank, working (bearing band)": "own 98 none 2; s 1",
+      "tail root fillet, working-flank side": "own 100"
+     },
+     "not_on_own_layers_or_bed_percent_of_area": {
+      "stop flank, other (band radius)": 100.0,
+      "tail root fillet, other side": 82.852,
+      "stop flank, working (bearing band)": 2.4254,
+      "tail root fillet, working-flank side": 0.0
+     }
+    },
+    "T1n": {
+     "what": "T1 with normal support on the model's own layer grid, small overhangs not skipped (b: first try; the support rule that stays out of the pin hole)",
+     "layer_axis_hinge_frame": "-u",
+     "under_first_layer": {
+      "stop flank, other (band radius)": "itf 66 air 34; s 2",
+      "tail root fillet, other side": "own 18 itf 45 air 36",
+      "stop flank, working (bearing band)": "own 97 air 1 none 2; s 1",
+      "tail root fillet, working-flank side": "own 100"
+     },
+     "not_on_own_layers_or_bed_percent_of_area": {
+      "stop flank, other (band radius)": 100.0,
+      "tail root fillet, other side": 81.9495,
+      "stop flank, working (bearing band)": 2.7985,
+      "tail root fillet, working-flank side": 0.0
+     }
+    },
+    "T1t": {
+     "what": "T1 with support threshold 15 deg: support only under faces flatter than the 22 deg flank (b: second try)",
+     "layer_axis_hinge_frame": "-u",
+     "under_first_layer": {
+      "stop flank, other (band radius)": "itf 23 base0 1 base 2 air 75; s 2",
+      "tail root fillet, other side": "own 17 itf 12 air 71",
+      "stop flank, working (bearing band)": "own 97 air 1 none 2; s 1",
+      "tail root fillet, working-flank side": "own 100"
+     },
+     "not_on_own_layers_or_bed_percent_of_area": {
+      "stop flank, other (band radius)": 100.0,
+      "tail root fillet, other side": 82.852,
+      "stop flank, working (bearing band)": 2.6119,
+      "tail root fillet, working-flank side": 0.0
+     }
+    },
+    "T0": {
+     "what": "the other edge pose (bed normal +u, the earlier reference pose): the tongue has no flat on this edge any more",
+     "layer_axis_hinge_frame": "+u",
+     "under_first_layer": {
+      "stop flank, other (band radius)": "own 99 air 1; s 6",
+      "tail root fillet, other side": "own 100; s 1",
+      "stop flank, working (bearing band)": "itf 17 base0 3 base 62 air 18 none 1; s 1",
+      "tail root fillet, working-flank side": "own 21 itf 34 air 45"
+     },
+     "not_on_own_layers_or_bed_percent_of_area": {
+      "stop flank, other (band radius)": 0.5063,
+      "tail root fillet, other side": 0.0,
+      "stop flank, working (bearing band)": 100.0,
+      "tail root fillet, working-flank side": 79.1594
+     }
+    }
+   }
+  },
+  "c_bore_crowns": {
+   "question": "bore crowns closed over air",
+   "as_sliced": {
+    "T1": {
+     "pin hole": {
+      "span_of_closing_layer_mm": 1.75,
+      "flat_closing_layer_inside_the_nominal_circle_by_mm": 0.0945,
+      "bridge_path_within_1.5mm_mm": 0.0
+     },
+     "layer_height_mm": 0.2,
+     "changes": {}
+    },
+    "T1c": {
+     "pin hole": {
+      "span_of_closing_layer_mm": 1.75,
+      "flat_closing_layer_inside_the_nominal_circle_by_mm": 0.0945,
+      "bridge_path_within_1.5mm_mm": 0.0
+     },
+     "layer_height_mm": 0.2,
+     "changes": {
+      "thick_bridges": "1"
+     }
+    },
+    "T1f": {
+     "pin hole": {
+      "span_of_closing_layer_mm": 1.3,
+      "flat_closing_layer_inside_the_nominal_circle_by_mm": 0.0519,
+      "bridge_path_within_1.5mm_mm": 0.0
+     },
+     "layer_height_mm": 0.12,
+     "changes": {
+      "layer_height": "0.12"
+     }
+    },
+    "C0b0": {
+     "hole wall, cheek +w": {
+      "span_of_closing_layer_mm": 2.25,
+      "flat_closing_layer_inside_the_nominal_circle_by_mm": 0.1574
+     },
+     "hole wall, cheek -w": {
+      "span_of_closing_layer_mm": 2.25,
+      "flat_closing_layer_inside_the_nominal_circle_by_mm": 0.1574
+     }
+    }
+   },
+   "settings_that_exist_in_this_slicer_for_bridges_and_overhangs": {
+    "bridge_angle": "0",
+    "bridge_flow": "1",
+    "bridge_no_support": "0",
+    "bridge_speed": [
+     "50",
+     "50"
+    ],
+    "detect_overhang_wall": "1",
+    "enable_overhang_bridge_fan": [
+     "1"
+    ],
+    "enable_overhang_speed": [
+     "1",
+     "1"
+    ],
+    "internal_bridge_support_thickness": "0.8",
+    "max_bridge_length": "0",
+    "overhang_1_4_speed": [
+     "0",
+     "0"
+    ],
+    "overhang_2_4_speed": [
+     "50",
+     "50"
+    ],
+    "overhang_3_4_speed": [
+     "30",
+     "30"
+    ],
+    "overhang_4_4_speed": [
+     "10",
+     "10"
+    ],
+    "overhang_fan_speed": [
+     "100"
+    ],
+    "overhang_fan_threshold": [
+     "50%"
+    ],
+    "overhang_threshold_participating_cooling": [
+     "95%"
+    ],
+    "overhang_totally_speed": [
+     "10",
+     "30"
+    ],
+    "override_process_overhang_speed": [
+     "0"
+    ],
+    "support_remove_small_overhang": "0",
+    "thick_bridges": "0"
+   },
+   "what_they_do_here": "the crown is closed by Outer / Overhang wall loops, not by bridge beads (bridge path at the bore: 0 mm), so bridge settings do not reach it; overhang speed and fan settings change how those loops are laid, not what is under them; support from the model puts support inside the bore (earlier study); a finer layer shortens the closing span",
+   "geometric_chord_closed_by_one_layer_mm": {
+    "0.12": 1.9694,
+    "0.2": 2.5298
+   },
+   "teardrop_45deg_not_applied": {
+    "apex_above_the_crown_mm": 1.6983,
+    "width_where_it_leaves_the_circle_mm": 5.7983,
+    "tongue_bore": {
+     "crown_polar_deg": 180.0,
+     "pull_line_polar_deg": 270.0,
+     "arc_replaced_deg": 90.0,
+     "of_which_in_the_pressed_half_deg": 45.0,
+     "of_which_within_60deg_of_the_pull_line_deg": 15.0,
+     "of_which_within_45deg_of_the_pull_line_deg": 0.0
+    },
+    "clevis_bores": {
+     "crown_polar_deg": 0.0,
+     "pull_line_polar_deg": 90.0,
+     "arc_replaced_deg": 90.0,
+     "of_which_in_the_pressed_half_deg": 45.0,
+     "of_which_within_60deg_of_the_pull_line_deg": 15.0,
+     "of_which_within_45deg_of_the_pull_line_deg": 0.0
+    },
+    "note": "geometry only: the pull line is the span direction (the tongue is pulled outboard, +v: its bore is pressed on its -v half, the clevis bores on their +v half); the stop reaction and the direction of the real pin force are not in this number"
+   },
+   "reaming_allowance_not_applied": {
+    "bore_printed_mm": 8.0,
+    "reamed_to_mm": 8.2,
+    "radial_stock_mm": 0.1,
+    "outer_wall_line_width_mm": 0.42,
+    "outer_wall_left_after_reaming_mm": 0.32,
+    "note": "the reamer would remove 0.1 mm of the 0.42 mm outer wall all round, with it the loop seams' surface and the flat of the closing layer where that lies less than 0.1 mm inside the printed circle; it cuts the bore's wall surface, which is the bearing. Whether the crown's sag stays within the stock is a physical question"
+   }
+  },
+  "d_stair_steps": {
+   "question": "stair steps of the 22 deg stop face of the tongue",
+   "face_angle_from_the_bed_plane_deg": 22.0,
+   "candidates": {
+    "T1": {
+     "layer_height_mm": 0.2,
+     "tread_along_the_face_mm": 0.5339,
+     "horizontal_step_mm": 0.495,
+     "step_normal_to_the_face_mm": 0.1854,
+     "time_s_total": 2233.1,
+     "filament_g": 8.94,
+     "inspected": true,
+     "working_flank_not_on_own_layers_percent": 2.4254
+    },
+    "T1f": {
+     "layer_height_mm": 0.12,
+     "tread_along_the_face_mm": 0.3203,
+     "horizontal_step_mm": 0.297,
+     "step_normal_to_the_face_mm": 0.1113,
+     "time_s_total": 3402.1,
+     "filament_g": 9.0,
+     "inspected": true,
+     "working_flank_not_on_own_layers_percent": 3.1716
+    }
+   },
+   "time_cost_of_the_finer_layer_s": 1169.0
+  },
+  "e_clevis_adhesion": {
+   "question": "clevis without brim; adhesion tabs without the GUI",
+   "first_layer_model_bead_area_share_of_the_cad_flat_percent": 96.2192,
+   "brim_rules": {
+    "C0": {
+     "brim_type": "outer_only (reference)",
+     "brim_path_mm": 1024.831,
+     "brim_path_between_the_slot_faces_mm": 82.962
+    },
+    "C0b0": {
+     "brim_type": "no_brim",
+     "brim_path_mm": 0.0,
+     "brim_path_between_the_slot_faces_mm": 0.0
+    },
+    "C0be": {
+     "brim_type": "brim_ears",
+     "brim_path_mm": 0.0,
+     "brim_path_between_the_slot_faces_mm": 0.0
+    }
+   },
+   "brim_ears_setting_alone": "brim type 'brim_ears' with no ear points gives no brim",
+   "ears_trial_points_file_in_the_project": {
+    "what": "brim ears on the clevis from a points file written into the saved project; command line only",
+    "assumption": "format of Metadata/brim_ear_points.txt inferred from strings in the slicer binary: header 'brim_points_format_version=<n>', then 'object_id=<n>|' followed by x y z radius per point in the object's own mesh coordinates; not a documented interface",
+    "source_project": "B3_C0be_catal_edge_u_pos.3mf",
+    "ear_radius_mm": 4.0,
+    "points": 4,
+    "points_are": "two corners of the clamp end of the print flat and one point on each long edge a third of the way to the knuckle",
+    "trials": [
+     {
+      "header_version": 0,
+      "object_id": 1,
+      "points_height_relative_to_the_bed_mm": 0.0,
+      "cli_return_code": 0,
+      "error": "Success.",
+      "project_written": true,
+      "brim_type_in_the_result": "brim_ears",
+      "brim_path_mm": 0.0,
+      "ear_points_member_kept_in_the_result": true
+     },
+     {
+      "header_version": 0,
+      "object_id": 1,
+      "points_height_relative_to_the_bed_mm": -0.1,
+      "cli_return_code": 0,
+      "error": "Success.",
+      "project_written": true,
+      "brim_type_in_the_result": "brim_ears",
+      "brim_path_mm": 106.984,
+      "ear_points_member_kept_in_the_result": true,
+      "brim_path_within_the_ear_radius_plus_1mm_of_a_point_mm": 106.984,
+      "brim_path_per_point_mm": [
+       35.735,
+       35.807,
+       0.0,
+       35.442
+      ],
+      "largest_distance_of_a_brim_bead_from_its_nearest_point_mm": 3.208,
+      "brim_path_with_abs_w_below_the_slot_half_width_mm": 0.0,
+      "slicer": {
+       "time_s_total": 3563.46,
+       "filament_g": 24.924,
+       "warning": "none"
+      }
+     }
+    ],
+    "ears_obtained": true,
+    "reading": "with header version 0, object id 1 and the points 0.1 mm below the bed plane the command line made 107 mm of brim, 107 mm of it within 5 mm of the four points and 0 mm inside the slot width; per point 36, 36, 0, 35 mm (a point with 0 got no ear): ears can be had without the GUI, but only through this undocumented project member, not through a setting."
+   },
+   "tab_geometry_if_ears_are_not_wanted_from_the_slicer": "not modelled. Round tabs one layer (0.2 mm) thick and about 8 mm across, joined to the edge of the print flat by a 0.4 mm neck, at the two corners of the clamp end and on both long edges of the flat between the clamp end and the knuckle; none within the length of the slot mouth, at the seat rings, the pin holes, the clamp hole or the stop wall"
+  },
+  "f_lands": {
+   "question": "lands and set-back slot faces",
+   "surfaces": {
+    "slot land +w": {
+     "under_first_layer": "own 99 air 1; s 45",
+     "not_on_own_layers_or_bed_percent_of_area": 0.7016
+    },
+    "land step wall +w": {
+     "under_first_layer": "own 89 air 11; s 4",
+     "not_on_own_layers_or_bed_percent_of_area": 11.4323
+    },
+    "slot face +w": {
+     "under_first_layer": "own 99; s 21",
+     "not_on_own_layers_or_bed_percent_of_area": 0.5088
+    },
+    "slot face at the stop pocket +w": {
+     "under_first_layer": "own 98 none 2",
+     "not_on_own_layers_or_bed_percent_of_area": 2.4306
+    },
+    "slot land -w": {
+     "under_first_layer": "own 99 air 1; s 41",
+     "not_on_own_layers_or_bed_percent_of_area": 0.6999
+    },
+    "land step wall -w": {
+     "under_first_layer": "own 84 air 16",
+     "not_on_own_layers_or_bed_percent_of_area": 15.8672
+    },
+    "slot face -w": {
+     "under_first_layer": "own 99; s 63",
+     "not_on_own_layers_or_bed_percent_of_area": 0.4949
+    },
+    "slot face at the stop pocket -w": {
+     "under_first_layer": "own 100; s 154",
+     "not_on_own_layers_or_bed_percent_of_area": 0.2903
+    }
+   },
+   "slot_faces_are": "vertical (slot open toward the bed normal or the side)",
+   "nominal_half_widths_mm": {
+    "slot_half_width_at_the_lands_mm": 1.25,
+    "slot_half_width_set_back_mm": 1.4,
+    "land_radius_mm": 8.1
+   },
+   "width_between_the_lands_as_sliced": {
+    "what": "width of the slot between its two lands around the pin hole",
+    "nominal_mm": 2.5,
+    "step_of_the_measurement_mm": 0.05,
+    "samples": 3000,
+    "samples_without_a_value": 0,
+    "median_mm": 2.5,
+    "min_mm": 2.45,
+    "max_mm": 2.5,
+    "p1_mm": 2.5,
+    "p99_mm": 2.5,
+    "share_within_0.1mm_of_nominal": 1.0
+   },
+   "width_between_the_set_back_faces_as_sliced": {
+    "what": "width of the slot between its two set-back faces",
+    "nominal_mm": 2.8,
+    "step_of_the_measurement_mm": 0.05,
+    "samples": 3000,
+    "samples_without_a_value": 3,
+    "median_mm": 2.8,
+    "min_mm": 2.65,
+    "max_mm": 3.15,
+    "p1_mm": 2.75,
+    "p99_mm": 2.8,
+    "share_within_0.1mm_of_nominal": 0.999
+   },
+   "step_per_side_as_sliced_mm": 0.15,
+   "step_per_side_nominal_mm": 0.15,
+   "resolution_of_the_measurement_mm": 0.05
+  }
+ },
+ "recommended": {
+  "tongue": {
+   "candidate": "T1n",
+   "pose": "edge_u_neg",
+   "turn_about_v_deg": 90.0,
+   "bed_normal_hinge": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "layer_axis_hinge_frame": "-u",
+   "rule_set": {
+    "wall_loops": "3",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "wall_generator": "arachne",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_on_build_plate_only": "1",
+    "support_remove_small_overhang": "0",
+    "independent_support_layer_height": "0"
+   },
+   "changes_against_the_reference_rule_set": {
+    "support_type": "normal(auto)",
+    "support_remove_small_overhang": "0",
+    "independent_support_layer_height": "0"
+   },
+   "project": "B3_T1n_dil_edge_u_neg.3mf",
+   "slicer": {
+    "filament_g": 9.14,
+    "time_s_model_and_total": [
+     1786.2,
+     2191.2
+    ],
+    "warning": "none"
+   },
+   "brim_path_mm": 721.94,
+   "first_layer_model_bead_area_share_of_the_cad_flat_percent": 88.5557,
+   "layers_printed_share_of_the_layer_slots_percent": 99.505,
+   "has_support": true
+  },
+  "clevis": {
+   "candidate": "C0b0",
+   "pose": "edge_u_pos",
+   "turn_about_v_deg": -90.0,
+   "bed_normal_hinge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "layer_axis_hinge_frame": "+u",
+   "rule_set": {
+    "wall_loops": "3",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "brim_type": "no_brim",
+    "brim_width": "3",
+    "wall_generator": "arachne",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_on_build_plate_only": "1"
+   },
+   "changes_against_the_reference_rule_set": {
+    "brim_type": "no_brim"
+   },
+   "project": "B3_C0b0_catal_edge_u_pos.3mf",
+   "slicer": {
+    "filament_g": 24.91,
+    "time_s_model_and_total": [
+     3154.7,
+     3559.8
+    ],
+    "warning": "none"
+   },
+   "brim_path_mm": 0.0,
+   "first_layer_model_bead_area_share_of_the_cad_flat_percent": 96.2192,
+   "layers_printed_share_of_the_layer_slots_percent": 99.6109,
+   "has_support": true
+  },
+  "gauge": {
+   "candidate": "G0p",
+   "pose": "edge_u_neg",
+   "turn_about_v_deg": 90.0,
+   "bed_normal_hinge": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "layer_axis_hinge_frame": "-u",
+   "rule_set": {
+    "wall_loops": "3",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "brim_type": "no_brim",
+    "brim_width": "3",
+    "wall_generator": "arachne",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_on_build_plate_only": "1"
+   },
+   "changes_against_the_reference_rule_set": {
+    "brim_type": "no_brim",
+    "enable_support": "0"
+   },
+   "project": "B3_G0p_kenar_mastari_edge_u_neg.3mf",
+   "slicer": {
+    "filament_g": 0.27,
+    "time_s_model_and_total": [
+     91.3,
+     496.4
+    ],
+    "warning": "none"
+   },
+   "brim_path_mm": 0.0,
+   "first_layer_model_bead_area_share_of_the_cad_flat_percent": 88.0032,
+   "layers_printed_share_of_the_layer_slots_percent": 100.0,
+   "has_support": false
+  },
+  "checks": [
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "stop flank, working (bearing band): share of its area over support or air",
+    "value": 0.933,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "stop flank, working (bearing band): share of its area where no bead was found (thin region not printed)",
+    "value": 1.866,
+    "unit": "% of the surface area",
+    "limit": "<= 1",
+    "pass": false
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "tail root fillet, working-flank side: share of its area over support or air",
+    "value": 0.0,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "tail root fillet, other side: share of its area over support or air",
+    "value": 81.949,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": false
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "stop flank, other (band radius): share of its area over support or air",
+    "value": 100.0,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": false
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "face +w (slides in the slot): share of its area over support or air",
+    "value": 0.218,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "face -w (slides in the slot): share of its area over support or air",
+    "value": 0.248,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "thickness between the two faces as sliced: median minus nominal, absolute",
+    "value": 0.05,
+    "unit": "mm",
+    "limit": "<= 0.1",
+    "pass": true,
+    "median_mm": 2.05,
+    "nominal_mm": 2.0
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "brim path within 0.6 mm of: stop flank, working (bearing band)",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "brim path within 0.6 mm of: tab hole wall",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "brim path within 0.6 mm of: hole wall",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "brim path within 0.6 mm of: face +w (slides in the slot)",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "brim path within 0.6 mm of: face -w (slides in the slot)",
+    "value": 42.892,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": false
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "support path inside the pin hole",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "support path within 0.6 mm of: stop flank, working (bearing band)",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "support path within 0.6 mm of: tail root fillet, working-flank side",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "support path within 0.6 mm of: hole wall",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "support path within 0.6 mm of: tab hole wall",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "support path within 0.6 mm of: face +w (slides in the slot)",
+    "value": 217.237,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": false,
+    "note": "support beads beside or below the edge of the face; the share of the face that is built over support is its own row"
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "support path within 0.6 mm of: face -w (slides in the slot)",
+    "value": 224.7,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": false,
+    "note": "support beads beside or below the edge of the face; the share of the face that is built over support is its own row"
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "pin hole: unsupported span of the layer that closes the bore crown",
+    "value": 1.7,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": false
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "stair step of the working stop face, normal to the face",
+    "value": 0.185,
+    "unit": "mm",
+    "limit": "<= 0.1",
+    "pass": false,
+    "layer_height_mm": 0.2,
+    "face_angle_from_bed_deg": 22.0
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "first layer: model bead area as a share of the CAD flat on the bed",
+    "value": 88.556,
+    "unit": "% of the CAD flat",
+    "limit": ">= 80",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "volume centroid against the first-layer model footprint, along the span: distance outside",
+    "value": 0.0,
+    "unit": "% of the part's length along the span",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "open point",
+    "check": "volume centroid against the first-layer model footprint, across (pin-axis direction): distance outside",
+    "value": 0.0,
+    "unit": "% of the part's width",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "tongue",
+    "kind": "requirement",
+    "check": "slicer warnings",
+    "value": 0,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": true,
+    "warning_text": "none"
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "brim path between the slot faces",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "support path between the slot faces",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "stop wall: share of its area over support or air",
+    "value": 0.0,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot width between the set-back faces as sliced: median minus nominal, absolute",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "<= 0.1",
+    "pass": true,
+    "median_mm": 2.8,
+    "nominal_mm": 2.8
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot width between the lands as sliced: median minus nominal, absolute",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "<= 0.1",
+    "pass": true,
+    "median_mm": 2.5,
+    "nominal_mm": 2.5
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "land step per side as sliced minus nominal, absolute",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "<= 0.05",
+    "pass": true,
+    "step_as_sliced_mm": 0.15,
+    "step_nominal_mm": 0.15,
+    "resolution_mm": 0.05
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "seat ring +w: share of its area over support or air",
+    "value": 1.098,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "seat ring +w: loop seams within 0.5 mm",
+    "value": 0,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot land +w: share of its area over support or air",
+    "value": 0.702,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot face +w: share of its area over support or air",
+    "value": 0.479,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot face at the stop pocket +w: share of its area over support or air",
+    "value": 0.18,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "slot face at the stop pocket +w: share of its area where no bead was found (thin region not printed)",
+    "value": 2.251,
+    "unit": "% of the surface area",
+    "limit": "<= 1",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "land step wall +w: share of its area over support or air",
+    "value": 11.432,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "slot land +w: loop seams within 0.5 mm",
+    "value": 45,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "support path inside the pin hole, cheek +w",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "pin hole, cheek +w: unsupported span of the layer that closes the bore crown",
+    "value": 2.25,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "seat ring -w: share of its area over support or air",
+    "value": 1.108,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "seat ring -w: loop seams within 0.5 mm",
+    "value": 0,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot land -w: share of its area over support or air",
+    "value": 0.7,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot face -w: share of its area over support or air",
+    "value": 0.479,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slot face at the stop pocket -w: share of its area over support or air",
+    "value": 0.29,
+    "unit": "% of the surface area",
+    "limit": "<= 2",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "land step wall -w: share of its area over support or air",
+    "value": 15.867,
+    "unit": "% of the surface area",
+    "limit": "<= 5",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "slot land -w: loop seams within 0.5 mm",
+    "value": 41,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "support path inside the pin hole, cheek -w",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "pin hole, cheek -w: unsupported span of the layer that closes the bore crown",
+    "value": 2.25,
+    "unit": "mm",
+    "limit": "== 0",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "brim path on the plate (adhesion aid beyond the part's own first layer)",
+    "value": 0.0,
+    "unit": "mm",
+    "limit": "> 0",
+    "pass": false
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "first layer: model bead area as a share of the CAD flat on the bed",
+    "value": 96.219,
+    "unit": "% of the CAD flat",
+    "limit": ">= 80",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "volume centroid against the first-layer model footprint, along the span: distance outside",
+    "value": 0.0,
+    "unit": "% of the part's length along the span",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "open point",
+    "check": "volume centroid against the first-layer model footprint, across (pin-axis direction): distance outside",
+    "value": 0.0,
+    "unit": "% of the part's width",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "clevis",
+    "kind": "requirement",
+    "check": "slicer warnings",
+    "value": 0,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": true,
+    "warning_text": "none"
+   },
+   {
+    "part": "gauge",
+    "kind": "requirement",
+    "check": "cut face: share of its area that lies on the bed",
+    "value": 90.734,
+    "unit": "% of the surface area",
+    "limit": ">= 85",
+    "pass": true,
+    "note": "the rest is the rim that the 0.15 mm elephant-foot compensation takes off the first layer"
+   },
+   {
+    "part": "gauge",
+    "kind": "requirement",
+    "check": "first layer: model bead area as a share of the CAD flat on the bed",
+    "value": 88.003,
+    "unit": "% of the CAD flat",
+    "limit": ">= 80",
+    "pass": true
+   },
+   {
+    "part": "gauge",
+    "kind": "open point",
+    "check": "volume centroid against the first-layer model footprint, along the span: distance outside",
+    "value": 0.0,
+    "unit": "% of the part's length along the span",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "gauge",
+    "kind": "open point",
+    "check": "volume centroid against the first-layer model footprint, across (pin-axis direction): distance outside",
+    "value": 0.0,
+    "unit": "% of the part's width",
+    "limit": "== 0",
+    "pass": true
+   },
+   {
+    "part": "gauge",
+    "kind": "requirement",
+    "check": "slicer warnings",
+    "value": 0,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": true,
+    "warning_text": "none"
+   },
+   {
+    "part": "all",
+    "kind": "requirement",
+    "check": "saved projects that do not reopen with equal settings and geometry",
+    "value": 0,
+    "unit": "count",
+    "limit": "== 0",
+    "pass": true,
+    "projects": 3
+   }
+  ],
+  "checks_note": "value is in 'unit', the unit of the limit; pass = value <limit>. all_checks_pass counts the rows of kind 'requirement'; rows of kind 'open point' are measured costs or unresolved items and are listed with their own result",
+  "all_checks_pass": true,
+  "requirements_that_fail": [],
+  "open_points_that_fail": [
+   "stop flank, working (bearing band): share of its area where no bead was found (thin region not printed)",
+   "tail root fillet, other side: share of its area over support or air",
+   "stop flank, other (band radius): share of its area over support or air",
+   "brim path within 0.6 mm of: face -w (slides in the slot)",
+   "support path within 0.6 mm of: face +w (slides in the slot)",
+   "support path within 0.6 mm of: face -w (slides in the slot)",
+   "pin hole: unsupported span of the layer that closes the bore crown",
+   "stair step of the working stop face, normal to the face",
+   "slot face at the stop pocket +w: share of its area where no bead was found (thin region not printed)",
+   "land step wall +w: share of its area over support or air",
+   "slot land +w: loop seams within 0.5 mm",
+   "pin hole, cheek +w: unsupported span of the layer that closes the bore crown",
+   "land step wall -w: share of its area over support or air",
+   "slot land -w: loop seams within 0.5 mm",
+   "pin hole, cheek -w: unsupported span of the layer that closes the bore crown",
+   "brim path on the plate (adhesion aid beyond the part's own first layer)"
+  ],
+  "ready_for_unloaded_fit_observation": true,
+  "readiness_note": "every requirement row passes: the three saved projects can be printed for an unloaded fit observation (fit of the pins, folding by hand, the gauge on the clevis flat). That is a statement about the slicing; nothing was printed. The open points and the design decisions below do not block such an observation; they are what it would look at. The tongue's volume centroid lies over its first-layer footprint: it stands on its flat; its support is for the tail and the overhangs.",
+  "design_decisions_still_open": [
+   "pin bores: leave as printed, 45 deg teardrop, or reaming allowance (finding c): each changes the bearing surface; the crown is closed over air in the recommended poses",
+   "clevis adhesion: no brim (recommended here), brim ears from a points file in the project, or small tabs on the part (finding e)",
+   "tongue tail, side away from the working flank: its root fillet is 82 % and its flank 100 % over support or air in the only edge pose that has a flat; no setting tried changes that (finding b). Whether that fillet and flank matter is the designer's call; a relief or a different tail outline would be a geometry change"
+  ],
+  "settings_the_operator_has_to_supply": [
+   "printer, nozzle and firmware actually used (reference: Bambu Lab P1S, 0.4 mm nozzle)",
+   "build plate type and its temperature (the projects carry the command-line default plate, not a recommendation)",
+   "filament: brand, colour, drying state, nozzle temperature, flow ratio and pressure advance after calibration (reference: the slicer's Generic PLA)",
+   "cooling: fan and chamber conditions for the bore crowns and the 22 deg overhangs",
+   "bed adhesion aid for the clevis (glue, textured plate) since it is recommended without brim",
+   "whether the 0.2 mm reference layer height is kept or a finer one is used (finding d)",
+   "support removal method and tools; the supports here are the slicer's automatic tree supports from the plate only",
+   "seam position if the operator has a preference (reference: aligned)",
+   "dimensional compensation (XY hole / contour compensation, elephant-foot compensation) after a calibration print: 0 / 0 / 0.15 mm here"
+  ]
+ },
+ "layer_axis_hinge_frame": {
+  "tongue": "-u",
+  "clevis": "+u",
+  "gauge": "-u"
+ },
+ "print_transforms": "4x4 matrices are in the owner-private pose_comparison.json (key 'print_transforms'); each pose is a turn about the span axis v by turn_about_v_deg followed by a translation",
+ "reopen_check": {
+  "B3_T1n_dil_edge_u_neg": {
+   "cli_return_code_reslice": 0,
+   "cli_return_code_export_only": 0,
+   "project_settings_keys": 636,
+   "differing_keys": 0,
+   "composed_transform_max_difference": 0.0,
+   "vertex_max_difference_mm": 0.0,
+   "export_only_differing_keys": 0,
+   "export_only_vertex_max_difference_mm": 0.0,
+   "gcode_byte_identical": false,
+   "gcode_identical_without_comments": false,
+   "slicer_time_s": [
+    2191.2,
+    2191.3
+   ],
+   "largest_per_feature_filament_rel_diff": 0.0,
+   "feature_with_largest_diff": "Floating vertical shell",
+   "largest_rel_diff_model_features": 0.0,
+   "toolpath_distance_model_beads_mm_p99_max": [
+    0.0007,
+    0.05
+   ],
+   "toolpath_distance_all_beads_mm_p99_max": [
+    0.0006,
+    0.05
+   ],
+   "reopened_twice_byte_identical": true,
+   "gcode_md5_member_matches": true,
+   "layers_equal": true,
+   "filament_reopened_over_saved": 1.0
+  },
+  "B3_C0b0_catal_edge_u_pos": {
+   "cli_return_code_reslice": 0,
+   "cli_return_code_export_only": 0,
+   "project_settings_keys": 636,
+   "differing_keys": 0,
+   "composed_transform_max_difference": 0.0,
+   "vertex_max_difference_mm": 0.0,
+   "export_only_differing_keys": 0,
+   "export_only_vertex_max_difference_mm": 0.0,
+   "gcode_byte_identical": false,
+   "gcode_identical_without_comments": false,
+   "slicer_time_s": [
+    3559.8,
+    3559.3
+   ],
+   "largest_per_feature_filament_rel_diff": 0.0033,
+   "feature_with_largest_diff": "Floating vertical shell",
+   "largest_rel_diff_model_features": 0.0033,
+   "toolpath_distance_model_beads_mm_p99_max": [
+    0.0099,
+    0.4196
+   ],
+   "toolpath_distance_all_beads_mm_p99_max": [
+    0.0131,
+    0.4296
+   ],
+   "reopened_twice_byte_identical": true,
+   "gcode_md5_member_matches": true,
+   "layers_equal": true,
+   "filament_reopened_over_saved": 1.0
+  },
+  "B3_G0p_kenar_mastari_edge_u_neg": {
+   "cli_return_code_reslice": 0,
+   "cli_return_code_export_only": 0,
+   "project_settings_keys": 636,
+   "differing_keys": 0,
+   "composed_transform_max_difference": 0.0,
+   "vertex_max_difference_mm": 0.0,
+   "export_only_differing_keys": 0,
+   "export_only_vertex_max_difference_mm": 0.0,
+   "gcode_byte_identical": false,
+   "gcode_identical_without_comments": false,
+   "slicer_time_s": [
+    496.4,
+    496.4
+   ],
+   "largest_per_feature_filament_rel_diff": 0.0,
+   "feature_with_largest_diff": "Bottom surface",
+   "largest_rel_diff_model_features": 0.0,
+   "toolpath_distance_model_beads_mm_p99_max": [
+    0.0008,
+    0.0412
+   ],
+   "toolpath_distance_all_beads_mm_p99_max": [
+    0.0008,
+    0.0412
+   ],
+   "reopened_twice_byte_identical": true,
+   "gcode_md5_member_matches": true,
+   "layers_equal": true,
+   "filament_reopened_over_saved": 1.0
+  }
+ },
+ "projects": {
+  "B3_C0b0_catal_edge_u_pos.3mf": {
+   "sha256": "5f9a9a6a1aa6c4fe0c9cfb5a927aec698e1be2b873689d817395e0046bd1458f",
+   "bytes": 1540251
+  },
+  "B3_G0p_kenar_mastari_edge_u_neg.3mf": {
+   "sha256": "7572758af6e9bf03bfaf6b500c8515e9779e138cc4926a4229da37eef1b7ca0b",
+   "bytes": 78822
+  },
+  "B3_T1n_dil_edge_u_neg.3mf": {
+   "sha256": "9201fd6e0aad749926c9f650b1293c9456d869b909708ea16f640eb5685be40c",
+   "bytes": 496076
+  }
+ },
+ "tolerances_of_the_tests": {
+  "raster": "beads drawn at their nominal line width on a 0.05 mm raster, one raster per layer",
+  "under_first_layer": "100 mesh samples per mm2; the bead that forms the surface is looked up 0.25 mm inside it (horizontal part of the normal) in the layer of the sample height or the next one, +-0.05 mm; beneath = model bead in the layer below ('own'), support bead in the layer below or one further below (one empty layer), else air",
+  "near": "seam point within 0.5 mm, brim or support sample (0.1 mm) or bead mid point (pieces of at most 1 mm) within 0.6 mm of a surface sample, three-dimensional",
+  "seam": "start point of a closed Outer wall / Overhang wall loop (ends within 0.6 mm of its start)",
+  "crown": "open width through the hole axis per layer, median over stations every 0.1 mm of the wall thickness; 0.05 mm resolution",
+  "between_the_slot_faces": "abs w below the slot half width at the lands less 0.05 mm and (u, v) within 0.15 mm of a slot-face sample",
+  "as_sliced_between_two_faces": "run of material (tongue) or of empty raster (slot) along w through up to 3000 points: 0.05 mm pixels when w lies in the layer; at the lands the points lie between the hole radius + 0.5 and the land radius - 0.5, outside them from the land radius + 0.5 to the lap radius - 1",
+  "first_layer": "area of the model beads / support beads of the first layer on the raster; footprint = their bounding box; volume centroid of the mesh projected on the bed against the bounding box of the first-layer model beads",
+  "stair_step": "geometry: layer height times cos / divided by tan or sin of the face angle; not measured on beads"
+ },
+ "limits": [
+  "no print",
+  "no measurement",
+  "operator settings unknown",
+  "figures are G-code renderings, not screenshots",
+  "GUI not run",
+  "one slicer release, one printer and filament profile",
+  "the choice between poses rests on slicing statements; it is not a strength result"
+ ],
+ "what_is_left_out": "heights, layer counts, areas and transforms of the parts are in the owner-private package; this file gives shares, counts, times, masses and sizes the designers set"
+}

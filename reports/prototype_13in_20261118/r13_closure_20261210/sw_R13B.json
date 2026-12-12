@@ -1,0 +1,1135 @@
+{
+ "schema": "pyfoldable.prototype.solidworks_assembly_public/2",
+ "physical_qualification": false,
+ "key": "R13B",
+ "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+ "release": "R13.3",
+ "previous_release": "R13.2 (the round pivot envelopes) kept unchanged in R13B/solidworks_R13.2 and package/solidworks_pack_and_go",
+ "record": "r13_closure_20261210",
+ "supersedes": "full_rotor_13in_20261209/solidworks_R13.json for the assembly (the archived record is unchanged)",
+ "solidworks": "SOLIDWORKS 2023 (revision 31.5.0)",
+ "assembly": {
+  "components": 28,
+  "components_by_kind": {
+   "gobek_alt": 1,
+   "gobek_ust": 1,
+   "ic_kanat_kok": 2,
+   "dis_kanat": 2,
+   "m3_vida": 4,
+   "m3_pul": 4,
+   "m3_somun": 4,
+   "pivot_sleeve": 2,
+   "pivot_washer_head": 2,
+   "pivot_washer_nut": 2,
+   "pivot_screw": 2,
+   "pivot_nut": 2
+  },
+  "blade_2": "inner blade, outer blade and pivot stack of blade 1 turned 180 deg about z (rotation, det +1), not mirrored",
+  "materials": {
+   "printed_g_cm3": 1.24,
+   "hardware_g_cm3": 7.85,
+   "how": "the part's document density (swMaterialPropertyDensity); no library material: SolidWorks' library has no PLA and no 7850 steel, and a custom material library (.sldmat) is not found unless its folder is added to SolidWorks' file locations (a system setting, not changed here)"
+  },
+  "fixed": "gobek_alt (lower hub half) only; every other component placed by mates",
+  "mates": {
+   "count": 58,
+   "by_type": {
+    "concentric": 27,
+    "distance": 5,
+    "coincident": 24,
+    "angle": 2
+   },
+   "scheme": "hub halves: concentric (rotation locked) + split-gap distance; screws, washers, nuts: concentric (rotation locked) + coincident (washer on counterbore floor, head on washer, nut on trap ceiling); roots: shank concentric in the lower half's bore (rotation locked as drawn) + collar-to-pocket distance; the collar's flat on the upper half's flat is checked (touching), not mated: as a mate it over-defined the assembly; outer blades: pin holes concentric + tongue-to-cheek distance + the pivot driver (Acik: angle mate; Katli_95: pad-on-facet coincident; Serbest: none); pivot stacks: concentric (rotation locked) + coincident face to face",
+   "faces_selected_by": "geometry (plane normal and offset, cylinder axis and radius), not by names"
+  }
+ },
+ "configurations": {
+  "Acik": {
+   "status": {
+    "mates_total": 58,
+    "mates_active": 56,
+    "mates_suppressed": 2,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   },
+   "largest_pose_error_deg": 0.0,
+   "largest_pose_error_mm": 0.0
+  },
+  "Katli_95": {
+   "status": {
+    "mates_total": 58,
+    "mates_active": 56,
+    "mates_suppressed": 2,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   },
+   "largest_pose_error_deg": 0.0,
+   "largest_pose_error_mm": 1.156337248175987e-10
+  },
+  "Serbest": {
+   "status": {
+    "mates_total": 58,
+    "mates_active": 54,
+    "mates_suppressed": 4,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "under": 2,
+     "fully": 26
+    }
+   },
+   "largest_pose_error_deg": 0.0,
+   "largest_pose_error_mm": 0.0
+  }
+ },
+ "free_pivot_check": {
+  "set_to_30_deg_rotation_error_deg": 0.0,
+  "translation_error_mm": 0.0,
+  "pushed_3mm_along_n_and_2mm_along_e1__pin_point_off_by_mm": 0.0,
+  "pin_axis_tilt_after_push_deg": 0.0,
+  "constraint_status_of_outer_blade_1": 2
+ },
+ "tip": {
+  "outer_blade_1_radius_mm": 165.1,
+  "outer_blade_2_radius_mm": 165.1,
+  "tip_to_tip_mm": 330.2,
+  "target_tip_to_tip_mm": 330.2,
+  "ok": true
+ },
+ "fold": {
+  "configuration": "Katli_95",
+  "design_stop_deg": 95.0,
+  "blades": {
+   "blade_1": {
+    "fold_angle_deg": 95.0,
+    "axis_dot_pin_axis": 1.0,
+    "pad_on_facet": true
+   },
+   "blade_2": {
+    "fold_angle_deg": 95.0,
+    "axis_dot_pin_axis": 1.0,
+    "pad_on_facet": true
+   }
+  },
+  "joint_agent_no_play": {
+   "last_clear_deg": 95.0,
+   "first_contact_deg": 95.00006103515625
+  }
+ },
+ "interference": {
+  "settings": "IInterferenceDetectionMgr on the whole assembly (28 components, hardware included), run twice per configuration: TreatCoincidenceAsInterference False (overlapping volumes) and True (touching faces too)",
+  "Acik": {
+   "overlaps": {
+    "pairs": 0,
+    "expected": 0,
+    "unexpected": 0,
+    "pair_kinds": [],
+    "largest_overlap_mm3": 0.0,
+    "unexpected_pairs": []
+   },
+   "touching_counted": {
+    "pairs": 38,
+    "expected": 38,
+    "unexpected": 0,
+    "pair_kinds": [
+     "dis_kanat / ic_kanat_kok",
+     "gobek_alt / ic_kanat_kok",
+     "gobek_alt / m3_somun",
+     "gobek_ust / ic_kanat_kok",
+     "gobek_ust / m3_pul",
+     "ic_kanat_kok / pivot_washer_head",
+     "m3_pul / m3_vida",
+     "m3_somun / m3_vida",
+     "pivot_nut / pivot_screw",
+     "pivot_nut / pivot_washer_nut",
+     "pivot_screw / pivot_washer_head",
+     "pivot_sleeve / pivot_washer_head",
+     "pivot_sleeve / pivot_washer_nut"
+    ],
+    "largest_overlap_mm3": 0.0,
+    "unexpected_pairs": []
+   }
+  },
+  "Katli_95": {
+   "overlaps": {
+    "pairs": 0,
+    "expected": 0,
+    "unexpected": 0,
+    "pair_kinds": [],
+    "largest_overlap_mm3": 0.0,
+    "unexpected_pairs": []
+   },
+   "touching_counted": {
+    "pairs": 38,
+    "expected": 38,
+    "unexpected": 0,
+    "pair_kinds": [
+     "dis_kanat / ic_kanat_kok",
+     "gobek_alt / ic_kanat_kok",
+     "gobek_alt / m3_somun",
+     "gobek_ust / ic_kanat_kok",
+     "gobek_ust / m3_pul",
+     "ic_kanat_kok / pivot_washer_head",
+     "m3_pul / m3_vida",
+     "m3_somun / m3_vida",
+     "pivot_nut / pivot_screw",
+     "pivot_nut / pivot_washer_nut",
+     "pivot_screw / pivot_washer_head",
+     "pivot_sleeve / pivot_washer_head",
+     "pivot_sleeve / pivot_washer_nut"
+    ],
+    "largest_overlap_mm3": 0.0,
+    "unexpected_pairs": []
+   }
+  },
+  "unexpected_count": 0
+ },
+ "mass": {
+  "rotor_g": 47.639,
+  "rotor_inertia_about_axis_kg_m2": 0.00021370141938466746,
+  "hub_agent_rotor_g": 47.63825108011781,
+  "hub_agent_inertia_kg_m2": 0.00021369518373427058,
+  "mass_ratio_to_hub_agent": 1.000015,
+  "inertia_ratio_to_hub_agent": 1.000029,
+  "folded_inertia_about_axis_kg_m2": 0.00018939207194422923,
+  "method": "parts' own SolidWorks mass properties (GetMassProperties2, accuracy 2 'maximum', the part's density) combined over the component transforms read from the assembly (parallel axes); checked against SolidWorks' assembly-level mass properties at its uniform 1000 kg/m3",
+  "checked_against_solidworks_assembly_at_1000_kg_m3": true,
+  "vs_R13_2": {
+   "R13_2_rotor_g": 47.886586715689006,
+   "difference_g": -0.24762914555871163,
+   "expected_difference_g": -0.2476291455581361,
+   "inertia_difference_kg_m2": -2.4344854829740775e-06
+  }
+ },
+ "reopen": {
+  "open_errors": 0,
+  "open_warnings": 0,
+  "configurations": {
+   "Acik": {
+    "mates_total": 58,
+    "mates_active": 56,
+    "mates_suppressed": 2,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   },
+   "Katli_95": {
+    "mates_total": 58,
+    "mates_active": 56,
+    "mates_suppressed": 2,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   },
+   "Serbest": {
+    "mates_total": 58,
+    "mates_active": 54,
+    "mates_suppressed": 4,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "under": 2,
+     "fully": 26
+    }
+   }
+  },
+  "largest_pose_change_deg": 0.0,
+  "largest_pose_change_mm": 0.0,
+  "mass_change_g": -7.105427357601002e-15,
+  "inertia_change_kg_m2": 0.0
+ },
+ "step_export_reimport": {
+  "components_with_a_solid": 28,
+  "components_per_part_match": true,
+  "largest_deviation_max_vs_native_max": 9.192016120040947e-05,
+  "largest_deviation_default_vs_native_default": 7.164593060748903e-05,
+  "largest_deviation_R13_route": 7.164593060748903e-05,
+  "tolerance": "1 solid each, volume within 1e-5 of the native part (GetMassProperties2 accuracy 2 'maximum' on both sides)",
+  "ok": false,
+  "schema": "AP214 (AUTOMOTIVE_DESIGN)",
+  "bound": 1e-05,
+  "bound_not_loosened": true
+ },
+ "volume_study": {
+  "ratios_minus_one": {
+   "gobek_alt": {
+    "native_to_export__occ_export_over_occ_source": -5.360257704367655e-08,
+    "export_to_reimport__sw_reimport_over_sw_native_max": 1.8066294602547828e-06,
+    "export_to_reimport__sw_reimport_over_sw_native_default": 1.3943762046997321e-05,
+    "source_to_native__sw_native_max_over_occ_source": -2.468788607656869e-06,
+    "same_file_two_kernels__sw_reimport_max_over_occ_export": -6.085610632089455e-07,
+    "sw_integration_spread_on_one_body__native_default_over_native_max": -2.51266884223611e-05,
+    "occ_integration_spread__source_eps_1e-6_over_eps_1e-9": 1.7886581105130972e-11
+   },
+   "gobek_ust": {
+    "native_to_export__occ_export_over_occ_source": 2.9085321413546694e-06,
+    "export_to_reimport__sw_reimport_over_sw_native_max": 6.915129254547736e-06,
+    "export_to_reimport__sw_reimport_over_sw_native_default": -7.164593060748903e-05,
+    "source_to_native__sw_native_max_over_occ_source": 1.1173801706121367e-06,
+    "same_file_two_kernels__sw_reimport_max_over_occ_export": 5.123970107323572e-06,
+    "sw_integration_spread_on_one_body__native_default_over_native_max": 7.967460530311499e-05,
+    "occ_integration_spread__source_eps_1e-6_over_eps_1e-9": 8.815392860128668e-12
+   },
+   "ic_kanat_kok": {
+    "native_to_export__occ_export_over_occ_source": 4.473069692423337e-09,
+    "export_to_reimport__sw_reimport_over_sw_native_max": -3.689512596771749e-05,
+    "export_to_reimport__sw_reimport_over_sw_native_default": 5.510610130876614e-06,
+    "source_to_native__sw_native_max_over_occ_source": 3.3556562939462964e-05,
+    "same_file_two_kernels__sw_reimport_max_over_occ_export": -3.3442741566025447e-06,
+    "sw_integration_spread_on_one_body__native_default_over_native_max": 7.823323105915492e-05,
+    "occ_integration_spread__source_eps_1e-6_over_eps_1e-9": -8.365309911440022e-08
+   },
+   "dis_kanat": {
+    "native_to_export__occ_export_over_occ_source": -5.245303181800054e-07,
+    "export_to_reimport__sw_reimport_over_sw_native_max": -9.192016120040947e-05,
+    "export_to_reimport__sw_reimport_over_sw_native_default": 1.637254680852962e-05,
+    "source_to_native__sw_native_max_over_occ_source": 6.759498390351837e-06,
+    "same_file_two_kernels__sw_reimport_max_over_occ_export": -8.4636798220461e-05,
+    "sw_integration_spread_on_one_body__native_default_over_native_max": -2.8478492303696257e-05,
+    "occ_integration_spread__source_eps_1e-6_over_eps_1e-9": 4.203472947494902e-07
+   }
+  },
+  "largest": {
+   "native_to_export__occ_export_over_occ_source": 2.9085321413546694e-06,
+   "export_to_reimport__sw_reimport_over_sw_native_max": 9.192016120040947e-05,
+   "export_to_reimport__sw_reimport_over_sw_native_default": 7.164593060748903e-05,
+   "source_to_native__sw_native_max_over_occ_source": 3.3556562939462964e-05,
+   "same_file_two_kernels__sw_reimport_max_over_occ_export": 8.4636798220461e-05,
+   "sw_integration_spread_on_one_body__native_default_over_native_max": 7.967460530311499e-05,
+   "occ_integration_spread__source_eps_1e-6_over_eps_1e-9": 4.203472947494902e-07
+  },
+  "bound": 1e-05,
+  "occ_export_over_source_within_bound": true,
+  "sw_reimport_over_native_max_within_bound": false,
+  "methods": {
+   "solidworks": "IModelDocExtension.GetMassProperties2, accuracy 2 ('maximum') and 1 ('default'), on the native part document and on the re-imported component (selected); IMassProperty2.AccuracyLevel was probed and does not change a part's result in SOLIDWORKS 2023 SP5, so it was not used",
+   "occ": "BRepGProp.VolumeProperties, Eps 1e-09 (adaptive, relative), on the source STEP and on the SolidWorks STEP export (same files SolidWorks read and wrote)"
+  },
+  "hardware": {
+   "components": 22,
+   "largest_deviation_max_vs_native_max": 1.5902834604730742e-12,
+   "largest_deviation_default_vs_native_default": 1.5902834604730742e-12
+  }
+ },
+ "r13_audit_item_again": {
+  "largest_deviation_R13_route": 2.4599057971030902e-05,
+  "largest_deviation_default_vs_default": 2.4599057971030902e-05,
+  "largest_deviation_max_vs_max": 9.192016120040947e-05,
+  "audit_value": 2.4599057971030902e-05
+ },
+ "root_flat_on_flat": {
+  "1": {
+   "plane_separation_mm": 0.0,
+   "mated": false,
+   "why": "a coincident flat-on-flat mate closes the loop root - lower half - upper half, redundant with the shank's concentric mate: in the first build (same day) SolidWorks marked gobek_ust and one root over-defined (warning code 51 on the split distance, shank concentric, collar distance and flat coincident mates). The flat contact is checked here and by interference detection (touching) instead"
+  },
+  "2": {
+   "plane_separation_mm": 0.0,
+   "mated": false,
+   "why": "a coincident flat-on-flat mate closes the loop root - lower half - upper half, redundant with the shank's concentric mate: in the first build (same day) SolidWorks marked gobek_ust and one root over-defined (warning code 51 on the split distance, shank concentric, collar distance and flat coincident mates). The flat contact is checked here and by interference detection (touching) instead"
+  }
+ },
+ "occ_volumes": {
+  "method": "BRepGProp.VolumeProperties with Eps = 1e-09 (adaptive Gauss integration on the exact B-rep, relative error bound); also Eps = 1e-6 (the repo's clevis.volume) and no Eps (fixed-order Gauss)",
+  "largest_export_over_source_deviation": 2.9085321413546694e-06,
+  "largest_export_over_source_deviation_without_eps": 0.0007566663315650146
+ },
+ "assembly_order_and_access": {
+  "sequence": [
+   "roots of both inner blades down (-z) into the lower half's bores and pockets",
+   "upper half down (-z) onto the roots (the collar's flat into the upper half's flat)",
+   "4 nuts up (+z) into the hex traps from the bottom face (captive, a flat facing the rim)",
+   "4 washers down into the counterbores; 4 screws down (-z) from the top through washer, upper and lower half into the nuts",
+   "per blade: outer blade's tongue into the clevis by a straight in-plane move (tongue_in_plane_paths lists the free directions), pin holes in line",
+   "per blade: sleeve through the holes from the suction side (+n side), head-side washer on its seat and the screw from the suction side through washer and sleeve, nut-side washer and the thin nut screwed on from the pressure side (-n side)"
+  ],
+  "path_method": "each move checked in reverse (removal) from the assembled state, the part translated in steps along the move and intersected with every part still in place (OCC Boolean common; above 1e-06 mm3 counts as blocked); sampled, not a continuous sweep; the nut is moved straight along the screw (its unscrewing turn not modelled), the screw in place as an obstacle: the 3.0 thread representation touches the nut's 3.0 bore without volume",
+  "tool_method": "each tool as a solid cylinder on the fastener's axis outward from its drive (hex key: its across-corners radius, from the socket's bottom (2.0 deep in the NBK screw; 2.5 mm inside for the ISO 4762 hub screws) to 40 mm out; nut driver: a 9.0 mm socket OD (assumed: common 5.5 mm sockets and nut drivers are about 8 to 9.5 mm) from 0.01 mm off the nut's washer face outward, the nut and the screw's end inside it), intersected with every other part; the largest clear radius around the same axis by bisection. An L-key's long arm, hand room and the socket's recess for the screw's 0.55 mm end are not modelled",
+  "removal_paths": {
+   "pivot_nut_1 off along -n (unscrewed along the screw)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_washer_nut_1 off along -n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_screw_1 out along +n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_washer_head_1 off along +n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_sleeve_1 out along +n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_nut_2 off along -n (unscrewed along the screw)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_washer_nut_2 off along -n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_screw_2 out along +n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_washer_head_2 off along +n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "pivot_sleeve_2 out along +n": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_vida_1 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_vida_2 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_vida_3 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_vida_4 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_pul_1 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_somun_1 out of the trap along -z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_pul_2 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_somun_2 out of the trap along -z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_pul_3 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_somun_3 out of the trap along -z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_pul_4 out along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "m3_somun_4 out of the trap along -z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "gobek_ust off along +z": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "ic_kanat_kok_1 out of the lower half along +z (its part inside the hub footprint)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "ic_kanat_kok_2 out of the lower half along +z (its part inside the hub footprint)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.2,
+    "unresolved": 0
+   },
+   "dis_kanat_1 out of the clevis, a straight in-plane move (deployed)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.25,
+    "unresolved": 0
+   },
+   "dis_kanat_1 out of the clevis, a straight in-plane move (folded 95 deg)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.25,
+    "unresolved": 0
+   },
+   "dis_kanat_2 out of the clevis, a straight in-plane move (deployed)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.25,
+    "unresolved": 0
+   },
+   "dis_kanat_2 out of the clevis, a straight in-plane move (folded 95 deg)": {
+    "clear": true,
+    "blocked_by": null,
+    "step_mm": 0.25,
+    "unresolved": 0
+   }
+  },
+  "tools": {
+   "1.5 mm hex key in the socket, pivot screw 1": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "5.5 mm nut driver (socket OD 9.0 assumed), pivot nut 1": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "1.5 mm hex key in the socket, pivot screw 2": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "5.5 mm nut driver (socket OD 9.0 assumed), pivot nut 2": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "2.5 mm hex key, hub screw 1": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "2.5 mm hex key, hub screw 2": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "2.5 mm hex key, hub screw 3": {
+    "clear": true,
+    "blocked_by": []
+   },
+   "2.5 mm hex key, hub screw 4": {
+    "clear": true,
+    "blocked_by": []
+   }
+  },
+  "tongue_free_in_plane_directions_deg_from_e1": {
+   "blade_1": {
+    "deployed": [
+     30,
+     45,
+     60
+    ],
+    "folded_95_deg": [
+     90,
+     105,
+     120,
+     135
+    ]
+   },
+   "blade_2": {
+    "deployed": [
+     30,
+     45,
+     60
+    ],
+    "folded_95_deg": [
+     90,
+     105,
+     120,
+     135
+    ]
+   }
+  },
+  "carried_over_from_R13_2": [
+   "2.5 mm hex key, hub screw 1",
+   "2.5 mm hex key, hub screw 2",
+   "2.5 mm hex key, hub screw 3",
+   "2.5 mm hex key, hub screw 4",
+   "gobek_ust off along +z",
+   "ic_kanat_kok_1 out of the lower half along +z (its part inside the hub footprint)",
+   "ic_kanat_kok_2 out of the lower half along +z (its part inside the hub footprint)",
+   "m3_pul_1 out along +z",
+   "m3_pul_2 out along +z",
+   "m3_pul_3 out along +z",
+   "m3_pul_4 out along +z",
+   "m3_somun_1 out of the trap along -z",
+   "m3_somun_2 out of the trap along -z",
+   "m3_somun_3 out of the trap along -z",
+   "m3_somun_4 out of the trap along -z",
+   "m3_vida_1 out along +z",
+   "m3_vida_2 out along +z",
+   "m3_vida_3 out along +z",
+   "m3_vida_4 out along +z"
+  ],
+  "vertical_assembly_blocked": {},
+  "vertical_assembly_reading": null,
+  "undercut_job": {
+   "skipped": "it asks the same question as the straight lifts",
+   "straight_lifts_clear": {
+    "gobek_ust off along +z": true,
+    "ic_kanat_kok_1 out of the lower half along +z (its part inside the hub footprint)": true,
+    "ic_kanat_kok_2 out of the lower half along +z (its part inside the hub footprint)": true
+   },
+   "also_clear_in": "hub2's lift check on the STEP files (all 4 moves)"
+  }
+ },
+ "folding_dof": {
+  "configuration": "Katlanir: one limit angle mate per blade between the open stop (0 deg) and the folded stop (95.000 deg)",
+  "limit_mates": {
+   "1": {
+    "limits_deg_between_the_two_faces": [
+     42.5212,
+     137.5212
+    ],
+    "read_back_is_limit_mate": true
+   },
+   "2": {
+    "limits_deg_between_the_two_faces": [
+     42.5212,
+     137.5212
+    ],
+    "read_back_is_limit_mate": true
+   }
+  },
+  "status_by_configuration": {
+   "Acik": {
+    "mates_total": 60,
+    "mates_active": 56,
+    "mates_suppressed": 4,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   },
+   "Katli_95": {
+    "mates_total": 60,
+    "mates_active": 56,
+    "mates_suppressed": 4,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   },
+   "Serbest": {
+    "mates_total": 60,
+    "mates_active": 54,
+    "mates_suppressed": 6,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "under": 2,
+     "fully": 26
+    }
+   },
+   "Katlanir": {
+    "mates_total": 60,
+    "mates_active": 56,
+    "mates_suppressed": 4,
+    "mates_with_error": 0,
+    "mates_with_warning": 0,
+    "whats_wrong_count": 0,
+    "over_defined_components": 0,
+    "components_by_constraint_status": {
+     "fully": 28
+    }
+   }
+  },
+  "drag_tests": {
+   "drag toward 30.0 deg": [
+    30.0,
+    30.0
+   ],
+   "drag toward 47.5 deg": [
+    47.5,
+    47.5
+   ],
+   "drag toward 96.0 deg": [
+    95.0,
+    95.0
+   ],
+   "drag toward 40.0 deg": [
+    40.0,
+    40.0
+   ],
+   "drag toward -1.0 deg": [
+    0.0,
+    0.0
+   ],
+   "drag toward 95.0 deg": [
+    95.0,
+    95.0
+   ],
+   "drag toward 0.0 deg": [
+    0.0,
+    0.0
+   ]
+  },
+  "status_note": "IComponent2.GetConstrainedStatus reports a limit-mated blade as fully constrained (3); the drags above show the one remaining freedom, the fold, bounded by the two stops; with the limit mates suppressed (Serbest) the same blades are under-defined (2) and turn freely about the pin axis only"
+ },
+ "start_on_stop_test": {
+  "start_deg": 95.0,
+  "after_one_outward_increment_deg": [
+   95.25000000000001,
+   95.25000000000001
+  ],
+  "after_force_rebuild_deg": 95.00000000000337,
+  "inside_after_force_rebuild": true
+ },
+ "motion_sweep": {
+  "steps": 141,
+  "angles": "0 to 89 deg by 1 deg, 90 to 95.000 deg by 0.1 deg, both blades together",
+  "overlapping_steps": [],
+  "steps_with_unexpected_touch": [],
+  "pad_on_facet_at_deg": [
+   95.0
+  ],
+  "tail_on_wall_at_deg": [
+   0.0
+  ],
+  "pair_sets_by_step_class": {
+   "open stop (0 deg)": {
+    "steps": 1,
+    "overlapping_pairs": [],
+    "touching_pair_kinds": {
+     "dis_kanat / ic_kanat_kok": [
+      2,
+      2
+     ],
+     "gobek_alt / ic_kanat_kok": [
+      4,
+      4
+     ],
+     "gobek_alt / m3_somun": [
+      4,
+      4
+     ],
+     "gobek_ust / ic_kanat_kok": [
+      4,
+      4
+     ],
+     "gobek_ust / m3_pul": [
+      4,
+      4
+     ],
+     "ic_kanat_kok / pivot_washer_head": [
+      2,
+      2
+     ],
+     "m3_pul / m3_vida": [
+      4,
+      4
+     ],
+     "m3_somun / m3_vida": [
+      4,
+      4
+     ],
+     "pivot_nut / pivot_screw": [
+      2,
+      2
+     ],
+     "pivot_nut / pivot_washer_nut": [
+      2,
+      2
+     ],
+     "pivot_screw / pivot_washer_head": [
+      2,
+      2
+     ],
+     "pivot_sleeve / pivot_washer_head": [
+      2,
+      2
+     ],
+     "pivot_sleeve / pivot_washer_nut": [
+      2,
+      2
+     ]
+    },
+    "unexpected": []
+   },
+   "between the stops": {
+    "steps": 139,
+    "overlapping_pairs": [],
+    "touching_pair_kinds": {
+     "gobek_alt / ic_kanat_kok": [
+      4,
+      4
+     ],
+     "gobek_alt / m3_somun": [
+      4,
+      4
+     ],
+     "gobek_ust / ic_kanat_kok": [
+      4,
+      4
+     ],
+     "gobek_ust / m3_pul": [
+      4,
+      4
+     ],
+     "ic_kanat_kok / pivot_washer_head": [
+      2,
+      2
+     ],
+     "m3_pul / m3_vida": [
+      4,
+      4
+     ],
+     "m3_somun / m3_vida": [
+      4,
+      4
+     ],
+     "pivot_nut / pivot_screw": [
+      2,
+      2
+     ],
+     "pivot_nut / pivot_washer_nut": [
+      2,
+      2
+     ],
+     "pivot_screw / pivot_washer_head": [
+      2,
+      2
+     ],
+     "pivot_sleeve / pivot_washer_head": [
+      2,
+      2
+     ],
+     "pivot_sleeve / pivot_washer_nut": [
+      2,
+      2
+     ]
+    },
+    "unexpected": []
+   },
+   "folded stop (95.000 deg)": {
+    "steps": 1,
+    "overlapping_pairs": [],
+    "touching_pair_kinds": {
+     "dis_kanat / ic_kanat_kok": [
+      2,
+      2
+     ],
+     "gobek_alt / ic_kanat_kok": [
+      4,
+      4
+     ],
+     "gobek_alt / m3_somun": [
+      4,
+      4
+     ],
+     "gobek_ust / ic_kanat_kok": [
+      4,
+      4
+     ],
+     "gobek_ust / m3_pul": [
+      4,
+      4
+     ],
+     "ic_kanat_kok / pivot_washer_head": [
+      2,
+      2
+     ],
+     "m3_pul / m3_vida": [
+      4,
+      4
+     ],
+     "m3_somun / m3_vida": [
+      4,
+      4
+     ],
+     "pivot_nut / pivot_screw": [
+      2,
+      2
+     ],
+     "pivot_nut / pivot_washer_nut": [
+      2,
+      2
+     ],
+     "pivot_screw / pivot_washer_head": [
+      2,
+      2
+     ],
+     "pivot_sleeve / pivot_washer_head": [
+      2,
+      2
+     ],
+     "pivot_sleeve / pivot_washer_nut": [
+      2,
+      2
+     ]
+    },
+    "unexpected": []
+   }
+  },
+  "designed_touch_set": "seated hardware (washers on floors and seats, heads on washers, nuts on trap ceilings and washers, sleeve ends on washers, the screws' drawn thread in their nuts), roots in their bores (lower and upper half), the stop tail on its wall at 0 deg only, the pad on its facet at 95.000 deg only; any overlap volume above zero fails the step; no pivot part (screw with its end, head, washers, nut, sleeve) may touch the folding blade",
+  "pivot_parts_clear_of_their_folding_blade_at_every_step": true,
+  "ok": true
+ },
+ "surface_comparison": {
+  "overall_max_mm": 2.3689272049069378e-05,
+  "reverse_overall_max_mm": 0.000819417239402861,
+  "by_group_max_mm": {
+   "root seats": 1.2199842395066974e-08,
+   "pin holes": 1.0394920394958587e-10,
+   "sliding faces": 8.991148692780018e-06,
+   "stops": 2.3689272049069378e-05,
+   "tail": 1.8118482246318222e-08,
+   "wall": 7.247932580937985e-12,
+   "pad": 2.3689272049069378e-05,
+   "facet": 2.089732954311364e-08
+  },
+  "groups": {
+   "root seats": "root and hub-half faces within 0.3 mm of each other in the deployed assembly, both roots (shank in the bore, collar and its shoulder in the pocket, the collar's flat on the upper half's flat)",
+   "pin holes": "cylinders on the pin axis at the hole's radius (4.7 mm hole), both cheeks and the tongue",
+   "sliding faces": "planes normal to the pin axis at the tongue's faces and the slot's faces",
+   "stops": "blade faces within 1e-3 mm of the other blade part: tail (outer) and wall (inner) deployed; pad (outer) and facet (inner) with the outer blade turned 95 deg about the pin axis"
+  },
+  "carries_over_to_R13_3": "run on R13.2's export; R13.3 changes only the pivot hardware, its printed parts are imported from the same STEP files (same sha256), so this comparison carries over to R13.3",
+  "volume_check": "unchanged: SolidWorks' STEP re-import volume check stays FAILED at its 1e-5 bound (step_reimport); equal volumes alone would prove nothing, hence this comparison",
+  "export_release": "R13.2",
+  "reverse_explained": "edge points only, within the exported edges' tolerance; interior points of every face within 1e-13 mm"
+ },
+ "seating": {
+  "hub_screws": {
+   "1": {
+    "head_on_washer_mm": 0.0,
+    "washer_on_counterbore_floor_mm": 0.0,
+    "nut_against_trap_ceiling_mm": 0.0,
+    "nut_flats_largest_angle_to_the_trap_walls_deg": 0.0,
+    "nut_flat_to_trap_wall_mm": [
+     0.1,
+     0.1
+    ],
+    "screw_end_beyond_the_nut_face_mm": 1.3
+   },
+   "2": {
+    "head_on_washer_mm": 0.0,
+    "washer_on_counterbore_floor_mm": 0.0,
+    "nut_against_trap_ceiling_mm": 0.0,
+    "nut_flats_largest_angle_to_the_trap_walls_deg": 0.0,
+    "nut_flat_to_trap_wall_mm": [
+     0.1,
+     0.1
+    ],
+    "screw_end_beyond_the_nut_face_mm": 1.3
+   },
+   "3": {
+    "head_on_washer_mm": 0.0,
+    "washer_on_counterbore_floor_mm": 0.0,
+    "nut_against_trap_ceiling_mm": 0.0,
+    "nut_flats_largest_angle_to_the_trap_walls_deg": 0.0,
+    "nut_flat_to_trap_wall_mm": [
+     0.1,
+     0.1
+    ],
+    "screw_end_beyond_the_nut_face_mm": 1.3
+   },
+   "4": {
+    "head_on_washer_mm": 0.0,
+    "washer_on_counterbore_floor_mm": 0.0,
+    "nut_against_trap_ceiling_mm": 0.0,
+    "nut_flats_largest_angle_to_the_trap_walls_deg": 0.0,
+    "nut_flat_to_trap_wall_mm": [
+     0.1,
+     0.1
+    ],
+    "screw_end_beyond_the_nut_face_mm": 1.3
+   }
+  },
+  "pivot_stacks": {
+   "1": {
+    "head_side_washer_on_its_seat_mm": 0.0,
+    "screw_head_on_its_washer_mm": 0.0,
+    "nut_side_washer_on_its_seat_mm": 0.15,
+    "nut_on_its_washer_mm": 0.0,
+    "sleeve_through_both_cheeks": true,
+    "screw_end_beyond_the_nut_face_mm": 0.55,
+    "screw_end_beyond_the_nut_face_nominal_mm": 0.55
+   },
+   "2": {
+    "head_side_washer_on_its_seat_mm": 0.0,
+    "screw_head_on_its_washer_mm": 0.0,
+    "nut_side_washer_on_its_seat_mm": 0.15,
+    "nut_on_its_washer_mm": 0.0,
+    "sleeve_through_both_cheeks": true,
+    "screw_end_beyond_the_nut_face_mm": 0.55,
+    "screw_end_beyond_the_nut_face_nominal_mm": 0.55
+   }
+  },
+  "nut_side_washer_note": "the S3C sleeve is 0.15 mm longer than the knuckle: the nut-side washer is clamped on the sleeve's end, 0.15 mm off its seat (nominal play)",
+  "threads": "no helix is drawn: the hub screws and nuts (ISO 4762 / ISO 4032) as before; the pivot screw's thread is its 3.0 major-diameter cylinder and the ISO 4035 nut's bore is 3.0, so they touch along the engaged length"
+ },
+ "exploded_view": {
+  "configuration": "Patlatilmis",
+  "steps": [
+   "1: pivot nut -n",
+   "1: nut-side washer -n",
+   "1: pivot screw +n",
+   "1: head-side washer +n",
+   "1: sleeve +n",
+   "2: pivot nut -n",
+   "2: nut-side washer -n",
+   "2: pivot screw +n",
+   "2: head-side washer +n",
+   "2: sleeve +n",
+   "1: outer blade out of the clevis",
+   "2: outer blade out of the clevis",
+   "hub screws +z",
+   "hub washers +z",
+   "hub nuts -z",
+   "upper half +z",
+   "1: inner blade (root) +z with its outer blade and pivot stack",
+   "2: inner blade (root) +z with its outer blade and pivot stack"
+  ],
+  "saved_view_reproduces_the_steps": true
+ },
+ "video": {
+  "file": "R13B_katlanma.mp4",
+  "bytes": 690281,
+  "sha256": "d02a867ae59fad3a6470157668044e8abc124d9416c4b0f4a9dee1d59a4faa02",
+  "frames": 252,
+  "fps": 25,
+  "angles": "0 to 95.000 deg in 126 frames and back (the same frames backwards), both blades together, isometric view",
+  "codec": "h264",
+  "duration_s": "10.080000"
+ },
+ "pack_and_go": {
+  "ok": true,
+  "suffix": "_R13-3",
+  "assembly": "R13B_rotor_R13-3.SLDASM",
+  "files": 59,
+  "saved_state": "Katlanir",
+  "reopen": {
+   "open_errors": 0,
+   "open_warnings": 0,
+   "opened_configuration": "Katlanir",
+   "components": 28,
+   "files_referenced": 21,
+   "whats_wrong_after_force_rebuild": 0,
+   "status_matches_the_source": true,
+   "files_outside_the_folder": 0,
+   "step_ap214": true
+  },
+  "note": "reopened from a fresh local copy of the delivered folder with every folder holding the delivered file names out of reach; SolidWorks does not resolve the package's references when it is opened directly from the WSL share"
+ },
+ "pictures": [
+  "a_acik_rotor_ust_gorunus_330.png",
+  "b1_gobek_kok_kesiti.png",
+  "b2_gobek_civata_kesiti.png",
+  "c_pim_yigini_kesiti.png",
+  "d1_katli_ilk_temas_kesiti.png",
+  "d2_katli_ilk_temas_egik.png",
+  "d3_katli_rotor_ust.png",
+  "e_acik_durdurucu_kesiti.png",
+  "v1_acik_izometrik.png",
+  "v2_acik_ust_330.png",
+  "v3_katli_95_izometrik.png",
+  "v4_katli_95_ust.png",
+  "v5_patlatilmis_izometrik.png"
+ ],
+ "pictures_note": "to scale, kept in the owner-private package",
+ "failed_or_skipped": [
+  {
+   "step": "STEP re-import and volumes",
+   "reason": "RuntimeError: re-imported STEP differs: see step_reimport"
+  }
+ ],
+ "superseded_failures": [
+  {
+   "step": "6. motion video",
+   "reason": "com_error (-2147023170, the remote procedure call failed) at the first OpenDoc6 of the run: SolidWorks had stopped after the sweep run (the same as in phase B); the run's report was not written",
+   "superseded_by": "a run in a fresh SolidWorks session (next entry)"
+  },
+  {
+   "step": "6. motion video",
+   "reason": "com_error: (-2147417851, 'Sunucu bir istisna attı.', None, None)",
+   "superseded_by": "all 252 frames were rendered before SolidWorks failed to close the unsaved document; encode_video.py encoded them (see video)"
+  }
+ ],
+ "not_checked": [
+  "threads: no helix is drawn; the pivot screw's thread is its 3.0 major-diameter cylinder in the nut's 3.0 bore (a touch along the engaged length, no volume); the hub screws and nuts as before",
+  "motion between the sweep's steps (0 to 89 deg by 1 deg, 90 to 95.000 deg by 0.1 deg): sampled, not continuous",
+  "play and print deviation: nominal geometry only (zero radial clearance at the root bores as designed, nominal split gap)",
+  "SolidWorks' assembly-level mass properties with the real densities (SolidWorks uses 1000 kg/m3 there): the rotor's mass and inertia are the parts' SolidWorks mass properties combined over the component transforms, checked against the assembly-level result at 1000 kg/m3",
+  "an L-key's long arm, a ball-end driver and hand room around the tools; the nut driver is a 9.0 mm OD assumption",
+  "removal paths are sampled translations (0.2 mm; the tongue by plane sections at 0.25 mm), not a continuous sweep; no rotation while extracting",
+  "the hub halves, hub hardware and roots: their removal paths and the hub screws' key are carried over from R13.2's run (the same parts at the same places); the pivot stacks and outer blades of both blades were computed again with the real parts",
+  "the nut unscrewing (its turn) and the socket's recess for the screw's 0.55 mm end: not modelled",
+  "opening the package directly from the WSL share (SolidWorks does not resolve its references there; checked on a local copy)",
+  "the motor interface (not designed)",
+  "physical qualification: none (physical_qualification false)"
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "schema": "pyfoldable.prototype.slicer_summary/1",
+ "physical_qualification": false,
+ "key": "S95R",
+ "name": "<name>",
+ "status": "reference slicing only: nothing was printed, nothing was measured, nothing was sent to an operator or a printer",
+ "slicer": "Bambu Studio 02.09.02.62 command line (Windows portable build), P1S 0.4 nozzle / Generic PLA / 0.20mm Standard @BBL X1C flattened, the rule sets of the C1 projects",
+ "parts": {
+  "tongue": {
+   "candidate": "T1n",
+   "pose": "far-side (trailing-edge) flat on the bed, layers along the chord",
+   "turn_about_the_span_axis_deg": 90.0,
+   "rule_set": {
+    "wall_loops": "3",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "wall_generator": "arachne",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_on_build_plate_only": "1",
+    "support_remove_small_overhang": "0",
+    "independent_support_layer_height": "0"
+   },
+   "inputs": {
+    "step_sha256": "7da24f7f65bcdfddf27a98a039a3dbd7c92b075a8d2edf7190da786f9b63d7ba",
+    "issued_stl_sha256": "58f20a48e70260faddb370cf71c71f0a2cf83da1f8aaaa2d4eed86c059bca61d",
+    "pose_stl_sha256": "413721fe8e214b511ca6129c5ed327e841128296e929a9b900d4dcb4098b712c"
+   },
+   "project_sha256": "131dd2e4d99f9bc1ee5f136238416f81a8bea9a6a6d51b0e8ef80a71e03b8fd8",
+   "gcode_sha256": "30ae0296aee68497b1fc18001517e844185f0ecc4fe47367651eb6def1278dfa",
+   "time_s_model_and_total": [
+    1902.4,
+    2307.5
+   ],
+   "filament_g": 9.37,
+   "support_g": 0.57,
+   "support_share_of_filament": 0.061,
+   "slicer_warning": "none",
+   "surface_with_no_bead_found_percent": 0.121
+  },
+  "clevis": {
+   "candidate": "C0b0",
+   "pose": "far-side (trailing-edge) flat on the bed, layers along the chord",
+   "turn_about_the_span_axis_deg": 90.0,
+   "rule_set": {
+    "wall_loops": "3",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "brim_type": "no_brim",
+    "brim_width": "3",
+    "wall_generator": "arachne",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_on_build_plate_only": "1"
+   },
+   "inputs": {
+    "step_sha256": "f0d0b5048c02e92a72879cb588d8cb75173fd63506781e76742d3927949dae0c",
+    "issued_stl_sha256": "6af2044ede55d8a03401ea8f8b409d6558a00fdfb8c34eda7426782ce001611f",
+    "pose_stl_sha256": "2e17f1b60814d1b1b53ba4c159c85080a7901fefd70dd7a82e366259113f25d5"
+   },
+   "project_sha256": "ae1dfe995067f8684b5317fddff9d90b78bf6ff65c969deb8bd85b29c320d56c",
+   "gcode_sha256": "56175d9464e13e90cde390bb599ed9214604588098f5a9665a3a09efc932d6fa",
+   "time_s_model_and_total": [
+    3456.0,
+    3861.0
+   ],
+   "filament_g": 28.22,
+   "support_g": 0.63,
+   "support_share_of_filament": 0.022,
+   "slicer_warning": "none",
+   "surface_with_no_bead_found_percent": 0.037
+  }
+ },
+ "inputs_checked": {
+  "issued_stl_files_are_the_step_solids_in_the_print_pose": true,
+  "specimen_json_lists_the_files_sliced": true,
+  "print_block_of_specimen_json_equal_to_the_pose_sliced": true,
+  "gauge_part": false
+ },
+ "features": {
+  "pad_on_the_tongue_shoulder": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.885,
+   "share_over_support_or_air": 0.115,
+   "share_with_no_bead_found": 0.0,
+   "beads_narrower_than_0.30mm": false,
+   "support_within_0.6mm": true,
+   "brim_within_0.6mm": false,
+   "loop_seams_within_0.5mm": 12,
+   "faces": "up",
+   "angle_of_the_face_from_the_bed_plane_deg": 77.9,
+   "layers_crossing_the_face": 15,
+   "fold_angle_of_one_layer_step_deg": 0.09,
+   "as_sliced_surface_error_as_fold_angle_deg_p5_median_p95": [
+    -0.04,
+    0.01,
+    0.21
+   ],
+   "printed_as_drawn": true,
+   "note": "a wall 12 deg from vertical; its lowest layer starts over the pad's end ledge, which has no support contact"
+  },
+  "bite_face_beside_the_pad": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.867,
+   "share_over_support_or_air": 0.133,
+   "share_with_no_bead_found": 0.0,
+   "beads_narrower_than_0.30mm": false,
+   "support_within_0.6mm": true,
+   "brim_within_0.6mm": false,
+   "loop_seams_within_0.5mm": 7
+  },
+  "rounded_root_of_the_bite": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.838,
+   "share_over_support_or_air": 0.162,
+   "share_with_no_bead_found": 0.0,
+   "beads_narrower_than_0.30mm": false,
+   "support_within_0.6mm": true,
+   "brim_within_0.6mm": false,
+   "loop_seams_within_0.5mm": 23,
+   "root_faces_found": 2,
+   "printed_as_drawn": true
+  },
+  "fill_lobes_and_their_arms": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.907,
+   "share_over_support_or_air": 0.085,
+   "share_with_no_bead_found": 0.0082,
+   "beads_narrower_than_0.30mm": false,
+   "support_within_0.6mm": true,
+   "brim_within_0.6mm": true,
+   "loop_seams_within_0.5mm": 110,
+   "drawn_wall_under_one_extrusion_width": true,
+   "share_of_that_surface_with_the_wall_mid_point_under_a_bead": 0.29,
+   "share_of_that_surface_with_no_bead_found": 0.28,
+   "share_of_the_zone_surface_dropped": 0.0074,
+   "printed_as_drawn": true,
+   "note": "except the feather edge named under dropped"
+  },
+  "raised_part_of_the_fill_lobes": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.998,
+   "share_over_support_or_air": 0.002,
+   "share_with_no_bead_found": 0.0,
+   "beads_narrower_than_0.30mm": false,
+   "support_within_0.6mm": false,
+   "brim_within_0.6mm": false,
+   "loop_seams_within_0.5mm": 1,
+   "printed_as_drawn": true
+  },
+  "facet_on_the_clevis_nose": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.991,
+   "share_over_support_or_air": 0.005,
+   "share_with_no_bead_found": 0.0038,
+   "beads_narrower_than_0.30mm": true,
+   "support_within_0.6mm": false,
+   "brim_within_0.6mm": false,
+   "loop_seams_within_0.5mm": 3,
+   "faces": "up",
+   "angle_of_the_face_from_the_bed_plane_deg": 7.1,
+   "layers_crossing_the_face": 4,
+   "fold_angle_of_one_layer_step_deg": 0.43,
+   "as_sliced_surface_error_as_fold_angle_deg_p5_median_p95": [
+    -0.2,
+    0.01,
+    0.19
+   ],
+   "printed_levels_on_the_face": 6,
+   "drawn_depth_in_layer_heights": 1.5,
+   "printed_as_drawn": false,
+   "note": "an up-facing face a few degrees from the bed plane: printed as layer terraces, not as the drawn plane"
+  },
+  "aft_edge_of_the_suction_cheek_fill": {
+   "lines_present": true,
+   "share_on_own_layers_or_bed": 0.877,
+   "share_over_support_or_air": 0.121,
+   "share_with_no_bead_found": 0.0021,
+   "beads_narrower_than_0.30mm": false,
+   "support_within_0.6mm": true,
+   "brim_within_0.6mm": false,
+   "loop_seams_within_0.5mm": 5,
+   "drawn_wall_under_one_extrusion_width": true,
+   "share_of_that_surface_with_the_wall_mid_point_under_a_bead": 0.969,
+   "share_of_that_surface_with_no_bead_found": 0.008,
+   "share_of_the_zone_surface_dropped": 0.0016,
+   "printed_as_drawn": false,
+   "narrowest_bead_over_one_extrusion_width": 0.77,
+   "note": "kept as a single line no narrower than the wall generator's minimum bead: thicker than drawn where the drawn wall is thinner than that"
+  },
+  "film_over_the_pocket_corner": {
+   "drawn_wall_under_one_extrusion_width": true,
+   "dropped": true,
+   "share_of_its_thin_surface_with_no_bead_found": 0.186,
+   "printed_as_drawn": false
+  }
+ },
+ "bores": {
+  "tongue": {
+   "axis": "horizontal",
+   "support_inside": false,
+   "bridge_lines_near": false,
+   "unsupported_span_of_the_closing_layer_over_bore_diameter": 0.207,
+   "largest_one_sided_step_over_bore_diameter": 0.104,
+   "share_of_the_crown_arc_over_air": 0.988,
+   "as_sliced_size_over_drawn_along_the_bed_normal": 1.0,
+   "as_sliced_size_over_drawn_in_the_layer_plane": 1.012,
+   "teardrop_applied": false
+  },
+  "clevis_suction_cheek": {
+   "axis": "horizontal",
+   "support_inside": false,
+   "bridge_lines_near": false,
+   "unsupported_span_of_the_closing_layer_over_bore_diameter": 0.274,
+   "largest_one_sided_step_over_bore_diameter": 0.137,
+   "share_of_the_crown_arc_over_air": 0.996,
+   "as_sliced_size_over_drawn_along_the_bed_normal": 1.0,
+   "as_sliced_size_over_drawn_in_the_layer_plane": 1.006,
+   "teardrop_applied": false
+  },
+  "clevis_pressure_cheek": {
+   "axis": "horizontal",
+   "support_inside": false,
+   "bridge_lines_near": false,
+   "unsupported_span_of_the_closing_layer_over_bore_diameter": 0.274,
+   "largest_one_sided_step_over_bore_diameter": 0.137,
+   "share_of_the_crown_arc_over_air": 1.0,
+   "as_sliced_size_over_drawn_along_the_bed_normal": 1.0,
+   "as_sliced_size_over_drawn_in_the_layer_plane": 1.006,
+   "teardrop_applied": false
+  }
+ },
+ "sliding_faces": {
+  "tongue": {
+   "face +w (slides in the slot)": {
+    "share_on_own_layers_or_bed": 0.9971,
+    "share_over_support_or_air": 0.0029,
+    "share_with_no_bead_found": 0.0,
+    "support_within_0.6mm": true
+   },
+   "face -w (slides in the slot)": {
+    "share_on_own_layers_or_bed": 0.9966,
+    "share_over_support_or_air": 0.0024,
+    "share_with_no_bead_found": 0.001,
+    "support_within_0.6mm": true
+   }
+  },
+  "clevis": {
+   "slot land +w": {
+    "share_on_own_layers_or_bed": 0.9923,
+    "share_over_support_or_air": 0.0077,
+    "share_with_no_bead_found": 0.0,
+    "support_within_0.6mm": false
+   },
+   "slot land -w": {
+    "share_on_own_layers_or_bed": 0.9922,
+    "share_over_support_or_air": 0.0078,
+    "share_with_no_bead_found": 0.0,
+    "support_within_0.6mm": false
+   },
+   "slot face +w": {
+    "share_on_own_layers_or_bed": 0.9919,
+    "share_over_support_or_air": 0.0079,
+    "share_with_no_bead_found": 0.0003,
+    "support_within_0.6mm": true
+   },
+   "slot face -w": {
+    "share_on_own_layers_or_bed": 0.9978,
+    "share_over_support_or_air": 0.0021,
+    "share_with_no_bead_found": 0.0001,
+    "support_within_0.6mm": true
+   },
+   "slot face at the stop pocket +w": {
+    "share_on_own_layers_or_bed": 0.9639,
+    "share_over_support_or_air": 0.0153,
+    "share_with_no_bead_found": 0.0208,
+    "support_within_0.6mm": true
+   },
+   "slot face at the stop pocket -w": {
+    "share_on_own_layers_or_bed": 1.0,
+    "share_over_support_or_air": 0.0,
+    "share_with_no_bead_found": 0.0,
+    "support_within_0.6mm": false
+   }
+  }
+ },
+ "terraces_at_the_folded_stop": {
+  "facet_layers": 4,
+  "pad_layers": 15,
+  "fold_angle_of_one_layer_step_on_the_facet_deg": 0.43,
+  "fold_angle_of_one_layer_step_on_the_pad_deg": 0.09,
+  "facet_as_sliced_error_as_fold_angle_deg_p5_p95": [
+   -0.2,
+   0.19
+  ],
+  "pad_as_sliced_error_as_fold_angle_deg_p5_p95": [
+   -0.04,
+   0.21
+  ],
+  "reading": "a layer step on the facet moves the stop by the first angle; the pad is a near-vertical wall and moves by the second per layer"
+ },
+ "dropped_or_changed_thin_features": {
+  "anything_under_one_extrusion_width_dropped": true,
+  "dropped": [
+   "the film over the pocket corner of the clevis (drawn about a quarter of an extrusion width thick)",
+   "the feather edge at the leading edge of the tongue plate and of its leading-edge fill lobe, on the pressure-side face"
+  ],
+  "kept_thicker_than_drawn": [
+   "the aft edge of the suction-side cheek fill of the clevis"
+  ],
+  "gap_fill_in_the_named_features": false
+ },
+ "support": {
+  "tongue": {
+   "type": "normal(auto)",
+   "inside_the_bore": false,
+   "stands_within_0.6mm_of": [
+    "blade stub and load tab",
+    "face +w (slides in the slot)",
+    "face -w (slides in the slot)",
+    "hole wall"
+   ],
+   "under_a_sliding_face": false
+  },
+  "clevis": {
+   "type": "tree(auto)",
+   "inside_the_bores": false,
+   "between_the_slot_faces": true,
+   "stands_within_0.6mm_of": [
+    "aft edge of the suction-side cheek fill",
+    "slot face +w",
+    "slot face -w"
+   ],
+   "near_the_slot_lands": false
+  }
+ },
+ "bed_attachment": {
+  "tongue": {
+   "first_layer_bead_area_over_drawn_contact_area": 0.879,
+   "brim": true,
+   "support_on_the_bed": true,
+   "support_first_layer_area_over_model_first_layer_area": 0.96,
+   "volume_centroid_over_the_first_layer_footprint": true,
+   "part_height_over_smaller_footprint_side": 3.31,
+   "first_layer_extent_over_part_extent_along_the_span": 0.969
+  },
+  "clevis": {
+   "first_layer_bead_area_over_drawn_contact_area": 0.91,
+   "brim": false,
+   "support_on_the_bed": true,
+   "support_first_layer_area_over_model_first_layer_area": 2.13,
+   "volume_centroid_over_the_first_layer_footprint": true,
+   "part_height_over_smaller_footprint_side": 4.35,
+   "first_layer_extent_over_part_extent_along_the_span": 0.755
+  }
+ },
+ "not_checked": [
+  "reopening the saved projects in the slicer and slicing them again",
+  "figures",
+  "the printed result: nothing was printed",
+  "the pin part"
+ ]
+}

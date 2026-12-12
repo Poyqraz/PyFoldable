@@ -1,0 +1,126 @@
+{
+ "schema": "pyfoldable.prototype.hub_root/1",
+ "physical_qualification": false,
+ "key": "R13",
+ "design": "SA-h99-p45-t16-c12-fwd55-r73-r13sel-s3c-tip4-fs95-rt8-cf8-tf8-fl",
+ "layout": "S95R's: collared round root shank on each inner blade, clamped in a hub split on the plane through both shank axes",
+ "changes_from_s95r": {
+  "blade_interface_sizes": "S95R's scaled with the rotor (shank, collar, flat, spar, socket radii, hub disc)",
+  "socket_clearance_on_radius_mm": 0.15,
+  "clamp": "4 x M3 (S95R: 4 x M4), pattern turned to 65 deg",
+  "motor": "removed: UNRESOLVED interface (no shaft bore and no bolt pattern drawn; the motor is not known)"
+ },
+ "shank": {
+  "diameter_mm": 8.0,
+  "collar_diameter_mm": 11.0,
+  "collar_length_mm": 2.5,
+  "flat_depth_mm": 0.75,
+  "spar_tip_diameter_mm": 3.0
+ },
+ "hub": {
+  "diameter_mm": 33.0,
+  "height_mm": 12.0,
+  "split": "on the plane through the two shank axes",
+  "socket_clearance_on_radius_mm": 0.15,
+  "clamp": {
+   "bolt": "M3",
+   "count": 4,
+   "hole_mm": 3.4,
+   "note": "ISO 273 medium clearance hole for M3 (standard table value, not read on a source here)",
+   "circle_mm": 27.0,
+   "angle_deg": 65,
+   "wall_to_the_rim_mm": 1.3,
+   "scan_wall_mm": 0.5,
+   "turns_clear_of_the_roots_deg": [
+    65,
+    70,
+    75
+   ]
+  }
+ },
+ "motor_interface": {
+  "status": "UNRESOLVED: no shaft bore, no bolt pattern, no shaft fit; to be drawn when the motor is known"
+ },
+ "files": {
+  "ic_kanat_kok.step": {
+   "sha256": "8020568846d82b2fb4a8f96ce9718589b7d0ce3b182b43533edaab0da8503865",
+   "bytes": 6067326,
+   "volume_mm3": 8090.881985233039,
+   "solids": 1
+  },
+  "gobek_alt.step": {
+   "sha256": "ce556be7dd67c6719c70ac826e601bbe46e892e27d3b8c8a90aa374a23c21590",
+   "bytes": 2146101,
+   "volume_mm3": 4130.81052858979,
+   "solids": 1
+  },
+  "gobek_ust.step": {
+   "sha256": "d51f3e9c9a3af9df426e27a619b1c4441a5f5c29773d277286dfc1bcf1bb99af",
+   "bytes": 2071699,
+   "volume_mm3": 4151.857180739919,
+   "solids": 1
+  }
+ },
+ "mass_g": {
+  "inner_blade_with_root": 10.032693661688969,
+  "inner_blade_before": 9.09545460082894,
+  "hub_lower": 5.12220505545134,
+  "hub_upper": 5.1483029041175
+ },
+ "overlap_mm3": {
+  "root shank and blade 1 against the hub": 0.0,
+  "blade 2 against the hub": 0.0,
+  "the two root shanks against each other": 0.0
+ },
+ "root_union": {
+  "root piece with its shank, spar and collar": {
+   "how": "fuse",
+   "refused_before": [],
+   "volume_error_mm3": -1.1651536624412984e-08
+  },
+  "inner blade with its root shank": {
+   "how": "fuse",
+   "refused_before": [],
+   "volume_error_mm3": 0.003112754981884791
+  }
+ },
+ "hand_checks": {
+  "3000 rpm, exploratory": {
+   "rpm": 3000.0,
+   "blade_mass_g": 14.783434826493814,
+   "centrifugal_force_n": 108.10211231771588,
+   "collar_shoulder_bearing_mpa": 2.71492640310211,
+   "shank_tension_mpa": 2.1506231917549687,
+   "utilisation_in_plane_with_safety_factor": 0.10753115958774843,
+   "utilisation_across_layers_with_safety_factor": 0.21506231917549687,
+   "bending": "not included: no aerodynamic load at these exploratory speeds (centrifugal only)"
+  },
+  "4500 rpm, exploratory": {
+   "rpm": 4500.0,
+   "blade_mass_g": 14.783434826493814,
+   "centrifugal_force_n": 243.22975271486075,
+   "collar_shoulder_bearing_mpa": 6.108584406979748,
+   "shank_tension_mpa": 4.83890218144868,
+   "utilisation_in_plane_with_safety_factor": 0.241945109072434,
+   "utilisation_across_layers_with_safety_factor": 0.483890218144868,
+   "bending": "not included: no aerodynamic load at these exploratory speeds (centrifugal only)"
+  },
+  "6000 rpm, exploratory": {
+   "rpm": 6000.0,
+   "blade_mass_g": 14.783434826493814,
+   "centrifugal_force_n": 432.4084492708635,
+   "collar_shoulder_bearing_mpa": 10.85970561240844,
+   "shank_tension_mpa": 8.602492767019875,
+   "utilisation_in_plane_with_safety_factor": 0.43012463835099374,
+   "utilisation_across_layers_with_safety_factor": 0.8602492767019875,
+   "bending": "not included: no aerodynamic load at these exploratory speeds (centrifugal only)"
+  }
+ },
+ "safety_factor": 2.0,
+ "limits": [
+  "hand values on plain sections, centrifugal only, at exploratory speeds (no operating point)",
+  "no stress concentration at the collar",
+  "the socket fit and the bolts' preload are not assessed; nothing is printed",
+  "the motor interface is not designed"
+ ]
+}

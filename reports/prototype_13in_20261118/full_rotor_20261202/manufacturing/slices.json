@@ -1,0 +1,7214 @@
+{
+ "slicer": {
+  "name": "Bambu Studio",
+  "version": "02.09.02.62",
+  "route_used": "Windows portable zip, bambu-studio.exe CLI",
+  "downloads": {
+   "Bambu_Studio_win-v02.09.02.62-20261124164959.zip": {
+    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_win-v02.09.02.62-20261124164959.zip",
+    "bytes": 434154787,
+    "sha256": "e99a704660a25beadfe4fb6a0ca18f9e4ecabcf044e9a8da002ed9365921d343",
+    "stored": "outputs/tools/bambustudio_win/Bambu_Studio_win-v02.09.02.62-20261124164959.zip"
+   },
+   "BambuStudio_ubu22-v02.09.02.62-20261124164959.AppImage": {
+    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu22-v02.09.02.62-20261124164959.AppImage",
+    "bytes": 187402744,
+    "sha256": "1324e55aaac9805dc0b48667e3da9f789a149dcadd04ef8cef23fe9455838fe7",
+    "stored": "outputs/tools/bambustudio/BambuStudio_ubu22-v02.09.02.62-20261124164959.AppImage"
+   }
+  }
+ },
+ "profiles": {
+  "machine": "Bambu Lab P1S 0.4 nozzle",
+  "process": "0.20mm Standard @BBL X1C",
+  "filament": "Generic PLA",
+  "note": "system profiles from resources/profiles/BBL, inherits/include chain flattened by flatten_profile.py"
+ },
+ "inputs": {
+  "01A_kucuk_parcalar.3mf": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/3mf/01A_kucuk_parcalar.3mf",
+   "sha256": "0afe8a739e09f4baf9e939ca9c7b8b1829109e4255b3bb32aca4648695d732b1"
+  },
+  "01B_catal_ve_dil.3mf": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/3mf/01B_catal_ve_dil.3mf",
+   "sha256": "18c81d78e7dbd51eb8f81511344cdcc2f81fafdf9707285eacf07d27634eefa1"
+  },
+  "CT4_catal.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_catal.stl",
+   "sha256": "f2927422c446bd855dbf2806cc8d66375da3f80e11ef174d861d6049259b98e9"
+  },
+  "CT4_dil.stl": {
+   "path": "reports/prototype_13in_20261118/CT4_clevis_specimen_p2/stl/CT4_dil.stl",
+   "sha256": "7effa76d67b41a05f4764e3ed638cbf5fa3c7df96d0a873124539e93715ac645"
+  }
+ },
+ "placements": {
+  "edge_catal": {
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "t": [
+    94.967057,
+    90.0,
+    -0.0
+   ]
+  },
+  "edge_dil": {
+   "R": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "t": [
+    149.999991,
+    2.699997,
+    -0.0
+   ]
+  },
+  "flat_catal": {
+   "R": [
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "t": [
+    127.061466,
+    90.0,
+    -0.032943
+   ]
+  },
+  "flat_dil": {
+   "R": [
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "t": [
+    178.82585,
+    2.699997,
+    -9e-06
+   ]
+  },
+  "incl45_catal": {
+   "R": [
+    [
+     0.707106781,
+     0.0,
+     -0.707106781
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.707106781,
+     0.0,
+     0.707106781
+    ]
+   ],
+   "t": [
+    114.392792,
+    90.0,
+    -0.325306
+   ]
+  },
+  "incl45_dil": {
+   "R": [
+    [
+     0.707106781,
+     0.0,
+     -0.707106781
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.707106781,
+     0.0,
+     0.707106781
+    ]
+   ],
+   "t": [
+    168.23803,
+    2.699997,
+    -0.720518
+   ]
+  }
+ },
+ "hinge_frame": {
+  "definition": "u chord (toward trailing edge), v span, w pin axis; origin on the pin axis at mid-knuckle",
+  "issued_stl_to_hinge": {
+   "clevis": {
+    "file": "catal",
+    "x_mid": 3.71,
+    "y_pin": 58.8,
+    "z_pin": 12.134
+   },
+   "tongue": {
+    "file": "dil",
+    "x_mid": 2.82,
+    "y_pin": 107.8,
+    "z_pin": 12.128
+   }
+  },
+  "mapping": "u = z_stl - z_pin, v = y_stl - y_pin, w = -(x_stl - x_mid)"
+ },
+ "reference": {
+  "ref_01A": {
+   "label": "plate 01A issued 3mf, documented settings, --arrange 1",
+   "return_code": 0,
+   "error_string": "Success.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "no_brim"
+    }
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 1 --load-settings <repo>/outputs\\\\manufacturing\\\\ref_01A\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\ref_01A\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\ref_01A\\\\filament.json --slice 0 --export-3mf ref_01A.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\ref_01A <repo>/reports\\\\prototype_13in_20261118\\\\CT4_clevis_specimen_p2\\\\3mf\\\\01A_kucuk_parcalar.3mf",
+   "total_time_s": 863,
+   "model_time_s": 458,
+   "filament_g": 1.14,
+   "total_layers": 56,
+   "slicer_warning": "",
+   "support_generated": false,
+   "objects": [
+    {
+     "name": "CT4_pim_D4.70_0centik",
+     "bbox": {
+      "depth": 12.44,
+      "height": 11.25,
+      "width": 12.44,
+      "x": 127.27,
+      "y": 131.62,
+      "z": 0.0
+     }
+    },
+    {
+     "name": "CT4_pim_D4.80_1centik",
+     "bbox": {
+      "depth": 8.98,
+      "height": 11.25,
+      "width": 9.0,
+      "x": 128.99,
+      "y": 122.36,
+      "z": 0.0
+     }
+    },
+    {
+     "name": "CT4_pim_D4.90_2centik",
+     "bbox": {
+      "depth": 9.0,
+      "height": 11.25,
+      "width": 8.98,
+      "x": 118.01,
+      "y": 133.34,
+      "z": 0.0
+     }
+    },
+    {
+     "name": "CT4_klips_1",
+     "bbox": {
+      "depth": 6.7,
+      "height": 1.6,
+      "width": 9.13,
+      "x": 128.86,
+      "y": 113.66,
+      "z": 0.0
+     }
+    },
+    {
+     "name": "CT4_klips_2",
+     "bbox": {
+      "depth": 9.13,
+      "height": 1.6,
+      "width": 6.7,
+      "x": 120.44,
+      "y": 122.21,
+      "z": 0.0
+     }
+    }
+   ],
+   "plate_feature_times_s": {
+    "Bottom surface": 7.8,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 5.5,
+    "Inner wall": 152.4,
+    "Internal solid infill": 109.0,
+    "Outer wall": 125.5,
+    "Overhang wall": 1.6,
+    "Top surface": 11.9,
+    "Travel": 73.4,
+    "Undefined": 58.0
+   },
+   "feature_filament_mm": {
+    "Custom": 0.0,
+    "Inner wall": 131.8,
+    "Outer wall": 96.2,
+    "Bottom surface": 7.0,
+    "Gap infill": 5.7,
+    "Internal solid infill": 96.1,
+    "Top surface": 14.9,
+    "Overhang wall": 0.5
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/ref_01A/plate_1.gcode",
+     "bytes": 547390,
+     "sha256": "419382cf462abcbc959e3a3edb7012462692b8887d4485c208aa704ec3a5dec3"
+    },
+    "ref_01A.gcode.3mf": {
+     "path": "outputs/manufacturing/ref_01A/ref_01A.gcode.3mf",
+     "bytes": 225934,
+     "sha256": "66bd439112461392b5e8580d8cb87cd78b68cc5e2d2164700b26752280a5ece9"
+    }
+   }
+  },
+  "ref_01B_issued3mf": {
+   "label": "plate 01B issued 3mf, documented settings, --arrange 1",
+   "return_code": 0,
+   "error_string": "Success.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    }
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 1 --load-settings <repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf\\\\filament.json --slice 0 --export-3mf ref_01B_issued3mf.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf <repo>/reports\\\\prototype_13in_20261118\\\\CT4_clevis_specimen_p2\\\\3mf\\\\01B_catal_ve_dil.3mf",
+   "total_time_s": 2359,
+   "model_time_s": 1954,
+   "filament_g": 14.71,
+   "total_layers": 160,
+   "slicer_warning": "It seems object CT4_dil has floating regions. Please re-orient the object or enable support generation.",
+   "support_generated": false,
+   "objects": [
+    {
+     "name": "CT4_catal",
+     "bbox": {
+      "depth": 8.72,
+      "height": 32.06,
+      "width": 77.38,
+      "x": 89.31,
+      "y": 127.62,
+      "z": 0.0
+     }
+    },
+    {
+     "name": "CT4_dil",
+     "bbox": {
+      "depth": 7.96,
+      "height": 28.83,
+      "width": 68.45,
+      "x": 93.76,
+      "y": 119.31,
+      "z": 0.0
+     }
+    }
+   ],
+   "plate_feature_times_s": {
+    "Bottom surface": 8.2,
+    "Bridge": 1.0,
+    "Brim": 32.8,
+    "Custom": 362.4,
+    "Flush": 29.0,
+    "Gap infill": 129.5,
+    "Inner wall": 549.2,
+    "Internal solid infill": 43.2,
+    "Outer wall": 455.6,
+    "Overhang wall": 19.5,
+    "Sparse infill": 468.5,
+    "Top surface": 13.5,
+    "Travel": 261.5,
+    "Undefined": 246.1
+   },
+   "feature_filament_mm": {
+    "Custom": 0.0,
+    "Brim": 51.7,
+    "Outer wall": 1300.3,
+    "Inner wall": 1970.7,
+    "Bottom surface": 6.9,
+    "Gap infill": 238.0,
+    "Overhang wall": 6.7,
+    "Internal solid infill": 84.4,
+    "Sparse infill": 1203.1,
+    "Floating vertical shell": 18.8,
+    "Top surface": 17.4,
+    "Bridge": 1.4
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/ref_01B_issued3mf/plate_1.gcode",
+     "bytes": 2351146,
+     "sha256": "54937965c5edb6bfe2e628f72c67239f68a5de5ba016118718377f6fd7bfb01e"
+    },
+    "ref_01B_issued3mf.gcode.3mf": {
+     "path": "outputs/manufacturing/ref_01B_issued3mf/ref_01B_issued3mf.gcode.3mf",
+     "bytes": 849039,
+     "sha256": "abd622fb589b534e4b6dd27ba187414c2f6fc538a09e1156f3a102f2dcb98e5f"
+    }
+   }
+  },
+  "ref_01B_grid100_rejected": {
+   "label": "plate 01B issued 3mf, 100 % infill with the profile-default grid pattern",
+   "return_code": -18,
+   "error_string": "Invalid parameter value(s) included in the 3mf file.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    }
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 1 --load-settings <repo>/outputs\\\\manufacturing\\\\ref_01B_grid100_rejected\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\ref_01B_grid100_rejected\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\ref_01B_grid100_rejected\\\\filament.json --slice 0 --export-3mf ref_01B_grid100_rejected.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\ref_01B_grid100_rejected <repo>/reports\\\\prototype_13in_20261118\\\\CT4_clevis_specimen_p2\\\\3mf\\\\01B_catal_ve_dil.3mf"
+  },
+  "ref_01B_issued3mf_noarrange": {
+   "label": "plate 01B issued 3mf at its stored coordinates, --arrange 0",
+   "return_code": -64,
+   "error_string": "Object conflicts were detected. Please verify the slicing of all plates in Bambu Studio before uploading.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    }
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf_noarrange\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf_noarrange\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf_noarrange\\\\filament.json --slice 0 --export-3mf ref_01B_issued3mf_noarrange.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\ref_01B_issued3mf_noarrange <repo>/reports\\\\prototype_13in_20261118\\\\CT4_clevis_specimen_p2\\\\3mf\\\\01B_catal_ve_dil.3mf"
+  }
+ },
+ "cases": {
+  "a_edge_nosupport": {
+   "label": "(a) issued on-edge orientation, documented settings, supports off, 3 mm outer brim",
+   "placement": "edge",
+   "return_code": 0,
+   "slicer_warning": "It seems object edge_dil.stl has floating regions. Please re-orient the object or enable support generation.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\a_edge_nosupport\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\a_edge_nosupport\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\a_edge_nosupport\\\\filament.json --slice 0 --export-3mf a_edge_nosupport.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\a_edge_nosupport <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_dil.stl",
+   "total_time_s": 2371,
+   "model_time_s": 1966,
+   "header_time": "33m 14s; total estimated time: 39m 30s",
+   "filament_g": 14.73,
+   "filament_mm": 4938.14,
+   "total_layers": 160,
+   "plate_feature_times_s": {
+    "Bottom surface": 8.0,
+    "Bridge": 1.0,
+    "Brim": 35.0,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 125.1,
+    "Inner wall": 549.4,
+    "Internal solid infill": 41.9,
+    "Outer wall": 455.8,
+    "Overhang wall": 19.3,
+    "Sparse infill": 467.5,
+    "Top surface": 13.3,
+    "Travel": 278.4,
+    "Undefined": 263.0
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/a_edge_nosupport/plate_1.gcode",
+     "bytes": 2302358,
+     "sha256": "03e42ca8bbe60a1a1545f6efbc6f7c4d9bc1f9be40fc4ae0aa3eb65e8d975719"
+    },
+    "a_edge_nosupport.gcode.3mf": {
+     "path": "outputs/manufacturing/a_edge_nosupport/a_edge_nosupport.gcode.3mf",
+     "bytes": 810503,
+     "sha256": "78af279af410c58f4064fb2ff144ea3011aafbb17a87f82feb94c45ad63c33a4"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 160,
+     "model_z_max_mm": 32.0,
+     "support_generated": false,
+     "features": {
+      "Brim": {
+       "filament_mm": 31.0,
+       "path_mm": 831.5
+      },
+      "Outer wall": {
+       "filament_mm": 842.7,
+       "path_mm": 27403.8
+      },
+      "Inner wall": {
+       "filament_mm": 1144.5,
+       "path_mm": 34480.0
+      },
+      "Gap infill": {
+       "filament_mm": 154.8,
+       "path_mm": 5457.5
+      },
+      "Bottom surface": {
+       "filament_mm": 7.0,
+       "path_mm": 181.7
+      },
+      "Overhang wall": {
+       "filament_mm": 3.9,
+       "path_mm": 116.7
+      },
+      "Internal solid infill": {
+       "filament_mm": 43.5,
+       "path_mm": 1333.2
+      },
+      "Sparse infill": {
+       "filament_mm": 1183.4,
+       "path_mm": 35674.5
+      },
+      "Floating vertical shell": {
+       "filament_mm": 17.7,
+       "path_mm": 554.9
+      },
+      "Top surface": {
+       "filament_mm": 12.8,
+       "path_mm": 417.3
+      },
+      "Bridge": {
+       "filament_mm": 1.4,
+       "path_mm": 45.8
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 1.4,
+       "print_x_mm": [
+        96.77,
+        100.58
+       ],
+       "print_y_mm": [
+        97.94,
+        102.06
+       ],
+       "print_z_mm": [
+        15.8,
+        15.8
+       ],
+       "hinge_u_mm": [
+        3.57,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -50.69,
+        -46.91
+       ],
+       "hinge_w_mm": [
+        -1.91,
+        1.91
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 1.42
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 3.9,
+       "print_x_mm": [
+        95.64,
+        101.72
+       ],
+       "print_y_mm": [
+        99.35,
+        164.38
+       ],
+       "print_z_mm": [
+        0.4,
+        15.8
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -49.41,
+        15.58
+       ],
+       "hinge_w_mm": [
+        -3.04,
+        3.04
+       ],
+       "filament_mm_by_region": {
+        "cheek_inner_running_face": 1.9,
+        "cheek_outer_skin": 1.2,
+        "root_stub_and_clamp_tab": 0.48,
+        "pin_hole_roof": 0.3
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 17.7,
+       "print_x_mm": [
+        96.56,
+        100.83
+       ],
+       "print_y_mm": [
+        91.4,
+        130.6
+       ],
+       "print_z_mm": [
+        3.8,
+        27.0
+       ],
+       "hinge_u_mm": [
+        -8.43,
+        14.77
+       ],
+       "hinge_v_mm": [
+        -57.4,
+        -18.2
+       ],
+       "hinge_w_mm": [
+        -2.15,
+        2.1
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 14.27,
+        "slot_root_and_stop": 2.5,
+        "cheek_inner_running_face": 0.5,
+        "other": 0.26,
+        "cheek_outer_skin": 0.18
+       }
+      }
+     },
+     "support_filament_mm": 0.0,
+     "support_filament_mm_by_region": {},
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Gap infill": 0.62,
+      "Inner wall": 1.14,
+      "Outer wall": 5.65,
+      "Overhang wall": 0.3
+     },
+     "starts_in_air": {
+      "starts": [],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        12.4,
+        2
+       ],
+       [
+        12.6,
+        14.8,
+        3
+       ],
+       [
+        15.0,
+        15.6,
+        2
+       ],
+       [
+        15.8,
+        19.2,
+        1
+       ],
+       [
+        19.4,
+        21.0,
+        2
+       ],
+       [
+        21.2,
+        32.0,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -3.24,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -2.84,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.45,
+       0.43,
+       "Gap infill"
+      ],
+      [
+       -2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       2.42,
+       0.38,
+       "Gap infill"
+      ],
+      [
+       2.78,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       3.17,
+       0.42,
+       "Outer wall"
+      ]
+     ],
+     "thin_wall_coverage": {
+      "0.0-0.2 mm": {
+       "mesh_intervals": 59,
+       "mean_covered_fraction": 0.0,
+       "intervals_less_than_half_covered": 59,
+       "uncovered_print_z_range_mm": [
+        13.8,
+        32.0
+       ],
+       "uncovered_by_region": {
+        "pin_hole_wall_side_or_floor": 1,
+        "cheek_inner_running_face": 49,
+        "slot_plane_outside_cheek_overlap": 1,
+        "cheek_outer_skin": 1,
+        "root_stub_and_clamp_tab": 7
+       },
+       "feature_at_interval_midpoint": {
+        "none": 59
+       }
+      },
+      "0.2-0.4 mm": {
+       "mesh_intervals": 120,
+       "mean_covered_fraction": 0.017,
+       "intervals_less_than_half_covered": 118,
+       "uncovered_print_z_range_mm": [
+        15.2,
+        32.0
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 111,
+        "slot_plane_outside_cheek_overlap": 1,
+        "root_stub_and_clamp_tab": 6
+       },
+       "feature_at_interval_midpoint": {
+        "none": 118,
+        "Outer wall": 2
+       }
+      },
+      "0.4-0.6 mm": {
+       "mesh_intervals": 770,
+       "mean_covered_fraction": 0.899,
+       "intervals_less_than_half_covered": 76,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        31.8
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 72,
+        "pin_hole_wall_side_or_floor": 1,
+        "cheek_outer_skin": 2,
+        "root_stub_and_clamp_tab": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 666,
+        "none": 55,
+        "Overhang wall": 49
+       }
+      },
+      "0.6-0.9 mm": {
+       "mesh_intervals": 1992,
+       "mean_covered_fraction": 0.946,
+       "intervals_less_than_half_covered": 19,
+       "uncovered_print_z_range_mm": [
+        1.2,
+        27.0
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 18,
+        "pin_hole_wall_side_or_floor": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 1042,
+        "none": 620,
+        "Gap infill": 306,
+        "Overhang wall": 24
+       }
+      },
+      "0.9-1.5 mm": {
+       "mesh_intervals": 8325,
+       "mean_covered_fraction": 0.967,
+       "intervals_less_than_half_covered": 19,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        25.4
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 11,
+        "cheek_outer_skin": 7,
+        "pin_hole_wall_side_or_floor": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Gap infill": 6906,
+        "Inner wall": 1036,
+        "Outer wall": 250,
+        "none": 88,
+        "Top surface": 24,
+        "Overhang wall": 21
+       }
+      },
+      ">= 1.5 mm": {
+       "mesh_intervals": 39730,
+       "mean_covered_fraction": 0.985,
+       "intervals_less_than_half_covered": 46,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        27.0
+       ],
+       "uncovered_by_region": {
+        "root_stub_and_clamp_tab": 12,
+        "slot_root_and_stop": 12,
+        "cheek_outer_skin": 7,
+        "pin_hole_wall_side_or_floor": 14,
+        "pin_hole_roof": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Sparse infill": 16831,
+        "Gap infill": 13803,
+        "Inner wall": 6536,
+        "Outer wall": 899,
+        "Internal solid infill": 809,
+        "none": 266,
+        "Floating vertical shell": 237,
+        "Top surface": 166,
+        "Bottom surface": 124,
+        "Overhang wall": 43,
+        "Bridge": 16
+       }
+      }
+     }
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 144,
+     "model_z_max_mm": 28.8,
+     "support_generated": false,
+     "features": {
+      "Brim": {
+       "filament_mm": 24.9,
+       "path_mm": 668.5
+      },
+      "Outer wall": {
+       "filament_mm": 457.6,
+       "path_mm": 14874.1
+      },
+      "Inner wall": {
+       "filament_mm": 826.2,
+       "path_mm": 24895.4
+      },
+      "Gap infill": {
+       "filament_mm": 83.2,
+       "path_mm": 2265.8
+      },
+      "Overhang wall": {
+       "filament_mm": 2.8,
+       "path_mm": 84.1
+      },
+      "Internal solid infill": {
+       "filament_mm": 40.9,
+       "path_mm": 1306.1
+      },
+      "Sparse infill": {
+       "filament_mm": 22.9,
+       "path_mm": 690.1
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "path_mm": 34.8
+      },
+      "Top surface": {
+       "filament_mm": 4.5,
+       "path_mm": 147.1
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 2.8,
+       "print_x_mm": [
+        151.23,
+        154.05
+       ],
+       "print_y_mm": [
+        91.81,
+        151.43
+       ],
+       "print_z_mm": [
+        0.4,
+        15.0
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        2.77
+       ],
+       "hinge_v_mm": [
+        -18.64,
+        40.89
+       ],
+       "hinge_w_mm": [
+        -1.23,
+        1.59
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.22,
+        "tongue_core": 0.63,
+        "blade_root_and_clamp_tab": 0.52,
+        "pin_hole_roof": 0.25,
+        "tongue_running_face": 0.17
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "print_x_mm": [
+        151.67,
+        154.06
+       ],
+       "print_y_mm": [
+        130.17,
+        138.16
+       ],
+       "print_z_mm": [
+        7.8,
+        7.8
+       ],
+       "hinge_u_mm": [
+        -4.43,
+        -4.43
+       ],
+       "hinge_v_mm": [
+        19.67,
+        27.65
+       ],
+       "hinge_w_mm": [
+        -0.81,
+        1.14
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 1.09
+       }
+      }
+     },
+     "support_filament_mm": 0.0,
+     "support_filament_mm_by_region": {},
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 20.04,
+      "Outer wall": 7.98,
+      "Overhang wall": 0.25
+     },
+     "starts_in_air": {
+      "starts": [
+       {
+        "print_z_mm": 4.8,
+        "span_extent_mm": 0.32,
+        "hinge_u_mm": -7.43,
+        "hinge_v_mm": -18.75,
+        "region": "stop_tail"
+       }
+      ],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        0.4,
+        2
+       ],
+       [
+        0.6,
+        4.6,
+        1
+       ],
+       [
+        4.8,
+        8.0,
+        2
+       ],
+       [
+        8.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        10.6,
+        2
+       ],
+       [
+        10.8,
+        13.8,
+        3
+       ],
+       [
+        14.0,
+        14.8,
+        2
+       ],
+       [
+        15.0,
+        16.4,
+        1
+       ],
+       [
+        16.6,
+        19.6,
+        2
+       ],
+       [
+        19.8,
+        28.8,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -0.99,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -0.19,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.19,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.99,
+       0.42,
+       "Outer wall"
+      ]
+     ],
+     "thin_wall_coverage": {
+      "0.0-0.2 mm": {
+       "mesh_intervals": 6,
+       "mean_covered_fraction": 0.0,
+       "intervals_less_than_half_covered": 6,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        25.2
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 6
+       },
+       "feature_at_interval_midpoint": {
+        "none": 6
+       }
+      },
+      "0.2-0.4 mm": {
+       "mesh_intervals": 8,
+       "mean_covered_fraction": 0.018,
+       "intervals_less_than_half_covered": 8,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        26.2
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 7,
+        "tongue_core": 1
+       },
+       "feature_at_interval_midpoint": {
+        "none": 8
+       }
+      },
+      "0.4-0.6 mm": {
+       "mesh_intervals": 18,
+       "mean_covered_fraction": 0.625,
+       "intervals_less_than_half_covered": 7,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        27.0
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 5,
+        "tongue_core": 2
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 7,
+        "Overhang wall": 6,
+        "none": 5
+       }
+      },
+      "0.6-0.9 mm": {
+       "mesh_intervals": 377,
+       "mean_covered_fraction": 0.927,
+       "intervals_less_than_half_covered": 3,
+       "uncovered_print_z_range_mm": [
+        22.6,
+        27.4
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 2,
+        "tongue_core": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 165,
+        "none": 150,
+        "Gap infill": 50,
+        "Overhang wall": 12
+       }
+      },
+      "0.9-1.5 mm": {
+       "mesh_intervals": 1535,
+       "mean_covered_fraction": 0.962,
+       "intervals_less_than_half_covered": 0,
+       "uncovered_print_z_range_mm": null,
+       "uncovered_by_region": {},
+       "feature_at_interval_midpoint": {
+        "Gap infill": 1330,
+        "Inner wall": 156,
+        "Outer wall": 36,
+        "none": 13
+       }
+      },
+      ">= 1.5 mm": {
+       "mesh_intervals": 25933,
+       "mean_covered_fraction": 0.987,
+       "intervals_less_than_half_covered": 36,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        22.2
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 4,
+        "tongue_core": 13,
+        "stop_tail": 11,
+        "pin_hole_wall_side_or_floor": 8
+       },
+       "feature_at_interval_midpoint": {
+        "Inner wall": 15352,
+        "Gap infill": 7461,
+        "Internal solid infill": 1072,
+        "none": 647,
+        "Outer wall": 624,
+        "Sparse infill": 590,
+        "Top surface": 115,
+        "Overhang wall": 52,
+        "Floating vertical shell": 20
+       }
+      }
+     }
+    }
+   },
+   "support_filament_mm": 0.0,
+   "support_filament_g": 0.0
+  },
+  "a2_edge_arachne": {
+   "label": "(a2) as (a) with wall_generator = arachne",
+   "placement": "edge",
+   "return_code": 0,
+   "slicer_warning": "It seems object edge_dil.stl has floating regions. Please re-orient the object or enable support generation.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    },
+    "wall_generator": {
+     "profile_default": "classic",
+     "used": "arachne"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "arachne",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\a2_edge_arachne\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\a2_edge_arachne\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\a2_edge_arachne\\\\filament.json --slice 0 --export-3mf a2_edge_arachne.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\a2_edge_arachne <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_dil.stl",
+   "total_time_s": 2371,
+   "model_time_s": 1966,
+   "header_time": "33m 14s; total estimated time: 39m 30s",
+   "filament_g": 14.75,
+   "filament_mm": 4944.32,
+   "total_layers": 160,
+   "plate_feature_times_s": {
+    "Bottom surface": 8.2,
+    "Bridge": 1.1,
+    "Brim": 35.0,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 0.0,
+    "Inner wall": 625.0,
+    "Internal solid infill": 59.4,
+    "Outer wall": 474.2,
+    "Overhang wall": 19.6,
+    "Sparse infill": 484.7,
+    "Top surface": 9.7,
+    "Travel": 277.7,
+    "Undefined": 262.4
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/a2_edge_arachne/plate_1.gcode",
+     "bytes": 3862742,
+     "sha256": "e457003c97482429a3302d17be50493be45d5b0ce5255bf438686589fdbbc439"
+    },
+    "a2_edge_arachne.gcode.3mf": {
+     "path": "outputs/manufacturing/a2_edge_arachne/a2_edge_arachne.gcode.3mf",
+     "bytes": 1218520,
+     "sha256": "04d1cb8fe590eba31d767a1cea3fcb52228b343c53d1e02691d55d0c8feaa945"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 160,
+     "model_z_max_mm": 32.0,
+     "support_generated": false,
+     "features": {
+      "Brim": {
+       "filament_mm": 31.0,
+       "path_mm": 831.5
+      },
+      "Inner wall": {
+       "filament_mm": 1287.4,
+       "path_mm": 37184.5
+      },
+      "Outer wall": {
+       "filament_mm": 852.1,
+       "path_mm": 27156.5
+      },
+      "Bottom surface": {
+       "filament_mm": 7.1,
+       "path_mm": 186.5
+      },
+      "Internal solid infill": {
+       "filament_mm": 44.3,
+       "path_mm": 1349.1
+      },
+      "Overhang wall": {
+       "filament_mm": 3.5,
+       "path_mm": 110.1
+      },
+      "Sparse infill": {
+       "filament_mm": 1197.7,
+       "path_mm": 36107.3
+      },
+      "Floating vertical shell": {
+       "filament_mm": 15.7,
+       "path_mm": 490.0
+      },
+      "Top surface": {
+       "filament_mm": 11.4,
+       "path_mm": 372.3
+      },
+      "Gap infill": {
+       "filament_mm": 0.0,
+       "path_mm": 1.1
+      },
+      "Bridge": {
+       "filament_mm": 1.4,
+       "path_mm": 45.7
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 1.4,
+       "print_x_mm": [
+        96.77,
+        100.58
+       ],
+       "print_y_mm": [
+        97.94,
+        102.06
+       ],
+       "print_z_mm": [
+        15.8,
+        15.8
+       ],
+       "hinge_u_mm": [
+        3.57,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -50.69,
+        -46.91
+       ],
+       "hinge_w_mm": [
+        -1.91,
+        1.91
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 1.42
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 3.5,
+       "print_x_mm": [
+        95.64,
+        101.72
+       ],
+       "print_y_mm": [
+        99.35,
+        164.38
+       ],
+       "print_z_mm": [
+        0.4,
+        29.4
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        17.17
+       ],
+       "hinge_v_mm": [
+        -49.41,
+        15.58
+       ],
+       "hinge_w_mm": [
+        -3.04,
+        3.04
+       ],
+       "filament_mm_by_region": {
+        "cheek_inner_running_face": 1.62,
+        "cheek_outer_skin": 1.17,
+        "root_stub_and_clamp_tab": 0.45,
+        "pin_hole_roof": 0.3
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 15.7,
+       "print_x_mm": [
+        96.56,
+        100.84
+       ],
+       "print_y_mm": [
+        91.4,
+        130.8
+       ],
+       "print_z_mm": [
+        3.8,
+        27.0
+       ],
+       "hinge_u_mm": [
+        -8.43,
+        14.77
+       ],
+       "hinge_v_mm": [
+        -57.4,
+        -18.1
+       ],
+       "hinge_w_mm": [
+        -2.15,
+        2.1
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 12.26,
+        "slot_root_and_stop": 2.19,
+        "cheek_inner_running_face": 0.87,
+        "other": 0.26,
+        "cheek_outer_skin": 0.14
+       }
+      }
+     },
+     "support_filament_mm": 0.0,
+     "support_filament_mm_by_region": {},
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 2.31,
+      "Outer wall": 2.28,
+      "Overhang wall": 0.3
+     },
+     "starts_in_air": {
+      "starts": [],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        12.4,
+        2
+       ],
+       [
+        12.6,
+        14.8,
+        3
+       ],
+       [
+        15.0,
+        15.6,
+        2
+       ],
+       [
+        15.8,
+        19.2,
+        1
+       ],
+       [
+        19.4,
+        21.0,
+        2
+       ],
+       [
+        21.2,
+        32.0,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -3.23,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -2.83,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.45,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       2.42,
+       0.4,
+       "Inner wall"
+      ],
+      [
+       2.78,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       3.17,
+       0.42,
+       "Outer wall"
+      ]
+     ],
+     "thin_wall_coverage": {
+      "0.0-0.2 mm": {
+       "mesh_intervals": 59,
+       "mean_covered_fraction": 0.288,
+       "intervals_less_than_half_covered": 42,
+       "uncovered_print_z_range_mm": [
+        13.8,
+        32.0
+       ],
+       "uncovered_by_region": {
+        "pin_hole_wall_side_or_floor": 1,
+        "cheek_inner_running_face": 32,
+        "slot_plane_outside_cheek_overlap": 1,
+        "cheek_outer_skin": 1,
+        "root_stub_and_clamp_tab": 7
+       },
+       "feature_at_interval_midpoint": {
+        "none": 42,
+        "Outer wall": 16,
+        "Overhang wall": 1
+       }
+      },
+      "0.2-0.4 mm": {
+       "mesh_intervals": 120,
+       "mean_covered_fraction": 0.831,
+       "intervals_less_than_half_covered": 20,
+       "uncovered_print_z_range_mm": [
+        15.4,
+        32.0
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 13,
+        "slot_plane_outside_cheek_overlap": 1,
+        "root_stub_and_clamp_tab": 6
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 99,
+        "none": 20,
+        "Overhang wall": 1
+       }
+      },
+      "0.4-0.6 mm": {
+       "mesh_intervals": 770,
+       "mean_covered_fraction": 0.913,
+       "intervals_less_than_half_covered": 39,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        31.8
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 35,
+        "pin_hole_wall_side_or_floor": 1,
+        "cheek_outer_skin": 2,
+        "root_stub_and_clamp_tab": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 689,
+        "Overhang wall": 43,
+        "none": 38
+       }
+      },
+      "0.6-0.9 mm": {
+       "mesh_intervals": 1992,
+       "mean_covered_fraction": 0.969,
+       "intervals_less_than_half_covered": 12,
+       "uncovered_print_z_range_mm": [
+        1.6,
+        21.0
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 11,
+        "pin_hole_wall_side_or_floor": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 1929,
+        "none": 41,
+        "Overhang wall": 22
+       }
+      },
+      "0.9-1.5 mm": {
+       "mesh_intervals": 8325,
+       "mean_covered_fraction": 0.975,
+       "intervals_less_than_half_covered": 21,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        25.4
+       ],
+       "uncovered_by_region": {
+        "cheek_inner_running_face": 11,
+        "cheek_outer_skin": 8,
+        "pin_hole_wall_side_or_floor": 1,
+        "pin_hole_roof": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Inner wall": 5361,
+        "Outer wall": 2583,
+        "none": 336,
+        "Overhang wall": 45
+       }
+      },
+      ">= 1.5 mm": {
+       "mesh_intervals": 39730,
+       "mean_covered_fraction": 0.984,
+       "intervals_less_than_half_covered": 48,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        26.2
+       ],
+       "uncovered_by_region": {
+        "root_stub_and_clamp_tab": 14,
+        "slot_root_and_stop": 10,
+        "cheek_outer_skin": 9,
+        "pin_hole_wall_side_or_floor": 14,
+        "pin_hole_roof": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Inner wall": 19430,
+        "Sparse infill": 17114,
+        "Outer wall": 901,
+        "none": 891,
+        "Internal solid infill": 884,
+        "Floating vertical shell": 219,
+        "Bottom surface": 131,
+        "Top surface": 106,
+        "Overhang wall": 38,
+        "Bridge": 16
+       }
+      }
+     }
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 144,
+     "model_z_max_mm": 28.8,
+     "support_generated": false,
+     "features": {
+      "Brim": {
+       "filament_mm": 24.9,
+       "path_mm": 668.5
+      },
+      "Inner wall": {
+       "filament_mm": 843.6,
+       "path_mm": 25269.0
+      },
+      "Outer wall": {
+       "filament_mm": 459.5,
+       "path_mm": 14840.8
+      },
+      "Internal solid infill": {
+       "filament_mm": 83.2,
+       "path_mm": 2112.9
+      },
+      "Overhang wall": {
+       "filament_mm": 2.6,
+       "path_mm": 83.1
+      },
+      "Sparse infill": {
+       "filament_mm": 43.1,
+       "path_mm": 1300.5
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "path_mm": 33.4
+      },
+      "Top surface": {
+       "filament_mm": 2.9,
+       "path_mm": 93.8
+      },
+      "Gap infill": {
+       "filament_mm": 0.0,
+       "path_mm": 0.6
+      },
+      "Bridge": {
+       "filament_mm": 0.2,
+       "path_mm": 4.6
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 0.2,
+       "print_x_mm": [
+        152.4,
+        152.4
+       ],
+       "print_y_mm": [
+        148.51,
+        153.09
+       ],
+       "print_z_mm": [
+        14.0,
+        14.0
+       ],
+       "hinge_u_mm": [
+        1.77,
+        1.77
+       ],
+       "hinge_v_mm": [
+        40.3,
+        40.3
+       ],
+       "hinge_w_mm": [
+        0.42,
+        0.42
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 0.17
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 2.6,
+       "print_x_mm": [
+        151.23,
+        154.07
+       ],
+       "print_y_mm": [
+        91.81,
+        151.43
+       ],
+       "print_z_mm": [
+        0.4,
+        15.0
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        2.77
+       ],
+       "hinge_v_mm": [
+        -18.64,
+        40.89
+       ],
+       "hinge_w_mm": [
+        -1.25,
+        1.59
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.12,
+        "tongue_core": 0.6,
+        "blade_root_and_clamp_tab": 0.47,
+        "pin_hole_roof": 0.24,
+        "tongue_running_face": 0.16
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "print_x_mm": [
+        151.63,
+        153.81
+       ],
+       "print_y_mm": [
+        129.77,
+        139.71
+       ],
+       "print_z_mm": [
+        9.8,
+        9.8
+       ],
+       "hinge_u_mm": [
+        -2.43,
+        -2.43
+       ],
+       "hinge_v_mm": [
+        19.38,
+        28.24
+       ],
+       "hinge_w_mm": [
+        -0.7,
+        0.87
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 1.1
+       }
+      }
+     },
+     "support_filament_mm": 0.0,
+     "support_filament_mm_by_region": {},
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 18.19,
+      "Outer wall": 8.07,
+      "Overhang wall": 0.24
+     },
+     "starts_in_air": {
+      "starts": [
+       {
+        "print_z_mm": 4.8,
+        "span_extent_mm": 0.33,
+        "hinge_u_mm": -7.43,
+        "hinge_v_mm": -18.75,
+        "region": "stop_tail"
+       }
+      ],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        0.4,
+        2
+       ],
+       [
+        0.6,
+        4.6,
+        1
+       ],
+       [
+        4.8,
+        8.0,
+        2
+       ],
+       [
+        8.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        10.6,
+        2
+       ],
+       [
+        10.8,
+        13.8,
+        3
+       ],
+       [
+        14.0,
+        14.8,
+        2
+       ],
+       [
+        15.0,
+        16.4,
+        1
+       ],
+       [
+        16.6,
+        19.8,
+        2
+       ],
+       [
+        20.0,
+        28.8,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -0.99,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -0.2,
+       0.44,
+       "Inner wall"
+      ],
+      [
+       0.2,
+       0.44,
+       "Inner wall"
+      ],
+      [
+       0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.99,
+       0.42,
+       "Outer wall"
+      ]
+     ],
+     "thin_wall_coverage": {
+      "0.0-0.2 mm": {
+       "mesh_intervals": 6,
+       "mean_covered_fraction": 0.0,
+       "intervals_less_than_half_covered": 6,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        25.2
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 6
+       },
+       "feature_at_interval_midpoint": {
+        "none": 6
+       }
+      },
+      "0.2-0.4 mm": {
+       "mesh_intervals": 8,
+       "mean_covered_fraction": 0.043,
+       "intervals_less_than_half_covered": 8,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        26.2
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 7,
+        "tongue_core": 1
+       },
+       "feature_at_interval_midpoint": {
+        "none": 8
+       }
+      },
+      "0.4-0.6 mm": {
+       "mesh_intervals": 18,
+       "mean_covered_fraction": 0.606,
+       "intervals_less_than_half_covered": 6,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        27.0
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 4,
+        "tongue_core": 2
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 8,
+        "none": 5,
+        "Overhang wall": 5
+       }
+      },
+      "0.6-0.9 mm": {
+       "mesh_intervals": 377,
+       "mean_covered_fraction": 0.963,
+       "intervals_less_than_half_covered": 1,
+       "uncovered_print_z_range_mm": [
+        27.4,
+        27.4
+       ],
+       "uncovered_by_region": {
+        "tongue_core": 1
+       },
+       "feature_at_interval_midpoint": {
+        "Outer wall": 359,
+        "Overhang wall": 10,
+        "none": 8
+       }
+      },
+      "0.9-1.5 mm": {
+       "mesh_intervals": 1535,
+       "mean_covered_fraction": 0.972,
+       "intervals_less_than_half_covered": 0,
+       "uncovered_print_z_range_mm": null,
+       "uncovered_by_region": {},
+       "feature_at_interval_midpoint": {
+        "Inner wall": 933,
+        "Outer wall": 530,
+        "none": 72
+       }
+      },
+      ">= 1.5 mm": {
+       "mesh_intervals": 25933,
+       "mean_covered_fraction": 0.985,
+       "intervals_less_than_half_covered": 36,
+       "uncovered_print_z_range_mm": [
+        0.2,
+        22.2
+       ],
+       "uncovered_by_region": {
+        "blade_root_and_clamp_tab": 4,
+        "tongue_core": 14,
+        "stop_tail": 10,
+        "pin_hole_wall_side_or_floor": 8
+       },
+       "feature_at_interval_midpoint": {
+        "Inner wall": 17178,
+        "Internal solid infill": 5373,
+        "Sparse infill": 1343,
+        "none": 1230,
+        "Outer wall": 627,
+        "Top surface": 81,
+        "Overhang wall": 51,
+        "Floating vertical shell": 31,
+        "Bridge": 18,
+        "Gap infill": 1
+       }
+      }
+     }
+    }
+   },
+   "support_filament_mm": 0.0,
+   "support_filament_g": 0.0
+  },
+  "b1_edge_support_tree": {
+   "label": "(b1) on-edge, supports on, tree(auto)",
+   "placement": "edge",
+   "return_code": 0,
+   "slicer_warning": "",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\b1_edge_support_tree\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\b1_edge_support_tree\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\b1_edge_support_tree\\\\filament.json --slice 0 --export-3mf b1_edge_support_tree.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\b1_edge_support_tree <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_dil.stl",
+   "total_time_s": 2441,
+   "model_time_s": 2036,
+   "header_time": "34m 25s; total estimated time: 40m 41s",
+   "filament_g": 14.9,
+   "filament_mm": 4995.34,
+   "total_layers": 160,
+   "plate_feature_times_s": {
+    "Bottom surface": 8.0,
+    "Bridge": 1.0,
+    "Brim": 34.3,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 125.1,
+    "Inner wall": 549.4,
+    "Internal solid infill": 41.9,
+    "Outer wall": 455.8,
+    "Overhang wall": 19.3,
+    "Sparse infill": 467.5,
+    "Support": 41.9,
+    "Support interface": 4.6,
+    "Top surface": 13.3,
+    "Travel": 302.9,
+    "Undefined": 287.5
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/b1_edge_support_tree/plate_1.gcode",
+     "bytes": 2396038,
+     "sha256": "2669641aa610bdc5585df7f4f1f9e8fe8b5a0d30818a0b0c8305132314bcdec2"
+    },
+    "b1_edge_support_tree.gcode.3mf": {
+     "path": "outputs/manufacturing/b1_edge_support_tree/b1_edge_support_tree.gcode.3mf",
+     "bytes": 840340,
+     "sha256": "0a596944e43555609189f5f75971a990fbda5a965288167e5625671db79c9cd8"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 160,
+     "model_z_max_mm": 32.0,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 9.8,
+       "path_mm": 280.0
+      },
+      "Brim": {
+       "filament_mm": 31.0,
+       "path_mm": 831.5
+      },
+      "Outer wall": {
+       "filament_mm": 842.7,
+       "path_mm": 27403.8
+      },
+      "Inner wall": {
+       "filament_mm": 1144.5,
+       "path_mm": 34480.0
+      },
+      "Gap infill": {
+       "filament_mm": 154.8,
+       "path_mm": 5457.5
+      },
+      "Support interface": {
+       "filament_mm": 2.4,
+       "path_mm": 78.0
+      },
+      "Bottom surface": {
+       "filament_mm": 7.0,
+       "path_mm": 181.7
+      },
+      "Overhang wall": {
+       "filament_mm": 3.9,
+       "path_mm": 116.7
+      },
+      "Internal solid infill": {
+       "filament_mm": 43.5,
+       "path_mm": 1333.2
+      },
+      "Sparse infill": {
+       "filament_mm": 1183.4,
+       "path_mm": 35674.5
+      },
+      "Floating vertical shell": {
+       "filament_mm": 17.7,
+       "path_mm": 554.9
+      },
+      "Top surface": {
+       "filament_mm": 12.8,
+       "path_mm": 417.3
+      },
+      "Bridge": {
+       "filament_mm": 1.4,
+       "path_mm": 45.8
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 1.4,
+       "print_x_mm": [
+        96.77,
+        100.58
+       ],
+       "print_y_mm": [
+        97.94,
+        102.06
+       ],
+       "print_z_mm": [
+        15.8,
+        15.8
+       ],
+       "hinge_u_mm": [
+        3.57,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -50.69,
+        -46.91
+       ],
+       "hinge_w_mm": [
+        -1.91,
+        1.91
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 1.42
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 3.9,
+       "print_x_mm": [
+        95.64,
+        101.72
+       ],
+       "print_y_mm": [
+        99.35,
+        164.38
+       ],
+       "print_z_mm": [
+        0.4,
+        15.8
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -49.41,
+        15.58
+       ],
+       "hinge_w_mm": [
+        -3.04,
+        3.04
+       ],
+       "filament_mm_by_region": {
+        "cheek_inner_running_face": 1.9,
+        "cheek_outer_skin": 1.2,
+        "root_stub_and_clamp_tab": 0.48,
+        "pin_hole_roof": 0.3
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 17.7,
+       "print_x_mm": [
+        96.56,
+        100.83
+       ],
+       "print_y_mm": [
+        91.4,
+        130.6
+       ],
+       "print_z_mm": [
+        3.8,
+        27.0
+       ],
+       "hinge_u_mm": [
+        -8.43,
+        14.77
+       ],
+       "hinge_v_mm": [
+        -57.4,
+        -18.2
+       ],
+       "hinge_w_mm": [
+        -2.15,
+        2.1
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 14.27,
+        "slot_root_and_stop": 2.5,
+        "cheek_inner_running_face": 0.5,
+        "other": 0.26,
+        "cheek_outer_skin": 0.18
+       }
+      },
+      "Support": {
+       "filament_mm": 9.8,
+       "print_x_mm": [
+        97.41,
+        104.59
+       ],
+       "print_y_mm": [
+        150.99,
+        166.04
+       ],
+       "print_z_mm": [
+        0.2,
+        2.2
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        -10.03
+       ],
+       "hinge_v_mm": [
+        2.31,
+        17.24
+       ],
+       "hinge_w_mm": [
+        -5.86,
+        1.27
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 4.95,
+        "slot_plane_outside_cheek_overlap": 3.46,
+        "cheek_inner_running_face": 1.39
+       }
+      },
+      "Support interface": {
+       "filament_mm": 2.4,
+       "print_x_mm": [
+        99.48,
+        102.42
+       ],
+       "print_y_mm": [
+        150.09,
+        164.66
+       ],
+       "print_z_mm": [
+        0.2,
+        2.0
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        -10.23
+       ],
+       "hinge_v_mm": [
+        1.76,
+        15.69
+       ],
+       "hinge_w_mm": [
+        -3.49,
+        -0.81
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 1.32,
+        "cheek_inner_running_face": 0.94,
+        "slot_plane_outside_cheek_overlap": 0.14
+       }
+      }
+     },
+     "support_filament_mm": 12.2,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 2.3,
+      "cheek_outer_skin": 6.3,
+      "slot_plane_outside_cheek_overlap": 3.6
+     },
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Gap infill": 0.62,
+      "Inner wall": 1.14,
+      "Outer wall": 5.65,
+      "Overhang wall": 0.3
+     },
+     "starts_in_air": {
+      "starts": [],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        12.4,
+        2
+       ],
+       [
+        12.6,
+        14.8,
+        3
+       ],
+       [
+        15.0,
+        15.6,
+        2
+       ],
+       [
+        15.8,
+        19.2,
+        1
+       ],
+       [
+        19.4,
+        21.0,
+        2
+       ],
+       [
+        21.2,
+        32.0,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -3.24,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -2.84,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.45,
+       0.43,
+       "Gap infill"
+      ],
+      [
+       -2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       2.42,
+       0.38,
+       "Gap infill"
+      ],
+      [
+       2.78,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       3.17,
+       0.42,
+       "Outer wall"
+      ]
+     ]
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 144,
+     "model_z_max_mm": 28.8,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 44.8,
+       "path_mm": 1390.9
+      },
+      "Brim": {
+       "filament_mm": 23.1,
+       "path_mm": 621.0
+      },
+      "Outer wall": {
+       "filament_mm": 457.6,
+       "path_mm": 14874.1
+      },
+      "Inner wall": {
+       "filament_mm": 826.2,
+       "path_mm": 24895.4
+      },
+      "Gap infill": {
+       "filament_mm": 83.2,
+       "path_mm": 2265.8
+      },
+      "Support interface": {
+       "filament_mm": 1.9,
+       "path_mm": 62.7
+      },
+      "Overhang wall": {
+       "filament_mm": 2.8,
+       "path_mm": 84.1
+      },
+      "Internal solid infill": {
+       "filament_mm": 40.9,
+       "path_mm": 1306.1
+      },
+      "Sparse infill": {
+       "filament_mm": 22.9,
+       "path_mm": 690.1
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "path_mm": 34.8
+      },
+      "Top surface": {
+       "filament_mm": 4.5,
+       "path_mm": 147.1
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 2.8,
+       "print_x_mm": [
+        151.23,
+        154.05
+       ],
+       "print_y_mm": [
+        91.81,
+        151.43
+       ],
+       "print_z_mm": [
+        0.4,
+        15.0
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        2.77
+       ],
+       "hinge_v_mm": [
+        -18.64,
+        40.89
+       ],
+       "hinge_w_mm": [
+        -1.23,
+        1.59
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.22,
+        "tongue_core": 0.63,
+        "blade_root_and_clamp_tab": 0.52,
+        "pin_hole_roof": 0.25,
+        "tongue_running_face": 0.17
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "print_x_mm": [
+        151.67,
+        154.06
+       ],
+       "print_y_mm": [
+        130.17,
+        138.16
+       ],
+       "print_z_mm": [
+        7.8,
+        7.8
+       ],
+       "hinge_u_mm": [
+        -4.43,
+        -4.43
+       ],
+       "hinge_v_mm": [
+        19.67,
+        27.65
+       ],
+       "hinge_w_mm": [
+        -0.81,
+        1.14
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 1.09
+       }
+      },
+      "Support": {
+       "filament_mm": 44.8,
+       "print_x_mm": [
+        148.97,
+        157.17
+       ],
+       "print_y_mm": [
+        87.35,
+        112.3
+       ],
+       "print_z_mm": [
+        0.2,
+        7.6
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        -4.63
+       ],
+       "hinge_v_mm": [
+        -23.14,
+        1.73
+       ],
+       "hinge_w_mm": [
+        -4.35,
+        3.85
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 36.32,
+        "tongue_running_face": 5.61,
+        "tongue_core": 2.91
+       }
+      },
+      "Support interface": {
+       "filament_mm": 1.9,
+       "print_x_mm": [
+        151.0,
+        155.02
+       ],
+       "print_y_mm": [
+        90.51,
+        110.21
+       ],
+       "print_z_mm": [
+        0.6,
+        4.4
+       ],
+       "hinge_u_mm": [
+        -11.63,
+        -7.83
+       ],
+       "hinge_v_mm": [
+        -19.99,
+        -0.31
+       ],
+       "hinge_w_mm": [
+        -1.93,
+        1.81
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.09,
+        "tongue_core": 0.42,
+        "tongue_running_face": 0.42
+       }
+      }
+     },
+     "support_filament_mm": 46.8,
+     "support_filament_mm_by_region": {
+      "stop_tail": 37.4,
+      "tongue_core": 3.3,
+      "tongue_running_face": 6.0
+     },
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 20.04,
+      "Outer wall": 7.98,
+      "Overhang wall": 0.25
+     },
+     "starts_in_air": {
+      "starts": [
+       {
+        "print_z_mm": 4.8,
+        "span_extent_mm": 0.32,
+        "hinge_u_mm": -7.43,
+        "hinge_v_mm": -18.75,
+        "region": "stop_tail"
+       }
+      ],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        0.4,
+        2
+       ],
+       [
+        0.6,
+        4.6,
+        1
+       ],
+       [
+        4.8,
+        8.0,
+        2
+       ],
+       [
+        8.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        10.6,
+        2
+       ],
+       [
+        10.8,
+        13.8,
+        3
+       ],
+       [
+        14.0,
+        14.8,
+        2
+       ],
+       [
+        15.0,
+        16.4,
+        1
+       ],
+       [
+        16.6,
+        19.6,
+        2
+       ],
+       [
+        19.8,
+        28.8,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -0.99,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -0.19,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.19,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.99,
+       0.42,
+       "Outer wall"
+      ]
+     ]
+    }
+   },
+   "support_filament_mm": 59.0,
+   "support_filament_g": 0.176
+  },
+  "b2_edge_support_normal": {
+   "label": "(b2) on-edge, supports on, normal(auto)",
+   "placement": "edge",
+   "return_code": 0,
+   "slicer_warning": "",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    },
+    "support_type": {
+     "profile_default": "tree(auto)",
+     "used": "normal(auto)"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\b2_edge_support_normal\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\b2_edge_support_normal\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\b2_edge_support_normal\\\\filament.json --slice 0 --export-3mf b2_edge_support_normal.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\b2_edge_support_normal <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_dil.stl",
+   "total_time_s": 2663,
+   "model_time_s": 2257,
+   "header_time": "38m 6s; total estimated time: 44m 22s",
+   "filament_g": 15.77,
+   "filament_mm": 5287.93,
+   "total_layers": 203,
+   "plate_feature_times_s": {
+    "Bottom surface": 8.0,
+    "Bridge": 1.0,
+    "Brim": 28.9,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 128.1,
+    "Inner wall": 549.4,
+    "Internal solid infill": 41.9,
+    "Outer wall": 455.8,
+    "Overhang wall": 19.3,
+    "Sparse infill": 467.5,
+    "Support": 152.5,
+    "Support interface": 35.2,
+    "Support transition": 10.6,
+    "Top surface": 13.3,
+    "Travel": 374.8,
+    "Undefined": 359.5
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/b2_edge_support_normal/plate_1.gcode",
+     "bytes": 2593266,
+     "sha256": "dec6ce0313590ac1081de09aecd2b7581f54546c558083628b78ad902f102d67"
+    },
+    "b2_edge_support_normal.gcode.3mf": {
+     "path": "outputs/manufacturing/b2_edge_support_normal/b2_edge_support_normal.gcode.3mf",
+     "bytes": 853349,
+     "sha256": "d3f914f81dc6324967414c1d24b9453055e9be437be23064e938480cc5e44284"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 160,
+     "model_z_max_mm": 32.0,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 142.1,
+       "path_mm": 4019.1
+      },
+      "Support interface": {
+       "filament_mm": 21.5,
+       "path_mm": 699.0
+      },
+      "Brim": {
+       "filament_mm": 24.9,
+       "path_mm": 669.7
+      },
+      "Outer wall": {
+       "filament_mm": 842.7,
+       "path_mm": 27403.8
+      },
+      "Inner wall": {
+       "filament_mm": 1144.5,
+       "path_mm": 34480.0
+      },
+      "Gap infill": {
+       "filament_mm": 154.8,
+       "path_mm": 5457.5
+      },
+      "Support transition": {
+       "filament_mm": 5.9,
+       "path_mm": 190.4
+      },
+      "Bottom surface": {
+       "filament_mm": 7.0,
+       "path_mm": 181.7
+      },
+      "Overhang wall": {
+       "filament_mm": 3.9,
+       "path_mm": 116.7
+      },
+      "Internal solid infill": {
+       "filament_mm": 43.5,
+       "path_mm": 1333.2
+      },
+      "Sparse infill": {
+       "filament_mm": 1183.4,
+       "path_mm": 35674.5
+      },
+      "Floating vertical shell": {
+       "filament_mm": 17.7,
+       "path_mm": 554.9
+      },
+      "Top surface": {
+       "filament_mm": 12.8,
+       "path_mm": 417.3
+      },
+      "Bridge": {
+       "filament_mm": 1.4,
+       "path_mm": 45.8
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 1.4,
+       "print_x_mm": [
+        96.77,
+        100.58
+       ],
+       "print_y_mm": [
+        97.94,
+        102.06
+       ],
+       "print_z_mm": [
+        15.8,
+        15.8
+       ],
+       "hinge_u_mm": [
+        3.57,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -50.69,
+        -46.91
+       ],
+       "hinge_w_mm": [
+        -1.91,
+        1.91
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 1.42
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 3.9,
+       "print_x_mm": [
+        95.64,
+        101.72
+       ],
+       "print_y_mm": [
+        99.35,
+        164.38
+       ],
+       "print_z_mm": [
+        0.4,
+        15.8
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -49.41,
+        15.58
+       ],
+       "hinge_w_mm": [
+        -3.04,
+        3.04
+       ],
+       "filament_mm_by_region": {
+        "cheek_inner_running_face": 1.9,
+        "cheek_outer_skin": 1.2,
+        "root_stub_and_clamp_tab": 0.48,
+        "pin_hole_roof": 0.3
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 17.7,
+       "print_x_mm": [
+        96.56,
+        100.83
+       ],
+       "print_y_mm": [
+        91.4,
+        130.6
+       ],
+       "print_z_mm": [
+        3.8,
+        27.0
+       ],
+       "hinge_u_mm": [
+        -8.43,
+        14.77
+       ],
+       "hinge_v_mm": [
+        -57.4,
+        -18.2
+       ],
+       "hinge_w_mm": [
+        -2.15,
+        2.1
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 14.27,
+        "slot_root_and_stop": 2.5,
+        "cheek_inner_running_face": 0.5,
+        "other": 0.26,
+        "cheek_outer_skin": 0.18
+       }
+      },
+      "Support": {
+       "filament_mm": 142.1,
+       "print_x_mm": [
+        91.27,
+        106.65
+       ],
+       "print_y_mm": [
+        95.06,
+        167.99
+       ],
+       "print_z_mm": [
+        0.2,
+        14.8
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        2.57
+       ],
+       "hinge_v_mm": [
+        -53.74,
+        19.19
+       ],
+       "hinge_w_mm": [
+        -7.97,
+        7.41
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 62.88,
+        "cheek_outer_skin": 27.29,
+        "inside_slot_between_cheeks": 17.92,
+        "inside_pin_hole": 15.22,
+        "pin_hole_wall_side_or_floor": 9.55,
+        "slot_plane_outside_cheek_overlap": 5.47,
+        "cheek_inner_running_face": 3.44,
+        "other": 0.31
+       }
+      },
+      "Support interface": {
+       "filament_mm": 21.5,
+       "print_x_mm": [
+        93.69,
+        104.22
+       ],
+       "print_y_mm": [
+        96.83,
+        166.22
+       ],
+       "print_z_mm": [
+        0.2,
+        15.4
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        3.17
+       ],
+       "hinge_v_mm": [
+        -51.8,
+        17.25
+       ],
+       "hinge_w_mm": [
+        -5.54,
+        4.98
+       ],
+       "filament_mm_by_region": {
+        "inside_pin_hole": 6.55,
+        "root_stub_and_clamp_tab": 6.44,
+        "slot_plane_outside_cheek_overlap": 4.04,
+        "cheek_outer_skin": 1.82,
+        "cheek_inner_running_face": 1.68,
+        "pin_hole_wall_side_or_floor": 0.4,
+        "pin_hole_roof": 0.3,
+        "inside_slot_between_cheeks": 0.25
+       }
+      },
+      "Support transition": {
+       "filament_mm": 5.9,
+       "print_x_mm": [
+        93.2,
+        104.71
+       ],
+       "print_y_mm": [
+        97.0,
+        166.05
+       ],
+       "print_z_mm": [
+        0.2,
+        14.8
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        2.57
+       ],
+       "hinge_v_mm": [
+        -51.8,
+        17.25
+       ],
+       "hinge_w_mm": [
+        -6.03,
+        5.47
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 1.9,
+        "inside_pin_hole": 1.63,
+        "slot_plane_outside_cheek_overlap": 0.9,
+        "cheek_outer_skin": 0.63,
+        "cheek_inner_running_face": 0.52,
+        "pin_hole_wall_side_or_floor": 0.28
+       }
+      }
+     },
+     "support_filament_mm": 169.4,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 5.6,
+      "cheek_outer_skin": 29.7,
+      "inside_pin_hole": 23.4,
+      "inside_slot_between_cheeks": 18.2,
+      "other": 0.3,
+      "pin_hole_roof": 0.3,
+      "pin_hole_wall_side_or_floor": 10.2,
+      "root_stub_and_clamp_tab": 71.2,
+      "slot_plane_outside_cheek_overlap": 10.4
+     },
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Gap infill": 0.62,
+      "Inner wall": 1.14,
+      "Outer wall": 5.65,
+      "Overhang wall": 0.3
+     },
+     "starts_in_air": {
+      "starts": [],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        12.4,
+        2
+       ],
+       [
+        12.6,
+        14.8,
+        3
+       ],
+       [
+        15.0,
+        15.6,
+        2
+       ],
+       [
+        15.8,
+        19.2,
+        1
+       ],
+       [
+        19.4,
+        21.0,
+        2
+       ],
+       [
+        21.2,
+        32.0,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -3.24,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -2.84,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.45,
+       0.43,
+       "Gap infill"
+      ],
+      [
+       -2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       2.42,
+       0.38,
+       "Gap infill"
+      ],
+      [
+       2.78,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       3.17,
+       0.42,
+       "Outer wall"
+      ]
+     ]
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 144,
+     "model_z_max_mm": 28.8,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 152.6,
+       "path_mm": 4433.2
+      },
+      "Support interface": {
+       "filament_mm": 34.5,
+       "path_mm": 1059.1
+      },
+      "Brim": {
+       "filament_mm": 15.2,
+       "path_mm": 408.7
+      },
+      "Outer wall": {
+       "filament_mm": 457.6,
+       "path_mm": 14874.1
+      },
+      "Inner wall": {
+       "filament_mm": 826.2,
+       "path_mm": 24895.4
+      },
+      "Gap infill": {
+       "filament_mm": 83.2,
+       "path_mm": 2265.8
+      },
+      "Support transition": {
+       "filament_mm": 9.0,
+       "path_mm": 244.5
+      },
+      "Overhang wall": {
+       "filament_mm": 2.8,
+       "path_mm": 84.1
+      },
+      "Internal solid infill": {
+       "filament_mm": 40.9,
+       "path_mm": 1306.1
+      },
+      "Sparse infill": {
+       "filament_mm": 22.9,
+       "path_mm": 690.1
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "path_mm": 34.8
+      },
+      "Top surface": {
+       "filament_mm": 4.5,
+       "path_mm": 147.1
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 2.8,
+       "print_x_mm": [
+        151.23,
+        154.05
+       ],
+       "print_y_mm": [
+        91.81,
+        151.43
+       ],
+       "print_z_mm": [
+        0.4,
+        15.0
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        2.77
+       ],
+       "hinge_v_mm": [
+        -18.64,
+        40.89
+       ],
+       "hinge_w_mm": [
+        -1.23,
+        1.59
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.22,
+        "tongue_core": 0.63,
+        "blade_root_and_clamp_tab": 0.52,
+        "pin_hole_roof": 0.25,
+        "tongue_running_face": 0.17
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "print_x_mm": [
+        151.67,
+        154.06
+       ],
+       "print_y_mm": [
+        130.17,
+        138.16
+       ],
+       "print_z_mm": [
+        7.8,
+        7.8
+       ],
+       "hinge_u_mm": [
+        -4.43,
+        -4.43
+       ],
+       "hinge_v_mm": [
+        19.67,
+        27.65
+       ],
+       "hinge_w_mm": [
+        -0.81,
+        1.14
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 1.09
+       }
+      },
+      "Support": {
+       "filament_mm": 152.6,
+       "print_x_mm": [
+        148.1,
+        157.73
+       ],
+       "print_y_mm": [
+        87.69,
+        154.86
+       ],
+       "print_z_mm": [
+        0.2,
+        13.93
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        1.71
+       ],
+       "hinge_v_mm": [
+        -22.81,
+        44.36
+       ],
+       "hinge_w_mm": [
+        -4.91,
+        4.72
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 56.08,
+        "blade_root_and_clamp_tab": 49.2,
+        "tongue_running_face": 29.77,
+        "inside_pin_hole": 11.22,
+        "pin_hole_wall_side_or_floor": 4.86,
+        "tongue_core": 1.5
+       }
+      },
+      "Support interface": {
+       "filament_mm": 34.5,
+       "print_x_mm": [
+        150.28,
+        155.54
+       ],
+       "print_y_mm": [
+        89.45,
+        153.09
+       ],
+       "print_z_mm": [
+        0.2,
+        14.6
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        2.37
+       ],
+       "hinge_v_mm": [
+        -20.87,
+        42.42
+       ],
+       "hinge_w_mm": [
+        -2.72,
+        2.54
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 16.81,
+        "tongue_running_face": 7.94,
+        "inside_pin_hole": 4.82,
+        "blade_root_and_clamp_tab": 3.42,
+        "tongue_core": 1.17,
+        "pin_hole_roof": 0.25,
+        "pin_hole_wall_side_or_floor": 0.09
+       }
+      },
+      "Support transition": {
+       "filament_mm": 9.0,
+       "print_x_mm": [
+        150.03,
+        155.8
+       ],
+       "print_y_mm": [
+        89.62,
+        152.93
+       ],
+       "print_z_mm": [
+        0.47,
+        13.93
+       ],
+       "hinge_u_mm": [
+        -11.76,
+        1.71
+       ],
+       "hinge_v_mm": [
+        -20.88,
+        42.43
+       ],
+       "hinge_w_mm": [
+        -2.98,
+        2.79
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 3.33,
+        "tongue_running_face": 2.51,
+        "inside_pin_hole": 1.17,
+        "blade_root_and_clamp_tab": 0.96,
+        "pin_hole_wall_side_or_floor": 0.66,
+        "tongue_core": 0.33
+       }
+      }
+     },
+     "support_filament_mm": 196.1,
+     "support_filament_mm_by_region": {
+      "blade_root_and_clamp_tab": 53.6,
+      "inside_pin_hole": 17.2,
+      "pin_hole_roof": 0.2,
+      "pin_hole_wall_side_or_floor": 5.6,
+      "stop_tail": 76.2,
+      "tongue_core": 3.0,
+      "tongue_running_face": 40.2
+     },
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 20.04,
+      "Outer wall": 7.98,
+      "Overhang wall": 0.25
+     },
+     "starts_in_air": {
+      "starts": [
+       {
+        "print_z_mm": 4.8,
+        "span_extent_mm": 0.32,
+        "hinge_u_mm": -7.43,
+        "hinge_v_mm": -18.75,
+        "region": "stop_tail"
+       }
+      ],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        0.4,
+        2
+       ],
+       [
+        0.6,
+        4.6,
+        1
+       ],
+       [
+        4.8,
+        8.0,
+        2
+       ],
+       [
+        8.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        10.6,
+        2
+       ],
+       [
+        10.8,
+        13.8,
+        3
+       ],
+       [
+        14.0,
+        14.8,
+        2
+       ],
+       [
+        15.0,
+        16.4,
+        1
+       ],
+       [
+        16.6,
+        19.6,
+        2
+       ],
+       [
+        19.8,
+        28.8,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -0.99,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -0.19,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.19,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.99,
+       0.42,
+       "Outer wall"
+      ]
+     ]
+    }
+   },
+   "support_filament_mm": 365.5,
+   "support_filament_g": 1.09
+  },
+  "c1_flat_support_normal": {
+   "label": "(c1) flat, pin axis vertical, supports on, normal(auto), profile-default brim",
+   "placement": "flat",
+   "return_code": 0,
+   "slicer_warning": "",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    },
+    "support_type": {
+     "profile_default": "tree(auto)",
+     "used": "normal(auto)"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": null,
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\c1_flat_support_normal\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\c1_flat_support_normal\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\c1_flat_support_normal\\\\filament.json --slice 0 --export-3mf c1_flat_support_normal.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\c1_flat_support_normal <repo>/outputs\\\\manufacturing\\\\stl_in\\\\flat_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\flat_dil.stl",
+   "total_time_s": 3185,
+   "model_time_s": 2780,
+   "header_time": "46m 48s; total estimated time: 53m 5s",
+   "filament_g": 18.15,
+   "filament_mm": 6086.35,
+   "total_layers": 39,
+   "plate_feature_times_s": {
+    "Bottom surface": 0.7,
+    "Bridge": 152.5,
+    "Brim": 0.3,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 16.2,
+    "Inner wall": 198.1,
+    "Internal solid infill": 427.2,
+    "Outer wall": 97.3,
+    "Overhang wall": 401.3,
+    "Sparse infill": 495.0,
+    "Support": 249.0,
+    "Support interface": 239.1,
+    "Support transition": 106.9,
+    "Top surface": 196.9,
+    "Travel": 228.3,
+    "Undefined": 213.0
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/c1_flat_support_normal/plate_1.gcode",
+     "bytes": 1953735,
+     "sha256": "439b4a4cb550eb07bc3809021420e7a728a8b37a1552c510b8e6b8fb529df010"
+    },
+    "c1_flat_support_normal.gcode.3mf": {
+     "path": "outputs/manufacturing/c1_flat_support_normal/c1_flat_support_normal.gcode.3mf",
+     "bytes": 825502,
+     "sha256": "5b7b5c2817a031072e68ac93093a4ae9361c6285577b48dbd7c5e92d5b88f3a3"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "layers_with_model_extrusion": 39,
+     "model_z_max_mm": 7.8,
+     "support_generated": true,
+     "features": {
+      "Support transition": {
+       "filament_mm": 78.6,
+       "path_mm": 2559.0
+      },
+      "Support interface": {
+       "filament_mm": 345.5,
+       "path_mm": 11245.6
+      },
+      "Support": {
+       "filament_mm": 324.5,
+       "path_mm": 10090.3
+      },
+      "Outer wall": {
+       "filament_mm": 175.4,
+       "path_mm": 5702.4
+      },
+      "Inner wall": {
+       "filament_mm": 403.9,
+       "path_mm": 12171.6
+      },
+      "Bottom surface": {
+       "filament_mm": 0.4,
+       "path_mm": 10.0
+      },
+      "Gap infill": {
+       "filament_mm": 2.7,
+       "path_mm": 224.8
+      },
+      "Overhang wall": {
+       "filament_mm": 94.0,
+       "path_mm": 2835.1
+      },
+      "Bridge": {
+       "filament_mm": 141.0,
+       "path_mm": 4457.0
+      },
+      "Internal solid infill": {
+       "filament_mm": 843.1,
+       "path_mm": 27295.2
+      },
+      "Sparse infill": {
+       "filament_mm": 1467.0,
+       "path_mm": 44226.0
+      },
+      "Top surface": {
+       "filament_mm": 233.0,
+       "path_mm": 7583.1
+      },
+      "Floating vertical shell": {
+       "filament_mm": 67.9,
+       "path_mm": 2180.4
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 141.0,
+       "print_x_mm": [
+        98.36,
+        125.89
+       ],
+       "print_y_mm": [
+        91.35,
+        165.95
+       ],
+       "print_z_mm": [
+        0.4,
+        5.4
+       ],
+       "hinge_u_mm": [
+        -10.79,
+        16.5
+       ],
+       "hinge_v_mm": [
+        -57.45,
+        17.15
+       ],
+       "hinge_w_mm": [
+        -1.62,
+        3.38
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 51.04,
+        "cheek_inner_running_face": 49.3,
+        "cheek_outer_skin": 40.52,
+        "other": 0.18
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 94.0,
+       "print_x_mm": [
+        95.22,
+        126.85
+       ],
+       "print_y_mm": [
+        90.21,
+        167.09
+       ],
+       "print_z_mm": [
+        0.4,
+        7.2
+       ],
+       "hinge_u_mm": [
+        -11.92,
+        19.7
+       ],
+       "hinge_v_mm": [
+        -58.59,
+        18.29
+       ],
+       "hinge_w_mm": [
+        -3.42,
+        3.38
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 36.86,
+        "root_stub_and_clamp_tab": 36.13,
+        "cheek_inner_running_face": 13.22,
+        "slot_root_and_stop": 4.09,
+        "pin_hole_wall_side_or_floor": 2.45,
+        "other": 1.08,
+        "slot_plane_outside_cheek_overlap": 0.21
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 67.9,
+       "print_x_mm": [
+        98.01,
+        125.66
+       ],
+       "print_y_mm": [
+        108.23,
+        134.12
+       ],
+       "print_z_mm": [
+        2.2,
+        6.6
+       ],
+       "hinge_u_mm": [
+        -10.74,
+        16.89
+       ],
+       "hinge_v_mm": [
+        -40.57,
+        -14.75
+       ],
+       "hinge_w_mm": [
+        -2.82,
+        1.58
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 52.75,
+        "slot_root_and_stop": 10.84,
+        "cheek_outer_skin": 2.57,
+        "cheek_inner_running_face": 1.12,
+        "other": 0.59
+       }
+      },
+      "Support": {
+       "filament_mm": 324.5,
+       "print_x_mm": [
+        91.83,
+        130.23
+       ],
+       "print_y_mm": [
+        106.57,
+        170.87
+       ],
+       "print_z_mm": [
+        0.2,
+        5.8
+       ],
+       "hinge_u_mm": [
+        -15.3,
+        23.1
+       ],
+       "hinge_v_mm": [
+        -42.23,
+        22.07
+       ],
+       "hinge_w_mm": [
+        -2.02,
+        3.58
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 95.68,
+        "root_stub_and_clamp_tab": 91.72,
+        "inside_slot_between_cheeks": 37.51,
+        "slot_plane_outside_cheek_overlap": 26.31,
+        "slot_root_and_stop": 26.26,
+        "cheek_inner_running_face": 15.63,
+        "inside_pin_hole": 11.77,
+        "pin_hole_wall_side_or_floor": 9.9,
+        "other": 9.72
+       }
+      },
+      "Support interface": {
+       "filament_mm": 345.5,
+       "print_x_mm": [
+        94.37,
+        127.69
+       ],
+       "print_y_mm": [
+        88.37,
+        169.1
+       ],
+       "print_z_mm": [
+        0.2,
+        6.8
+       ],
+       "hinge_u_mm": [
+        -12.77,
+        20.56
+       ],
+       "hinge_v_mm": [
+        -60.43,
+        20.13
+       ],
+       "hinge_w_mm": [
+        -3.02,
+        3.58
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 100.19,
+        "inside_slot_between_cheeks": 92.71,
+        "cheek_outer_skin": 81.52,
+        "slot_root_and_stop": 21.97,
+        "inside_pin_hole": 19.99,
+        "slot_plane_outside_cheek_overlap": 13.17,
+        "pin_hole_wall_side_or_floor": 12.35,
+        "other": 2.43,
+        "cheek_inner_running_face": 1.23
+       }
+      },
+      "Support transition": {
+       "filament_mm": 78.6,
+       "print_x_mm": [
+        93.77,
+        128.29
+       ],
+       "print_y_mm": [
+        108.51,
+        168.93
+       ],
+       "print_z_mm": [
+        0.2,
+        6.0
+       ],
+       "hinge_u_mm": [
+        -13.37,
+        21.16
+       ],
+       "hinge_v_mm": [
+        -40.29,
+        20.13
+       ],
+       "hinge_w_mm": [
+        -2.22,
+        3.58
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 22.64,
+        "cheek_outer_skin": 16.84,
+        "inside_slot_between_cheeks": 16.07,
+        "inside_pin_hole": 7.44,
+        "slot_plane_outside_cheek_overlap": 7.09,
+        "slot_root_and_stop": 5.0,
+        "pin_hole_wall_side_or_floor": 2.47,
+        "other": 0.59,
+        "cheek_inner_running_face": 0.5
+       }
+      }
+     },
+     "support_filament_mm": 748.7,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 17.4,
+      "cheek_outer_skin": 194.0,
+      "inside_pin_hole": 39.2,
+      "inside_slot_between_cheeks": 146.3,
+      "other": 12.7,
+      "pin_hole_wall_side_or_floor": 24.7,
+      "root_stub_and_clamp_tab": 214.5,
+      "slot_plane_outside_cheek_overlap": 46.6,
+      "slot_root_and_stop": 53.2
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "layers_with_model_extrusion": 29,
+     "model_z_max_mm": 5.8,
+     "support_generated": true,
+     "features": {
+      "Support transition": {
+       "filament_mm": 64.4,
+       "path_mm": 2095.7
+      },
+      "Support interface": {
+       "filament_mm": 150.3,
+       "path_mm": 4892.3
+      },
+      "Support": {
+       "filament_mm": 198.5,
+       "path_mm": 5612.0
+      },
+      "Brim": {
+       "filament_mm": 0.3,
+       "path_mm": 6.8
+      },
+      "Outer wall": {
+       "filament_mm": 90.1,
+       "path_mm": 2930.3
+      },
+      "Inner wall": {
+       "filament_mm": 188.4,
+       "path_mm": 5680.2
+      },
+      "Gap infill": {
+       "filament_mm": 1.6,
+       "path_mm": 147.7
+      },
+      "Overhang wall": {
+       "filament_mm": 38.8,
+       "path_mm": 1168.9
+      },
+      "Bridge": {
+       "filament_mm": 86.7,
+       "path_mm": 2785.5
+      },
+      "Internal solid infill": {
+       "filament_mm": 481.0,
+       "path_mm": 15562.2
+      },
+      "Sparse infill": {
+       "filament_mm": 402.9,
+       "path_mm": 12144.3
+      },
+      "Top surface": {
+       "filament_mm": 124.6,
+       "path_mm": 4056.4
+      },
+      "Floating vertical shell": {
+       "filament_mm": 50.2,
+       "path_mm": 1595.3
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 86.7,
+       "print_x_mm": [
+        155.93,
+        177.48
+       ],
+       "print_y_mm": [
+        91.28,
+        156.96
+       ],
+       "print_z_mm": [
+        0.6,
+        1.8
+       ],
+       "hinge_u_mm": [
+        -10.79,
+        10.76
+       ],
+       "hinge_v_mm": [
+        -19.15,
+        46.46
+       ],
+       "hinge_w_mm": [
+        1.12,
+        2.32
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 39.04,
+        "blade_root_and_clamp_tab": 38.14,
+        "stop_tail": 9.52
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 38.8,
+       "print_x_mm": [
+        150.25,
+        178.62
+       ],
+       "print_y_mm": [
+        90.21,
+        158.09
+       ],
+       "print_z_mm": [
+        0.4,
+        3.2
+       ],
+       "hinge_u_mm": [
+        -11.92,
+        16.43
+       ],
+       "hinge_v_mm": [
+        -20.29,
+        47.59
+       ],
+       "hinge_w_mm": [
+        -0.28,
+        2.52
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 23.06,
+        "tongue_running_face": 9.07,
+        "stop_tail": 3.28,
+        "tongue_core": 2.12,
+        "pin_hole_wall_side_or_floor": 1.25
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 50.2,
+       "print_x_mm": [
+        151.86,
+        177.47
+       ],
+       "print_y_mm": [
+        112.05,
+        144.85
+       ],
+       "print_z_mm": [
+        2.4,
+        3.0
+       ],
+       "hinge_u_mm": [
+        -10.77,
+        14.82
+       ],
+       "hinge_v_mm": [
+        1.55,
+        34.1
+       ],
+       "hinge_w_mm": [
+        -0.08,
+        0.52
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 31.36,
+        "tongue_core": 18.86
+       }
+      },
+      "Support": {
+       "filament_mm": 198.5,
+       "print_x_mm": [
+        145.21,
+        183.61
+       ],
+       "print_y_mm": [
+        87.69,
+        160.61
+       ],
+       "print_z_mm": [
+        0.2,
+        2.2
+       ],
+       "hinge_u_mm": [
+        -16.92,
+        21.49
+       ],
+       "hinge_v_mm": [
+        -22.81,
+        50.11
+       ],
+       "hinge_w_mm": [
+        0.72,
+        2.72
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 104.4,
+        "blade_root_and_clamp_tab": 63.36,
+        "stop_tail": 12.06,
+        "inside_pin_hole": 10.75,
+        "pin_hole_wall_side_or_floor": 7.68,
+        "tongue_core": 0.24
+       }
+      },
+      "Support interface": {
+       "filament_mm": 150.3,
+       "print_x_mm": [
+        147.75,
+        181.08
+       ],
+       "print_y_mm": [
+        89.62,
+        158.84
+       ],
+       "print_z_mm": [
+        0.2,
+        2.8
+       ],
+       "hinge_u_mm": [
+        -14.38,
+        18.95
+       ],
+       "hinge_v_mm": [
+        -20.87,
+        48.18
+       ],
+       "hinge_w_mm": [
+        0.12,
+        2.72
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 65.02,
+        "tongue_running_face": 60.57,
+        "inside_pin_hole": 9.61,
+        "pin_hole_wall_side_or_floor": 9.57,
+        "tongue_core": 3.74,
+        "stop_tail": 1.82
+       }
+      },
+      "Support transition": {
+       "filament_mm": 64.4,
+       "print_x_mm": [
+        147.15,
+        181.68
+       ],
+       "print_y_mm": [
+        89.62,
+        158.68
+       ],
+       "print_z_mm": [
+        0.2,
+        2.4
+       ],
+       "hinge_u_mm": [
+        -14.98,
+        19.55
+       ],
+       "hinge_v_mm": [
+        -20.87,
+        48.18
+       ],
+       "hinge_w_mm": [
+        0.52,
+        2.72
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 26.73,
+        "blade_root_and_clamp_tab": 25.99,
+        "inside_pin_hole": 4.81,
+        "pin_hole_wall_side_or_floor": 4.79,
+        "stop_tail": 1.64,
+        "tongue_core": 0.44
+       }
+      }
+     },
+     "support_filament_mm": 413.2,
+     "support_filament_mm_by_region": {
+      "blade_root_and_clamp_tab": 154.4,
+      "inside_pin_hole": 25.2,
+      "pin_hole_wall_side_or_floor": 22.0,
+      "stop_tail": 15.5,
+      "tongue_core": 4.4,
+      "tongue_running_face": 191.7
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    }
+   },
+   "support_filament_mm": 1161.9,
+   "support_filament_g": 3.465
+  },
+  "c2_flat_nosupport": {
+   "label": "(c2) flat, pin axis vertical, supports off",
+   "placement": "flat",
+   "return_code": 0,
+   "slicer_warning": "It seems object flat_catal.stl has floating cantilever. Please re-orient the object or enable support generation.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": null,
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\c2_flat_nosupport\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\c2_flat_nosupport\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\c2_flat_nosupport\\\\filament.json --slice 0 --export-3mf c2_flat_nosupport.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\c2_flat_nosupport <repo>/outputs\\\\manufacturing\\\\stl_in\\\\flat_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\flat_dil.stl",
+   "total_time_s": 2552,
+   "model_time_s": 2147,
+   "header_time": "36m 15s; total estimated time: 42m 31s",
+   "filament_g": 14.72,
+   "filament_mm": 4933.96,
+   "total_layers": 39,
+   "plate_feature_times_s": {
+    "Bottom surface": 0.7,
+    "Bridge": 152.5,
+    "Brim": 6.7,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 19.2,
+    "Inner wall": 198.1,
+    "Internal solid infill": 427.0,
+    "Outer wall": 97.3,
+    "Overhang wall": 401.3,
+    "Sparse infill": 495.0,
+    "Top surface": 196.9,
+    "Travel": 180.7,
+    "Undefined": 165.4
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/c2_flat_nosupport/plate_1.gcode",
+     "bytes": 1722692,
+     "sha256": "633a98c49aaaca4dcb460e021ab0b21c9d967f44e9d14799a11f33df9ac9de6f"
+    },
+    "c2_flat_nosupport.gcode.3mf": {
+     "path": "outputs/manufacturing/c2_flat_nosupport/c2_flat_nosupport.gcode.3mf",
+     "bytes": 766180,
+     "sha256": "5c51f87e06dcff477260ccc9e713268701ee531ded1a3c7d884936c3aac4a7d3"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "layers_with_model_extrusion": 39,
+     "model_z_max_mm": 7.8,
+     "support_generated": false,
+     "features": {
+      "Outer wall": {
+       "filament_mm": 175.4,
+       "path_mm": 5702.4
+      },
+      "Inner wall": {
+       "filament_mm": 403.9,
+       "path_mm": 12171.6
+      },
+      "Bottom surface": {
+       "filament_mm": 0.4,
+       "path_mm": 10.0
+      },
+      "Gap infill": {
+       "filament_mm": 2.7,
+       "path_mm": 224.8
+      },
+      "Overhang wall": {
+       "filament_mm": 94.0,
+       "path_mm": 2835.1
+      },
+      "Bridge": {
+       "filament_mm": 141.0,
+       "path_mm": 4457.0
+      },
+      "Internal solid infill": {
+       "filament_mm": 843.1,
+       "path_mm": 27295.2
+      },
+      "Sparse infill": {
+       "filament_mm": 1467.0,
+       "path_mm": 44226.0
+      },
+      "Top surface": {
+       "filament_mm": 233.0,
+       "path_mm": 7583.1
+      },
+      "Floating vertical shell": {
+       "filament_mm": 67.9,
+       "path_mm": 2180.4
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 141.0,
+       "print_x_mm": [
+        98.36,
+        125.89
+       ],
+       "print_y_mm": [
+        91.35,
+        165.95
+       ],
+       "print_z_mm": [
+        0.4,
+        5.4
+       ],
+       "hinge_u_mm": [
+        -10.79,
+        16.5
+       ],
+       "hinge_v_mm": [
+        -57.45,
+        17.15
+       ],
+       "hinge_w_mm": [
+        -1.62,
+        3.38
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 51.04,
+        "cheek_inner_running_face": 49.3,
+        "cheek_outer_skin": 40.52,
+        "other": 0.18
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 94.0,
+       "print_x_mm": [
+        95.22,
+        126.85
+       ],
+       "print_y_mm": [
+        90.21,
+        167.09
+       ],
+       "print_z_mm": [
+        0.4,
+        7.2
+       ],
+       "hinge_u_mm": [
+        -11.92,
+        19.7
+       ],
+       "hinge_v_mm": [
+        -58.59,
+        18.29
+       ],
+       "hinge_w_mm": [
+        -3.42,
+        3.38
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 36.86,
+        "root_stub_and_clamp_tab": 36.13,
+        "cheek_inner_running_face": 13.22,
+        "slot_root_and_stop": 4.09,
+        "pin_hole_wall_side_or_floor": 2.45,
+        "other": 1.08,
+        "slot_plane_outside_cheek_overlap": 0.21
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 67.9,
+       "print_x_mm": [
+        98.01,
+        125.66
+       ],
+       "print_y_mm": [
+        108.23,
+        134.12
+       ],
+       "print_z_mm": [
+        2.2,
+        6.6
+       ],
+       "hinge_u_mm": [
+        -10.74,
+        16.89
+       ],
+       "hinge_v_mm": [
+        -40.57,
+        -14.75
+       ],
+       "hinge_w_mm": [
+        -2.82,
+        1.58
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 52.75,
+        "slot_root_and_stop": 10.84,
+        "cheek_outer_skin": 2.57,
+        "cheek_inner_running_face": 1.12,
+        "other": 0.59
+       }
+      }
+     },
+     "support_filament_mm": 0.0,
+     "support_filament_mm_by_region": {},
+     "pin_hole_roof_filament_mm_by_feature": {}
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "layers_with_model_extrusion": 29,
+     "model_z_max_mm": 5.8,
+     "support_generated": false,
+     "features": {
+      "Brim": {
+       "filament_mm": 9.7,
+       "path_mm": 261.7
+      },
+      "Outer wall": {
+       "filament_mm": 90.1,
+       "path_mm": 2930.3
+      },
+      "Inner wall": {
+       "filament_mm": 188.4,
+       "path_mm": 5680.2
+      },
+      "Gap infill": {
+       "filament_mm": 1.6,
+       "path_mm": 147.7
+      },
+      "Overhang wall": {
+       "filament_mm": 38.8,
+       "path_mm": 1168.9
+      },
+      "Bridge": {
+       "filament_mm": 86.7,
+       "path_mm": 2785.5
+      },
+      "Internal solid infill": {
+       "filament_mm": 481.0,
+       "path_mm": 15562.2
+      },
+      "Sparse infill": {
+       "filament_mm": 402.9,
+       "path_mm": 12144.3
+      },
+      "Top surface": {
+       "filament_mm": 124.6,
+       "path_mm": 4056.4
+      },
+      "Floating vertical shell": {
+       "filament_mm": 50.2,
+       "path_mm": 1595.3
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 86.7,
+       "print_x_mm": [
+        155.93,
+        177.48
+       ],
+       "print_y_mm": [
+        91.28,
+        156.96
+       ],
+       "print_z_mm": [
+        0.6,
+        1.8
+       ],
+       "hinge_u_mm": [
+        -10.79,
+        10.76
+       ],
+       "hinge_v_mm": [
+        -19.15,
+        46.46
+       ],
+       "hinge_w_mm": [
+        1.12,
+        2.32
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 39.04,
+        "blade_root_and_clamp_tab": 38.14,
+        "stop_tail": 9.52
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 38.8,
+       "print_x_mm": [
+        150.25,
+        178.62
+       ],
+       "print_y_mm": [
+        90.21,
+        158.09
+       ],
+       "print_z_mm": [
+        0.4,
+        3.2
+       ],
+       "hinge_u_mm": [
+        -11.92,
+        16.43
+       ],
+       "hinge_v_mm": [
+        -20.29,
+        47.59
+       ],
+       "hinge_w_mm": [
+        -0.28,
+        2.52
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 23.06,
+        "tongue_running_face": 9.07,
+        "stop_tail": 3.28,
+        "tongue_core": 2.12,
+        "pin_hole_wall_side_or_floor": 1.25
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 50.2,
+       "print_x_mm": [
+        151.86,
+        177.47
+       ],
+       "print_y_mm": [
+        112.05,
+        144.85
+       ],
+       "print_z_mm": [
+        2.4,
+        3.0
+       ],
+       "hinge_u_mm": [
+        -10.77,
+        14.82
+       ],
+       "hinge_v_mm": [
+        1.55,
+        34.1
+       ],
+       "hinge_w_mm": [
+        -0.08,
+        0.52
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 31.36,
+        "tongue_core": 18.87
+       }
+      }
+     },
+     "support_filament_mm": 0.0,
+     "support_filament_mm_by_region": {},
+     "pin_hole_roof_filament_mm_by_feature": {}
+    }
+   },
+   "support_filament_mm": 0.0,
+   "support_filament_g": 0.0
+  },
+  "c3_flat_support_tree": {
+   "label": "(c3) flat, pin axis vertical, supports on, tree(auto)",
+   "placement": "flat",
+   "return_code": 0,
+   "slicer_warning": "Unsupported overhangs were detected.\nModel \"flat_catal.stl\" has 1 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": null,
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\c3_flat_support_tree\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\c3_flat_support_tree\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\c3_flat_support_tree\\\\filament.json --slice 0 --export-3mf c3_flat_support_tree.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\c3_flat_support_tree <repo>/outputs\\\\manufacturing\\\\stl_in\\\\flat_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\flat_dil.stl",
+   "total_time_s": 3674,
+   "model_time_s": 3269,
+   "header_time": "54m 58s; total estimated time: 1h 1m 14s",
+   "filament_g": 17.51,
+   "filament_mm": 5869.41,
+   "total_layers": 39,
+   "plate_feature_times_s": {
+    "Bottom surface": 0.7,
+    "Bridge": 152.5,
+    "Brim": 2.2,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 16.2,
+    "Inner wall": 198.1,
+    "Internal solid infill": 427.2,
+    "Outer wall": 97.3,
+    "Overhang wall": 401.3,
+    "Sparse infill": 495.0,
+    "Support": 560.5,
+    "Support interface": 182.2,
+    "Top surface": 196.9,
+    "Travel": 567.9,
+    "Undefined": 552.5
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/c3_flat_support_tree/plate_1.gcode",
+     "bytes": 3263930,
+     "sha256": "d829acd679a9479870029795abd3e279cc98a06a6cac130a774c3025616d8d91"
+    },
+    "c3_flat_support_tree.gcode.3mf": {
+     "path": "outputs/manufacturing/c3_flat_support_tree/c3_flat_support_tree.gcode.3mf",
+     "bytes": 1230446,
+     "sha256": "fb98c5d88cb39d1c99b1bfcbcafbb20149d885ef5cb60262264125fa1725a589"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "layers_with_model_extrusion": 39,
+     "model_z_max_mm": 7.8,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 486.7,
+       "path_mm": 15214.7
+      },
+      "Support interface": {
+       "filament_mm": 123.6,
+       "path_mm": 4022.2
+      },
+      "Outer wall": {
+       "filament_mm": 175.4,
+       "path_mm": 5702.4
+      },
+      "Inner wall": {
+       "filament_mm": 403.9,
+       "path_mm": 12171.6
+      },
+      "Bottom surface": {
+       "filament_mm": 0.4,
+       "path_mm": 10.0
+      },
+      "Gap infill": {
+       "filament_mm": 2.7,
+       "path_mm": 224.8
+      },
+      "Overhang wall": {
+       "filament_mm": 94.0,
+       "path_mm": 2835.1
+      },
+      "Bridge": {
+       "filament_mm": 141.0,
+       "path_mm": 4457.0
+      },
+      "Internal solid infill": {
+       "filament_mm": 843.1,
+       "path_mm": 27295.2
+      },
+      "Sparse infill": {
+       "filament_mm": 1467.0,
+       "path_mm": 44226.0
+      },
+      "Top surface": {
+       "filament_mm": 233.0,
+       "path_mm": 7583.1
+      },
+      "Floating vertical shell": {
+       "filament_mm": 67.9,
+       "path_mm": 2180.5
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 141.0,
+       "print_x_mm": [
+        98.36,
+        125.89
+       ],
+       "print_y_mm": [
+        91.35,
+        165.95
+       ],
+       "print_z_mm": [
+        0.4,
+        5.4
+       ],
+       "hinge_u_mm": [
+        -10.79,
+        16.5
+       ],
+       "hinge_v_mm": [
+        -57.45,
+        17.15
+       ],
+       "hinge_w_mm": [
+        -1.62,
+        3.38
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 51.04,
+        "cheek_inner_running_face": 49.3,
+        "cheek_outer_skin": 40.52,
+        "other": 0.18
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 94.0,
+       "print_x_mm": [
+        95.22,
+        126.85
+       ],
+       "print_y_mm": [
+        90.21,
+        167.09
+       ],
+       "print_z_mm": [
+        0.4,
+        7.2
+       ],
+       "hinge_u_mm": [
+        -11.92,
+        19.7
+       ],
+       "hinge_v_mm": [
+        -58.59,
+        18.29
+       ],
+       "hinge_w_mm": [
+        -3.42,
+        3.38
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 36.86,
+        "root_stub_and_clamp_tab": 36.13,
+        "cheek_inner_running_face": 13.22,
+        "slot_root_and_stop": 4.09,
+        "pin_hole_wall_side_or_floor": 2.45,
+        "other": 1.08,
+        "slot_plane_outside_cheek_overlap": 0.21
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 67.9,
+       "print_x_mm": [
+        98.01,
+        125.66
+       ],
+       "print_y_mm": [
+        108.23,
+        134.12
+       ],
+       "print_z_mm": [
+        2.2,
+        6.6
+       ],
+       "hinge_u_mm": [
+        -10.74,
+        16.89
+       ],
+       "hinge_v_mm": [
+        -40.57,
+        -14.75
+       ],
+       "hinge_w_mm": [
+        -2.82,
+        1.58
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 52.74,
+        "slot_root_and_stop": 10.84,
+        "cheek_outer_skin": 2.57,
+        "cheek_inner_running_face": 1.12,
+        "other": 0.6
+       }
+      },
+      "Support": {
+       "filament_mm": 486.7,
+       "print_x_mm": [
+        92.78,
+        131.81
+       ],
+       "print_y_mm": [
+        107.2,
+        172.31
+       ],
+       "print_z_mm": [
+        0.2,
+        6.8
+       ],
+       "hinge_u_mm": [
+        -16.88,
+        22.15
+       ],
+       "hinge_v_mm": [
+        -41.6,
+        23.51
+       ],
+       "hinge_w_mm": [
+        -3.02,
+        3.58
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 157.6,
+        "inside_slot_between_cheeks": 114.53,
+        "cheek_outer_skin": 113.5,
+        "slot_root_and_stop": 44.25,
+        "slot_plane_outside_cheek_overlap": 24.4,
+        "cheek_inner_running_face": 12.69,
+        "inside_pin_hole": 9.92,
+        "other": 5.5,
+        "pin_hole_wall_side_or_floor": 4.27
+       }
+      },
+      "Support interface": {
+       "filament_mm": 123.6,
+       "print_x_mm": [
+        97.06,
+        127.78
+       ],
+       "print_y_mm": [
+        110.37,
+        168.16
+       ],
+       "print_z_mm": [
+        0.2,
+        5.0
+       ],
+       "hinge_u_mm": [
+        -12.69,
+        17.81
+       ],
+       "hinge_v_mm": [
+        -38.35,
+        19.25
+       ],
+       "hinge_w_mm": [
+        -1.22,
+        3.58
+       ],
+       "filament_mm_by_region": {
+        "inside_slot_between_cheeks": 47.56,
+        "cheek_outer_skin": 33.23,
+        "root_stub_and_clamp_tab": 24.84,
+        "slot_root_and_stop": 11.77,
+        "pin_hole_wall_side_or_floor": 3.06,
+        "slot_plane_outside_cheek_overlap": 1.62,
+        "other": 0.61,
+        "cheek_inner_running_face": 0.59,
+        "inside_pin_hole": 0.36
+       }
+      }
+     },
+     "support_filament_mm": 610.3,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 13.3,
+      "cheek_outer_skin": 146.7,
+      "inside_pin_hole": 10.3,
+      "inside_slot_between_cheeks": 162.1,
+      "other": 6.1,
+      "pin_hole_wall_side_or_floor": 7.3,
+      "root_stub_and_clamp_tab": 182.4,
+      "slot_plane_outside_cheek_overlap": 26.0,
+      "slot_root_and_stop": 56.0
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "layers_with_model_extrusion": 29,
+     "model_z_max_mm": 5.8,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 213.4,
+       "path_mm": 6202.4
+      },
+      "Support interface": {
+       "filament_mm": 119.5,
+       "path_mm": 3887.1
+      },
+      "Brim": {
+       "filament_mm": 2.0,
+       "path_mm": 53.1
+      },
+      "Outer wall": {
+       "filament_mm": 90.1,
+       "path_mm": 2930.3
+      },
+      "Inner wall": {
+       "filament_mm": 188.4,
+       "path_mm": 5680.2
+      },
+      "Gap infill": {
+       "filament_mm": 1.6,
+       "path_mm": 147.7
+      },
+      "Overhang wall": {
+       "filament_mm": 38.8,
+       "path_mm": 1168.9
+      },
+      "Bridge": {
+       "filament_mm": 86.7,
+       "path_mm": 2785.5
+      },
+      "Internal solid infill": {
+       "filament_mm": 481.0,
+       "path_mm": 15562.2
+      },
+      "Sparse infill": {
+       "filament_mm": 402.9,
+       "path_mm": 12144.3
+      },
+      "Top surface": {
+       "filament_mm": 124.6,
+       "path_mm": 4056.4
+      },
+      "Floating vertical shell": {
+       "filament_mm": 50.2,
+       "path_mm": 1595.3
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 86.7,
+       "print_x_mm": [
+        155.93,
+        177.48
+       ],
+       "print_y_mm": [
+        91.28,
+        156.96
+       ],
+       "print_z_mm": [
+        0.6,
+        1.8
+       ],
+       "hinge_u_mm": [
+        -10.79,
+        10.76
+       ],
+       "hinge_v_mm": [
+        -19.15,
+        46.46
+       ],
+       "hinge_w_mm": [
+        1.12,
+        2.32
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 39.04,
+        "blade_root_and_clamp_tab": 38.14,
+        "stop_tail": 9.52
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 38.8,
+       "print_x_mm": [
+        150.25,
+        178.62
+       ],
+       "print_y_mm": [
+        90.21,
+        158.09
+       ],
+       "print_z_mm": [
+        0.4,
+        3.2
+       ],
+       "hinge_u_mm": [
+        -11.92,
+        16.43
+       ],
+       "hinge_v_mm": [
+        -20.29,
+        47.59
+       ],
+       "hinge_w_mm": [
+        -0.28,
+        2.52
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 23.06,
+        "tongue_running_face": 9.07,
+        "stop_tail": 3.28,
+        "tongue_core": 2.12,
+        "pin_hole_wall_side_or_floor": 1.25
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 50.2,
+       "print_x_mm": [
+        151.86,
+        177.47
+       ],
+       "print_y_mm": [
+        112.05,
+        144.85
+       ],
+       "print_z_mm": [
+        2.4,
+        3.0
+       ],
+       "hinge_u_mm": [
+        -10.77,
+        14.82
+       ],
+       "hinge_v_mm": [
+        1.55,
+        34.1
+       ],
+       "hinge_w_mm": [
+        -0.08,
+        0.52
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 31.36,
+        "tongue_core": 18.86
+       }
+      },
+      "Support": {
+       "filament_mm": 213.4,
+       "print_x_mm": [
+        148.53,
+        181.51
+       ],
+       "print_y_mm": [
+        87.37,
+        160.37
+       ],
+       "print_z_mm": [
+        0.2,
+        2.8
+       ],
+       "hinge_u_mm": [
+        -14.73,
+        18.17
+       ],
+       "hinge_v_mm": [
+        -23.11,
+        49.85
+       ],
+       "hinge_w_mm": [
+        0.12,
+        2.72
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 112.62,
+        "blade_root_and_clamp_tab": 63.73,
+        "stop_tail": 16.02,
+        "pin_hole_wall_side_or_floor": 12.63,
+        "inside_pin_hole": 8.32,
+        "tongue_core": 0.07
+       }
+      },
+      "Support interface": {
+       "filament_mm": 119.5,
+       "print_x_mm": [
+        149.84,
+        179.11
+       ],
+       "print_y_mm": [
+        89.76,
+        158.48
+       ],
+       "print_z_mm": [
+        0.2,
+        2.6
+       ],
+       "hinge_u_mm": [
+        -12.38,
+        16.81
+       ],
+       "hinge_v_mm": [
+        -20.69,
+        47.83
+       ],
+       "hinge_w_mm": [
+        0.32,
+        2.72
+       ],
+       "filament_mm_by_region": {
+        "tongue_running_face": 57.75,
+        "blade_root_and_clamp_tab": 49.39,
+        "stop_tail": 8.99,
+        "pin_hole_wall_side_or_floor": 2.08,
+        "tongue_core": 1.22,
+        "inside_pin_hole": 0.09
+       }
+      }
+     },
+     "support_filament_mm": 332.9,
+     "support_filament_mm_by_region": {
+      "blade_root_and_clamp_tab": 113.1,
+      "inside_pin_hole": 8.4,
+      "pin_hole_wall_side_or_floor": 14.7,
+      "stop_tail": 25.0,
+      "tongue_core": 1.3,
+      "tongue_running_face": 170.4
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    }
+   },
+   "support_filament_mm": 943.2,
+   "support_filament_g": 2.813
+  },
+  "d_incl45_support_normal": {
+   "label": "(d) inclined 45 deg about the span axis, supports on, normal(auto)",
+   "placement": "incl45",
+   "return_code": 0,
+   "slicer_warning": "",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    },
+    "support_type": {
+     "profile_default": "tree(auto)",
+     "used": "normal(auto)"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": null,
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\d_incl45_support_normal\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\d_incl45_support_normal\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\d_incl45_support_normal\\\\filament.json --slice 0 --export-3mf d_incl45_support_normal.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\d_incl45_support_normal <repo>/outputs\\\\manufacturing\\\\stl_in\\\\incl45_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\incl45_dil.stl",
+   "total_time_s": 3006,
+   "model_time_s": 2600,
+   "header_time": "43m 49s; total estimated time: 50m 5s",
+   "filament_g": 16.43,
+   "filament_mm": 5510.25,
+   "total_layers": 180,
+   "plate_feature_times_s": {
+    "Brim": 51.7,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 87.8,
+    "Inner wall": 501.6,
+    "Internal solid infill": 239.6,
+    "Outer wall": 670.8,
+    "Overhang wall": 21.8,
+    "Sparse infill": 388.0,
+    "Support": 200.8,
+    "Support interface": 70.4,
+    "Support transition": 29.0,
+    "Top surface": 0.6,
+    "Travel": 367.0,
+    "Undefined": 351.7
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/d_incl45_support_normal/plate_1.gcode",
+     "bytes": 3101300,
+     "sha256": "a6444d2bdec020d38e5aec15fe3d55bbb415dae276a2c45f0ecd5e05b771b248"
+    },
+    "d_incl45_support_normal.gcode.3mf": {
+     "path": "outputs/manufacturing/d_incl45_support_normal/d_incl45_support_normal.gcode.3mf",
+     "bytes": 1108334,
+     "sha256": "b727e9440aff116e972795755f4c15b5ac0a6241d7ea26c2965fcc2df5f2a5ed"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      0.707,
+      0.0,
+      -0.707
+     ],
+     "layers_with_model_extrusion": 138,
+     "model_z_max_mm": 27.6,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 304.7,
+       "path_mm": 9006.6
+      },
+      "Support interface": {
+       "filament_mm": 86.9,
+       "path_mm": 2814.6
+      },
+      "Support transition": {
+       "filament_mm": 24.4,
+       "path_mm": 785.0
+      },
+      "Outer wall": {
+       "filament_mm": 678.3,
+       "path_mm": 22067.8
+      },
+      "Gap infill": {
+       "filament_mm": 108.5,
+       "path_mm": 3877.1
+      },
+      "Overhang wall": {
+       "filament_mm": 4.1,
+       "path_mm": 122.6
+      },
+      "Inner wall": {
+       "filament_mm": 1171.5,
+       "path_mm": 35314.4
+      },
+      "Internal solid infill": {
+       "filament_mm": 80.9,
+       "path_mm": 2436.8
+      },
+      "Sparse infill": {
+       "filament_mm": 1040.3,
+       "path_mm": 31359.7
+      },
+      "Floating vertical shell": {
+       "filament_mm": 299.7,
+       "path_mm": 9219.3
+      },
+      "Top surface": {
+       "filament_mm": 0.7,
+       "path_mm": 23.8
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 4.1,
+       "print_x_mm": [
+        113.05,
+        115.61
+       ],
+       "print_y_mm": [
+        117.24,
+        164.74
+       ],
+       "print_z_mm": [
+        0.8,
+        3.2
+       ],
+       "hinge_u_mm": [
+        -12.0,
+        -8.98
+       ],
+       "hinge_v_mm": [
+        -31.48,
+        15.76
+       ],
+       "hinge_w_mm": [
+        1.81,
+        2.9
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 2.98,
+        "cheek_inner_running_face": 0.85,
+        "root_stub_and_clamp_tab": 0.24
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 299.7,
+       "print_x_mm": [
+        96.43,
+        117.85
+       ],
+       "print_y_mm": [
+        91.37,
+        145.24
+       ],
+       "print_z_mm": [
+        2.6,
+        22.0
+       ],
+       "hinge_u_mm": [
+        -11.17,
+        14.76
+       ],
+       "hinge_v_mm": [
+        -57.43,
+        -3.62
+       ],
+       "hinge_w_mm": [
+        -2.88,
+        2.67
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 235.76,
+        "cheek_outer_skin": 53.31,
+        "slot_root_and_stop": 5.4,
+        "cheek_inner_running_face": 3.04,
+        "other": 2.2
+       }
+      },
+      "Support": {
+       "filament_mm": 304.7,
+       "print_x_mm": [
+        93.71,
+        120.6
+       ],
+       "print_y_mm": [
+        86.43,
+        167.99
+       ],
+       "print_z_mm": [
+        0.2,
+        23.0
+       ],
+       "hinge_u_mm": [
+        -16.23,
+        17.54
+       ],
+       "hinge_v_mm": [
+        -62.37,
+        19.19
+       ],
+       "hinge_w_mm": [
+        -2.56,
+        18.03
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 158.44,
+        "root_stub_and_clamp_tab": 60.85,
+        "slot_plane_outside_cheek_overlap": 31.25,
+        "slot_root_and_stop": 28.04,
+        "cheek_inner_running_face": 8.67,
+        "inside_pin_hole": 7.77,
+        "pin_hole_wall_side_or_floor": 4.62,
+        "other": 3.42,
+        "inside_slot_between_cheeks": 1.65
+       }
+      },
+      "Support interface": {
+       "filament_mm": 86.9,
+       "print_x_mm": [
+        95.75,
+        118.56
+       ],
+       "print_y_mm": [
+        108.34,
+        166.22
+       ],
+       "print_z_mm": [
+        0.2,
+        23.8
+       ],
+       "hinge_u_mm": [
+        -14.5,
+        18.03
+       ],
+       "hinge_v_mm": [
+        -40.29,
+        17.25
+       ],
+       "hinge_w_mm": [
+        -3.11,
+        5.2
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 43.95,
+        "slot_plane_outside_cheek_overlap": 10.73,
+        "root_stub_and_clamp_tab": 9.2,
+        "cheek_inner_running_face": 7.26,
+        "inside_slot_between_cheeks": 5.44,
+        "slot_root_and_stop": 4.0,
+        "inside_pin_hole": 2.77,
+        "pin_hole_wall_side_or_floor": 2.51,
+        "other": 1.01
+       }
+      },
+      "Support transition": {
+       "filament_mm": 24.4,
+       "print_x_mm": [
+        95.75,
+        118.56
+       ],
+       "print_y_mm": [
+        108.51,
+        166.05
+       ],
+       "print_z_mm": [
+        0.2,
+        23.2
+       ],
+       "hinge_u_mm": [
+        -14.64,
+        17.61
+       ],
+       "hinge_v_mm": [
+        -40.29,
+        17.25
+       ],
+       "hinge_w_mm": [
+        -2.7,
+        5.78
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 10.5,
+        "slot_plane_outside_cheek_overlap": 4.77,
+        "root_stub_and_clamp_tab": 4.15,
+        "cheek_inner_running_face": 2.2,
+        "inside_slot_between_cheeks": 1.27,
+        "inside_pin_hole": 0.69,
+        "slot_root_and_stop": 0.65,
+        "pin_hole_wall_side_or_floor": 0.15
+       }
+      }
+     },
+     "support_filament_mm": 416.0,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 18.1,
+      "cheek_outer_skin": 212.9,
+      "inside_pin_hole": 11.2,
+      "inside_slot_between_cheeks": 8.4,
+      "other": 4.4,
+      "pin_hole_wall_side_or_floor": 7.3,
+      "root_stub_and_clamp_tab": 74.2,
+      "slot_plane_outside_cheek_overlap": 46.8,
+      "slot_root_and_stop": 32.7
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      0.707,
+      0.0,
+      -0.707
+     ],
+     "layers_with_model_extrusion": 111,
+     "model_z_max_mm": 22.2,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 98.6,
+       "path_mm": 3002.3
+      },
+      "Support interface": {
+       "filament_mm": 47.2,
+       "path_mm": 1536.2
+      },
+      "Support transition": {
+       "filament_mm": 12.4,
+       "path_mm": 402.1
+      },
+      "Brim": {
+       "filament_mm": 84.8,
+       "path_mm": 2275.5
+      },
+      "Outer wall": {
+       "filament_mm": 351.2,
+       "path_mm": 11425.7
+      },
+      "Gap infill": {
+       "filament_mm": 20.6,
+       "path_mm": 772.7
+      },
+      "Overhang wall": {
+       "filament_mm": 3.6,
+       "path_mm": 107.2
+      },
+      "Inner wall": {
+       "filament_mm": 642.6,
+       "path_mm": 19372.2
+      },
+      "Internal solid infill": {
+       "filament_mm": 235.6,
+       "path_mm": 6811.7
+      },
+      "Sparse infill": {
+       "filament_mm": 43.8,
+       "path_mm": 1321.7
+      },
+      "Floating vertical shell": {
+       "filament_mm": 138.6,
+       "path_mm": 3970.7
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 3.6,
+       "print_x_mm": [
+        166.82,
+        170.7
+       ],
+       "print_y_mm": [
+        119.17,
+        142.1
+       ],
+       "print_z_mm": [
+        0.8,
+        3.0
+       ],
+       "hinge_u_mm": [
+        -11.99,
+        -9.02
+       ],
+       "hinge_v_mm": [
+        9.75,
+        31.54
+       ],
+       "hinge_w_mm": [
+        -1.01,
+        1.83
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 2.42,
+        "tongue_running_face": 0.78,
+        "tongue_core": 0.36
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 138.6,
+       "print_x_mm": [
+        160.68,
+        170.02
+       ],
+       "print_y_mm": [
+        101.53,
+        156.9
+       ],
+       "print_z_mm": [
+        3.4,
+        8.8
+       ],
+       "hinge_u_mm": [
+        -10.54,
+        -0.41
+       ],
+       "hinge_v_mm": [
+        -8.9,
+        46.4
+       ],
+       "hinge_w_mm": [
+        -1.93,
+        1.58
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 85.69,
+        "tongue_core": 52.17,
+        "tongue_running_face": 0.72,
+        "pin_hole_wall_side_or_floor": 0.04
+       }
+      },
+      "Support": {
+       "filament_mm": 98.6,
+       "print_x_mm": [
+        158.89,
+        174.28
+       ],
+       "print_y_mm": [
+        87.69,
+        146.23
+       ],
+       "print_z_mm": [
+        0.2,
+        5.6
+       ],
+       "hinge_u_mm": [
+        -15.82,
+        -3.34
+       ],
+       "hinge_v_mm": [
+        -22.81,
+        35.73
+       ],
+       "hinge_w_mm": [
+        -2.44,
+        8.85
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 41.84,
+        "blade_root_and_clamp_tab": 31.82,
+        "tongue_running_face": 19.87,
+        "tongue_core": 5.1
+       }
+      },
+      "Support interface": {
+       "filament_mm": 47.2,
+       "print_x_mm": [
+        160.83,
+        172.23
+       ],
+       "print_y_mm": [
+        89.45,
+        144.46
+       ],
+       "print_z_mm": [
+        0.2,
+        6.0
+       ],
+       "hinge_u_mm": [
+        -14.37,
+        -2.35
+       ],
+       "hinge_v_mm": [
+        -20.87,
+        31.4
+       ],
+       "hinge_w_mm": [
+        -1.86,
+        4.01
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 15.34,
+        "tongue_running_face": 14.99,
+        "stop_tail": 11.74,
+        "tongue_core": 5.14
+       }
+      },
+      "Support transition": {
+       "filament_mm": 12.4,
+       "print_x_mm": [
+        160.83,
+        172.23
+       ],
+       "print_y_mm": [
+        89.62,
+        144.29
+       ],
+       "print_z_mm": [
+        0.2,
+        5.4
+       ],
+       "hinge_u_mm": [
+        -14.37,
+        -2.63
+       ],
+       "hinge_v_mm": [
+        -20.87,
+        33.79
+       ],
+       "hinge_w_mm": [
+        -1.58,
+        4.59
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 4.83,
+        "tongue_running_face": 3.8,
+        "stop_tail": 3.16,
+        "tongue_core": 0.56
+       }
+      }
+     },
+     "support_filament_mm": 158.2,
+     "support_filament_mm_by_region": {
+      "blade_root_and_clamp_tab": 52.0,
+      "stop_tail": 56.7,
+      "tongue_core": 10.8,
+      "tongue_running_face": 38.7
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    }
+   },
+   "support_filament_mm": 574.2,
+   "support_filament_g": 1.712
+  },
+  "d2_incl45_support_tree": {
+   "label": "(d2) inclined 45 deg about the span axis, supports on, tree(auto)",
+   "placement": "incl45",
+   "return_code": 0,
+   "slicer_warning": "",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "classic",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": null,
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\d2_incl45_support_tree\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\d2_incl45_support_tree\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\d2_incl45_support_tree\\\\filament.json --slice 0 --export-3mf d2_incl45_support_tree.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\d2_incl45_support_tree <repo>/outputs\\\\manufacturing\\\\stl_in\\\\incl45_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\incl45_dil.stl",
+   "total_time_s": 3039,
+   "model_time_s": 2634,
+   "header_time": "44m 22s; total estimated time: 50m 39s",
+   "filament_g": 15.71,
+   "filament_mm": 5267.53,
+   "total_layers": 138,
+   "plate_feature_times_s": {
+    "Brim": 55.0,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 88.6,
+    "Inner wall": 508.1,
+    "Internal solid infill": 241.6,
+    "Outer wall": 674.8,
+    "Overhang wall": 21.8,
+    "Sparse infill": 389.3,
+    "Support": 225.2,
+    "Support interface": 36.8,
+    "Top surface": 0.6,
+    "Travel": 421.0,
+    "Undefined": 405.6
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/d2_incl45_support_tree/plate_1.gcode",
+     "bytes": 3393977,
+     "sha256": "ef445cce555077ea5074162d6c8a3a140752c902750dc42b0a886be5363c777d"
+    },
+    "d2_incl45_support_tree.gcode.3mf": {
+     "path": "outputs/manufacturing/d2_incl45_support_tree/d2_incl45_support_tree.gcode.3mf",
+     "bytes": 1232522,
+     "sha256": "7da47a957054d2b567758d1c9e7dab87f8d1a7352a34c80e6fbdf35f51d8fa8d"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      0.707,
+      0.0,
+      -0.707
+     ],
+     "layers_with_model_extrusion": 138,
+     "model_z_max_mm": 27.6,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 183.1,
+       "path_mm": 5608.7
+      },
+      "Support interface": {
+       "filament_mm": 30.1,
+       "path_mm": 979.4
+      },
+      "Outer wall": {
+       "filament_mm": 678.3,
+       "path_mm": 22067.8
+      },
+      "Gap infill": {
+       "filament_mm": 108.5,
+       "path_mm": 3877.1
+      },
+      "Overhang wall": {
+       "filament_mm": 4.1,
+       "path_mm": 122.6
+      },
+      "Inner wall": {
+       "filament_mm": 1171.5,
+       "path_mm": 35314.4
+      },
+      "Internal solid infill": {
+       "filament_mm": 80.9,
+       "path_mm": 2436.8
+      },
+      "Sparse infill": {
+       "filament_mm": 1040.3,
+       "path_mm": 31359.7
+      },
+      "Floating vertical shell": {
+       "filament_mm": 299.7,
+       "path_mm": 9219.3
+      },
+      "Top surface": {
+       "filament_mm": 0.7,
+       "path_mm": 23.8
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 4.1,
+       "print_x_mm": [
+        113.05,
+        115.61
+       ],
+       "print_y_mm": [
+        117.24,
+        164.74
+       ],
+       "print_z_mm": [
+        0.8,
+        3.2
+       ],
+       "hinge_u_mm": [
+        -12.0,
+        -8.98
+       ],
+       "hinge_v_mm": [
+        -31.48,
+        15.76
+       ],
+       "hinge_w_mm": [
+        1.81,
+        2.9
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 2.98,
+        "cheek_inner_running_face": 0.85,
+        "root_stub_and_clamp_tab": 0.24
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 299.7,
+       "print_x_mm": [
+        96.43,
+        117.85
+       ],
+       "print_y_mm": [
+        91.37,
+        145.24
+       ],
+       "print_z_mm": [
+        2.6,
+        22.0
+       ],
+       "hinge_u_mm": [
+        -11.17,
+        14.76
+       ],
+       "hinge_v_mm": [
+        -57.43,
+        -3.62
+       ],
+       "hinge_w_mm": [
+        -2.88,
+        2.67
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 235.75,
+        "cheek_outer_skin": 53.32,
+        "slot_root_and_stop": 5.4,
+        "cheek_inner_running_face": 3.04,
+        "other": 2.2
+       }
+      },
+      "Support": {
+       "filament_mm": 183.1,
+       "print_x_mm": [
+        108.26,
+        121.02
+       ],
+       "print_y_mm": [
+        86.76,
+        167.02
+       ],
+       "print_z_mm": [
+        0.2,
+        5.0
+       ],
+       "hinge_u_mm": [
+        -16.52,
+        -7.49
+       ],
+       "hinge_v_mm": [
+        -62.04,
+        18.22
+       ],
+       "hinge_w_mm": [
+        -1.77,
+        7.75
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 80.53,
+        "cheek_outer_skin": 53.66,
+        "slot_plane_outside_cheek_overlap": 30.24,
+        "slot_root_and_stop": 10.72,
+        "cheek_inner_running_face": 5.82,
+        "inside_slot_between_cheeks": 1.82,
+        "other": 0.3
+       }
+      },
+      "Support interface": {
+       "filament_mm": 30.1,
+       "print_x_mm": [
+        111.34,
+        118.59
+       ],
+       "print_y_mm": [
+        110.33,
+        165.53
+       ],
+       "print_z_mm": [
+        0.2,
+        3.6
+       ],
+       "hinge_u_mm": [
+        -13.33,
+        -8.24
+       ],
+       "hinge_v_mm": [
+        -38.42,
+        16.61
+       ],
+       "hinge_w_mm": [
+        -1.57,
+        4.4
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 21.65,
+        "root_stub_and_clamp_tab": 4.54,
+        "cheek_inner_running_face": 2.28,
+        "slot_plane_outside_cheek_overlap": 1.32,
+        "inside_slot_between_cheeks": 0.2,
+        "other": 0.11
+       }
+      }
+     },
+     "support_filament_mm": 213.2,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 8.1,
+      "cheek_outer_skin": 75.3,
+      "inside_slot_between_cheeks": 2.0,
+      "other": 0.4,
+      "root_stub_and_clamp_tab": 85.1,
+      "slot_plane_outside_cheek_overlap": 31.6,
+      "slot_root_and_stop": 10.7
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      0.707,
+      0.0,
+      -0.707
+     ],
+     "layers_with_model_extrusion": 111,
+     "model_z_max_mm": 22.2,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 98.0,
+       "path_mm": 2987.7
+      },
+      "Support interface": {
+       "filament_mm": 14.1,
+       "path_mm": 457.8
+      },
+      "Brim": {
+       "filament_mm": 91.0,
+       "path_mm": 2442.4
+      },
+      "Outer wall": {
+       "filament_mm": 351.2,
+       "path_mm": 11425.7
+      },
+      "Gap infill": {
+       "filament_mm": 20.6,
+       "path_mm": 772.7
+      },
+      "Overhang wall": {
+       "filament_mm": 3.6,
+       "path_mm": 107.2
+      },
+      "Inner wall": {
+       "filament_mm": 642.6,
+       "path_mm": 19372.2
+      },
+      "Internal solid infill": {
+       "filament_mm": 235.6,
+       "path_mm": 6811.7
+      },
+      "Sparse infill": {
+       "filament_mm": 43.8,
+       "path_mm": 1321.7
+      },
+      "Floating vertical shell": {
+       "filament_mm": 138.6,
+       "path_mm": 3970.7
+      }
+     },
+     "special_features": {
+      "Overhang wall": {
+       "filament_mm": 3.6,
+       "print_x_mm": [
+        166.82,
+        170.7
+       ],
+       "print_y_mm": [
+        119.17,
+        142.1
+       ],
+       "print_z_mm": [
+        0.8,
+        3.0
+       ],
+       "hinge_u_mm": [
+        -11.99,
+        -9.02
+       ],
+       "hinge_v_mm": [
+        9.75,
+        31.54
+       ],
+       "hinge_w_mm": [
+        -1.01,
+        1.83
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 2.42,
+        "tongue_running_face": 0.78,
+        "tongue_core": 0.36
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 138.6,
+       "print_x_mm": [
+        160.68,
+        170.02
+       ],
+       "print_y_mm": [
+        101.53,
+        156.9
+       ],
+       "print_z_mm": [
+        3.4,
+        8.8
+       ],
+       "hinge_u_mm": [
+        -10.54,
+        -0.41
+       ],
+       "hinge_v_mm": [
+        -8.9,
+        46.4
+       ],
+       "hinge_w_mm": [
+        -1.93,
+        1.58
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 85.69,
+        "tongue_core": 52.17,
+        "tongue_running_face": 0.72,
+        "pin_hole_wall_side_or_floor": 0.04
+       }
+      },
+      "Support": {
+       "filament_mm": 98.0,
+       "print_x_mm": [
+        161.16,
+        173.95
+       ],
+       "print_y_mm": [
+        86.99,
+        143.72
+       ],
+       "print_z_mm": [
+        0.2,
+        5.8
+       ],
+       "hinge_u_mm": [
+        -15.59,
+        -3.76
+       ],
+       "hinge_v_mm": [
+        -23.51,
+        33.22
+       ],
+       "hinge_w_mm": [
+        -1.8,
+        7.25
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 40.76,
+        "tongue_running_face": 26.99,
+        "blade_root_and_clamp_tab": 21.77,
+        "tongue_core": 8.44
+       }
+      },
+      "Support interface": {
+       "filament_mm": 14.1,
+       "print_x_mm": [
+        165.02,
+        171.55
+       ],
+       "print_y_mm": [
+        90.29,
+        141.57
+       ],
+       "print_z_mm": [
+        0.2,
+        3.6
+       ],
+       "hinge_u_mm": [
+        -13.32,
+        -6.88
+       ],
+       "hinge_v_mm": [
+        -19.99,
+        31.0
+       ],
+       "hinge_w_mm": [
+        -0.78,
+        3.37
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 6.72,
+        "tongue_running_face": 5.56,
+        "tongue_core": 0.95,
+        "stop_tail": 0.84
+       }
+      }
+     },
+     "support_filament_mm": 112.0,
+     "support_filament_mm_by_region": {
+      "blade_root_and_clamp_tab": 28.5,
+      "stop_tail": 41.6,
+      "tongue_core": 9.4,
+      "tongue_running_face": 32.5
+     },
+     "pin_hole_roof_filament_mm_by_feature": {}
+    }
+   },
+   "support_filament_mm": 325.2,
+   "support_filament_g": 0.97
+  },
+  "e_edge_arachne_tree_plateonly": {
+   "label": "(e) on-edge, arachne walls, supports on, tree(auto), build-plate only",
+   "placement": "edge",
+   "return_code": 0,
+   "slicer_warning": "",
+   "overrides_vs_profile_default": {
+    "wall_loops": {
+     "profile_default": "2",
+     "used": "3"
+    },
+    "sparse_infill_density": {
+     "profile_default": "15%",
+     "used": "100%"
+    },
+    "sparse_infill_pattern": {
+     "profile_default": "grid",
+     "used": "zig-zag"
+    },
+    "brim_type": {
+     "profile_default": null,
+     "used": "outer_only"
+    },
+    "brim_width": {
+     "profile_default": "5",
+     "used": "3"
+    },
+    "wall_generator": {
+     "profile_default": "classic",
+     "used": "arachne"
+    },
+    "enable_support": {
+     "profile_default": "0",
+     "used": "1"
+    },
+    "support_on_build_plate_only": {
+     "profile_default": "0",
+     "used": "1"
+    }
+   },
+   "key_settings": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "3",
+    "wall_generator": "arachne",
+    "detect_thin_wall": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "1",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2",
+    "support_interface_top_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_object_xy_distance": "0.35",
+    "support_base_pattern_spacing": "2.5",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "brim_object_gap": "0.1",
+    "xy_hole_compensation": "0",
+    "xy_contour_compensation": "0",
+    "ironing_type": "no ironing",
+    "detect_overhang_wall": "1",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "enable_arc_fitting": "1",
+    "bridge_no_support": "0",
+    "max_bridge_length": "0"
+   },
+   "command_line": "./bambu-studio.exe --debug 2 --orient 0 --arrange 0 --load-settings <repo>/outputs\\\\manufacturing\\\\e_edge_arachne_tree_plateonly\\\\machine.json\\;<repo>/outputs\\\\manufacturing\\\\e_edge_arachne_tree_plateonly\\\\process.json --load-filaments <repo>/outputs\\\\manufacturing\\\\e_edge_arachne_tree_plateonly\\\\filament.json --slice 0 --export-3mf e_edge_arachne_tree_plateonly.gcode.3mf --outputdir <repo>/outputs\\\\manufacturing\\\\e_edge_arachne_tree_plateonly <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_catal.stl <repo>/outputs\\\\manufacturing\\\\stl_in\\\\edge_dil.stl",
+   "total_time_s": 2440,
+   "model_time_s": 2035,
+   "header_time": "34m 24s; total estimated time: 40m 40s",
+   "filament_g": 14.92,
+   "filament_mm": 5001.51,
+   "total_layers": 160,
+   "plate_feature_times_s": {
+    "Bottom surface": 8.2,
+    "Bridge": 1.1,
+    "Brim": 34.3,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 0.0,
+    "Inner wall": 625.0,
+    "Internal solid infill": 59.4,
+    "Outer wall": 474.1,
+    "Overhang wall": 19.6,
+    "Sparse infill": 484.7,
+    "Support": 41.9,
+    "Support interface": 4.6,
+    "Top surface": 9.7,
+    "Travel": 301.6,
+    "Undefined": 286.2
+   },
+   "files": {
+    "plate_1.gcode": {
+     "path": "outputs/manufacturing/e_edge_arachne_tree_plateonly/plate_1.gcode",
+     "bytes": 3955765,
+     "sha256": "76275708466a66d12f8cf5f67c3bb30444745d9620873bcc2c5d6a439cdcf3f9"
+    },
+    "e_edge_arachne_tree_plateonly.gcode.3mf": {
+     "path": "outputs/manufacturing/e_edge_arachne_tree_plateonly/e_edge_arachne_tree_plateonly.gcode.3mf",
+     "bytes": 1257163,
+     "sha256": "6b735fa8045c25efc9137385d698f6af17ef6bff4f39e80ab411f54c5192d4ea"
+    }
+   },
+   "parts": {
+    "clevis": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 160,
+     "model_z_max_mm": 32.0,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 9.8,
+       "path_mm": 280.0
+      },
+      "Brim": {
+       "filament_mm": 31.0,
+       "path_mm": 831.5
+      },
+      "Inner wall": {
+       "filament_mm": 1287.4,
+       "path_mm": 37184.5
+      },
+      "Outer wall": {
+       "filament_mm": 852.1,
+       "path_mm": 27156.5
+      },
+      "Support interface": {
+       "filament_mm": 2.4,
+       "path_mm": 78.0
+      },
+      "Bottom surface": {
+       "filament_mm": 7.1,
+       "path_mm": 186.5
+      },
+      "Internal solid infill": {
+       "filament_mm": 44.3,
+       "path_mm": 1349.1
+      },
+      "Overhang wall": {
+       "filament_mm": 3.5,
+       "path_mm": 110.1
+      },
+      "Sparse infill": {
+       "filament_mm": 1197.7,
+       "path_mm": 36107.3
+      },
+      "Floating vertical shell": {
+       "filament_mm": 15.7,
+       "path_mm": 490.0
+      },
+      "Top surface": {
+       "filament_mm": 11.4,
+       "path_mm": 372.3
+      },
+      "Gap infill": {
+       "filament_mm": 0.0,
+       "path_mm": 1.1
+      },
+      "Bridge": {
+       "filament_mm": 1.4,
+       "path_mm": 45.7
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 1.4,
+       "print_x_mm": [
+        96.77,
+        100.58
+       ],
+       "print_y_mm": [
+        97.94,
+        102.06
+       ],
+       "print_z_mm": [
+        15.8,
+        15.8
+       ],
+       "hinge_u_mm": [
+        3.57,
+        3.57
+       ],
+       "hinge_v_mm": [
+        -50.69,
+        -46.91
+       ],
+       "hinge_w_mm": [
+        -1.91,
+        1.91
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 1.42
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 3.5,
+       "print_x_mm": [
+        95.64,
+        101.72
+       ],
+       "print_y_mm": [
+        99.35,
+        164.38
+       ],
+       "print_z_mm": [
+        0.4,
+        29.4
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        17.17
+       ],
+       "hinge_v_mm": [
+        -49.41,
+        15.58
+       ],
+       "hinge_w_mm": [
+        -3.04,
+        3.04
+       ],
+       "filament_mm_by_region": {
+        "cheek_inner_running_face": 1.62,
+        "cheek_outer_skin": 1.17,
+        "root_stub_and_clamp_tab": 0.45,
+        "pin_hole_roof": 0.3
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 15.7,
+       "print_x_mm": [
+        96.56,
+        100.84
+       ],
+       "print_y_mm": [
+        91.4,
+        130.8
+       ],
+       "print_z_mm": [
+        3.8,
+        27.0
+       ],
+       "hinge_u_mm": [
+        -8.43,
+        14.77
+       ],
+       "hinge_v_mm": [
+        -57.4,
+        -18.1
+       ],
+       "hinge_w_mm": [
+        -2.15,
+        2.1
+       ],
+       "filament_mm_by_region": {
+        "root_stub_and_clamp_tab": 12.26,
+        "slot_root_and_stop": 2.19,
+        "cheek_inner_running_face": 0.87,
+        "other": 0.26,
+        "cheek_outer_skin": 0.14
+       }
+      },
+      "Support": {
+       "filament_mm": 9.8,
+       "print_x_mm": [
+        97.41,
+        104.59
+       ],
+       "print_y_mm": [
+        150.99,
+        166.04
+       ],
+       "print_z_mm": [
+        0.2,
+        2.2
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        -10.03
+       ],
+       "hinge_v_mm": [
+        2.31,
+        17.24
+       ],
+       "hinge_w_mm": [
+        -5.86,
+        1.27
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 4.95,
+        "slot_plane_outside_cheek_overlap": 3.46,
+        "cheek_inner_running_face": 1.39
+       }
+      },
+      "Support interface": {
+       "filament_mm": 2.4,
+       "print_x_mm": [
+        99.48,
+        102.42
+       ],
+       "print_y_mm": [
+        150.09,
+        164.66
+       ],
+       "print_z_mm": [
+        0.2,
+        2.0
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        -10.23
+       ],
+       "hinge_v_mm": [
+        1.76,
+        15.69
+       ],
+       "hinge_w_mm": [
+        -3.49,
+        -0.81
+       ],
+       "filament_mm_by_region": {
+        "cheek_outer_skin": 1.32,
+        "cheek_inner_running_face": 0.94,
+        "slot_plane_outside_cheek_overlap": 0.14
+       }
+      }
+     },
+     "support_filament_mm": 12.2,
+     "support_filament_mm_by_region": {
+      "cheek_inner_running_face": 2.3,
+      "cheek_outer_skin": 6.3,
+      "slot_plane_outside_cheek_overlap": 3.6
+     },
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 2.31,
+      "Outer wall": 2.28,
+      "Overhang wall": 0.3
+     },
+     "starts_in_air": {
+      "starts": [],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        12.4,
+        2
+       ],
+       [
+        12.6,
+        14.8,
+        3
+       ],
+       [
+        15.0,
+        15.6,
+        2
+       ],
+       [
+        15.8,
+        19.2,
+        1
+       ],
+       [
+        19.4,
+        21.0,
+        2
+       ],
+       [
+        21.2,
+        32.0,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -3.23,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -2.83,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.45,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       1.66,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       2.05,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       2.42,
+       0.4,
+       "Inner wall"
+      ],
+      [
+       2.78,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       3.17,
+       0.42,
+       "Outer wall"
+      ]
+     ]
+    },
+    "tongue": {
+     "bed_normal_hinge_uvw": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "layers_with_model_extrusion": 144,
+     "model_z_max_mm": 28.8,
+     "support_generated": true,
+     "features": {
+      "Support": {
+       "filament_mm": 44.8,
+       "path_mm": 1390.9
+      },
+      "Brim": {
+       "filament_mm": 23.1,
+       "path_mm": 621.0
+      },
+      "Inner wall": {
+       "filament_mm": 843.6,
+       "path_mm": 25269.0
+      },
+      "Outer wall": {
+       "filament_mm": 459.5,
+       "path_mm": 14840.8
+      },
+      "Support interface": {
+       "filament_mm": 1.9,
+       "path_mm": 62.7
+      },
+      "Internal solid infill": {
+       "filament_mm": 83.2,
+       "path_mm": 2112.9
+      },
+      "Overhang wall": {
+       "filament_mm": 2.6,
+       "path_mm": 83.1
+      },
+      "Sparse infill": {
+       "filament_mm": 43.1,
+       "path_mm": 1300.5
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "path_mm": 33.4
+      },
+      "Top surface": {
+       "filament_mm": 2.9,
+       "path_mm": 93.8
+      },
+      "Gap infill": {
+       "filament_mm": 0.0,
+       "path_mm": 0.6
+      },
+      "Bridge": {
+       "filament_mm": 0.2,
+       "path_mm": 4.6
+      }
+     },
+     "special_features": {
+      "Bridge": {
+       "filament_mm": 0.2,
+       "print_x_mm": [
+        152.4,
+        152.4
+       ],
+       "print_y_mm": [
+        148.51,
+        153.09
+       ],
+       "print_z_mm": [
+        14.0,
+        14.0
+       ],
+       "hinge_u_mm": [
+        1.77,
+        1.77
+       ],
+       "hinge_v_mm": [
+        40.3,
+        40.3
+       ],
+       "hinge_w_mm": [
+        0.42,
+        0.42
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 0.17
+       }
+      },
+      "Overhang wall": {
+       "filament_mm": 2.6,
+       "print_x_mm": [
+        151.23,
+        154.07
+       ],
+       "print_y_mm": [
+        91.81,
+        151.43
+       ],
+       "print_z_mm": [
+        0.4,
+        15.0
+       ],
+       "hinge_u_mm": [
+        -11.83,
+        2.77
+       ],
+       "hinge_v_mm": [
+        -18.64,
+        40.89
+       ],
+       "hinge_w_mm": [
+        -1.25,
+        1.59
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.12,
+        "tongue_core": 0.6,
+        "blade_root_and_clamp_tab": 0.47,
+        "pin_hole_roof": 0.24,
+        "tongue_running_face": 0.16
+       }
+      },
+      "Floating vertical shell": {
+       "filament_mm": 1.1,
+       "print_x_mm": [
+        151.63,
+        153.81
+       ],
+       "print_y_mm": [
+        129.77,
+        139.71
+       ],
+       "print_z_mm": [
+        9.8,
+        9.8
+       ],
+       "hinge_u_mm": [
+        -2.43,
+        -2.43
+       ],
+       "hinge_v_mm": [
+        19.38,
+        28.24
+       ],
+       "hinge_w_mm": [
+        -0.7,
+        0.87
+       ],
+       "filament_mm_by_region": {
+        "blade_root_and_clamp_tab": 1.1
+       }
+      },
+      "Support": {
+       "filament_mm": 44.8,
+       "print_x_mm": [
+        148.97,
+        157.17
+       ],
+       "print_y_mm": [
+        87.35,
+        112.3
+       ],
+       "print_z_mm": [
+        0.2,
+        7.6
+       ],
+       "hinge_u_mm": [
+        -12.03,
+        -4.63
+       ],
+       "hinge_v_mm": [
+        -23.14,
+        1.73
+       ],
+       "hinge_w_mm": [
+        -4.35,
+        3.85
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 36.32,
+        "tongue_running_face": 5.61,
+        "tongue_core": 2.91
+       }
+      },
+      "Support interface": {
+       "filament_mm": 1.9,
+       "print_x_mm": [
+        151.0,
+        155.02
+       ],
+       "print_y_mm": [
+        90.51,
+        110.21
+       ],
+       "print_z_mm": [
+        0.6,
+        4.4
+       ],
+       "hinge_u_mm": [
+        -11.63,
+        -7.83
+       ],
+       "hinge_v_mm": [
+        -19.99,
+        -0.31
+       ],
+       "hinge_w_mm": [
+        -1.93,
+        1.81
+       ],
+       "filament_mm_by_region": {
+        "stop_tail": 1.09,
+        "tongue_core": 0.42,
+        "tongue_running_face": 0.42
+       }
+      }
+     },
+     "support_filament_mm": 46.8,
+     "support_filament_mm_by_region": {
+      "stop_tail": 37.4,
+      "tongue_core": 3.3,
+      "tongue_running_face": 6.0
+     },
+     "pin_hole_roof_filament_mm_by_feature": {
+      "Inner wall": 18.19,
+      "Outer wall": 8.07,
+      "Overhang wall": 0.24
+     },
+     "starts_in_air": {
+      "starts": [
+       {
+        "print_z_mm": 4.8,
+        "span_extent_mm": 0.33,
+        "hinge_u_mm": -7.43,
+        "hinge_v_mm": -18.75,
+        "region": "stop_tail"
+       }
+      ],
+      "separate_clusters_along_span_by_print_z": [
+       [
+        0.2,
+        0.4,
+        2
+       ],
+       [
+        0.6,
+        4.6,
+        1
+       ],
+       [
+        4.8,
+        8.0,
+        2
+       ],
+       [
+        8.2,
+        9.6,
+        1
+       ],
+       [
+        9.8,
+        10.6,
+        2
+       ],
+       [
+        10.8,
+        13.8,
+        3
+       ],
+       [
+        14.0,
+        14.8,
+        2
+       ],
+       [
+        15.0,
+        16.4,
+        1
+       ],
+       [
+        16.6,
+        19.8,
+        2
+       ],
+       [
+        20.0,
+        28.8,
+        1
+       ]
+      ]
+     },
+     "bead_stack_at_u-4_v8": [
+      [
+       -0.99,
+       0.42,
+       "Outer wall"
+      ],
+      [
+       -0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       -0.2,
+       0.44,
+       "Inner wall"
+      ],
+      [
+       0.2,
+       0.44,
+       "Inner wall"
+      ],
+      [
+       0.6,
+       0.45,
+       "Inner wall"
+      ],
+      [
+       0.99,
+       0.42,
+       "Outer wall"
+      ]
+     ]
+    }
+   },
+   "support_filament_mm": 59.0,
+   "support_filament_g": 0.176
+  }
+ }
+}

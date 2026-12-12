@@ -1,0 +1,200 @@
+{
+ "schema": "pyfoldable.prototype.pivot_hardware/1",
+ "physical_qualification": false,
+ "design": "SB-h231-p8-t20-c18-fwd55-r73-rf2-s13-q36",
+ "pivot": "S5",
+ "status": "provisional sizes: nothing purchased or measured",
+ "sleeve": {
+  "outer_diameter_mm": 8.0,
+  "bore_mm": 5.1,
+  "length_mm": 6.25,
+  "length_rule": "measured knuckle thickness + 0.15 mm (largest 0.35 mm)",
+  "wall_mm": 1.4500000000000002,
+  "end_face_ring_mm2": 29.83727622746906,
+  "in_hole_of_mm": 8.2,
+  "mass_g": 1.4638913649102008,
+  "note": "the sleeve is the pin: both blades turn on it; its length, not the screw's torque, sets the axial play"
+ },
+ "screw": {
+  "thread": "M5",
+  "head_diameter_mm": 9.5,
+  "head_height_mm": 2.75,
+  "note": "button head, ISO 7380-1 (head 9.5 x 2.75 as supplier sheets give it; the standard's own table was not read)",
+  "shank_diameter_mm": 5.0,
+  "in_sleeve_bore_radial_play_mm": 0.04999999999999982
+ },
+ "nut": {
+  "thread": "M5",
+  "across_flats_mm": 8.0,
+  "height_mm": 2.7,
+  "note": "thin nut (ISO 4035, sizes from memory of the standard: not checked) with thread lock, or a prevailing-torque nut (taller)",
+  "bearing_radius_mm": 4.0
+ },
+ "seat": {
+  "ring_radius_mm": 6.5,
+  "cove_mm": 1.0,
+  "flat_ring_width_mm": 2.4000000000000004
+ },
+ "washers": {
+  "5.3 x 12 x 1.0 (reference of the model)": {
+   "bore_mm": 5.3,
+   "outer_mm": 12.0,
+   "thickness_mm": 1.0,
+   "for_thread": "M5",
+   "source": "no standard and no catalogue source confirmed: DIN 125 A / ISO 7089 for M5 is 5.3 x 10 x 1.0 (below). Whether a 12 mm washer with a 5.3 bore can be bought is open",
+   "verified": false,
+   "radial_play_on_screw_mm": 0.1499999999999999,
+   "mass_each_g": 0.7146286837872761,
+   "on_sleeve_end_ring_width_mm": {
+    "centred": 1.35,
+    "off_centre_least": 1.2000000000000002
+   },
+   "under_screw_head_ring_width_mm": {
+    "centred": 2.1,
+    "off_centre_least": 1.9500000000000002
+   },
+   "under_nut_ring_width_mm": {
+    "centred": 1.35,
+    "off_centre_least": 1.2000000000000002
+   },
+   "on_seat": {
+    "rim_margin_in_flat_ring_mm": {
+     "centred": 0.5,
+     "off_centre": 0.3500000000000001
+    },
+    "ring_width_on_cheek_mm": 1.9000000000000004,
+    "supported_share": {
+     "plus_w": 0.9999999999998732,
+     "minus_w": 0.9999999999998647
+    },
+    "proud_inside_ring_mm3": {
+     "plus_w": 0.0,
+     "minus_w": 0.0
+    }
+   },
+   "stack": {
+    "grip_mm": 8.25,
+    "screw_length_needed_mm": 11.75,
+    "screw_length_mm": 12,
+    "beyond_nut_mm": 1.0499999999999998,
+    "above_head_side_face_mm": 3.75,
+    "above_nut_side_face_mm": 4.9
+   },
+   "findings": [],
+   "verdict": "fits as drawn; its size is not confirmed on a sheet or a part"
+  },
+  "5.3 x 10 x 1.0 (DIN 125 A / ISO 7089, M5)": {
+   "bore_mm": 5.3,
+   "outer_mm": 10.0,
+   "thickness_mm": 1.0,
+   "for_thread": "M5",
+   "source": "standard sizes from memory of the standard; not read from a sheet on this date",
+   "verified": false,
+   "radial_play_on_screw_mm": 0.1499999999999999,
+   "mass_each_g": 0.4433521581497974,
+   "on_sleeve_end_ring_width_mm": {
+    "centred": 1.35,
+    "off_centre_least": 1.2000000000000002
+   },
+   "under_screw_head_ring_width_mm": {
+    "centred": 2.1,
+    "off_centre_least": 1.9500000000000002
+   },
+   "under_nut_ring_width_mm": {
+    "centred": 1.35,
+    "off_centre_least": 1.2000000000000002
+   },
+   "on_seat": {
+    "rim_margin_in_flat_ring_mm": {
+     "centred": 1.5,
+     "off_centre": 1.35
+    },
+    "ring_width_on_cheek_mm": 0.9000000000000004,
+    "supported_share": {
+     "plus_w": 0.9999999999996935,
+     "minus_w": 0.9999999999996827
+    },
+    "proud_inside_ring_mm3": {
+     "plus_w": 0.0,
+     "minus_w": 0.0
+    }
+   },
+   "stack": {
+    "grip_mm": 8.25,
+    "screw_length_needed_mm": 11.75,
+    "screw_length_mm": 12,
+    "beyond_nut_mm": 1.0499999999999998,
+    "above_head_side_face_mm": 3.75,
+    "above_nut_side_face_mm": 4.9
+   },
+   "findings": [
+    "it reaches only 0.90 mm beyond the pin hole: the retaining ring on the cheek is that narrow (the 12 mm washers reach 1.90 mm)"
+   ],
+   "verdict": "candidate with conditions: see findings; its size is not confirmed on a sheet or a part"
+  },
+  "6.4 x 12 x 1.6 (Bossard BN 715, DIN 125 A, M6)": {
+   "bore_mm": 6.4,
+   "outer_mm": 12.0,
+   "thickness_mm": 1.6,
+   "for_thread": "M6",
+   "source": "Bossard sheet B6_BN715 (https://www.tme.eu/Document/0c32a32bb5cff9506416351ed83b0f63/B6_BN715.pdf), read 2026-12-05: BN 715, DIN 125 A, ~ISO 7089, flat washers without chamfer, steel 140 HV, zinc plated blue; article 1761773 for thread M6: d1 6.4, d2 12, s 1.6. The sheet gives no tolerances",
+   "verified": true,
+   "radial_play_on_screw_mm": 0.7000000000000002,
+   "mass_each_g": 1.0164484800613016,
+   "on_sleeve_end_ring_width_mm": {
+    "centred": 0.7999999999999998,
+    "off_centre_least": 0.09999999999999964
+   },
+   "under_screw_head_ring_width_mm": {
+    "centred": 1.5499999999999998,
+    "off_centre_least": 0.8499999999999996
+   },
+   "under_nut_ring_width_mm": {
+    "centred": 0.7999999999999998,
+    "off_centre_least": 0.09999999999999964
+   },
+   "on_seat": {
+    "rim_margin_in_flat_ring_mm": {
+     "centred": 0.5,
+     "off_centre": -0.20000000000000018
+    },
+    "ring_width_on_cheek_mm": 1.9000000000000004,
+    "supported_share": {
+     "plus_w": 0.9999999999998732,
+     "minus_w": 0.9999999999998647
+    },
+    "proud_inside_ring_mm3": {
+     "plus_w": 0.0,
+     "minus_w": 0.0
+    }
+   },
+   "stack": {
+    "grip_mm": 9.45,
+    "screw_length_needed_mm": 12.95,
+    "screw_length_mm": 14,
+    "beyond_nut_mm": 1.8500000000000005,
+    "above_head_side_face_mm": 4.35,
+    "above_nut_side_face_mm": 6.300000000000001
+   },
+   "findings": [
+    "off centre by its bore play (0.70 mm) the rim leaves the flat ring by 0.20 mm and climbs the cove: it must be centred within 0.50 mm when the screw is tightened",
+    "off centre it bears on the sleeve's end over 0.10 mm on one side (nominal 0.80 mm)",
+    "the thin nut's flats cover its bore by 0.80 mm (centred) and 0.10 mm (off centre): a wider nut or a second, smaller washer under the nut would be needed",
+    "needs a screw of 12.9 mm under the head: 14 mm is not a preferred length everywhere; 16 mm leaves 3.9 mm beyond the nut"
+   ],
+   "verdict": "candidate with conditions: see findings"
+  }
+ },
+ "tool_access": {
+  "screw": "hexagon socket 3 mm in the button head (ISO 7380-1 M5, from memory: not checked), from the head side along the pin axis",
+  "nut": "8 mm open spanner on the thin nut, from the side: the nut stands on the washer above the blade surface",
+  "free_length_checked_mm": 30.0,
+  "note": "access cylinders along the pin axis were checked free, open and folded, for the reference joint (seat_retention_20261204, section 5); the seats and the pin place are unchanged here"
+ },
+ "what_stays_open": [
+  "no part purchased or measured; washer and sleeve sizes to be confirmed on the parts in hand",
+  "that the nut stays tight (thread lock or a prevailing-torque nut, which is taller) is not assessed",
+  "the sleeve is cut or selected to the MEASURED knuckle thickness: the printed thickness decides the play",
+  "a fused ring on the pin (the contact model) against a clamped washer (the hardware): the model's ring stands for the washer clamped on the sleeve's end, which is one body with the sleeve only while the screw is tight"
+ ]
+}

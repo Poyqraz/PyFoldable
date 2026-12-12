@@ -1,0 +1,1707 @@
+{
+ "schema_version": 1,
+ "artifact_class": "ct4_zone_blade_variants",
+ "physical_qualification": false,
+ "evidence": "geometry of what-if sections; no option here was built as a solid, swept, weighed or strength-checked",
+ "repository": {
+  "head": "e204a4564b79139b145c8db5dcc4a51c46639900",
+  "modified_tracked_files": [
+   "pyfoldable/prototype/clevis.py",
+   "pyfoldable/prototype/clevis_docs.py",
+   "pyfoldable/prototype/clevis_kit.py",
+   "reports/foldable_v2_engineering_design/report_key_results.csv",
+   "tests/prototype/test_clevis.py"
+  ],
+  "source_sha256": {
+   "pyfoldable/prototype/clevis.py": "55c811aa2c8bd363fc0a5730ca20467e7cb4cf43d7dca3251d2911af910e4f81",
+   "pyfoldable/prototype/cad.py": "4ff00f762ed0258679cf6d389299c08b9b0e36de900101cd2121922cbc312cfd"
+  }
+ },
+ "reference_design_sha256": "a63583a90205923f6040b5cf14e4a08aaa70a97e770add49ed7cc046717fa5a1",
+ "section_identity": "NACA2412-te0.80mm-x0.50",
+ "planform_stations_mm_mm_deg": [
+  [
+   33.02,
+   36.9824,
+   26.66
+  ],
+  [
+   66.04,
+   34.3408,
+   20.64
+  ],
+  [
+   99.06,
+   30.3784,
+   14.62
+  ],
+  [
+   132.08,
+   22.4536,
+   8.6
+  ],
+  [
+   161.798,
+   10.5664,
+   4.3
+  ]
+ ],
+ "self_check_max_abs_error_against_clevis_zone_scale": {
+  "CT4": 0.0,
+  "CT2-t60": 0.0,
+  "CT2-t56": 0.0
+ },
+ "variants": {
+  "reference": {
+   "name": "reference",
+   "spec": "CT4",
+   "knuckle_thickness_mm": 6.5,
+   "chord_factor": 1.0,
+   "drift_term": false,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     5.6,
+     1.0
+    ],
+    [
+     18.8,
+     1.0
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.0
+    ],
+    [
+     18.8,
+     1.0
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {},
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 34.3216,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.112643768892988
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 33.8416,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.055126957058207
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 33.3616,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.997610145223426
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 32.8816,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.940093333388644
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 31.6336,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.7905496226182125
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 30.3856,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.6410059118477807
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 29.0488,
+     "twist_deg": 13.609981829194428,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.4808215908879143
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 28.2568,
+     "twist_deg": 13.008346456692912,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.385918851360525
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 27.4648,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.2910161118331356
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 26.6728,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.196113372305746
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 25.8808,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.101210632778357
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 25.2808,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 3.02931461798488
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 24.6808,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.9574186031914036
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.0808,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8855225883979267
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.11982669132246132,
+   "max_thickness_ratio_radius_mm": 62.2,
+   "max_scale": 1.0,
+   "max_thickness_mm": 4.151755200940641,
+   "span_thickness_ratio_over_0p15_mm": 0.0,
+   "span_thickness_ratio_over_0p20_mm": 0.0,
+   "max_thickness_ratio_minus_reference": 0.0,
+   "max_thickness_ratio_minus_CT4": -0.12663284738957709
+  },
+  "CT4": {
+   "name": "CT4",
+   "spec": "CT4",
+   "knuckle_thickness_mm": 6.5,
+   "chord_factor": 1.0,
+   "drift_term": true,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.9378372639828854
+    ],
+    [
+     0.0,
+     1.9270557926449705
+    ],
+    [
+     5.6,
+     2.056843417491647
+    ],
+    [
+     18.8,
+     1.7857280706730525
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.0
+    ],
+    [
+     18.8,
+     1.0
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {
+    "-20.8": -0.36354033964953114,
+    "0": -0.021185865614948063,
+    "5.6": 0.05629861484034071,
+    "18.8": 0.23930167610253372
+   },
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 34.3216,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.1373,
+     "thickness_ratio": 0.13627889604103527,
+     "thickness_mm": 4.677309758361996
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 33.8416,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.4689,
+     "thickness_ratio": 0.17601342688356345,
+     "thickness_mm": 5.9565759872228
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 33.3616,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.8005,
+     "thickness_ratio": 0.21574795772609157,
+     "thickness_mm": 7.197697066474777
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 32.8816,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.9378,
+     "thickness_ratio": 0.23220016244466551,
+     "thickness_mm": 7.635112861440513
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 31.6336,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.9324,
+     "thickness_ratio": 0.2315530983115242,
+     "thickness_mm": 7.3248580907474325
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 30.3856,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.9271,
+     "thickness_ratio": 0.23091801684751523,
+     "thickness_mm": 7.0165824927218585
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 29.0488,
+     "twist_deg": 13.609981829194428,
+     "scale": 2.0568,
+     "thickness_ratio": 0.2464595387120384,
+     "thickness_mm": 7.159353848138261
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 28.2568,
+     "twist_deg": 13.008346456692912,
+     "scale": 2.0171,
+     "thickness_ratio": 0.24170241906653672,
+     "thickness_mm": 6.829736915079314
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 27.4648,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.9213,
+     "thickness_ratio": 0.23022302203784495,
+     "thickness_mm": 6.323029255665004
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 26.6728,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.8254,
+     "thickness_ratio": 0.21873164234002085,
+     "thickness_mm": 5.834185349806908
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 25.8808,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.7857,
+     "thickness_ratio": 0.21397452269451916,
+     "thickness_mm": 5.537831826952312
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 25.2808,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.6707,
+     "thickness_ratio": 0.20019445319243614,
+     "thickness_mm": 5.0610759322673395
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 24.6808,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.3929,
+     "thickness_ratio": 0.16690659834305638,
+     "thickness_mm": 4.119388372385306
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.0808,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.1151,
+     "thickness_ratio": 0.1336187434936766,
+     "thickness_mm": 3.2176462383225277
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.2464595387120384,
+   "max_thickness_ratio_radius_mm": 104.59999999999985,
+   "max_scale": 2.056843417491647,
+   "max_thickness_mm": 7.640734286217456,
+   "span_thickness_ratio_over_0p15_mm": 56.400000000000006,
+   "span_thickness_ratio_over_0p20_mm": 48.0,
+   "max_thickness_ratio_minus_reference": 0.12663284738957709,
+   "max_thickness_ratio_minus_CT4": 0.0
+  },
+  "A_plane_aligned": {
+   "name": "A_plane_aligned",
+   "spec": "CT4",
+   "knuckle_thickness_mm": 6.5,
+   "chord_factor": 1.0,
+   "drift_term": false,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.742881085023449
+    ],
+    [
+     0.0,
+     1.9145751979210113
+    ],
+    [
+     5.6,
+     2.021820133500148
+    ],
+    [
+     18.8,
+     1.6140623684089275
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.0
+    ],
+    [
+     18.8,
+     1.0
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {
+    "-20.8": -0.36354033964953114,
+    "0": -0.021185865614948063,
+    "5.6": 0.05629861484034071,
+    "18.8": 0.23930167610253372
+   },
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 34.3216,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.1088,
+     "thickness_ratio": 0.13286383533834512,
+     "thickness_mm": 4.5600994109485455
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 33.8416,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.3714,
+     "thickness_ratio": 0.16433032447962345,
+     "thickness_mm": 5.561201108909625
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 33.3616,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.6341,
+     "thickness_ratio": 0.19580879629003406,
+     "thickness_mm": 6.532494738309601
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 32.8816,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.7429,
+     "thickness_ratio": 0.20884594030591783,
+     "thickness_mm": 6.867188670763067
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 31.6336,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.8287,
+     "thickness_ratio": 0.21912707042138502,
+     "thickness_mm": 6.931778094881925
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 30.3856,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.9146,
+     "thickness_ratio": 0.22942018320598445,
+     "thickness_mm": 6.971069918823761
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 29.0488,
+     "twist_deg": 13.609981829194428,
+     "scale": 2.0218,
+     "thickness_ratio": 0.24226560451575224,
+     "thickness_mm": 7.037525092457184
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 28.2568,
+     "twist_deg": 13.008346456692912,
+     "scale": 1.9621,
+     "thickness_ratio": 0.23511195104380134,
+     "thickness_mm": 6.643511378254486
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 27.4648,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.8179,
+     "thickness_ratio": 0.2178329421551024,
+     "thickness_mm": 5.982738189701457
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 26.6728,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.6738,
+     "thickness_ratio": 0.20056591593553574,
+     "thickness_mm": 5.349654562565357
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 25.8808,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.6141,
+     "thickness_ratio": 0.19341226246358484,
+     "thickness_mm": 5.005664082367547
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 25.2808,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.5241,
+     "thickness_ratio": 0.1826278602445633,
+     "thickness_mm": 4.6169784092707555
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 24.6808,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.307,
+     "thickness_ratio": 0.15661348555845694,
+     "thickness_mm": 3.8653461143711643
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.0808,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.0899,
+     "thickness_ratio": 0.1305991108723506,
+     "thickness_mm": 3.1449310690949
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.24226560451575224,
+   "max_thickness_ratio_radius_mm": 104.59999999999985,
+   "max_scale": 2.021820133500148,
+   "max_thickness_mm": 7.066168205925252,
+   "span_thickness_ratio_over_0p15_mm": 54.800000000000004,
+   "span_thickness_ratio_over_0p20_mm": 40.0,
+   "max_thickness_ratio_minus_reference": 0.12243891319329092,
+   "max_thickness_ratio_minus_CT4": -0.004193934196286164
+  },
+  "B_chord_110": {
+   "name": "B_chord_110",
+   "spec": "CT4",
+   "knuckle_thickness_mm": 6.5,
+   "chord_factor": 1.1,
+   "drift_term": true,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.7365542317769833
+    ],
+    [
+     0.0,
+     1.7266627300251525
+    ],
+    [
+     5.6,
+     1.8363979087657134
+    ],
+    [
+     18.8,
+     1.5810371323062606
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.1
+    ],
+    [
+     18.8,
+     1.1
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {
+    "-20.8": -0.35819806601379656,
+    "0": -0.02170064880128364,
+    "5.6": 0.0543027259983867,
+    "18.8": 0.23149630205423544
+   },
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 34.8242,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.1079,
+     "thickness_ratio": 0.1327559913161549,
+     "thickness_mm": 4.623121192792041
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 35.5337,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.3683,
+     "thickness_ratio": 0.16395886173652383,
+     "thickness_mm": 5.826065005287117
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 36.2092,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.6287,
+     "thickness_ratio": 0.19516173215689275,
+     "thickness_mm": 7.066650192015362
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 36.1698,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.7366,
+     "thickness_ratio": 0.20809103215058633,
+     "thickness_mm": 7.526611014680278
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 34.797,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.7316,
+     "thickness_ratio": 0.20749189869397403,
+     "thickness_mm": 7.220095598854214
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 33.4242,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.7267,
+     "thickness_ratio": 0.20690474790649396,
+     "thickness_mm": 6.915625674976235
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 31.9537,
+     "twist_deg": 13.609981829194428,
+     "scale": 1.8364,
+     "thickness_ratio": 0.22004973594456795,
+     "thickness_mm": 7.031403247451941
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 31.0825,
+     "twist_deg": 13.008346456692912,
+     "scale": 1.799,
+     "thickness_ratio": 0.2155682176891079,
+     "thickness_mm": 6.700399126321696
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 30.2113,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.7087,
+     "thickness_ratio": 0.20474786746268966,
+     "thickness_mm": 6.185699248275556
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 29.3401,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.6184,
+     "thickness_ratio": 0.1939275172362714,
+     "thickness_mm": 5.6898527484639265
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 28.4689,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.581,
+     "thickness_ratio": 0.18944599898081135,
+     "thickness_mm": 5.393319200384821
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 27.4387,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.4959,
+     "thickness_ratio": 0.1792487475492699,
+     "thickness_mm": 4.918352609380152
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 25.9148,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.2905,
+     "thickness_ratio": 0.15463634515163632,
+     "thickness_mm": 4.007369957335625
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.4335,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.0851,
+     "thickness_ratio": 0.13002394275400278,
+     "thickness_mm": 3.176940005279927
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.22004973594456795,
+   "max_thickness_ratio_radius_mm": 104.59999999999985,
+   "max_scale": 1.8363979087657134,
+   "max_thickness_mm": 7.531329169082295,
+   "span_thickness_ratio_over_0p15_mm": 54.800000000000004,
+   "span_thickness_ratio_over_0p20_mm": 37.2,
+   "max_thickness_ratio_minus_reference": 0.10022304462210663,
+   "max_thickness_ratio_minus_CT4": -0.02640980276747046
+  },
+  "B_chord_115": {
+   "name": "B_chord_115",
+   "spec": "CT4",
+   "knuckle_thickness_mm": 6.5,
+   "chord_factor": 1.15,
+   "drift_term": true,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.6517886666640322
+    ],
+    [
+     0.0,
+     1.6409382379591242
+    ],
+    [
+     5.6,
+     1.7444077118401384
+    ],
+    [
+     18.8,
+     1.4955374302670932
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.15
+    ],
+    [
+     18.8,
+     1.15
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {
+    "-20.8": -0.35561449919675137,
+    "0": -0.02113768150195605,
+    "5.6": 0.05329150803525984,
+    "18.8": 0.2281840769485859
+   },
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 35.0755,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.0955,
+     "thickness_ratio": 0.13127014034375636,
+     "thickness_mm": 4.604365807627426
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 36.3797,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.3259,
+     "thickness_ratio": 0.15887821002445146,
+     "thickness_mm": 5.7799416172265365
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 37.633,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.5563,
+     "thickness_ratio": 0.18648627970514656,
+     "thickness_mm": 7.018038164143781
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 37.8138,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.6518,
+     "thickness_ratio": 0.1979297287264416,
+     "thickness_mm": 7.484475176115917
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 36.3786,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.6464,
+     "thickness_ratio": 0.19728266459330032,
+     "thickness_mm": 7.176867142173835
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 34.9434,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.6409,
+     "thickness_ratio": 0.19662361779102677,
+     "thickness_mm": 6.870697725918964
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 33.4061,
+     "twist_deg": 13.609981829194428,
+     "scale": 1.7444,
+     "thickness_ratio": 0.20902568034290153,
+     "thickness_mm": 6.982732780103003
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 32.4953,
+     "twist_deg": 13.008346456692912,
+     "scale": 1.708,
+     "thickness_ratio": 0.20466398877876393,
+     "thickness_mm": 6.650617714562568
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 31.5845,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.62,
+     "thickness_ratio": 0.19411923994238736,
+     "thickness_mm": 6.131159133960334
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 30.6737,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.532,
+     "thickness_ratio": 0.18357449110601073,
+     "thickness_mm": 5.630908867838442
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 29.7629,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.4955,
+     "thickness_ratio": 0.17920081687274092,
+     "thickness_mm": 5.333535992501701
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 28.5176,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.423,
+     "thickness_ratio": 0.17051338175186245,
+     "thickness_mm": 4.862632415446913
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 26.5319,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.2478,
+     "thickness_ratio": 0.14951974543216723,
+     "thickness_mm": 3.967042933831718
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.6098,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.0726,
+     "thickness_ratio": 0.128526109112472,
+     "thickness_mm": 3.1630018400361135
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.20902568034290153,
+   "max_thickness_ratio_radius_mm": 104.59999999999985,
+   "max_scale": 1.7444077118401384,
+   "max_thickness_mm": 7.489359824912461,
+   "span_thickness_ratio_over_0p15_mm": 53.6,
+   "span_thickness_ratio_over_0p20_mm": 8.8,
+   "max_thickness_ratio_minus_reference": 0.08919898902044021,
+   "max_thickness_ratio_minus_CT4": -0.037433858369136874
+  },
+  "C_CT2-t60": {
+   "name": "C_CT2-t60",
+   "spec": "CT2-t60",
+   "knuckle_thickness_mm": 6.0,
+   "chord_factor": 1.0,
+   "drift_term": true,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.8037694882118507
+    ],
+    [
+     0.0,
+     1.7797807774202772
+    ],
+    [
+     5.6,
+     1.9013187918377894
+    ],
+    [
+     18.8,
+     1.9013187918377894
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.0
+    ],
+    [
+     18.8,
+     1.0
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {
+    "-20.8": -0.36354033964953114,
+    "0": -0.021185865614948063,
+    "5.6": 0.05629861484034071,
+    "18.8": 0.23930167610253372
+   },
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 34.3216,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.1177,
+     "thickness_ratio": 0.13393029289111502,
+     "thickness_mm": 4.596701940491693
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 33.8416,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.4019,
+     "thickness_ratio": 0.16798503856495853,
+     "thickness_mm": 5.6848824810999
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 33.3616,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.6861,
+     "thickness_ratio": 0.20203978423880203,
+     "thickness_mm": 6.7403704658612185
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 32.8816,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.8038,
+     "thickness_ratio": 0.21614338580745573,
+     "thickness_mm": 7.107140354766436
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 31.6336,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.7918,
+     "thickness_ratio": 0.2147054655115862,
+     "thickness_mm": 6.791906813807314
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 30.3856,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.7798,
+     "thickness_ratio": 0.21326754521571667,
+     "thickness_mm": 6.480262321906681
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 29.0488,
+     "twist_deg": 13.609981829194428,
+     "scale": 1.9013,
+     "thickness_ratio": 0.22782648821139567,
+     "thickness_mm": 6.618086090755191
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 28.2568,
+     "twist_deg": 13.008346456692912,
+     "scale": 1.9013,
+     "thickness_ratio": 0.22782648821139567,
+     "thickness_mm": 6.437647512091765
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 27.4648,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.9013,
+     "thickness_ratio": 0.22782648821139567,
+     "thickness_mm": 6.25720893342834
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 26.6728,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.9013,
+     "thickness_ratio": 0.22782648821139567,
+     "thickness_mm": 6.076770354764914
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 25.8808,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.9013,
+     "thickness_ratio": 0.22782648821139567,
+     "thickness_mm": 5.896331776101489
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 25.2808,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.7693,
+     "thickness_ratio": 0.21200936495683081,
+     "thickness_mm": 5.359766353600648
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 24.6808,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.4507,
+     "thickness_ratio": 0.17383258110149466,
+     "thickness_mm": 4.29032716764977
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.0808,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.132,
+     "thickness_ratio": 0.1356438145770262,
+     "thickness_mm": 3.2664115700664524
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.22782648821139567,
+   "max_thickness_ratio_radius_mm": 104.59999999999985,
+   "max_scale": 1.9013187918377894,
+   "max_thickness_mm": 7.112385638766249,
+   "span_thickness_ratio_over_0p15_mm": 56.0,
+   "span_thickness_ratio_over_0p20_mm": 47.2,
+   "max_thickness_ratio_minus_reference": 0.10799979688893435,
+   "max_thickness_ratio_minus_CT4": -0.018633050500642734
+  },
+  "C_CT2-t56": {
+   "name": "C_CT2-t56",
+   "spec": "CT2-t56",
+   "knuckle_thickness_mm": 5.6,
+   "chord_factor": 1.0,
+   "drift_term": true,
+   "control_points_v_scale": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.696515267595023
+    ],
+    [
+     0.0,
+     1.6619607652405226
+    ],
+    [
+     5.6,
+     1.7768990913147031
+    ],
+    [
+     18.8,
+     1.7768990913147031
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "chord_points_v_factor": [
+    [
+     -36.8,
+     1.0
+    ],
+    [
+     -20.8,
+     1.0
+    ],
+    [
+     18.8,
+     1.0
+    ],
+    [
+     28.8,
+     1.0
+    ]
+   ],
+   "section_middle_off_plane_mm": {
+    "-20.8": -0.36354033964953114,
+    "0": -0.021185865614948063,
+    "5.6": 0.05629861484034071,
+    "18.8": 0.23930167610253372
+   },
+   "anchors": [
+    {
+     "v_mm": -36.8,
+     "radius_mm": 62.2,
+     "chord_mm": 34.648,
+     "twist_deg": 21.340084797092672,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 4.151755200940641
+    },
+    {
+     "v_mm": -32.8,
+     "radius_mm": 66.2,
+     "chord_mm": 34.3216,
+     "twist_deg": 20.61082980012114,
+     "scale": 1.102,
+     "thickness_ratio": 0.13204901383735237,
+     "thickness_mm": 4.532133433320073
+    },
+    {
+     "v_mm": -28.799999999999997,
+     "radius_mm": 70.2,
+     "chord_mm": 33.8416,
+     "twist_deg": 19.881574803149608,
+     "scale": 1.3483,
+     "thickness_ratio": 0.1615623279100746,
+     "thickness_mm": 5.4675276762015805
+    },
+    {
+     "v_mm": -24.8,
+     "radius_mm": 74.2,
+     "chord_mm": 33.3616,
+     "twist_deg": 19.152319806178074,
+     "scale": 1.5945,
+     "thickness_ratio": 0.1910636593136646,
+     "thickness_mm": 6.374189376558753
+    },
+    {
+     "v_mm": -20.8,
+     "radius_mm": 78.2,
+     "chord_mm": 32.8816,
+     "twist_deg": 18.423064809206544,
+     "scale": 1.6965,
+     "thickness_ratio": 0.20328598182855562,
+     "thickness_mm": 6.684368340093834
+    },
+    {
+     "v_mm": -10.4,
+     "radius_mm": 88.6,
+     "chord_mm": 31.6336,
+     "twist_deg": 16.52700181708056,
+     "scale": 1.6792,
+     "thickness_ratio": 0.20121298006867705,
+     "thickness_mm": 6.365090926300502
+    },
+    {
+     "v_mm": 0.0,
+     "radius_mm": 99.0,
+     "chord_mm": 30.3856,
+     "twist_deg": 14.630938824954573,
+     "scale": 1.662,
+     "thickness_ratio": 0.1991519609779307,
+     "thickness_mm": 6.051351825491011
+    },
+    {
+     "v_mm": 5.6,
+     "radius_mm": 104.6,
+     "chord_mm": 29.0488,
+     "twist_deg": 13.609981829194428,
+     "scale": 1.7769,
+     "thickness_ratio": 0.2129200478108815,
+     "thickness_mm": 6.1850718848487345
+    },
+    {
+     "v_mm": 8.9,
+     "radius_mm": 107.9,
+     "chord_mm": 28.2568,
+     "twist_deg": 13.008346456692912,
+     "scale": 1.7769,
+     "thickness_ratio": 0.2129200478108815,
+     "thickness_mm": 6.016439206982516
+    },
+    {
+     "v_mm": 12.2,
+     "radius_mm": 111.2,
+     "chord_mm": 27.4648,
+     "twist_deg": 12.406711084191398,
+     "scale": 1.7769,
+     "thickness_ratio": 0.2129200478108815,
+     "thickness_mm": 5.847806529116299
+    },
+    {
+     "v_mm": 15.5,
+     "radius_mm": 114.5,
+     "chord_mm": 26.6728,
+     "twist_deg": 11.805075711689886,
+     "scale": 1.7769,
+     "thickness_ratio": 0.2129200478108815,
+     "thickness_mm": 5.67917385125008
+    },
+    {
+     "v_mm": 18.8,
+     "radius_mm": 117.8,
+     "chord_mm": 25.8808,
+     "twist_deg": 11.203440339188372,
+     "scale": 1.7769,
+     "thickness_ratio": 0.2129200478108815,
+     "thickness_mm": 5.510541173383862
+    },
+    {
+     "v_mm": 21.3,
+     "radius_mm": 120.3,
+     "chord_mm": 25.2808,
+     "twist_deg": 10.747655966081165,
+     "scale": 1.6631,
+     "thickness_ratio": 0.19928377033838543,
+     "thickness_mm": 5.038053141170654
+    },
+    {
+     "v_mm": 23.8,
+     "radius_mm": 122.8,
+     "chord_mm": 24.6808,
+     "twist_deg": 10.291871592973957,
+     "scale": 1.3884,
+     "thickness_ratio": 0.16636737823210532,
+     "thickness_mm": 4.106079988670945
+    },
+    {
+     "v_mm": 26.3,
+     "radius_mm": 125.3,
+     "chord_mm": 24.0808,
+     "twist_deg": 9.83608721986675,
+     "scale": 1.1138,
+     "thickness_ratio": 0.13346296879495742,
+     "thickness_mm": 3.2138950589576107
+    },
+    {
+     "v_mm": 28.8,
+     "radius_mm": 127.8,
+     "chord_mm": 23.4808,
+     "twist_deg": 9.380302846759541,
+     "scale": 1.0,
+     "thickness_ratio": 0.11982669132246132,
+     "thickness_mm": 2.8136265736044495
+    }
+   ],
+   "zone_radius_mm": [
+    62.2,
+    127.8
+   ],
+   "affected_span_mm": 65.6,
+   "max_thickness_ratio": 0.2129200478108815,
+   "max_thickness_ratio_radius_mm": 104.59999999999985,
+   "max_scale": 1.7768990913147031,
+   "max_thickness_mm": 6.689785637705576,
+   "span_thickness_ratio_over_0p15_mm": 55.2,
+   "span_thickness_ratio_over_0p20_mm": 37.2,
+   "max_thickness_ratio_minus_reference": 0.09309335648842018,
+   "max_thickness_ratio_minus_CT4": -0.033539490901156904
+  }
+ },
+ "strength_context_from_candidates_json": {
+  "CT4": {
+   "knuckle_thickness_mm": 6.5,
+   "tongue_mm": 2.4,
+   "cheek_mm": 1.8,
+   "lowest_hand_row": {
+    "key": "bearing_tongue",
+    "rpm": 6457.234010633231
+   },
+   "sections_mm2": {
+    "tongue_neck": 60.73553246063092,
+    "cheek_net": 44.58111697358718,
+    "tongue_ligaments": 40.32,
+    "cheek_root_width_thickness": [
+     19.85848858547258,
+     1.615206808527505
+    ]
+   },
+   "matched_load_stress_mpa": {
+    "pin_shear": 6.176566302119513,
+    "pin_bending": 18.334649444186343,
+    "bearing_tongue": 16.666666666666668,
+    "bearing_cheeks": 13.47517730496454,
+    "neck_tongue": 3.2929652856775564,
+    "net_tongue": 4.9603174603174605,
+    "shear_out_tongue": 4.9603174603174605,
+    "net_cheeks": 4.4862043299294925,
+    "cheek_root": 14.485374985360007,
+    "stop_face": 1.256913021618904,
+    "stop_tail_bending": 1.6044571657557356,
+    "stop_tail_root": 0.25927225743531607
+   },
+   "sweep_clear_to_deg": 90.0,
+   "sweep_failed_poses_deg": [],
+   "first_blocked_unresolved": false
+  },
+  "CT2": {
+   "knuckle_thickness_mm": 6.5,
+   "tongue_mm": 3.0,
+   "cheek_mm": 1.5,
+   "lowest_hand_row": {
+    "key": "bearing_cheeks",
+    "rpm": 6701.730840550012
+   },
+   "sections_mm2": {
+    "tongue_neck": 74.28383642552596,
+    "cheek_net": 33.12546845103727,
+    "tongue_ligaments": 50.400000000000006,
+    "cheek_root_width_thickness": [
+     18.060600729997695,
+     1.4208114146917727
+    ]
+   },
+   "matched_load_stress_mpa": {
+    "pin_shear": 6.111549814728781,
+    "pin_bending": 18.334649444186343,
+    "bearing_tongue": 13.333333333333334,
+    "bearing_cheeks": 16.0,
+    "neck_tongue": 2.6923757525705083,
+    "net_tongue": 3.968253968253968,
+    "shear_out_tongue": 3.968253968253968,
+    "net_cheeks": 6.037650465098172,
+    "cheek_root": 19.636489686324676,
+    "stop_face": 0.4394638540980004,
+    "stop_tail_bending": 2.520450822002557,
+    "stop_tail_root": 0.26814155791155214
+   },
+   "sweep_clear_to_deg": 90.0,
+   "sweep_failed_poses_deg": [],
+   "first_blocked_unresolved": false
+  },
+  "CT2-t60": {
+   "knuckle_thickness_mm": 6.0,
+   "tongue_mm": 2.8,
+   "cheek_mm": 1.35,
+   "lowest_hand_row": {
+    "key": "bearing_cheeks",
+    "rpm": 6464.403663892665
+   },
+   "sections_mm2": {
+    "tongue_neck": 69.49141090841795,
+    "cheek_net": 28.898265421947336,
+    "tongue_ligaments": 47.04,
+    "cheek_root_width_thickness": [
+     17.488545503255686,
+     1.3149210471770867
+    ]
+   },
+   "matched_load_stress_mpa": {
+    "pin_shear": 6.188218002368747,
+    "pin_bending": 17.316057808398213,
+    "bearing_tongue": 14.285714285714286,
+    "bearing_cheeks": 18.00079649542015,
+    "neck_tongue": 2.878053523241571,
+    "net_tongue": 4.251700680272109,
+    "shear_out_tongue": 4.251700680272109,
+    "net_cheeks": 6.920830613179509,
+    "cheek_root": 23.326221541850604,
+    "stop_face": 0.47085412939071475,
+    "stop_tail_bending": 2.7004830235741686,
+    "stop_tail_root": 0.2872945263338059
+   },
+   "sweep_clear_to_deg": 89.75,
+   "sweep_failed_poses_deg": [
+    90.0
+   ],
+   "first_blocked_unresolved": true
+  },
+  "CT2-t56": {
+   "knuckle_thickness_mm": 5.6,
+   "tongue_mm": 2.6,
+   "cheek_mm": 1.25,
+   "lowest_hand_row": {
+    "key": "bearing_cheeks",
+    "rpm": 6333.822355301771
+   },
+   "sections_mm2": {
+    "tongue_neck": 64.697841370556,
+    "cheek_net": 26.27933901816648,
+    "tongue_ligaments": 43.68000000000001,
+    "cheek_root_width_thickness": [
+     17.161656802260254,
+     1.2411599389595276
+    ]
+   },
+   "matched_load_stress_mpa": {
+    "pin_shear": 6.263753162605168,
+    "pin_bending": 16.50118449976771,
+    "bearing_tongue": 15.384615384615385,
+    "bearing_cheeks": 19.67816091954023,
+    "neck_tongue": 3.091293245079117,
+    "net_tongue": 4.5787545787545785,
+    "shear_out_tongue": 4.5787545787545785,
+    "net_cheeks": 7.610541492757609,
+    "cheek_root": 26.400804363905213,
+    "stop_face": 0.507073677805385,
+    "stop_tail_bending": 2.908212486926027,
+    "stop_tail_root": 0.3093941052825601
+   },
+   "sweep_clear_to_deg": 90.0,
+   "sweep_failed_poses_deg": [],
+   "first_blocked_unresolved": false
+  }
+ }
+}

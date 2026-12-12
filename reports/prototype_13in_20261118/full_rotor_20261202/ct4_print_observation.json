@@ -1,0 +1,49 @@
+{
+ "schema": "pyfoldable.prototype.print_observation/1",
+ "instance": "CT4-print-1",
+ "joint_sha256": "3294b58688e6b4fad6b84656be5d76190ded61c166ea7240953bfdf6f68dd567",
+ "kit_design_sha256": "61a0ec8c12e51747339de8f3de5747289ef8d9c2b2cd70513b8f9b9afcdfff16",
+ "kit_design_name": "13in-ref-CT4",
+ "kit_confirmation": "not confirmed by the operator: the printed parts of kits b18c479d89c6 and 61a0ec8c12e5 are identical files, and which package or slicer project was used was not reported",
+ "reported": "2026-12-02",
+ "state": "printed, assembled, manually articulated; qualitative evidence only; dimensions and load measurements not supplied; physical qualification absent",
+ "source": {
+  "kind": "operator video (not in the repository)",
+  "sha256": "4baac5f6d7b1365a2ca9ddb7d84fc4b283bbde312707872595aa7a82c9da8cd0",
+  "duration_s": 69.9,
+  "frame_px": [474, 850]
+ },
+ "observed_in_video": [
+  {"t_s": [32, 45], "what": "the assembled joint is opened and closed by hand without an apparent obstruction"},
+  {"t_s": [34, 39], "what": "the two arms look approximately perpendicular at one point; an appearance in the frame, not a measured angle"}
+ ],
+ "operator_statements": [
+  {"t_s": [3, 27], "what": "surface quality inside the joint is poor; proposes a removable intermediate (sacrificial) geometry in the slot"},
+  {"t_s": [45, 57], "what": "the parts were printed inclined"},
+  {"t_s": [58, 69], "what": "the printed supports under the parts came off easily; surface irregularities remain, particularly in internal regions"}
+ ],
+ "terms": {
+  "supports": "printed support structures underneath the parts (owner clarification); not a brim"
+ },
+ "hypotheses": [
+  "roughness on supported, downward-facing surfaces (support interface contact)",
+  "roughness on unsupported or poorly supported overhangs and bridges inside the slot and pocket",
+  "stair-stepping of curved or inclined faces at the layer height used",
+  "seam and travel marks; none of these is confirmed for this print"
+ ],
+ "process": {
+  "printer": null, "material": null, "nozzle_mm": null, "layer_mm": null, "walls": null, "infill_fraction": null,
+  "slicer": null, "slicer_project": null, "orientation": null, "print_angle_deg": null,
+  "support_type": null, "support_placement": null, "support_interface": null, "brim": null
+ },
+ "measurements": {
+  "pin_variant_mm": null, "pin_notches": null, "pin_diameter_mm": null, "hole_diameter_mm": null, "slot_width_mm": null,
+  "tongue_thickness_mm": null, "end_play_mm": null, "fold_reached_deg": null, "stop_seats": null,
+  "force_displacement": null, "strength": null, "fatigue": null, "operating_rpm": null
+ },
+ "not_transferred": [
+  "the F1S Ø3.80 pin observation",
+  "any friction, material property or speed inferred from the video"
+ ],
+ "physical_qualification": false
+}
