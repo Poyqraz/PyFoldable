@@ -1,5 +1,6 @@
 """R13 fold-cycle tools (``reports/prototype_13in_20261118/r13_autofold_20261211/tools``): the declared speed histories,
 the motor-stop time and the timing metrics, on synthetic inputs only (the R13B inputs are owner-private)."""
+import json
 import math
 from pathlib import Path
 
@@ -513,3 +514,285 @@ def test_the_stop_law_is_drawn_through_the_one_rpm_stop_and_takes_the_rotor_iner
     assert any(abs(w - shc.RPM) < 1e-9 for w in h.omegas_rad_s)          # the stop criterion is a knot of the drawn law
     _, ph2 = stops.history(0.05, I_rotor=6e-4)
     assert ph2["stop_s"] > ph["stop_s"]                                  # a heavier rotor takes longer to stop
+
+
+# ------------------------------------------------------------------ functional folding (owner's requirement of 2026-12-12)
+def _fold_run(theta_deg, times, events=(), states=None, hist=None):
+    """A run on a given fold-angle series (degrees): the shaft stops (zero) at 6.0 s, dwell to 8.0 s, restart after."""
+    t = np.asarray(times, dtype=float)
+    th = np.radians(np.asarray(theta_deg, dtype=float))
+    z = np.zeros_like(t)
+    st = np.asarray(states) if states is not None else np.where(np.degrees(th) >= 95.0 - 1e-9, shc.SEATED_FOLDED,
+                                                                 np.where(th <= 0.0, shc.SEATED_OPEN, shc.STUCK))
+    return {"events": list(events), "series": {"t_s": t, "state": st, "theta_rad": th, "theta_dot_rad_s": z, "psi_rad": z,
+                                                "friction_static_capacity_nm": z + 1.0, "net_non_friction_nm": z, "shaft_torque_nm": z,
+                                                "aero_shaft_torque_nm": z},
+            "_theta_max": math.radians(95.0), "_history": hist or shc.SpeedHistory((0.0, 1.0, 5.0, 6.0, 8.0, 9.0), (0.0, 100.0, 100.0, 0.0, 0.0, 100.0)),
+            "summary": {"final_state": "seated_open", "final_angle_rad": 0.0, "impact_energy_peak_j": 0.0, "event_counts": {}, "shaft_torque_peak_nm": 0.0},
+            "checks": {"energy": {"relative_residual": 0.0}}}
+
+
+PH = {"useful_from_s": 1.0, "shutdown_from_s": 5.0, "observation_end_s": 8.0}
+
+
+def test_a_blade_resting_between_90_and_95_deg_without_contact_passes_the_band_but_not_exact_seating(tools):
+    m13, _ = tools
+    t = np.linspace(0.0, 8.0, 801)
+    th = np.where(t < 5.5, 0.0, 92.5)
+    f = m13.functional(_fold_run(th, t), PH)
+    assert f["zero_stop_s"] == pytest.approx(6.0) and f["band90_verdict"] == "PASS" and f["band92_verdict"] == "PASS"
+    assert f["band93_verdict"] == "FAIL" and f["exact_seat_zero_verdict"] == "FAIL"
+    assert f["least_angle_in_dwell_deg"] == pytest.approx(92.5) and f["band90_entry_rel_stop_s"] < 0
+    at = m13.functional(_fold_run(np.where(t < 5.5, 0.0, 92.0), t), PH)
+    assert at["band92_verdict"] == "UNRESOLVED"                           # within the numerical tolerance of the level
+
+
+def test_a_brief_exit_from_the_band_between_output_samples_is_caught_by_the_events(tools):
+    m13, _ = tools
+    t = np.linspace(0.0, 8.0, 81)                                       # samples 0.1 s apart, all at 95 deg after 5.5 s
+    th = np.where(t < 5.5, 0.0, 95.0)
+    ev = [{"kind": "impact_folded", "t_s": 6.31, "theta_rad": math.radians(95.0)},
+          {"kind": "reversal", "t_s": 6.33, "theta_rad": math.radians(88.5)},          # a bounce down to 88.5 deg between samples
+          {"kind": "impact_folded", "t_s": 6.36, "theta_rad": math.radians(95.0)}]
+    f = m13.functional(_fold_run(th, t, ev), PH)
+    assert f["least_angle_in_dwell_deg"] == pytest.approx(88.5) and f["band90_verdict"] == "FAIL"
+    assert f["largest_reopening_after_band_entry_deg"] == pytest.approx(6.5)
+
+
+def test_the_band_is_judged_at_the_zero_speed_stop_not_at_one_rpm_and_a_late_arrival_fails(tools):
+    m13, c13 = tools
+    t = np.linspace(0.0, 8.0, 8001)
+    hist = shc.SpeedHistory((0.0, 1.0, 5.0, 6.0, 8.0, 9.0), (0.0, 100.0, 100.0, 0.0, 0.0, 100.0))
+    one_rpm = m13.motor_stop_time(hist, 5.0, 8.0)
+    between = 0.5 * (one_rpm + 6.0)                                     # folded after the 1 rpm crossing, before the zero
+    seat = [{"kind": "seat_folded", "t_s": between, "theta_rad": math.radians(95.0)}]
+    f = m13.functional(_fold_run(np.where(t < between, 0.0, 95.0), t, seat, hist=hist), PH)
+    assert one_rpm < between < 6.0 and f["band90_verdict"] == "PASS" and f["band90_entry_rel_stop_s"] < 0
+    late = m13.functional(_fold_run(np.where(t < 6.3, 0.0, 95.0), t, hist=hist), PH)       # arrives 0.3 s after the stop
+    assert late["band90_verdict"] == "FAIL" and late["band90_entry_rel_stop_s"] == pytest.approx(0.3, abs=2e-3)
+    row = {"solver_status": "resolved", "energy_check_passed": True, "deployed_s": 0.2, "useful_from_s": 1.0, "held_through_useful": True,
+           "held_after_restart": True, **late}
+    c13.judge_functional(row)
+    assert row["functional"] == "FAIL" and row["functional_class"] == "late arrival in the band"
+
+
+def test_the_old_one_rpm_reference_is_kept_in_its_own_columns(tools):
+    m13, _ = tools
+    t = np.linspace(0.0, 8.0, 8001)
+    hist = shc.SpeedHistory((0.0, 1.0, 5.0, 6.0, 8.0, 9.0), (0.0, 100.0, 100.0, 0.0, 0.0, 100.0))
+    one_rpm = m13.motor_stop_time(hist, 5.0, 8.0)
+    between = 0.5 * (one_rpm + 6.0)                                     # folded after the 1 rpm crossing, before the zero
+    seat = [{"kind": "seat_folded", "t_s": between, "theta_rad": math.radians(95.0)}]
+    f = m13.functional(_fold_run(np.where(t < between, 0.0, 95.0), t, seat, hist=hist), PH)
+    assert f["one_rpm_stop_s"] == pytest.approx(one_rpm)
+    assert f["band90_verdict"] == "PASS" and f["band90_verdict_1rpm"] == "FAIL"     # the zero reference passes, the 1 rpm one does not
+    early = m13.functional(_fold_run(np.where(t < 5.5, 0.0, 95.0), t, hist=hist), PH)
+    assert early["band90_verdict_1rpm"] == "PASS" and early["band94_verdict_1rpm"] == "PASS"
+
+
+def _frow(**over):
+    r = {"solver_status": "resolved", "energy_check_passed": True, "deployed_s": 0.2, "useful_from_s": 1.0, "held_through_useful": True,
+         "unseated_in_useful": 0, "held_after_restart": True, "zero_stop_s": 6.0, "band90_verdict": "PASS", "band92_verdict": "PASS",
+         "band93_verdict": "PASS", "band94_verdict": "PASS", "exact_seat_zero_verdict": "FAIL", "band90_entry_rel_stop_s": -0.1,
+         "least_angle_in_dwell_deg": 94.0, "most_folded_after_shutdown_deg": 95.0, "moving_at_dwell_end": False,
+         "released_after_shutdown": True, "left_folded_by": None, "left_folded_s": None, "rest_state": "stuck", "requirement": "UNRESOLVED"}
+    r.update(over)
+    return r
+
+
+def test_the_functional_verdict_keeps_each_criterion_apart_and_names_the_failure(tools):
+    _, c13 = tools
+    j = lambda **o: c13.judge_functional(_frow(**o))
+    r = j()                                                  # exact contact undecided, functional angle resolved: passes
+    assert r["functional"] == "PASS" and r["f_band90"] == "PASS" and r["f_exact_zero"] == "FAIL"
+    assert j(band90_verdict="UNRESOLVED")["functional"] == "UNRESOLVED"
+    assert j(energy_check_passed=False)["functional"] == "UNRESOLVED"
+    r = j(held_through_useful=False, unseated_in_useful=1)
+    assert r["functional"] == "FAIL" and r["functional_class"] == "ordinary-cut unseat"
+    assert j(held_after_restart=False)["functional_class"] == "failed restart"
+    r = j(band90_verdict="FAIL", most_folded_after_shutdown_deg=0.0, released_after_shutdown=False, rest_state="seated_open")
+    assert r["functional_class"] == "did not leave the open stop"
+    assert j(band90_verdict="FAIL", most_folded_after_shutdown_deg=71.0, least_angle_in_dwell_deg=71.0)["functional_class"] == "short travel"
+    # the band exit's own starting event decides (not the last departure from the stop): see the band-exit test below
+    assert j(band90_verdict="FAIL", least_angle_in_dwell_deg=60.0, band90_exit_started_by="impact_folded",
+             band90_exit_motion_start_rel_stop_s=0.4)["functional_class"] == "rebound beyond the band"
+    assert j(band90_verdict="FAIL", least_angle_in_dwell_deg=0.0, band90_exit_started_by="unseat_folded",
+             band90_exit_motion_start_rel_stop_s=0.5)["functional_class"] == "gravity reopening"
+    assert j(band90_verdict="FAIL", least_angle_in_dwell_deg=0.0, band90_exit_started_by="unseat_folded",
+             band90_exit_motion_start_rel_stop_s=-0.5)["functional_class"] == "pulled back before the stop"
+    assert j(band90_verdict="FAIL", moving_at_dwell_end=True, least_angle_in_dwell_deg=40.0)["functional_class"] == "persistent oscillation"
+
+
+def test_a_pair_needs_both_blades_in_the_band_and_never_an_average(ledger):
+    a = {"pair_id": "p", "blade": "1", "id": "a", **_frow(functional="PASS", least_angle_in_dwell_deg=94.0, angle_at_zero_stop_deg=94.0)}
+    b = {"pair_id": "p", "blade": "2", "id": "b", **_frow(functional="FAIL", least_angle_in_dwell_deg=87.0, angle_at_zero_stop_deg=87.0,
+                                                          functional_class="short travel")}
+    (p,) = ledger.functional_pairs([a, b])
+    assert (94.0 + 87.0) / 2 > 90.0 and p["functional"] == "FAIL" and p["least_angle_deg"] == 87.0
+    assert p["asymmetry_at_stop_deg"] == pytest.approx(7.0) and p["classes"] == ["short travel"]
+    (q,) = ledger.functional_pairs([{**a, "pair_id": "q", "blade": "both"}])
+    assert q["functional"] == "PASS"
+    (u,) = ledger.functional_pairs([{**a, "pair_id": "u"}, {**b, "pair_id": "u", "functional": "UNRESOLVED", "functional_class": "unresolved"}])
+    assert u["functional"] == "UNRESOLVED"
+
+
+def test_motion_after_a_shutdown_command_is_allowed_but_the_same_motion_on_an_ordinary_cut_fails_holding(tools):
+    m13, _ = tools
+    t = np.linspace(0.0, 8.0, 801)
+    states = np.full(t.size, shc.SEATED_OPEN)
+    ev = [{"kind": "seat_open", "t_s": 0.2, "omega_rad_s": 50.0}, {"kind": "unseat_open", "t_s": 5.2, "omega_rad_s": 90.0}]
+    after_command = m13.metrics(_fold_run(np.zeros(t.size), t, ev, states), {**PH, "shutdown_from_s": 5.0})
+    assert after_command["held_through_useful"] is True and after_command["released_after_shutdown"] is True
+    on_a_cut = m13.metrics(_fold_run(np.zeros(t.size), t, ev, states), {**PH, "shutdown_from_s": 5.5})   # 5.2 s is still useful operation
+    assert on_a_cut["held_through_useful"] is False and on_a_cut["unseated_in_useful"] == 1
+
+
+def test_every_stop_law_brakes_nothing_at_rest_and_the_bounded_one_never_exceeds_its_cap(stops):
+    I, q_ref, q_b, w0 = 2.6e-4, 0.04, 3e-3, 314.0
+    b = I / 0.05
+    laws = {"linear": {"kind": "linear", "b": b}, "bounded": {"kind": "bounded", "b": b, "T_max": 0.4},
+            "gentle then strong": {"kind": "staged", "b_above": I / 0.3, "b_below": b, "w_sw": 600 * shc.RPM},
+            "delayed": {"kind": "linear", "b": b, "delay_s": 0.05}}
+    out = {}
+    for name, law in laws.items():
+        assert stops.brake_torque(law, 0.0) == 0.0
+        ts, ws, t_end, drive = stops.decel_law(w0, 0.0, I, q_ref, q_b, law, 0.0)
+        assert ws[-1] == 0.0 and all(y < x for x, y in zip(ws, ws[1:])) and all(y > x for x, y in zip(ts, ts[1:]))
+        assert any(abs(w - shc.RPM) < 1e-9 for w in ws)                  # the 1 rpm point is a knot of every law
+        out[name] = (t_end, drive)
+    assert out["bounded"][1]["brake_torque_peak_nm"] <= 0.4 + 1e-12 < out["linear"][1]["brake_torque_peak_nm"]     # saturated drive
+    assert out["linear"][1]["brake_torque_peak_nm"] == pytest.approx(b * w0, rel=1e-6)
+    assert out["bounded"][0] > out["linear"][0] and out["gentle then strong"][0] > out["linear"][0]
+    staged = laws["gentle then strong"]                                  # the gentle stage above the switch, the strong one below it
+    assert stops.brake_torque(staged, 700 * shc.RPM) == pytest.approx(I / 0.3 * 700 * shc.RPM)
+    assert stops.brake_torque(staged, 500 * shc.RPM) == pytest.approx(b * 500 * shc.RPM)
+    ts, ws, _, _ = stops.decel_law(w0, 0.0, I, q_ref, q_b, laws["gentle then strong"], 0.0)
+    assert any(abs(w - 600 * shc.RPM) < 1e-9 for w in ws)               # the stage switch is a knot
+    ts, ws, _, _ = stops.decel_law(w0, 0.0, I, q_ref, q_b, laws["delayed"], 0.0)
+    w_at_delay = ws[[abs(x - 0.05) < 1e-9 for x in ts].index(True)]       # the end of the delay is a knot
+    _, _, t_coast, _ = stops.decel_law(w0, w_at_delay, I, q_ref, q_b, {"kind": "coast"}, 0.0)
+    assert t_coast == pytest.approx(0.05, rel=1e-6)                       # nothing brakes during the delay: coasting reaches it then
+    energy = out["linear"][1]["brake_energy_j"]
+    assert 0.0 < energy < 0.5 * I * w0 ** 2                              # the brake takes part of the kinetic energy, not more
+
+
+def test_the_stop_law_times_follow_the_closed_form_of_quadratic_drag(monkeypatch):
+    """I dw/dt = -(A w^2 + b w + c): the time between two speeds has a closed form (synthetic values, not the rotor's)."""
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import stops13 as s13
+    I, q_ref, c, w0 = 3.0e-4, 0.05, 0.004, 100.0 * math.pi
+    A = q_ref / (3000.0 * shc.RPM) ** 2
+
+    def exact(b, w1):
+        D = 4 * A * c - b * b
+        if D > 0:
+            F = lambda w: 2.0 / math.sqrt(D) * math.atan((2 * A * w + b) / math.sqrt(D))                       # noqa: E731
+        else:
+            r = math.sqrt(-D)
+            F = lambda w: math.log(abs((2 * A * w + b - r) / (2 * A * w + b + r))) / r                          # noqa: E731
+        return I * (F(w0) - F(w1))
+    for law, b in (({"kind": "coast"}, 0.0), ({"kind": "linear", "b": I / 0.05}, I / 0.05), ({"kind": "linear", "b": I / 0.125}, I / 0.125)):
+        for w1 in (shc.RPM, 0.0):
+            assert s13.decel_law(w0, w1, I, q_ref, c, law, 0.0)[2] == pytest.approx(exact(b, w1), rel=1e-6)
+    capped = s13.decel_law(w0, 0.0, I, q_ref, c, {"kind": "bounded", "b": I / 0.05, "T_max": 0.8}, 0.0)[3]
+    assert capped["brake_torque_peak_nm"] == pytest.approx(0.8)                                         # the cap holds the peak
+
+
+def test_the_closed_form_worst_gravity_moment_is_the_minimum_over_the_rotor_phase(monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import band_statics13 as bs
+    a = np.array([0.3, -0.2, 0.93])
+    inp = {"mass_kg": 0.004, "com_m": [0.004, 0.12, 0.001], "hinge_point_m": [0.003, 0.099, 0.004], "hinge_axis": list(a / np.linalg.norm(a)), "fold_sign": 1}
+    for beta in (0, 15):
+        for th in (90.0, 95.0):
+            assert bs.worst_closed_form(inp, beta, th) == pytest.approx(bs.worst_swept(inp, beta, th), rel=1e-5, abs=1e-9)
+
+
+def test_the_report_reads_the_earlier_pass_label_and_judges_both_blades_without_an_average(monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import functional_report13 as fr
+    base = {"policy": "p", "case_key": "b15/psi0/mid/faces/e0", "beta_deg": 15, "psi0_deg": 0.0, "level": "mid", "contact": "faces", "restitution": 0.0,
+            "solver_status": "resolved", "f_deploy": "PASS", "f_hold": "PASS", "f_energy": "PASS", "requirement": "PASS_SIMULATION_WITHIN_STATED_ENVELOPE",
+            "band92_verdict": "PASS", "band93_verdict": "PASS", "band94_verdict": "PASS", "f_exact_zero": "FAIL"}
+    rows = [{**base, "id": "a", "pair_id": "p|k", "blade": "1", "band90_verdict": "PASS", "functional": "PASS", "least_angle_in_dwell_deg": 94.0},
+            {**base, "id": "b", "pair_id": "p|k", "blade": "2", "band90_verdict": "FAIL", "functional": "FAIL", "least_angle_in_dwell_deg": 88.0}]
+    p = fr.pairs(rows)["p|k"]
+    assert p["band90"] == "FAIL" and p["band92"] == "PASS" and p["old_requirement"] == "PASS" and p["least_angle_deg"] == 88.0
+    with pytest.raises(ValueError):
+        fr.pairs(rows[:1])
+    assert fr.pairs(rows[:1], strict=False) == {}                      # a set still being written: the lone blade is skipped
+
+
+def test_an_energy_check_failure_is_unresolved_even_when_a_criterion_fails(tools):
+    _, c13 = tools
+    row = c13.judge_functional(_frow(energy_check_passed=False, band90_verdict="FAIL", least_angle_in_dwell_deg=80.0))
+    assert row["functional"] == "UNRESOLVED" and row["functional_class"] == "unresolved"     # never a pass or a physical failure
+
+
+def _exit_row(tools, theta, events, left_folded_by=None):
+    m13, c13 = tools
+    t = np.linspace(0.0, 8.0, 801)
+    f = m13.functional(_fold_run(np.interp(t, *zip(*theta)), t, events), PH)
+    row = {"solver_status": "resolved", "energy_check_passed": True, "deployed_s": 0.2, "useful_from_s": 1.0, "held_through_useful": True,
+           "held_after_restart": True, "rest_state": "stuck", "released_after_shutdown": True, "left_folded_by": left_folded_by, **f}
+    return c13.judge_functional(row)
+
+
+def test_the_failure_class_follows_what_took_the_blade_out_of_the_band(tools):
+    r = math.radians
+    # reaches 92 deg without touching the stop and is pulled back below 90 while the shaft still turns (stop at 6.0 s)
+    a = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.5, 92.0), (5.8, 60.0), (8.0, 60.0)], [{"kind": "reversal", "t_s": 5.5, "theta_rad": r(92.0)}])
+    assert a["functional"] == "FAIL" and a["functional_class"] == "pulled back before the stop"
+    # bounces off the stop but stays in the band, sticks at 93 deg, and slides out under gravity at rest (after 6.0 s)
+    ev = [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0)}, {"kind": "stick", "t_s": 5.5, "theta_rad": r(93.0)},
+          {"kind": "release", "t_s": 6.5, "theta_rad": r(93.0)}]
+    b = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.4, 95.0), (5.5, 93.0), (6.5, 93.0), (7.0, 80.0), (8.0, 80.0)], ev, left_folded_by="rebound")
+    assert b["functional"] == "FAIL" and b["functional_class"] == "gravity reopening"
+    # bounces off the stop straight out of the band
+    c = _exit_row(tools, [(0.0, 0.0), (5.2, 0.0), (5.4, 95.0), (5.7, 70.0), (8.0, 70.0)], [{"kind": "impact_folded", "t_s": 5.4, "theta_rad": r(95.0)}],
+                  left_folded_by="rebound")
+    assert c["functional"] == "FAIL" and c["functional_class"] == "rebound beyond the band"
+
+
+def test_the_dwell_includes_its_own_last_sample(tools):
+    m13, _ = tools
+    t = np.linspace(0.0, 8.0, 801)                                      # a sample at exactly the observation end (8.0 s)
+    th = np.where(t < 5.5, 0.0, 95.0)
+    th[-1] = 85.0
+    f = m13.functional(_fold_run(th, t), PH)
+    assert f["band90_verdict"] == "FAIL" and f["dwell_length_s"] == pytest.approx(2.0)
+
+
+def test_the_report_pairs_a_solver_failure_without_crashing(monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import functional_report13 as fr
+    base = {"policy": "p", "case_key": "k", "beta_deg": 15, "psi0_deg": 0.0, "level": "mid", "contact": "faces", "restitution": 0.0, "pair_id": "p|k"}
+    rows = [{**base, "id": "a", "blade": "1", "solver_status": "unresolved", "functional": None, "functional_class": None, "requirement": "UNRESOLVED"},
+            {**base, "id": "b", "blade": "2", "solver_status": "resolved", "f_deploy": "PASS", "f_hold": "PASS", "f_energy": "PASS", "band90_verdict": "FAIL",
+             "functional": "FAIL", "functional_class": "short travel", "requirement": "FAIL", "least_angle_in_dwell_deg": 40.0}]
+    p = fr.pairs(rows)["p|k"]
+    assert p["band90"] == "FAIL" and p["classes"] == ["short travel", "unresolved"] and p["asymmetry_at_stop_deg"] is None
+
+
+def test_the_stress_set_runs_each_physical_case_once(monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    import functional13 as f13
+    monkeypatch.setattr(f13, "finalists", lambda: {"law": ({"kind": "linear", "b": 0.005}, "stop_only")})
+    monkeypatch.setattr(f13, "i_nominal", lambda: 3e-4)
+    seen = {}                       # within one variant no two runs may be the same physics (blade 1 may recur across variants)
+    for c in f13.cases("stress"):
+        phys = json.dumps({k: v for k, v in c.items() if k not in ("id", "pair_id", "case_key", "group", "policy")}, sort_keys=True, default=str)
+        assert phys not in seen, f"{c['id']} repeats {seen.get(phys)} ({c['variant']})"
+        seen[phys] = c["id"]
+
+
+def test_the_restart_at_the_dwell_end_does_not_count_against_exact_seating(tools):
+    m13, _ = tools
+    t = np.append(np.linspace(0.0, 8.0, 801), 8.0)                       # the restart knot: a second sample at 8.0 s after the unseat
+    th = np.where(t < 5.5, 0.0, 95.0)
+    st = np.where(t < 5.5, shc.SEATED_OPEN, shc.SEATED_FOLDED)
+    st[-1] = shc.FREE
+    ev = [{"kind": "seat_folded", "t_s": 5.5, "theta_rad": math.radians(95.0)}, {"kind": "unseat_folded", "t_s": 8.0, "theta_rad": math.radians(95.0)}]
+    f = m13.functional(_fold_run(th, t, ev, st), PH)
+    assert f["exact_seat_zero_verdict"] == "PASS" and f["band94_verdict"] == "PASS"
+    assert f["last_event_rel_stop_s"] == pytest.approx(-0.5)            # the seat at 5.5 s, not the restart's unseat at the end

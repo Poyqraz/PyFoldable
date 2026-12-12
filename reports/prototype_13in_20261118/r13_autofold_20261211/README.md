@@ -1,5 +1,8 @@
 # R13B: spring-free folding with the existing thrust and geometry preserved (2026-12-11)
 
+> Follow-up, Increment 26 (2026-12-12): the functional fold requirement, the 15° installation and the all-printed R13.3
+> PRINT-FIT sample are in [`FUNCTIONAL_FOLDING_20261212.md`](FUNCTIONAL_FOLDING_20261212.md). This record below is unchanged.
+
 Increment 25 of the 13-inch (330.2 mm) folding rotor, under the owner's final instruction of 11 December 2026 (spring-free,
 thrust-preserving; it replaces the earlier spring-free and print/hardware/autofold tasks). This record gives verdicts, counts,
 assumed parameter values and hashes only. Every geometry-derived number (moments, margins, masses, levers, angles, stop and

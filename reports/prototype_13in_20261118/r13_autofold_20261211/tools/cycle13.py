@@ -206,7 +206,7 @@ def mechanism(row):
     g = row.get("rest_gravity_nm") or 0.0
     if g > 0.0:
         return "static friction"
-    mu_s, mu_k = m13.FRICTION[row["level"]]
+    mu_s, mu_k = row["mu"] if row.get("mu") else m13.FRICTION[row["level"]]   # a case's own pair overrides the level's
     kinetic = (row.get("rest_capacity_nm") or 0.0) * mu_k / mu_s
     return "adverse gravity" if -g > kinetic else "insufficient inertial closing action"
 
@@ -297,6 +297,73 @@ def judge(row):
     return row
 
 
+def judge_functional(row):
+    """The owner's functional requirement (2026-12-12), each criterion kept apart (PASS / FAIL / UNRESOLVED): deployed by
+    the lowest useful speed (f_deploy), held through useful operation (f_hold), deployed again after a restart where there is
+    one (f_restart), the least fold angle from the zero-speed stop through the dwell at or above 90 deg (f_band90; 92, 93, 94
+    reported), exact seating at the zero-speed reference (f_exact_zero, reported only), and the energy check. The functional
+    result passes when deployment, holding, restart and the 90-degree band pass and the energy balance closes; an energy
+    failure (or an unresolved solve) is UNRESOLVED whatever else holds; otherwise a definite failure decides, and an undecided
+    band (within the numerical angle tolerance of 90 deg) is UNRESOLVED. A failure is named by its first cause in a fixed order
+    (functional_class)."""
+    tol = m13.TOL["event_time_s"]
+    v = {"f_deploy": "PASS" if row.get("deployed_s") is not None and row["deployed_s"] <= row["useful_from_s"] + tol else "FAIL",
+         "f_hold": "PASS" if row.get("held_through_useful") else "FAIL",
+         "f_restart": None if row.get("held_after_restart") is None else ("PASS" if row["held_after_restart"] else "FAIL"),
+         "f_band90": row.get("band90_verdict") or "UNRESOLVED", "f_exact_zero": row.get("exact_seat_zero_verdict"),
+         "f_energy": "PASS" if row.get("energy_check_passed") else "UNRESOLVED"}
+    for level in m13.BAND_DEG[1:]:
+        v[f"f_band{level:g}"] = row.get(f"band{level:g}_verdict")
+    if row.get("solver_status") != "resolved":
+        v["f_energy"] = "UNRESOLVED"
+    needed = [v["f_deploy"], v["f_hold"], v["f_band90"]] + ([v["f_restart"]] if v["f_restart"] else [])
+    row.update(v)
+    if v["f_energy"] != "PASS":                                          # an unclosed energy balance is never a pass or a physical failure
+        row["functional"] = "UNRESOLVED"
+    else:
+        row["functional"] = "FAIL" if "FAIL" in needed else "UNRESOLVED" if "UNRESOLVED" in needed else "PASS"
+    row["functional_class"] = functional_class(row)
+    return row
+
+
+def functional_class(row):
+    """The first cause of a functional failure, in a fixed order: unresolved; startup; ordinary-cut unseat (left the open stop
+    during useful operation); then a band failure: did not leave the open stop; short travel (never reached 90 deg); late
+    arrival in the band (first reached 90 deg after the zero-speed stop); for a blade that reached the band and left it, what
+    started the opening motion that took it out (``band90_exit_started_by``): a bounce off the folded stop is rebound beyond
+    the band; a slide off it, a release from stick or a reversal is pulled back before the stop when that motion began while
+    the shaft turned and gravity reopening when it began at rest; still moving at the dwell's end with no recorded start,
+    persistent oscillation; then failed restart (after the dwell)."""
+    if row["functional"] == "PASS":
+        return "pass"
+    if row["functional"] == "UNRESOLVED":
+        return "unresolved"
+    if row["f_deploy"] == "FAIL":
+        return "startup"
+    if row["f_hold"] == "FAIL":
+        return "ordinary-cut unseat"
+    if row.get("f_band90") == "FAIL":
+        if row.get("rest_state") == "seated_open" and not row.get("released_after_shutdown"):
+            return "did not leave the open stop"
+        if (row.get("most_folded_after_shutdown_deg") or 0.0) < m13.BAND_DEG[0]:
+            return "short travel"
+        entry = row.get("band90_entry_rel_stop_s")
+        if entry is not None and entry > 0:
+            return "late arrival in the band"
+        by = row.get("band90_exit_started_by")
+        if by == "impact_folded":
+            return "rebound beyond the band"
+        if by in ("unseat_folded", "release", "reversal"):
+            start = row.get("band90_exit_motion_start_rel_stop_s")
+            return "pulled back before the stop" if start is not None and start < 0 else "gravity reopening"
+        if row.get("moving_at_dwell_end"):
+            return "persistent oscillation"
+        return "left the band (cause not recorded)"
+    if row["f_restart"] == "FAIL":
+        return "failed restart"
+    return "other"
+
+
 def evaluate(model, hist, phases, case, gravity_in_plane=False):
     """Run one speed history and judge it (``judge``): the metrics, the state at rest (gravity moment and breakaway
     capacity at the rest angle and rotor phase), the retention margins of a folded blade, the requirement and the dominant
@@ -311,14 +378,16 @@ def evaluate(model, hist, phases, case, gravity_in_plane=False):
                       rtol=1e-8 * k, atol=1e-10 * k)
     except Exception as exc:                               # a run that does not resolve is UNRESOLVED, never clear
         row.update(solver_status="unresolved", failure_reason=f"{type(exc).__name__}: {exc}", seconds=time.time() - t0,
-                   requirement="UNRESOLVED", mechanism="numerical non-resolution")
+                   requirement="UNRESOLVED", mechanism="numerical non-resolution", functional="UNRESOLVED", functional_class="unresolved",
+                   f_energy="UNRESOLVED")
         return row
     mt = m13.metrics(res, phases)
     row.update(solver_status="resolved", seconds=time.time() - t0, **mt)
     row.update(retention(model, mt))
     row["energy_check_passed"] = mt["energy_relative_residual"] <= ENERGY_LIMIT
     row["useful_from_s"] = phases["useful_from_s"]
-    return judge(row)
+    judge(row)
+    return judge_functional(row)
 
 
 def main(argv):

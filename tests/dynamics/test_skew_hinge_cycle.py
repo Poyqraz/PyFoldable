@@ -571,3 +571,26 @@ def test_aerodynamic_vectors_through_a_run_on_a_tilted_pin_follow_the_folded_law
         fa, ma = _rot(a, th) @ F0 * k, _rot(a, th) @ M0 * k
         assert s["aero_shaft_torque_nm"][i] == pytest.approx(-float(ma[2] + np.cross(P, fa)[2]), abs=1e-12)
         assert s["torque_aero_nm"][i] == pytest.approx(float(a @ M0) * k, abs=1e-12)
+
+
+def test_the_folded_stop_can_take_its_own_restitution_and_the_open_stop_keeps_the_common_one():
+    """A planar blade at rest on a horizontal shaft swings from 10 deg under gravity into its folded stop: with a folded-stop
+    restitution of 0.5 it leaves that stop at half its arrival speed (a quarter of the energy kept); the open stop keeps the
+    common value (0: it captures). Unset, the folded stop uses the common value, as before."""
+    P = np.array([0.0, 0.1, 0.0])
+    blade = shc.OuterBlade(0.003, tuple(P + [0.0, 0.03, 0.0]), tuple(map(tuple, 2e-7 * np.eye(3))), tuple(P), (0.0, 0.0, 1.0), math.radians(80.0))
+    base = shc.HingeModel(blade, gravity_shaft_frame_m_s2=(-shc.G0, 0.0, 0.0), psi0_rad=math.radians(10.0), restitution=0.0)
+    hist = shc.SpeedHistory((0.0, 1.5), (0.0, 0.0))
+    own = shc.run_cycle(replace(base, restitution_folded=0.5), hist, math.radians(10.0))
+    folded = [e for e in own["events"] if e["kind"] == "impact_folded"]
+    assert folded and folded[0]["restitution"] == 0.5
+    assert folded[0]["energy_dissipated_j"] == pytest.approx(0.75 * folded[0]["pre_impact_kinetic_energy_j"])
+    assert own["checks"]["energy"]["relative_residual"] < 1e-6
+    opening = replace(base, gravity_shaft_frame_m_s2=(shc.G0, 0.0, 0.0), restitution_folded=0.5)      # gravity now opens it
+    opened = [e for e in shc.run_cycle(opening, hist, math.radians(10.0))["events"] if e["kind"] == "impact_open"]
+    assert opened and all(e["restitution"] == 0.0 for e in opened)    # the open stop keeps the common value
+    same = shc.run_cycle(base, hist, math.radians(10.0))
+    first = next(e for e in same["events"] if e["kind"] == "impact_folded")
+    assert first["restitution"] == 0.0 and first["energy_dissipated_j"] == pytest.approx(first["pre_impact_kinetic_energy_j"])
+    with pytest.raises(ValueError, match="restitution_folded"):
+        replace(base, restitution_folded=1.5)

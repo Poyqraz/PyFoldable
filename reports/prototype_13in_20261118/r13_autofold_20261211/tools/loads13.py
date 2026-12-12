@@ -42,6 +42,8 @@ PRIV = REPO / "outputs/private/r13_autofold_20261211"
 SRC = REPO / "outputs/private/r13_closure_20261210/R13B"
 SPEEDS = (3000.0, 4500.0, 6000.0)
 RAMP_S = 0.3                           # the matrix's fastest declared ramp (a scenario value, not a motor's capability)
+ALPHA = None                           # --alpha A: this angular acceleration [rad/s²] at every speed instead of the ramp (a stop law's peak)
+TAG = ""                               # --tag T: written to loads13_T.json
 RPM = math.pi / 30.0
 SCREW_CAD_G, SCREW_CAT_G = 0.6987469225388413, 0.53
 
@@ -106,7 +108,7 @@ def main():
         gates[f"joint_cf_{rpm:.0f}"] = {k: abs(base[k] - rec[k]) for k in ("pin_force_inplane_n", "pin_couple_nmm", "seating_moment_nmm", "stop_force_n")}
         s0 = {r["key"]: r for r in strength(base)}
         gates[f"joint_rows_cf_{rpm:.0f}"] = max(abs(s0[h["key"]]["utilisation_with_safety_factor"] - h["utilisation_with_safety_factor"]) for h in rec["hand_rows"])
-        alpha = rpm * RPM / RAMP_S
+        alpha = ALPHA if ALPHA is not None else rpm * RPM / RAMP_S
         cases = {}
         for bound, k in inputs.AERO_BOUNDS.items():
             a = inputs.aero_load(d, P, spec.hinge_radius_mm, d.planform.tip_radius_mm, k, rpm=rpm)
@@ -189,7 +191,7 @@ def main():
                         "lower_floor_punch_shear": pla["shear_mpa"] / sf / floors["lower_floor_punch_shear_mpa"]}
     for rpm in SPEEDS:
         r = L["rows"][f"{rpm:.0f}"]
-        alpha = rpm * RPM / RAMP_S
+        alpha = ALPHA if ALPHA is not None else rpm * RPM / RAMP_S
         w2 = (rpm * RPM) ** 2
         res = {}
         for bound, k in inputs.AERO_BOUNDS.items():
@@ -242,11 +244,15 @@ def main():
     out["clamp"] = {"preload_needed_per_bolt_n": need, "floor_limit_per_bolt_n": min(floor_capacity_n.values()),
                     "conflict_from_rpm": next((s for s in SPEEDS if need[f"{s:.0f}"] > min(floor_capacity_n.values())), None)}
     out["gates"] = gates
-    (PRIV / "loads13.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
+    out["alpha_override_rad_s2"] = ALPHA
+    (PRIV / (f"loads13_{TAG}.json" if TAG else "loads13.json")).write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
     print("gates", json.dumps(gates, default=float)[:1500])
     print("crossings", json.dumps(out["crossings"], default=float))
     print("clamp", json.dumps(out["clamp"], default=float))
 
 
 if __name__ == "__main__":
+    if "--alpha" in sys.argv:
+        ALPHA = float(sys.argv[sys.argv.index("--alpha") + 1])
+        TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else f"alpha{ALPHA:g}"
     main()

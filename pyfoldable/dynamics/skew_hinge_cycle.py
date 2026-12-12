@@ -301,6 +301,7 @@ class HingeModel:
     gravity_shaft_frame_m_s2: tuple | None = None       # gravity in the non-rotating shaft frame (z along the shaft)
     psi0_rad: float = 0.0
     restitution: float = 0.0                            # declared, at both stops; 0 captures
+    restitution_folded: float | None = None             # declared at the folded stop only; None: the common value
 
     def __post_init__(self):
         for name, kind in (("blade", OuterBlade), ("friction", HingeFriction), ("spring", ReturnSpring), ("aero", AeroHingeMoment)):
@@ -312,6 +313,8 @@ class HingeModel:
         _finite("psi0_rad", self.psi0_rad)
         if not 0 <= _finite("restitution", self.restitution) <= 1:
             raise ValueError("restitution must lie in [0, 1].")
+        if self.restitution_folded is not None and not 0 <= _finite("restitution_folded", self.restitution_folded) <= 1:
+            raise ValueError("restitution_folded must lie in [0, 1].")
         a = self.aero
         if a is not None and a.moment_about_hinge_nm is not None:
             hinge = float(self.blade._a @ np.array(a.moment_about_hinge_nm))
@@ -605,8 +608,10 @@ def _declaration(model):
                     "acceleration while slipping (one pass); stop and spring as pure couples; "
                     + ("pin couple not counted in the capacity" if f.couple_factor == 0 else f"pin couple counted with lever factor {f.couple_factor:g}"),
         "stops": "rigid unilateral stops at 0 and theta_max; while seated the stop takes the whole seating torque",
-        "impact": f"declared restitution {model.restitution:g} (0 captures), rebounds below {CAPTURE_SPEED_RAD_S:g} rad/s captured; "
-                  "pre-impact speed and kinetic energy reported; no contact compliance: impact stress unresolved",
+        "impact": (f"declared restitution {model.restitution:g}" + ("" if model.restitution_folded is None else
+                   f" at the open stop and {model.restitution_folded:g} at the folded stop")
+                   + f" (0 captures), rebounds below {CAPTURE_SPEED_RAD_S:g} rad/s captured; "
+                   "pre-impact speed and kinetic energy reported; no contact compliance: impact stress unresolved"),
         "aero": {"included": False, "folded_bound": "not_modelled"} if a is None else
                 {"included": True, "folded_bound": a.folded_scenario, "label": a.label, "deployed_nm": a.deployed_nm,
                  "reference_omega_rad_s": a.reference_omega_rad_s,
@@ -633,7 +638,9 @@ def run_cycle(model, history, theta0_rad, theta_dot0_rad_s=0.0, *, rtol=1e-8, at
     ``max_step_s`` bounds the integrator step and the scan step with which a held blade is watched for release; with
     gravity it must resolve the rotor turn. A run that exceeds ``max_transitions`` state changes fails closed."""
     b, times = model.blade, history.times_s
-    tmax, jn, e = b.theta_max_rad, b._jn, model.restitution
+    tmax, jn = b.theta_max_rad, b._jn
+    e_open = model.restitution
+    e_fold = model.restitution if model.restitution_folded is None else model.restitution_folded
     if isinstance(theta0_rad, bool) or not isinstance(theta0_rad, (int, float)) or not 0.0 <= theta0_rad <= tmax:
         raise ValueError("theta0_rad must be finite and within [0, theta_max].")
     _finite("theta_dot0_rad_s", theta_dot0_rad_s)
@@ -755,6 +762,7 @@ def run_cycle(model, history, theta0_rad, theta_dot0_rad_s=0.0, *, rtol=1e-8, at
         if sol.t_events[1].size:                              # a stop: declared restitution, no compliance
             theta = tmax if sigma > 0 else 0.0
             name = "folded" if sigma > 0 else "open"
+            e = e_fold if sigma > 0 else e_open
             record(tb, seg, theta, thd, FREE, sigma)
             after = -e * thd
             if abs(after) < CAPTURE_SPEED_RAD_S:

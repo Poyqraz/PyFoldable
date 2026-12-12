@@ -26,7 +26,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import solve_ivp, trapezoid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cycle13 as c13  # noqa: E402
@@ -47,39 +47,99 @@ def rotor_inertia():
 
 
 def decel(w0, w1, I, q_ref, q_bearing, b, t0, n=120):
-    """Knots (times, speeds) of the braking law from w0 down to w1 >= 0 [rad/s], denser at low speed, and its duration.
-    Reaching rest needs q_bearing > 0: the aerodynamic drag and the brake vanish at zero speed."""
+    """Knots (times, speeds) and duration of the linear brake b w (b = 0: coast) from w0 down to w1 >= 0 [rad/s]."""
+    ts, ws, t_end, _ = decel_law(w0, w1, I, q_ref, q_bearing, {"kind": "linear", "b": b} if b > 0 else {"kind": "coast"}, t0, n)
+    return ts, ws, t_end
+
+
+def brake_torque(law, w, t_since_command=math.inf):
+    """Brake torque [N·m] of a declared stop law at shaft speed w [rad/s], t_since_command after the stop command. Every law
+    gives zero at zero speed. Laws (the brake as hardware: b in N·m·s, so a heavier rotor does not change the brake):
+    linear b w; bounded min(b w, T_max); staged b_above w above the switch speed w_sw and b_below w below it (gentle then
+    strong, or strong then a taper); any law may wait delay_s after the command (coasting) before it acts."""
+    if not law or law["kind"] == "coast" or t_since_command < law.get("delay_s", 0.0):
+        return 0.0
+    k = law["kind"]
+    if k == "linear":
+        return law["b"] * w
+    if k == "bounded":
+        return min(law["b"] * w, law["T_max"])
+    if k == "staged":
+        return (law["b_above"] if w > law["w_sw"] else law["b_below"]) * w
+    raise ValueError(f"unknown stop law {k!r}")
+
+
+def decel_law(w0, w1, I, q_ref, q_bearing, law, t0, n=120):
+    """Knots (times, speeds) of a declared stop law from w0 down to w1 >= 0 [rad/s], its duration and the drive figures
+    (largest brake torque, largest mechanical brake power, brake energy = integral of B w dt). The delay and the stage
+    switch are integrated as separate pieces, so no discontinuity of the law is stepped over; the switch speed, the bounded
+    law's knee and, near rest, the STOP_KNOTS_RPM speeds are knots. Reaching rest needs q_bearing > 0."""
     if w1 <= 0.0 and q_bearing <= 0.0:
         raise ValueError("a stop to rest needs a positive bearing drag: the brake and the aerodynamic drag vanish at rest")
     A = q_ref / (3000.0 * RPM) ** 2
+    delay = (law or {}).get("delay_s", 0.0)
+    pieces, t, w = [], 0.0, w0
 
-    def f(t, y):
-        return [-(A * y[0] ** 2 + q_bearing + b * y[0]) / I]
+    def piece(t_start, w_start, w_stop, t_stop, dt_brake):
+        def f(tt, y):
+            return [-(A * y[0] ** 2 + q_bearing + brake_torque(law, y[0], tt - t_start + dt_brake)) / I]
 
-    def reached(t, y):
-        return y[0] - w1
-    reached.terminal, reached.direction = True, -1
-    sol = solve_ivp(f, (0.0, 600.0), [w0], events=reached, dense_output=True, rtol=1e-9, atol=1e-9, max_step=0.01)
-    if not sol.t_events[0].size:
-        raise ValueError(f"the braking law does not reach {w1:.3f} rad/s within 600 s")
-    t_end = float(sol.t_events[0][0])
-    ws = np.linspace(w0, w1, n) if w1 > 0 else w0 * (1.0 - np.linspace(0.0, 1.0, n) ** 0.5)
-    if w1 <= 0.0:
-        extra = [k * RPM for k in STOP_KNOTS_RPM if k * RPM < w0]
-        ws = np.array(sorted(set(np.round(np.concatenate([ws, extra]), 12)), reverse=True))
+        def reached(tt, y):
+            return y[0] - w_stop
+        reached.terminal, reached.direction = True, -1
+        sol = solve_ivp(f, (t_start, t_stop), [w_start], events=reached, dense_output=True, rtol=1e-10, atol=1e-10, max_step=0.005)
+        hit = sol.t_events[0].size > 0
+        t_end = float(sol.t_events[0][0]) if hit else float(sol.t[-1])
+        return sol, t_end, (w_stop if hit else float(sol.sol(t_end)[0])), hit
+    if delay > 0.0:                                        # coasting before the brake acts
+        sol, t, w, hit = piece(0.0, w0, w1, delay, -1.0)
+        pieces.append((0.0, t, sol))
+        if hit:
+            delay = None
+    stages = [w1]
+    if law and law["kind"] == "staged" and w1 < law["w_sw"] < w:
+        stages = [law["w_sw"], w1]
+    for w_stop in stages if delay is not None else ():
+        start = t
+        sol, t, w, hit = piece(start, w, w_stop, start + 600.0, start + (1e9 if not law or law["kind"] == "coast" else 0.0))
+        if not hit:
+            raise ValueError(f"the stop law does not reach {w_stop:.3f} rad/s within 600 s")
+        pieces.append((start, t, sol))
+    t_end = t
+
+    def speed(tt):
+        for a, b, sol in pieces:
+            if a - 1e-12 <= tt <= b + 1e-12:
+                return float(sol.sol(min(max(tt, a), b))[0])
+        return w1
+    ws = list(np.linspace(w0, w1, n) if w1 > 0 else w0 * (1.0 - np.linspace(0.0, 1.0, n) ** 0.5))
+    extra = [k * RPM for k in STOP_KNOTS_RPM if w1 < k * RPM < w0] + [speed(b) for _, b, _ in pieces[:-1]]
+    if law and law["kind"] == "bounded" and w1 < law["T_max"] / law["b"] < w0:
+        extra.append(law["T_max"] / law["b"])
+    ws = np.array(sorted(set(np.round(np.concatenate([ws, extra]), 12)), reverse=True))
     ts = []
-    for w in ws:                                   # invert the monotone speed by bisection on the dense solution
+    for target in ws:                                      # invert the monotone speed by bisection on the piecewise solution
         lo, hi = 0.0, t_end
-        for _ in range(60):
+        for _ in range(64):
             mid = 0.5 * (lo + hi)
-            lo, hi = (mid, hi) if sol.sol(mid)[0] > w else (lo, mid)
+            lo, hi = (mid, hi) if speed(mid) > target else (lo, mid)
         ts.append(0.5 * (lo + hi))
     ts[0], ts[-1] = 0.0, t_end
-    return [t0 + t for t in ts], [float(w) for w in ws], t_end
+    grid = np.linspace(0.0, t_end, 4001)
+    wg = np.array([speed(x) for x in grid])
+    bg = np.array([brake_torque(law, x, y) for x, y in zip(wg, grid)])
+    # peaks also at every knot and just after each piece's end (the brake's start after a delay, the stage switch): a step of
+    # the law falls between grid points otherwise
+    pk = sorted(set(ts) | {min(b + 1e-9, t_end) for _, b, _ in pieces})
+    wk = np.array([speed(x) for x in pk])
+    bk = np.array([brake_torque(law, x, y) for x, y in zip(wk, pk)])
+    drive = {"brake_torque_peak_nm": float(max(bg.max(), bk.max())), "brake_power_peak_w": float(max((bg * wg).max(), (bk * wk).max())),
+             "brake_energy_j": float(trapezoid(bg * wg, grid)), "duration_s": t_end}
+    return [t0 + x for x in ts], [float(x) for x in ws], t_end, drive
 
 
 def history(tau_b, I_motor=DRIVE["I_motor"], q_ref=None, q_bearing=DRIVE["q_bearing"], n_op=N_OP, n_min=N_MIN, up_s=UP_S, rest_s=REST_S,
-            interrupt_rpm=None, cut_coast=False, I_rotor=None):
+            interrupt_rpm=None, cut_coast=False, I_rotor=None, law=None, n_knots=120):
     """Spin-up (motor), hold, a throttle cut to the lowest useful speed by the braking law, hold, back up in 0.3 s (motor),
     hold, the commanded stop by the braking law, the rest dwell, a restart to the useful speed and hold. With
     ``interrupt_rpm`` the first stop is broken off at that speed and the motor spins back up (at the spin-up rate) and holds
@@ -89,10 +149,11 @@ def history(tau_b, I_motor=DRIVE["I_motor"], q_ref=None, q_bearing=DRIVE["q_bear
     inp = m13.load_inputs()
     q_ref = inp["aero"]["loads"]["nominal"]["rotor"]["torque_nm"] if q_ref is None else q_ref
     I = (rotor_inertia() if I_rotor is None else I_rotor) + I_motor
-    b = 0.0 if tau_b is None else I / tau_b
+    if law is None:                                        # the earlier sets: a linear brake set by its time constant at this inertia
+        law = {"kind": "coast"} if tau_b is None else {"kind": "linear", "b": I / tau_b}
     w, wm = n_op * RPM, n_min * RPM
     t, om = [0.0, up_s, up_s + 0.5], [0.0, w, w]
-    ts, ws, t_red = decel(w, wm, I, q_ref, q_bearing, 0.0 if cut_coast else b, t[-1])
+    ts, ws, t_red, _ = decel_law(w, wm, I, q_ref, q_bearing, {"kind": "coast"} if cut_coast else law, t[-1], n_knots)
     t += ts[1:]
     om += ws[1:]
     t += [t[-1] + 0.5, t[-1] + 0.8, t[-1] + 1.3]
@@ -101,7 +162,7 @@ def history(tau_b, I_motor=DRIVE["I_motor"], q_ref=None, q_bearing=DRIVE["q_bear
     phases = {"useful_from_s": up_s * n_min / n_op, "shutdown_from_s": shut, "end_useful_s": shut, "reduction_s": t_red}
     if interrupt_rpm is not None:                          # a partial stop, broken off, then back to the useful speed
         wi = interrupt_rpm * RPM
-        ts, ws, _ = decel(w, wi, I, q_ref, q_bearing, b, shut)
+        ts, ws, _, _ = decel_law(w, wi, I, q_ref, q_bearing, law, shut, n_knots)
         t += ts[1:]
         om += ws[1:]
         t_back = t[-1] + up_s * (w - wi) / w
@@ -109,11 +170,11 @@ def history(tau_b, I_motor=DRIVE["I_motor"], q_ref=None, q_bearing=DRIVE["q_bear
         t += [t_back, t_back + 0.5]
         om += [w, w]
     final = t[-1]
-    ts, ws, t_stop = decel(w, 0.0, I, q_ref, q_bearing, b, final)
+    ts, ws, t_stop, drive = decel_law(w, 0.0, I, q_ref, q_bearing, law, final, n_knots)
     t += ts[1:]
     om += ws[1:]
     obs_end = t[-1] + rest_s
-    phases.update(observation_end_s=obs_end, stop_s=t_stop)
+    phases.update(observation_end_s=obs_end, stop_s=t_stop, drive=drive)
     if interrupt_rpm is None:
         t += [obs_end, obs_end + up_s, obs_end + up_s + 0.5]
         om += [0.0, w, w]
@@ -121,25 +182,44 @@ def history(tau_b, I_motor=DRIVE["I_motor"], q_ref=None, q_bearing=DRIVE["q_bear
     else:
         t.append(obs_end)
         om.append(0.0)
-    label = (f"stop law: tau_b {'coast' if tau_b is None else f'{tau_b:g} s'}, motor inertia {I_motor:g}, bearing drag {q_bearing:g} N·m, "
+    label = (f"stop law: {law_label(law)}, motor inertia {I_motor:g}, bearing drag {q_bearing:g} N·m, "
              f"Q_ref {q_ref:.4f} N·m; throttle cut {n_op:g} -> {n_min:g} rpm in {t_red:.3f} s{' (no brake)' if cut_coast else ''}, "
              + (f"stop broken off at {interrupt_rpm:g} rpm and back up, " if interrupt_rpm is not None else "")
              + f"stop in {t_stop:.3f} s, dwell {rest_s:g} s" + (", restart" if interrupt_rpm is None else ""))
     return shc.SpeedHistory(tuple(t), tuple(om), label), phases
 
 
+def law_label(law):
+    k = law["kind"]
+    if k == "coast":
+        return "coast"
+    if k == "linear":
+        head = f"linear b {law['b']:.4g} N·m·s"
+    elif k == "bounded":
+        head = f"bounded b {law['b']:.4g} N·m·s, T_max {law['T_max']:g} N·m"
+    else:
+        head = f"staged b {law['b_above']:.4g} above {law['w_sw'] / RPM:g} rpm, {law['b_below']:.4g} below"
+    return head + (f", delay {law['delay_s'] * 1e3:g} ms" if law.get("delay_s") else "")
+
+
 def build(case):
-    """The hinge model, speed history and phases of one case."""
+    """The hinge model, speed history and phases of one case. A case gives either tau_b (the earlier sets) or a law (a
+    dict for ``brake_torque``) and cut ("all": the law also brakes the throttle cut; "stop_only": the cut coasts); optional:
+    mu (static, kinetic) instead of the friction level's pair, restitution_folded (the folded stop's own value), n_knots."""
     inp = m13.load_inputs()
     q_ref = inp["aero"]["loads"][case["aero"]]["rotor"]["torque_nm"]
-    hist, phases = history(case["tau_b"], case["I_motor"], q_ref=q_ref, q_bearing=case["q_bearing"], n_min=case.get("n_min", N_MIN),
-                           interrupt_rpm=case.get("interrupt_rpm"), cut_coast=case.get("cut_coast", False))
+    cut_coast = case.get("cut_coast", False) or case.get("cut") == "stop_only"
+    hist, phases = history(case.get("tau_b"), case["I_motor"], q_ref=q_ref, q_bearing=case["q_bearing"], n_min=case.get("n_min", N_MIN),
+                           interrupt_rpm=case.get("interrupt_rpm"), cut_coast=cut_coast, law=case.get("law"), n_knots=case.get("n_knots", 120),
+                           rest_s=case.get("rest_s", REST_S))
     beta = math.radians(case["beta_deg"])
     gs = (-shc.G0 * math.sin(beta), 0.0, -shc.G0 * math.cos(beta))
     base = m13.model_of(inp, case["level"], case["contact"], None, aero=case["aero"], folded=case["folded"],
-                        restitution=case["restitution"], mass_scale=case.get("mass_scale", 1.0), friction_scale=case.get("friction_scale", 1.0))
+                        restitution=case["restitution"], mass_scale=case.get("mass_scale", 1.0), friction_scale=case.get("friction_scale", 1.0),
+                        mu=case.get("mu"))
     model = shc.HingeModel(base.blade, friction=base.friction, aero=base.aero, gravity_shaft_frame_m_s2=gs,
-                           psi0_rad=math.radians(case["psi0_deg"]), restitution=case["restitution"])
+                           psi0_rad=math.radians(case["psi0_deg"]), restitution=case["restitution"],
+                           restitution_folded=case.get("restitution_folded"))
     return model, hist, phases
 
 

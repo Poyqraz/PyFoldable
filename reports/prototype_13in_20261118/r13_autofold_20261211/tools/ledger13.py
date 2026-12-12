@@ -138,6 +138,33 @@ def pairs(rows):
     return out
 
 
+def functional_pairs(rows):
+    """Rotor results under the functional requirement: a pair fails if either blade fails, is UNRESOLVED if either is (and
+    none fails), and passes only when both blades pass; never an average of the two angles. The least angle of the pair, the
+    angle difference at the stop, and each failing blade's class are reported."""
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["pair_id"], {})[r["blade"]] = r
+    out = []
+    for pid, g in groups.items():
+        members = [g["both"]] if "both" in g else [g[k] for k in ("1", "2") if k in g]
+        if "both" not in g and len(members) != 2:
+            raise ValueError(f"pair {pid} needs blade 1 and blade 2 or one symmetric run")
+        verdicts = [m.get("functional") for m in members]
+        req = "FAIL" if "FAIL" in verdicts else "UNRESOLVED" if any(v != "PASS" for v in verdicts) else "PASS"
+        angles = [m.get("least_angle_in_dwell_deg") for m in members]
+        stops = [m.get("angle_at_zero_stop_deg") for m in members]
+        first = members[0]
+        keep = {k: first.get(k) for k in ("group", "policy", "case_key", "beta_deg", "level", "contact", "restitution", "restitution_folded", "tau_b",
+                                          "law", "cut", "variant", "psi0_deg", "mu", "mu_label") if k in first}
+        out.append({"pair_id": pid, "functional": req, **keep, "ids": [m["id"] for m in members],
+                    "least_angle_deg": min(a for a in angles if a is not None) if any(a is not None for a in angles) else None,
+                    "asymmetry_at_stop_deg": (abs(stops[0] - stops[1]) if len(stops) == 2 and None not in stops else 0.0 if len(stops) == 1 else None),
+                    "classes": [m.get("functional_class") for m in members if m.get("functional") != "PASS"],
+                    "exact": "PASS" if all(m.get("f_exact_zero") == "PASS" for m in members) else "FAIL"})
+    return out
+
+
 def load(name):
     """The rows of one set with one classification rule for every set (whenever its rows were written) and the converged
     refinements of bracketed closures applied."""

@@ -56,9 +56,9 @@ def aero_of(inp, bound="nominal", folded="cosine_fade"):
 
 
 def model_of(inp, level="mid", contact="centred", orientation="vertical_down", aero="nominal", folded="cosine_fade", spring=None,
-             psi0=0.0, restitution=0.0, mass_scale=1.0, friction_scale=1.0):
+             psi0=0.0, restitution=0.0, mass_scale=1.0, friction_scale=1.0, mu=None):
     c = contact_states(inp)[contact]
-    mu_s, mu_k = (v * friction_scale for v in FRICTION[level])
+    mu_s, mu_k = (v * friction_scale for v in (FRICTION[level] if mu is None else mu))     # mu: (static, kinetic) set apart
     friction = shc.HingeFriction(mu_s, mu_k, c["pin_radius_m"], c["face_radius_m"], couple_factor=c["couple_factor"])
     return shc.HingeModel(blade_of(inp, mass_scale), friction=friction, spring=spring, aero=aero_of(inp, aero, folded),
                           gravity_shaft_frame_m_s2=ORIENTATION[orientation] if orientation else None, psi0_rad=psi0, restitution=restitution)
@@ -185,6 +185,104 @@ def metrics(res, phases):
                shaft_torque_peak_nm=summ["shaft_torque_peak_nm"],
                drive_torque_peak_nm=float(np.abs(s["shaft_torque_nm"] + s["aero_shaft_torque_nm"]).max()),
                energy_relative_residual=res["checks"]["energy"]["relative_residual"])
+    out.update(functional(res, phases))
+    return out
+
+
+BAND_DEG = (90.0, 92.0, 93.0, 94.0)     # the owner's functional band 90-95 deg and the reported stricter levels (review targets)
+DWELL_S = 2.0                           # the existing observation dwell after the zero-speed stop
+
+
+def motor_zero_time(history, after, until=None):
+    """The first instant at or after ``after`` where the speed history is exactly zero and stays zero up to ``until`` (the
+    solved shaft's actual stop; every knot is sampled by the integrator). None if the shaft does not come to rest."""
+    t, w = history.times_s, history.omegas_rad_s
+    last = len(t) - 1 if until is None else max(i for i, x in enumerate(t) if x <= until + 1e-12)
+    for i in range(last + 1):
+        if t[i] >= after - 1e-12 and all(w[j] == 0.0 for j in range(i, last + 1)):
+            return t[i]
+    return None
+
+
+def functional(res, phases):
+    """The owner's functional fold result of one blade (2026-12-12): judged at the solved shaft's zero-speed stop and through
+    the following 2 s dwell, on the continuous trajectory. Between recorded events (stop impacts, reversals, sticks, seats)
+    the fold angle is monotonic and every speed knot is a sample, so the smallest angle over the dwell is the smallest of the
+    samples and event angles inside it: no sub-sample excursion is missed. For each level of BAND_DEG: the angle at the stop
+    and the least angle through the dwell, with a verdict PASS / FAIL / UNRESOLVED (within the numerical angle tolerance of
+    the level). Also: exact seating at the zero-speed reference, angular speed at the stop, the time the blade last moves
+    (settling, relative to the stop), the largest reopening after first entering the band, whether it is still moving at
+    the end of the dwell, and when it first entered the band (relative to the stop). The old reference is kept apart: the
+    band verdicts from the 1 rpm instant through the same dwell end (``band<level>_verdict_1rpm``, ``one_rpm_stop_s``; a 1 rpm
+    instant inside a segment takes the sample before it). The departure that fails the band is located (the last one before
+    the stop if the blade is out at the stop, else the first after it) with the event that started that opening motion:
+    a bounce off the folded stop, a slide off it, a release from stick or a reversal (``band90_exit_*``)."""
+    shut, obs_end = phases.get("shutdown_from_s"), phases.get("observation_end_s")
+    s, ev = res["series"], res["events"]
+    if shut is None:
+        return {}
+    tz = motor_zero_time(res["_history"], shut, obs_end)
+    out = {"zero_stop_s": tz}
+    if tz is None:
+        out["functional_note"] = "the shaft does not reach rest within the observation"
+        return out
+    t, th = s["t_s"], s["theta_rad"]
+    end = obs_end if obs_end is not None else float(t[-1])              # the dwell's own sample at its end belongs to it (the restart
+    if tz > end:                                                         # begins there; the angle is continuous at that knot)
+        out["functional_note"] = "no dwell follows the stop within the observation"
+        return out
+    pts = [(float(a), float(b)) for a, b in zip(t, th) if shut - 1e-12 <= a <= end + 1e-12]
+    pts += [(e["t_s"], e["theta_rad"]) for e in ev if shut - 1e-12 <= e["t_s"] <= end + 1e-12 and "theta_rad" in e]   # every integrator event has one
+    pts.sort()
+    win = [p for p in pts if p[0] >= tz - 1e-12]
+    k = int(np.argmin(np.abs(t - tz)))
+    tol = math.degrees(TOL["angle_rad"])
+    th_stop, th_min = math.degrees(float(th[k])), math.degrees(min(p[1] for p in win))
+    thd = s.get("theta_dot_rad_s")
+    out.update(dwell_end_s=end, dwell_length_s=end - tz, angle_at_zero_stop_deg=th_stop, angular_speed_at_zero_stop_rad_s=None if thd is None else float(thd[k]),
+               least_angle_in_dwell_deg=th_min, angle_at_dwell_end_deg=math.degrees(win[-1][1]),
+               moving_at_dwell_end=bool(int(s["state"][int(np.searchsorted(t, end)) - 1]) == shc.FREE))
+    t1 = motor_stop_time(res["_history"], shut, obs_end)                 # the old reference (1 rpm), kept in its own columns
+    out["one_rpm_stop_s"] = t1
+    win1 = [p for p in pts if t1 is not None and p[0] >= t1 - 1e-12]
+    if t1 is not None and not any(abs(p[0] - t1) <= 1e-12 for p in pts):   # 1 rpm inside a segment: the sample before it (conservative)
+        before = [p for p in pts if p[0] < t1]
+        win1 = before[-1:] + win1
+    th_min1 = math.degrees(min(p[1] for p in win1)) if win1 else None
+    for level in BAND_DEG:
+        tag = f"band{level:g}"
+        out[f"{tag}_verdict"] = "PASS" if th_min >= level + tol else "FAIL" if th_min < level - tol else "UNRESOLVED"
+        out[f"{tag}_verdict_1rpm"] = None if th_min1 is None else "PASS" if th_min1 >= level + tol else "FAIL" if th_min1 < level - tol else "UNRESOLVED"
+        entry = next((p[0] for p in pts if math.degrees(p[1]) >= level - tol), None)
+        out[f"{tag}_entry_rel_stop_s"] = None if entry is None else entry - tz
+    reached = max(math.degrees(p[1]) for p in pts)
+    out["most_folded_after_shutdown_deg"] = reached
+    first90 = next((i for i, p in enumerate(pts) if math.degrees(p[1]) >= BAND_DEG[0] - tol), None)
+    if first90 is not None:
+        peak, drop = -math.inf, 0.0
+        for _, a in pts[first90:]:
+            peak = max(peak, a)
+            drop = max(drop, peak - a)
+        out["largest_reopening_after_band_entry_deg"] = math.degrees(drop)
+    # what took the blade out of the band: the failing departure below 90 deg (the last one before the stop if it is out at the
+    # stop, else the first one after it) and the event that started that opening motion
+    lo = BAND_DEG[0] - tol
+    out_pt = next((i for i, p in enumerate(pts) if p[0] >= tz - 1e-12 and math.degrees(p[1]) < lo), None)
+    if first90 is not None and out_pt is not None:
+        cross = [j for j in range(first90 + 1, out_pt + 1) if math.degrees(pts[j - 1][1]) >= lo > math.degrees(pts[j][1])]
+        if cross:
+            tx = pts[cross[-1]][0]
+            starts = [e for e in ev if e["kind"] in ("impact_folded", "unseat_folded", "release", "reversal") and pts[first90][0] - 1e-12 <= e["t_s"] <= tx + 1e-12]
+            start = max(starts, key=lambda e: e["t_s"]) if starts else None
+            out.update(band90_exit_rel_stop_s=tx - tz, band90_exit_started_by=start["kind"] if start else None,
+                       band90_exit_motion_start_rel_stop_s=(start["t_s"] - tz) if start else None)
+    # events and states: the half-open dwell [stop, end) - the restart's own events and states at the end instant are not the dwell's
+    moves = [e["t_s"] for e in ev if shut - 1e-12 <= e["t_s"] < end - 1e-12 and e["kind"] not in ("seat_open",)]
+    out["last_event_rel_stop_s"] = (max(moves) - tz) if moves else None
+    seat = [e["t_s"] for e in ev if e["kind"] == "seat_folded" and shut - 1e-12 <= e["t_s"] <= tz + 1e-12]
+    left = [e["t_s"] for e in ev if e["kind"] in ("unseat_folded", "impact_folded") and (seat[-1] if seat else math.inf) < e["t_s"] < end - 1e-12]
+    inside = all(int(x) == shc.SEATED_FOLDED for a, x in zip(t, s["state"]) if tz - 1e-12 <= a < end - 1e-12)
+    out["exact_seat_zero_verdict"] = "PASS" if (seat and not left and inside) else "FAIL"
     return out
 
 
